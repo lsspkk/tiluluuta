@@ -1,0 +1,8 @@
+# docs/dev — how the app is built
+
+| File | Contents |
+| ---- | -------- |
+| `react-instructions.md` | React 19, Zustand + persist, lazy screens, Vitest rules, language policy (code English, UI Finnish) — copied from scales — **read before any work in `app/src/`** |
+| `reuse.md` | What we take from `../scales` and `../downtempo` (GitHub links, licences), file by file, incl. the listening features built on scales' pitch detection |
+| `deployment.md` | GitHub Pages: base path, the manual workflow, first-time repo setup |
+| `architecture.md` | *(Epic 1+)* the built app: modules, data flow, audio pipeline |

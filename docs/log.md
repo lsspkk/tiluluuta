@@ -1,0 +1,10 @@
+# Work Log
+
+Human-facing audit trail of what was worked, when. **Agents do not read or edit this file** — they append via `node scripts/log-task.mjs "Task N" "<summary>"`, which stamps the date and enforces a single line. Deep detail lives in the per-topic `docs/` file, not here.
+
+Format — one line per entry:
+`YYYY-MM-DD | Task N | <one sentence describing what was done>`
+
+---
+
+2026-12-06 | Setup | Created the tiluluuta project base: CLAUDE.md, docs folders with indexes, epics proposal, task workflow scripts, webfetch and repo-study research tools, GitHub Pages workflow.

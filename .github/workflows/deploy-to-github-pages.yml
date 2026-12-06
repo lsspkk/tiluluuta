@@ -1,0 +1,55 @@
+name: Deploy to GitHub Pages
+
+# Copied from ../scales. Run by hand (Actions → Deploy to GitHub Pages → Run workflow).
+# Builds in CI, so dist/ is NOT tracked in this repo (unlike scales).
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_path:
+        description: 'Subpath the site is served from (leading + trailing slash). Use / for a user/org root site.'
+        required: false
+        default: '/tiluluuta/'
+
+env:
+  # Published at https://<user>.github.io/tiluluuta, so every asset lives under /tiluluuta/.
+  # Vite bakes this in as `base`; the app resolves runtime asset paths (patterns, samples) against it.
+  BASE_PATH: ${{ inputs.base_path || '/tiluluuta/' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: app/package-lock.json
+
+      - name: Build app
+        working-directory: app
+        env:
+          VITE_BASE_PATH: ${{ env.BASE_PATH }}
+        run: npm ci && npm run build
+
+      - name: Verify the build is wired for the subpath
+        run: |
+          echo "Base path: $BASE_PATH"
+          if ! grep -q "src=\"${BASE_PATH}assets/" dist/index.html; then
+            echo "::error::dist/index.html does not reference ${BASE_PATH}assets/ - the base path did not reach the build"
+            exit 1
+          fi
+
+      - name: Publish dist to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          force_orphan: true

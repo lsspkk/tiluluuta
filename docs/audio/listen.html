@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiluluuta — kuuntelusivu (Task 3)</title>
+<!--
+  Task 3 listening page: links to the two finalists' demos and quick previews of the sample sets.
+  Open as a file in a browser. Every URL was checked with scripts/webfetch.mjs on 2026-12-06
+  (saved as docs/web/demo-*.txt and docs/web/lic-*.txt). Licences: see docs/todo.md Task 3.
+-->
+<style>
+  :root { --bg:#fbf7ef; --card:#fff; --ink:#2a2433; --muted:#6c6475; --line:#e8e0d2;
+          --a:#e2603a; --b:#2f7fd1; --c:#7a8b2f; --ok:#2e8b57; --warn:#c0392b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  h2 { font-size:21px; margin:0 0 4px; }
+  h3 { font-size:16px; margin:18px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  p { margin:6px 0; }
+  .lead { color:var(--muted); margin-bottom:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px;
+          margin:18px 0; border-top:6px solid var(--accent); }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:99px;
+         background:#f1ece3; color:var(--muted); margin-left:6px; vertical-align:middle; }
+  .ok { background:#e3f3ea; color:var(--ok); }
+  .no { background:#fbe6e3; color:var(--warn); }
+  a.big { display:block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700;
+          padding:14px 16px; border-radius:14px; margin:10px 0; font-size:18px; }
+  a.big small { display:block; font-weight:400; opacity:.9; font-size:14px; }
+  ul.links { padding-left:18px; margin:6px 0; }
+  ul.links li { margin:4px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:8px; }
+  button.play { width:100%; text-align:left; border:1px solid var(--line); background:#fdfbf7;
+                border-radius:12px; padding:10px 12px; font:inherit; cursor:pointer; }
+  button.play:hover { border-color:var(--accent); }
+  button.play.on { background:var(--accent); color:#fff; }
+  button.play small { display:block; color:var(--muted); font-size:12px; }
+  button.play.on small { color:#fff; }
+  ol.check li { margin:4px 0; }
+  code { background:#f1ece3; padding:1px 5px; border-radius:6px; font-size:14px; }
+  footer { color:var(--muted); font-size:13px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kuuntelusivu</h1>
+  <p class="lead">Task 3, sound pick. Two finalists: <b>smplr</b> and <b>SpessaSynth</b>. Listen on the
+  phone (open the big links there) and with headphones. Then write down what you liked; the
+  checklist is at the bottom.</p>
+
+  <!-- ───────────── Finalist A ───────────── -->
+  <section class="card" style="--accent:var(--a)">
+    <h2>A · smplr <span class="tag ok">MIT</span></h2>
+    <p>Separate sampled instruments on Web Audio, plus a built-in sequencer. We would pick one sound per role.</p>
+    <a class="big" href="https://danigb.github.io/smplr/" target="_blank" rel="noopener">
+      Open the smplr demo
+      <small>Try: Splendid Grand Piano, Soundfont → acoustic_guitar_steel / electric_bass_finger (kit FluidR3_GM), DrumMachine, Smolken</small>
+    </a>
+
+    <h3>Quick ear test: the allowed sample sets</h3>
+    <div class="grid" data-group="a">
+      <button class="play" data-src="https://smpldsnds.github.io/sfzinstruments-splendid-grand-piano/samples/FF%20A%234.m4a">Piano A♯4 (ff)<small>Splendid · Public Domain</small></button>
+      <button class="play" data-src="https://smpldsnds.github.io/sfzinstruments-splendid-grand-piano/samples/FF%20A%232.m4a">Piano A♯2 (ff)<small>Splendid · Public Domain</small></button>
+      <button class="play" data-src="https://smpldsnds.github.io/sfzinstruments-dsmolken-double-bass/pizz/pizz_a2_fa.m4a">Double bass A2 (pizz)<small>Smolken · royalty-free</small></button>
+      <button class="play" data-src="https://smpldsnds.github.io/drum-machines/Yamaha-MR10/kick.m4a">Kick · Yamaha MR10<small>drum-machines · PD</small></button>
+      <button class="play" data-src="https://smpldsnds.github.io/drum-machines/Yamaha-MR10/snare.m4a">Snare · Yamaha MR10<small>drum-machines · PD</small></button>
+      <button class="play" data-src="https://smpldsnds.github.io/drum-machines/Yamaha-MR10/chihat.m4a">Hi-hat · Yamaha MR10<small>drum-machines · PD</small></button>
+      <button class="play" data-src="https://smpldsnds.github.io/drum-machines/Yamaha-MR10/brush.m4a">Brush · Yamaha MR10<small>drum-machines · PD</small></button>
+      <button class="play" data-src="https://smpldsnds.github.io/drum-machines/LM-2/snare-m.m4a">Snare · LinnDrum LM-2<small>drum-machines · PD</small></button>
+      <button class="play" data-src="https://smpldsnds.github.io/drum-machines/Roland-CR-8000/snare.m4a">Snare · Roland CR-8000<small>drum-machines · PD</small></button>
+      <button class="play" data-src="https://smpldsnds.github.io/drum-machines/TR-808/snare/sd5050.m4a">Snare · TR-808<small>drum-machines · PD</small></button>
+      <button class="play" data-src="https://smpldsnds.github.io/sfzinstruments-tictokmen-retrodrums1/samples/512bdrum.m4a">Kick · retrodrums 512<small>retrodrums1 · CC0</small></button>
+    </div>
+
+    <h3>Acoustic drums for comparison <span class="tag no">GPL — only if the app goes GPL</span></h3>
+    <div class="grid" data-group="a">
+      <button class="play" data-src="https://smpldsnds.github.io/hydrogen-drum-samples/h2ogmbd/Kick-Med.m4a">Kick · Hydrogen GM<small>GPLv2+</small></button>
+      <button class="play" data-src="https://smpldsnds.github.io/hydrogen-drum-samples/h2ogmsn/Snare-Med.m4a">Snare · Hydrogen GM<small>GPLv2+</small></button>
+    </div>
+
+    <h3>Browse every file</h3>
+    <ul class="links">
+      <li><a href="https://smpldsnds.github.io/sfzinstruments-splendid-grand-piano/" target="_blank">Splendid Grand Piano</a> <span class="tag ok">PD</span></li>
+      <li><a href="https://smpldsnds.github.io/sfzinstruments-dsmolken-double-bass/" target="_blank">Smolken double bass</a> <span class="tag ok">royalty-free</span></li>
+      <li><a href="https://smpldsnds.github.io/drum-machines/" target="_blank">drum-machines</a> (808-mini, Casio RZ1 / SK1, LM-2, MFB-512, Micro-Rhythmer-12, CR-8000, Drumtraks, TR-808, MR10) <span class="tag ok">PD</span></li>
+      <li><a href="https://smpldsnds.github.io/sfzinstruments-tictokmen-retrodrums1/" target="_blank">retrodrums1</a> <span class="tag ok">CC0</span></li>
+      <li><a href="https://smpldsnds.github.io/sfzinstruments-jlearman-jrhodes3d/" target="_blank">jRhodes3d electric piano</a> <span class="tag ok">CC0</span></li>
+      <li><a href="https://smpldsnds.github.io/sgossner-vcsl/" target="_blank">VCSL (mallets, percussion…)</a> <span class="tag ok">CC0</span></li>
+      <li><a href="https://gleitz.github.io/midi-js-soundfonts/" target="_blank">midi-js-soundfonts</a>: FluidR3_GM <span class="tag ok">CC-BY 3.0, credit</span> · MusyngKite <span class="tag no">CC-BY-SA</span></li>
+      <li><a href="https://smpldsnds.github.io/hydrogen-drum-samples/" target="_blank">Hydrogen drum samples</a> <span class="tag no">GPL</span></li>
+    </ul>
+  </section>
+
+  <!-- ───────────── Finalist B ───────────── -->
+  <section class="card" style="--accent:var(--b)">
+    <h2>B · SpessaSynth <span class="tag ok">Apache-2.0</span></h2>
+    <p>A full General MIDI synth: one soundbank file holds the whole band, including acoustic drum kits.
+    The online version comes with GeneralUser GS (30 MB).</p>
+    <a class="big" href="https://spessasus.github.io/SpessaSynth/" target="_blank" rel="noopener">
+      Open SpessaSynth online
+      <small>Press “Demo song”, or drop in any .mid file. Watch for the 30 MB first load on the phone.</small>
+    </a>
+    <ul class="links">
+      <li><a href="https://www.schristiancollins.com/generaluser.php" target="_blank">GeneralUser GS home page</a> <span class="tag ok">free licence, may ship in apps</span></li>
+      <li><a href="https://github.com/spessasus/spessasynth_lib" target="_blank">spessasynth_lib</a>: the library we would use</li>
+    </ul>
+  </section>
+
+  <!-- ───────────── Fallback ───────────── -->
+  <section class="card" style="--accent:var(--c)">
+    <h2>Fallback · Tone.js Sampler <span class="tag ok">MIT</span></h2>
+    <p>Only if A and B both sound bad: we'd bring our own samples.</p>
+    <ul class="links">
+      <li><a href="https://tonejs.github.io/examples/sampler" target="_blank">Tone.js Sampler example</a></li>
+    </ul>
+  </section>
+
+  <!-- ───────────── Checklist ───────────── -->
+  <section class="card" style="--accent:var(--ink)">
+    <h2>What to listen for</h2>
+    <ol class="check">
+      <li>Piano and guitar chords: warm, or thin and toy-like?</li>
+      <li>Bass: can you hear the notes on a phone speaker?</li>
+      <li>Drums: do the PD drum machines fit pop / rock / ballad, or do we need an acoustic kit
+          (SpessaSynth's GeneralUser kits)?</li>
+      <li>Phone: how long until the first sound? Any crackles or gaps? iPhone ring switch on/off?</li>
+      <li>Your pick: A, B, or a mix (e.g. A for piano, B for drums)?</li>
+    </ol>
+    <p>Write the answer back in the chat; Task 3 puts it into <code>docs/audio/engine-decision.md</code>.</p>
+  </section>
+
+  <footer>Links checked 2026-12-06 with <code>scripts/webfetch.mjs</code> (docs/web/demo-*, lic-*).
+  Licences of the smpldsnds sets come from their org page; Task 3 checks each set's own repo before shipping it.</footer>
+</main>
+
+<script>
+  // One shared player: tap a button to play its sample, tap again to stop.
+  const audio = new Audio();
+  let current = null;
+  function reset() { if (current) current.classList.remove('on'); current = null; }
+  audio.addEventListener('ended', reset);
+  audio.addEventListener('error', () => { if (current) current.querySelector('small').textContent += ' — failed to load'; reset(); });
+  document.querySelectorAll('button.play').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (current === btn) { audio.pause(); reset(); return; }
+      reset();
+      current = btn;
+      btn.classList.add('on');
+      audio.src = btn.dataset.src;
+      audio.currentTime = 0;
+      audio.play().catch(reset);
+    });
+  });
+</script>
+</body>
+</html>

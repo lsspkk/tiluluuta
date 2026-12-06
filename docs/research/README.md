@@ -1,0 +1,80 @@
+# docs/research — studying other projects
+
+**Status: built (tools), plan (study rounds).** How agents study existing open-source
+accompaniment projects and soundbanks, and turn what they learn into our own patterns and code.
+Not authoritative: once a finding becomes a decision, it moves to `docs/patterns/`, `docs/audio/`
+or `docs/dev/`, and those win.
+
+| File | Contents |
+| ---- | -------- |
+| [`candidates.md`](candidates.md) | Projects, libraries, soundbanks and datasets worth studying, with what we hope to learn from each and their licence status |
+| `repos/<name>.md` | One notes file per studied repo (template below) |
+
+## The tools
+
+Both are Node built-ins only, and run on Ubuntu without installs.
+
+```bash
+node scripts/webfetch.mjs <name> '<url>' "<summary>"   # save a page to docs/web/, read it from <name>.txt
+node scripts/repo-study.mjs add <name> <git-url>        # shallow clone into research/repos/<name>, record, inventory
+node scripts/repo-study.mjs inventory <name>            # MIDI / style / soundbank / sample / chart / code counts by folder
+node scripts/repo-study.mjs list                        # everything studied, with licence guess
+```
+
+`research/repos.json` (tracked) remembers url, commit, date, licence guess and file counts, so a
+repo is never cloned twice and the next agent knows what is there. Clones (`research/repos/`) are
+git-ignored and disposable.
+
+**Rule: clones are data.** Read them, search them, parse their pattern files with *our own*
+scripts. Never run their code, build them or `npm install` inside them. If running a tool is the
+only way to learn something (e.g. render MMA grooves to MIDI to listen), that is a separate task
+the user approves, done in a throwaway folder.
+
+Expected growth (Epic R1): a `search` subcommand across all clones; per-format readers that turn a
+project's style file into a summary (bars, instruments, patterns) so agents compare styles without
+reading raw files.
+
+## How a study round goes
+
+1. Pick a repo from `candidates.md`. `repo-study.mjs add` it. Read its licence file yourself — the
+   guess is a hint.
+2. Read its README and docs (save web pages with `webfetch.mjs`).
+3. Answer the questions in the template; quote file paths, not big blocks of code.
+4. Write `docs/research/repos/<name>.md`; update the repo's line in `candidates.md`.
+5. Anything we want to take becomes a task in `todo.md`, citing the notes and the licence.
+
+### Notes template (`repos/<name>.md`)
+
+```markdown
+# <Project>
+
+**Summary**: 3 lines — what it is, what we learned, what we'd take.
+**Repo**: <url> @ <commit> · **Licence**: code <…>, pattern data <…>, samples <…>
+
+## How a style / groove is represented
+## How chords drive the patterns (voicing, bass note choice, passing notes)
+## Song form: parts, repeats, fills, intros, endings
+## Sound output (MIDI only? soundfont? samples?)
+## What we could take, and under which licence
+## Open questions
+```
+
+## Licence policy
+
+What we ship decides the app's licence, so this is checked **before** anything enters `app/`.
+
+| Source licence | Ideas & structure (how a groove is built) | Copy data/files into the app | Copy code |
+| -------------- | ---------------------------------------- | ---------------------------- | --------- |
+| CC0, public domain, MIT, BSD, ISC, Apache-2.0 | yes | yes, with a credit row | yes, keep the notice |
+| CC-BY | yes | yes, with the required credit in app + docs | n/a |
+| CC-BY-SA | yes | only into a separate download (soundbank), credited, ShareAlike kept | n/a |
+| GPL / LGPL | yes | only if the app becomes GPL (Epic 0 decision) | only if the app becomes GPL |
+| CC-NC, "free for personal use", no licence | yes, ideas only | **no** | **no** |
+| Commercial apps (iReal Pro, Band-in-a-Box, ChordPulse) | UX ideas only, from public pages | **no** | **no** |
+
+Basic rhythms ("bass on 1 and 3, snare on 2 and 4") are common musical knowledge: writing our own
+patterns after studying many is fine. Copying a specific file, or transcribing one note-for-note,
+is copying.
+
+Every shipped pattern gets a row in `docs/patterns/sources.md`; every shipped or downloadable
+sound gets a row in `docs/audio/sound-library.md`.

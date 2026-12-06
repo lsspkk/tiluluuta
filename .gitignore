@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.env
+.env.local
+.claude/settings.local.json
+
+# Saved web pages are local study copies (other people's text): never committed.
+docs/web/*
+!docs/web/INDEX.md
+
+# Cloned projects are disposable study data; research/repos.json records what was cloned.
+research/repos/
+
+# Downloaded soundbanks and sample workshop: the audio is disposable, provenance records are not.
+sample-crate/*
+!sample-crate/*.json
