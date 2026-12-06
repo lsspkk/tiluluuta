@@ -80,7 +80,8 @@ Google/Material (touch targets), iReal Pro (chart editor and player). Sources ar
 - **Transport row, the screen's toolbar:** −10 · −1 · [tempo, which is also tap tempo] · +1 ·
   +10 · ▶/■, one row of `h-11`.
 - **Bottom tabs:** Apple's rule says the toolbar replaces the tab bar. Plan: while playing, hide
-  the tabs and the header, leaving the sheet and the transport. **To build** (today both stay).
+  the tabs and the header, leaving the sheet and the transport. A tap on the sheet shows them
+  again (and hides them again); stopping restores them. **Built** (Task 14a).
 
 ### Kappale (name and form), Tyyli (time signature and styles), Viritin (tuner), Tietoa (about)
 - These are list-like settings screens: short labelled sections with chips or rows, no action

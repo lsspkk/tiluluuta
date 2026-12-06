@@ -57,7 +57,7 @@ export function ChordSheet({ arrangement, beatIndex }: ChordSheetProps) {
               {row.bars.map((barIndex, k) => (
                 <div
                   key={barIndex}
-                  className={`grid h-12 border-l-2 border-ink ${meter === 4 ? 'grid-cols-4' : meter === 3 ? 'grid-cols-3' : 'grid-cols-2'} ${
+                  className={`grid h-11 border-l-2 border-ink ${meter === 4 ? 'grid-cols-4' : meter === 3 ? 'grid-cols-3' : 'grid-cols-2'} ${
                     barIndex === currentBar ? 'bg-highlight/15' : ''
                   }`}
                 >
@@ -70,7 +70,7 @@ export function ChordSheet({ arrangement, beatIndex }: ChordSheetProps) {
                     return (
                       <span
                         key={beat}
-                        className={`font-display-fun flex items-center overflow-visible pl-1 text-xl font-extrabold whitespace-nowrap ${
+                        className={`font-display-fun flex items-center overflow-visible pl-0.5 text-lg font-extrabold whitespace-nowrap ${
                           now ? 'text-highlight' : 'text-ink'
                         }`}
                       >

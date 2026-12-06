@@ -24,7 +24,7 @@ The review is in `docs/design/ux-review.md` (13 findings, each tied to a rule in
 `docs/design/ux-patterns.md`). Work in this order, one sub-task at a time. For each: first
 update `ux-patterns.md` §4 if the behaviour changes, then code, then stop at `review`.
 
-1. **14a — Player** (findings 1, 3, 2): one shared sheet component; while playing, hide the
+1. **14a — Player** [**review**: focus mode while playing, loading line, both sheets h-11/text-lg; the two sheet components are still separate files] (findings 1, 3, 2): one shared sheet component; while playing, hide the
    header and tabs so the transport row replaces the tab bar; a loading line before the first
    play. Covers Task 11.
 2. **14b — Soinnut fit** (5, 6, 4): measure at 360 × 640; 44 px tap targets; stay within the

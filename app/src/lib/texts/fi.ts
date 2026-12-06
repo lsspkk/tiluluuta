@@ -114,6 +114,7 @@ export const T = {
     next: 'Seuraava:', // EN: Next:
     end: 'loppu', // EN: the end (no next chord)
     play: '▶ Soita', // EN: Play
+    loadingLine: 'Ladataan soittimia…', // new · EN: Loading the instruments… (line over the sheet before the first play)
     stop: '■ Lopeta', // EN: Stop
     slower: 'Hitaammin', // EN: Slower (screen reader label)
     faster: 'Nopeammin', // EN: Faster (screen reader label)

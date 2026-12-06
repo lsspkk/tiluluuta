@@ -38,6 +38,8 @@ export function Soitto() {
   const [arrangement, setArrangement] = useState<Arrangement | null>(null)
   const [progress, setProgress] = useState(0)
   const [taps, setTaps] = useState(0)
+  /** While playing the header and tabs hide; a tap on the sheet shows them again. */
+  const [revealed, setRevealed] = useState(false)
   const tapTempo = useRef(createTapTempo())
   const wakeLock = useRef<WakeLockSentinelLike | null>(null)
 
@@ -71,12 +73,14 @@ export function Soitto() {
     if (status !== 'stopped') {
       stop()
       setStatus('stopped')
+      setRevealed(false)
       setPosition(null)
       void wakeLock.current?.release()
       wakeLock.current = null
       return
     }
     setStatus('loading')
+    setRevealed(false)
     wakeLock.current = await requestWakeLock()
     const arr = await play(song, {
       onBeat: (bar, beat) => {
@@ -85,6 +89,7 @@ export function Soitto() {
       },
       onEnd: () => {
         setStatus('stopped')
+        setRevealed(false)
         setPosition(null)
         void wakeLock.current?.release()
         wakeLock.current = null
@@ -96,6 +101,7 @@ export function Soitto() {
   const bar = position?.bar
   const beatIndex = bar != null && bar >= 0 && position ? bar * arr.meter + position.beat : -1
   const countIn = bar != null && bar < 0
+  const focus = status !== 'stopped' && !revealed
 
   if (bars.length === 0) {
     return (
@@ -114,11 +120,17 @@ export function Soitto() {
   }
 
   return (
-    <div className="mx-auto flex h-dvh max-w-md flex-col pb-[calc(3rem+env(safe-area-inset-bottom))]">
-      <ScreenHeader title={song.name} onBack={() => go('laulut')} compact />
+    <div className={`mx-auto flex h-dvh max-w-md flex-col ${focus ? 'pb-[env(safe-area-inset-bottom)]' : 'pb-[calc(3rem+env(safe-area-inset-bottom))]'}`}>
+      {!focus && <ScreenHeader title={song.name} onBack={() => go('laulut')} compact />}
 
       {/* The sheet gets all the room; the count-in shows big on top of it */}
-      <section className="relative min-h-0 flex-1 overflow-y-auto px-2">
+      <section
+        className="relative min-h-0 flex-1 overflow-y-auto px-2"
+        onClick={() => status !== 'stopped' && setRevealed((r) => !r)}
+      >
+        {status === 'loading' && (
+          <p className="mb-1 rounded-lg bg-surface px-2 py-1 text-center text-sm text-ink-muted">{T.soitto.loadingLine}</p>
+        )}
         <ChordSheet arrangement={arr} beatIndex={beatIndex} />
         {countIn && (
           <div className="font-display-fun pointer-events-none absolute inset-0 flex items-center justify-center text-8xl font-extrabold text-primary/70">
@@ -147,7 +159,7 @@ export function Soitto() {
         </button>
       </div>
 
-      <SongNav />
+      {!focus && <SongNav />}
     </div>
   )
 }

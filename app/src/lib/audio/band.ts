@@ -9,6 +9,14 @@ import type { DrumName } from '../styles/styles'
 import { getAudioContext, unlockAudio } from './context'
 
 /** Hydrogen "GMRockKit" samples (GPL-2.0-or-later), hosted by smplr's sample site. */
+/**
+ * Instrument volumes (0..127). smplr squares them: gain = (v/127)², so +6 dB = ×1.41 in v.
+ * Phone test 2026-12-06: the bass was far too loud and the piano inaudible, so bass −9 dB and
+ * piano +6 dB against the first guesses (bass 120, piano 85). One place to trim by ear; the
+ * measured sample loudness is in docs/todo.md Task 9.
+ */
+const MIX = { piano: 120, bass: 70, drums: 95 }
+
 const KIT_URL = 'https://smpldsnds.github.io/hydrogen-drum-samples/'
 const DRUM_FILES: Record<DrumName, string> = {
   kick: 'h2ogmbd/Kick-Med.m4a',
@@ -57,10 +65,10 @@ export function getBand(): Band {
     reportProgress()
   }
 
-  const piano = SplendidGrandPiano(context, { volume: 85, decayTime: 0.4, onLoadProgress: track('piano') })
-  const bass = Smolken(context, { instrument: 'Pizzicato', volume: 120, onLoadProgress: track('bass') })
+  const piano = SplendidGrandPiano(context, { volume: MIX.piano, decayTime: 0.4, onLoadProgress: track('piano') })
+  const bass = Smolken(context, { instrument: 'Pizzicato', volume: MIX.bass, onLoadProgress: track('bass') })
   const buffers = Object.fromEntries(Object.entries(DRUM_FILES).map(([name, file]) => [name, KIT_URL + file]))
-  const drums = Sampler(context, { buffers, volume: 95, onLoadProgress: track('drums') })
+  const drums = Sampler(context, { buffers, volume: MIX.drums, onLoadProgress: track('drums') })
 
   const ready = Promise.all([piano.ready, bass.ready, drums.ready]).then(() => {
     loaded = total
