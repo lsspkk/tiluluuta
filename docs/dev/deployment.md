@@ -3,8 +3,9 @@
 **Status: plan** (workflow file ready, app not yet built). Same approach as scales' GitHub Pages
 deploy, but **CI builds**, so `dist/` is not tracked here (scales tracks it for its Azure deploy).
 
-- Workflow: `.github/workflows/deploy-to-github-pages.yml`, run by hand (Actions → *Deploy to
-  GitHub Pages* → *Run workflow*). It runs `npm ci && npm run build` in `app/` with
+- Workflow: `.github/workflows/deploy-to-github-pages.yml`, runs automatically on a push to `main`
+  that changes `app/**` or the workflow file (doc-only pushes don't redeploy), and can be run by
+  hand (Actions → *Deploy to GitHub Pages* → *Run workflow*). It runs `npm ci && npm run build` in `app/` with
   `VITE_BASE_PATH=/tiluluuta/` and publishes `dist/` to the `gh-pages` branch (one orphan commit).
 - `app/vite.config.ts` must read `base: process.env.VITE_BASE_PATH ?? '/'` and output to `../dist`.
 - Runtime asset URLs (patterns, samples, soundbank manifests) are built from

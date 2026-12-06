@@ -2,6 +2,7 @@
  * Chord vocabulary for the MVP: 12 roots × three kinds (duuri, molli, 7).
  * Pure music theory, no audio, no React.
  */
+import { T } from '../texts/fi'
 
 export type Quality = 'maj' | 'min' | '7'
 
@@ -15,8 +16,8 @@ export interface Chord {
 export const ROOT_NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'] as const
 
 export const QUALITIES: { id: Quality; label: string }[] = [
-  { id: 'maj', label: 'duuri' },
-  { id: 'min', label: 'molli' },
+  { id: 'maj', label: T.qualities.maj },
+  { id: 'min', label: T.qualities.min },
   { id: '7', label: '7' },
 ]
 

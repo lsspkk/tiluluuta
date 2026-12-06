@@ -3,6 +3,7 @@
  * Positions and lengths are in beats (0 ≤ beat < 4). Swing "and" = 2/3 of a beat.
  * The arranger (lib/audio/arrange.ts) turns style × chord into notes.
  */
+import { T } from '../texts/fi'
 
 export type StyleId = 'pop' | 'rock' | 'balladi' | 'swing'
 
@@ -42,7 +43,7 @@ export interface StyleDef {
   piano: PianoHit[]
 }
 
-const T = 2 / 3 // swung "and"
+const SWUNG = 2 / 3 // swung "and"
 
 const eighths = (drum: DrumName, strong: number, weak: number): DrumHit[] =>
   [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5].map((beat) => ({ beat, drum, vel: beat % 1 === 0 ? strong : weak }))
@@ -50,8 +51,8 @@ const eighths = (drum: DrumName, strong: number, weak: number): DrumHit[] =>
 export const STYLES: StyleDef[] = [
   {
     id: 'pop',
-    name: 'Pop',
-    hint: 'Iloinen ja tasainen',
+    name: T.styles.pop,
+    hint: T.styles.popHint,
     drums: [
       ...eighths('hat', 70, 45),
       { beat: 0, drum: 'kick', vel: 100 },
@@ -74,8 +75,8 @@ export const STYLES: StyleDef[] = [
   },
   {
     id: 'rock',
-    name: 'Rock',
-    hint: 'Kova ja reipas',
+    name: T.styles.rock,
+    hint: T.styles.rockHint,
     drums: [
       ...eighths('hat', 90, 70),
       { beat: 0, drum: 'kick', vel: 115 },
@@ -95,8 +96,8 @@ export const STYLES: StyleDef[] = [
   },
   {
     id: 'balladi',
-    name: 'Balladi',
-    hint: 'Hidas ja kaunis',
+    name: T.styles.balladi,
+    hint: T.styles.balladiHint,
     drums: [
       { beat: 0, drum: 'kick', vel: 75 },
       { beat: 2.5, drum: 'kick', vel: 55 },
@@ -118,15 +119,15 @@ export const STYLES: StyleDef[] = [
   },
   {
     id: 'swing',
-    name: 'Swing',
-    hint: 'Keinuva jazz',
+    name: T.styles.swing,
+    hint: T.styles.swingHint,
     drums: [
       { beat: 0, drum: 'ride', vel: 80 },
       { beat: 1, drum: 'ride', vel: 85 },
-      { beat: 1 + T, drum: 'ride', vel: 60 },
+      { beat: 1 + SWUNG, drum: 'ride', vel: 60 },
       { beat: 2, drum: 'ride', vel: 80 },
       { beat: 3, drum: 'ride', vel: 85 },
-      { beat: 3 + T, drum: 'ride', vel: 60 },
+      { beat: 3 + SWUNG, drum: 'ride', vel: 60 },
       { beat: 1, drum: 'hatPedal', vel: 70 },
       { beat: 3, drum: 'hatPedal', vel: 70 },
       { beat: 0, drum: 'kick', vel: 45 },
@@ -140,7 +141,7 @@ export const STYLES: StyleDef[] = [
     ],
     piano: [
       { beat: 0, len: 0.6, vel: 75 },
-      { beat: 1 + T, len: 0.4, vel: 68 },
+      { beat: 1 + SWUNG, len: 0.4, vel: 68 },
       { beat: 3, len: 0.5, vel: 60, top: 2 },
     ],
   },

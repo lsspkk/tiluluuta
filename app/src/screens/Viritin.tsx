@@ -4,6 +4,7 @@ import { useMicPitch } from '../hooks/useMicPitch'
 import { playNote } from '../lib/audio/band'
 import type { TunerSettings } from '../lib/audio/tuner'
 import { useNavStore } from '../stores/navStore'
+import { T } from '../lib/texts/fi'
 
 const ACCURACY_CENTS = 10
 
@@ -25,10 +26,10 @@ const STRINGS = [
 ]
 
 function advice(cents: number | null, onString: boolean): string {
-  if (cents == null) return 'Soita yhtä kieltä pitkään.'
-  if (!onString) return 'Tämä ei ole avoin kieli.'
-  if (Math.abs(cents) <= ACCURACY_CENTS) return 'Hyvä! Kieli on vireessä 🎉'
-  return cents < 0 ? 'Liian matala: kiristä vähän' : 'Liian korkea: löysää vähän'
+  if (cents == null) return T.viritin.playString
+  if (!onString) return T.viritin.notOpenString
+  if (Math.abs(cents) <= ACCURACY_CENTS) return T.viritin.inTune
+  return cents < 0 ? T.viritin.tooLow : T.viritin.tooHigh
 }
 
 /** Violin tuner: open the mic, play a string, follow the needle. Tap a string to hear it. */
@@ -41,7 +42,7 @@ export function Viritin() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col pb-8">
-      <ScreenHeader title="Viritin" onBack={() => go('laulut')} />
+      <ScreenHeader title={T.viritin.title} onBack={() => go('laulut')} />
 
       <section className="flex flex-1 flex-col items-center gap-4 px-4 pt-4">
         <TunerDial cents={pitch.cents} accuracyCents={ACCURACY_CENTS} />
@@ -51,9 +52,9 @@ export function Viritin() {
           {noteLetter}
         </div>
         <p className="h-8 text-center text-xl font-semibold" aria-live="polite">
-          {pitch.listening ? advice(pitch.cents, string != null) : 'Avaa mikrofoni ja soita kieli.'}
+          {pitch.listening ? advice(pitch.cents, string != null) : T.viritin.start}
         </p>
-        {pitch.error && <p className="text-center text-red-700">Mikrofoni ei auennut. Salli mikrofoni selaimen asetuksista.</p>}
+        {pitch.error && <p className="text-center text-red-700">{T.viritin.micError}</p>}
 
         <div className="grid w-full grid-cols-4 gap-2">
           {STRINGS.map((s) => (
@@ -73,7 +74,7 @@ export function Viritin() {
             </button>
           ))}
         </div>
-        <p className="text-center text-ink-muted">Napauta kieltä, niin kuulet oikean sävelen.</p>
+        <p className="text-center text-ink-muted">{T.viritin.hearString}</p>
       </section>
 
       <div className="px-4">
@@ -84,7 +85,7 @@ export function Viritin() {
             pitch.listening ? 'bg-ink' : 'bg-primary'
           }`}
         >
-          {pitch.listening ? '■ Sulje mikrofoni' : '🎤 Avaa mikrofoni'}
+          {pitch.listening ? T.viritin.micOff : T.viritin.micOn}
         </button>
       </div>
     </div>

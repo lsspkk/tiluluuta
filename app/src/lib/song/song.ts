@@ -5,17 +5,18 @@
 import type { Chord } from '../theory/chords'
 import type { StyleId } from '../styles/styles'
 import { sillyName } from './sillyNames'
+import { T } from '../texts/fi'
 
 export type PartId = 'intro' | 'A' | 'B' | 'vali' | 'loppu'
 
 export const PART_IDS: PartId[] = ['A', 'B', 'intro', 'vali', 'loppu']
 
 export const PART_LABELS: Record<PartId, string> = {
-  intro: 'Intro',
+  intro: T.parts.intro,
   A: 'A',
   B: 'B',
-  vali: 'Väli',
-  loppu: 'Loppu',
+  vali: T.parts.vali,
+  loppu: T.parts.loppu,
 }
 
 /** One colour per part, used on tabs and form blocks. */

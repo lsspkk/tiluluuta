@@ -15,7 +15,7 @@ These rules apply to every task that touches `app/src/`. Read this file before i
 - **One component per file** — file name matches the exported name (`Button.tsx` exports `Button`).
 - **Language policy:**
   - **Code** (variable names, function names, comments, type names, file names) — always in **English**.
-  - **User-facing text** (buttons, labels, headings, URLs, error messages, placeholder text) — always in **Finnish**.
+  - **User-facing text** (buttons, labels, headings, URLs, error messages, placeholder text) — always in **Finnish**. In Tiluluuta every such text lives in `src/lib/texts/fi.ts` (see `docs/dev/texts.md`).
   - **Musical terms** — use Finnish when a clear translation exists. If a musical term is ambiguous or has no well-known Finnish equivalent, use the **English** term to avoid confusion.
 
 ---

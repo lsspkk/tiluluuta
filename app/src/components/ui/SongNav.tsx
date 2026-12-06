@@ -1,10 +1,11 @@
 import type { Screen } from '../../stores/navStore'
 import { useNavStore } from '../../stores/navStore'
+import { T } from '../../lib/texts/fi'
 
 const STEPS: { screen: Screen; label: string; emoji: string }[] = [
-  { screen: 'soinnut', label: 'Soinnut', emoji: '🎹' },
-  { screen: 'kappale', label: 'Kappale', emoji: '🧩' },
-  { screen: 'soitto', label: 'Soita', emoji: '▶️' },
+  { screen: 'soinnut', label: T.nav.chords, emoji: '🎹' },
+  { screen: 'kappale', label: T.nav.song, emoji: '🧩' },
+  { screen: 'soitto', label: T.nav.play, emoji: '▶️' },
 ]
 
 /** Bottom bar inside a song: the three steps as big labelled buttons, in thumb reach. */

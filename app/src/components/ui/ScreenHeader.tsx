@@ -1,3 +1,5 @@
+import { T } from '../../lib/texts/fi'
+
 interface ScreenHeaderProps {
   title: string
   onBack?: () => void
@@ -5,7 +7,7 @@ interface ScreenHeaderProps {
 }
 
 /** Top bar: a big labelled back button and the screen title. */
-export function ScreenHeader({ title, onBack, backLabel = 'Laulut' }: ScreenHeaderProps) {
+export function ScreenHeader({ title, onBack, backLabel = T.common.back }: ScreenHeaderProps) {
   return (
     <header className="sticky top-0 z-10 flex items-center gap-3 bg-background/95 px-4 py-3 backdrop-blur">
       {onBack && (

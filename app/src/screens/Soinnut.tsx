@@ -9,6 +9,7 @@ import type { PartId, Song } from '../lib/song/song'
 import { homeChord, introFromEnd, PART_COLORS, PART_IDS, PART_LABELS, valiFromEnd } from '../lib/song/song'
 import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
+import { T } from '../lib/texts/fi'
 
 interface QuickFill {
   label: string
@@ -18,11 +19,11 @@ interface QuickFill {
 /** One-tap ways to fill the frame parts from what's already there. */
 const QUICK_FILLS: Partial<Record<PartId, QuickFill[]>> = {
   intro: [
-    { label: 'B:n 4 viimeistä', make: (s) => introFromEnd(s, 4) },
-    { label: 'B:n 2 viimeistä', make: (s) => introFromEnd(s, 2) },
+    { label: T.soinnut.fillIntro4, make: (s) => introFromEnd(s, 4) },
+    { label: T.soinnut.fillIntro2, make: (s) => introFromEnd(s, 2) },
   ],
-  vali: [{ label: '2 viimeistä tahtia', make: valiFromEnd }],
-  loppu: [{ label: 'Kotisointu', make: homeChord }],
+  vali: [{ label: T.soinnut.fillVali, make: valiFromEnd }],
+  loppu: [{ label: T.soinnut.fillLoppu, make: homeChord }],
 }
 
 /** Chords: pick a part, tap a root, then the kind. Every tap sounds. */
@@ -118,7 +119,7 @@ export function Soinnut() {
           className={`h-16 rounded-2xl border-4 border-dashed text-3xl text-ink-muted ${
             at === chords.length ? 'border-control bg-surface' : 'border-ink-muted/30'
           }`}
-          aria-label="Uusi tahti"
+          aria-label={T.soinnut.newBar}
         >
           +
         </button>
@@ -126,7 +127,7 @@ export function Soinnut() {
 
       {fills && chords.length === 0 && (
         <section className="flex flex-col gap-2 px-4 pt-4">
-          <p className="text-center text-ink-muted">Yhdellä napautuksella:</p>
+          <p className="text-center text-ink-muted">{T.soinnut.oneTap}</p>
           {fills.map((fill) => (
             <button
               key={fill.label}
@@ -143,7 +144,7 @@ export function Soinnut() {
       <section className="fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 border-t-2 border-control/10 bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-md flex-col gap-2 p-3">
           <p className="text-center font-semibold text-ink-muted">
-            {current ? '2. Valitse laji' : '1. Valitse sävel'}
+            {current ? T.soinnut.pickKind : T.soinnut.pickRoot}
           </p>
           <div className="grid grid-cols-6 gap-1.5">
             {ROOT_NAMES.map((name, root) => (
@@ -181,7 +182,7 @@ export function Soinnut() {
               onClick={undo}
               className="min-h-12 rounded-2xl bg-surface text-lg font-semibold disabled:opacity-30"
             >
-              ↩ Peru
+              {T.soinnut.undo}
             </button>
             <button
               type="button"
@@ -189,7 +190,7 @@ export function Soinnut() {
               onClick={removeCurrent}
               className="min-h-12 rounded-2xl bg-surface text-lg font-semibold disabled:opacity-30"
             >
-              ✖ Poista sointu
+              {T.soinnut.remove}
             </button>
           </div>
         </div>

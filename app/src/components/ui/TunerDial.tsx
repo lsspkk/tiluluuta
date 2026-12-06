@@ -1,3 +1,5 @@
+import { T } from '../../lib/texts/fi'
+
 interface TunerDialProps {
   /** Cents from the nearest note, −50..50, or null when nothing is heard. */
   cents: number | null
@@ -33,7 +35,7 @@ export function TunerDial({ cents, accuracyCents }: TunerDialProps) {
   const tip = point(0, R - 14)
 
   return (
-    <svg viewBox="0 0 300 160" className="w-full max-w-sm" role="img" aria-label="Viritysmittari">
+    <svg viewBox="0 0 300 160" className="w-full max-w-sm" role="img" aria-label={T.viritin.dial}>
       <path d={arc(-SWEEP, SWEEP, R)} fill="none" stroke="#e2e8f0" strokeWidth={22} strokeLinecap="round" />
       <path d={arc(-zone, zone, R)} fill="none" stroke="#22c55e" strokeWidth={22} />
       <text x={point(-SWEEP - 12, R).x} y={point(-SWEEP - 12, R).y + 10} fontSize={28} textAnchor="middle" fill="#64748b">

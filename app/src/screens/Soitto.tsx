@@ -10,11 +10,12 @@ import { chordSymbol, ROOT_COLORS } from '../lib/theory/chords'
 import { MAX_BPM, MIN_BPM, PART_COLORS, PART_LABELS } from '../lib/song/song'
 import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
+import { fill, T } from '../lib/texts/fi'
 
 const PRESETS = [
-  { label: 'Hidas', bpm: 70 },
-  { label: 'Keski', bpm: 100 },
-  { label: 'Nopea', bpm: 130 },
+  { label: T.soitto.slow, bpm: 70 },
+  { label: T.soitto.medium, bpm: 100 },
+  { label: T.soitto.fast, bpm: 130 },
 ]
 
 type Status = 'stopped' | 'loading' | 'playing'
@@ -111,7 +112,7 @@ export function Soitto() {
           onClick={() => go('soinnut')}
           className="mx-4 mt-10 w-[calc(100%-2rem)] rounded-3xl border-4 border-dashed border-control bg-surface p-8 text-2xl font-bold"
         >
-          Lisää ensimmäinen sointu →
+          {T.soitto.firstChord}
         </button>
         <SongNav />
       </div>
@@ -148,13 +149,13 @@ export function Soitto() {
           >
             <span className="text-9xl leading-none font-extrabold">{chordSymbol(now.chord)}</span>
             <span className="mt-1 text-lg font-semibold opacity-80">
-              {PART_LABELS[now.part]} · tahti {now.partBar + 1}
+              {fill(T.soitto.bar, { part: PART_LABELS[now.part], n: now.partBar + 1 })}
             </span>
           </div>
         ) : (
           <div className="flex h-48 w-full flex-col items-center justify-center rounded-[2.5rem] bg-surface text-center">
-            <span className="font-display-fun text-4xl font-extrabold text-primary">Valmiina?</span>
-            <span className="mt-1 text-lg text-ink-muted">Bändi laskee ensin 1 2 3 4.</span>
+            <span className="font-display-fun text-4xl font-extrabold text-primary">{T.soitto.ready}</span>
+            <span className="mt-1 text-lg text-ink-muted">{T.soitto.countIn}</span>
           </div>
         )}
 
@@ -168,8 +169,8 @@ export function Soitto() {
         </div>
 
         <p className="text-xl text-ink-muted">
-          Seuraava:{' '}
-          {next ? <b className="font-display-fun text-3xl text-ink">{chordSymbol(next.chord)}</b> : <b className="text-ink">loppu</b>}
+          {T.soitto.next}{' '}
+          {next ? <b className="font-display-fun text-3xl text-ink">{chordSymbol(next.chord)}</b> : <b className="text-ink">{T.soitto.end}</b>}
         </p>
       </section>
 
@@ -182,7 +183,11 @@ export function Soitto() {
             status === 'stopped' ? 'bg-highlight' : 'bg-ink'
           }`}
         >
-          {status === 'stopped' ? '▶ Soita' : status === 'loading' ? `Ladataan… ${Math.round(progress * 100)} %` : '■ Lopeta'}
+          {status === 'stopped'
+            ? T.soitto.play
+            : status === 'loading'
+              ? fill(T.soitto.loading, { n: Math.round(progress * 100) })
+              : T.soitto.stop}
         </button>
       </div>
 
@@ -193,19 +198,19 @@ export function Soitto() {
             type="button"
             onClick={() => changeBpm(song.bpm - 5)}
             className="h-16 w-16 rounded-2xl border-2 border-control bg-surface text-3xl font-bold"
-            aria-label="Hitaammin"
+            aria-label={T.soitto.slower}
           >
             −
           </button>
           <div className="flex-1 text-center">
             <div className="font-display-fun text-4xl leading-none font-extrabold">{song.bpm}</div>
-            <div className="text-sm text-ink-muted">lyöntiä minuutissa</div>
+            <div className="text-sm text-ink-muted">{T.soitto.bpm}</div>
           </div>
           <button
             type="button"
             onClick={() => changeBpm(song.bpm + 5)}
             className="h-16 w-16 rounded-2xl border-2 border-control bg-surface text-3xl font-bold"
-            aria-label="Nopeammin"
+            aria-label={T.soitto.faster}
           >
             +
           </button>
@@ -222,7 +227,7 @@ export function Soitto() {
             </button>
           ))}
           <button type="button" onClick={handleTap} className="min-h-12 rounded-2xl bg-amber-300 text-lg font-bold text-ink">
-            👆 {taps > 0 && taps < 4 ? `${taps}/4` : 'Napauta'}
+            {taps > 0 && taps < 4 ? `👆 ${taps}/4` : T.soitto.tap}
           </button>
         </div>
       </section>

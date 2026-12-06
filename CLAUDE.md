@@ -54,6 +54,9 @@ to test. Test it, report what's wrong, then hand it `docs/prompts/finish-task.md
   don't curl or probe dev routes.
 - **The human commits and pushes.** Never `git add`, `commit` or `push`.
 - **Read before editing.** The _read before…_ markers above are not optional.
+- **Finnish UI text goes only in `app/src/lib/texts/fi.ts`, marked `new`.** Claude's Finnish is
+  weak: the human checks every new text through `docs/dev/texts.md`. At `review`, paste the
+  output of `node scripts/texts.mjs` so the human can fix the texts in the same reply.
 - **One task at a time.** Build it, stop at `review`, say what to test.
 - **Get the shape right.** Organise code by part of the problem (a screen, a stage of the audio
   pipeline), not by kind of code. A new concern gets its own module with a small face of plain

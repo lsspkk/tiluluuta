@@ -7,13 +7,14 @@ import type { StyleId } from '../lib/styles/styles'
 import { STYLES } from '../lib/styles/styles'
 import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
+import { T } from '../lib/texts/fi'
 
 const ADDABLE: PartId[] = ['intro', 'A', 'B', 'vali', 'loppu']
 
 const STYLE_SLOTS: { key: keyof Song['styles']; label: string }[] = [
-  { key: 'A', label: 'A-osan tyyli' },
-  { key: 'B', label: 'B-osan tyyli' },
-  { key: 'frame', label: 'Intron, välin ja lopun tyyli' },
+  { key: 'A', label: T.kappale.styleA },
+  { key: 'B', label: T.kappale.styleB },
+  { key: 'frame', label: T.kappale.styleFrame },
 ]
 
 /** The song as a whole: its form (blocks in order), three styles and the name. */
@@ -31,11 +32,11 @@ export function Kappale() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-md pb-28">
-      <ScreenHeader title="Kappale" onBack={() => go('laulut')} />
+      <ScreenHeader title={T.kappale.title} onBack={() => go('laulut')} />
 
       <section className="px-4">
         <label className="block text-lg font-semibold text-ink-muted" htmlFor="song-name">
-          Laulun nimi
+          {T.kappale.nameLabel}
         </label>
         <div className="mt-1 flex gap-2">
           <input
@@ -49,20 +50,20 @@ export function Kappale() {
             onClick={() => setName(sillyName(song.name))}
             className="min-h-14 rounded-2xl border-2 border-control bg-surface px-3 text-lg font-bold"
           >
-            🎲 Uusi
+            {T.kappale.newName}
           </button>
         </div>
       </section>
 
       <section className="mt-6 px-4">
-        <h2 className="text-lg font-semibold text-ink-muted">Järjestys</h2>
+        <h2 className="text-lg font-semibold text-ink-muted">{T.kappale.form}</h2>
         <div className="mt-2 flex min-h-16 flex-wrap gap-2 rounded-3xl bg-surface p-3">
           {song.form.map((p, i) => (
             <span key={i} className={`flex h-12 items-center rounded-xl px-3 text-lg font-bold ${PART_COLORS[p]}`}>
               {PART_LABELS[p]}
             </span>
           ))}
-          {song.form.length === 0 && <span className="self-center text-ink-muted">Lisää osia alta.</span>}
+          {song.form.length === 0 && <span className="self-center text-ink-muted">{T.kappale.formEmpty}</span>}
         </div>
         <div className="mt-2 grid grid-cols-5 gap-1.5">
           {ADDABLE.map((p) => (
@@ -83,14 +84,14 @@ export function Kappale() {
             onClick={() => setForm(song.form.slice(0, -1))}
             className="min-h-12 rounded-2xl bg-surface text-lg font-semibold disabled:opacity-30"
           >
-            ⌫ Pois viimeinen
+            {T.kappale.removeLast}
           </button>
           <button
             type="button"
             onClick={() => setForm([...STANDARD_FORM])}
             className="min-h-12 rounded-2xl bg-surface text-lg font-semibold"
           >
-            ⭐ Perusmuoto
+            {T.kappale.standardForm}
           </button>
         </div>
         {empty.length > 0 && (
@@ -99,7 +100,7 @@ export function Kappale() {
             onClick={() => go('soinnut')}
             className="mt-3 w-full rounded-2xl bg-amber-100 p-3 text-left text-amber-900"
           >
-            Tyhjät osat jäävät pois: <b>{empty.map((p) => PART_LABELS[p]).join(', ')}</b>. Lisää soinnut →
+            {T.kappale.emptyParts} <b>{empty.map((p) => PART_LABELS[p]).join(', ')}</b>. {T.kappale.addChords}
           </button>
         )}
       </section>
