@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BarView } from '../components/ui/BarView'
+import { EditSheet } from '../components/soinnut/EditSheet'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SongNav } from '../components/ui/SongNav'
 import { KeyPanel } from '../components/soinnut/KeyPanel'
@@ -76,6 +76,7 @@ export function Soinnut() {
   const [cursor, setCursor] = useState(() => ({ bar: song?.parts.A.length ?? 0, slot: 0 }))
   /** True after a second tap on the selected bar: then single beats can be picked. */
   const [open, setOpen] = useState(false)
+  const [help, setHelp] = useState(false)
 
   if (!song) return null
   const meter = meterOf(song)
@@ -186,70 +187,82 @@ export function Soinnut() {
   const songKey = keyOf(song)
 
   return (
-    <div className={`mx-auto min-h-dvh max-w-md ${round === 'roots' ? 'pb-[21rem]' : 'pb-28'}`}>
+    <div className={`mx-auto min-h-dvh max-w-md ${round === 'roots' ? 'pb-56' : 'pb-24'}`}>
       <ScreenHeader title={T.nav.chords} subtitle={song.name} onBack={() => go('laulut')} />
 
-      <div className="grid grid-cols-2 gap-2 px-4 pb-3">
+      {/* One compact row: rounds + help */}
+      <div className="flex gap-1.5 px-3 pb-1.5">
         {(['roots', 'chords'] as Round[]).map((r) => (
           <button
             key={r}
             type="button"
             disabled={r === 'chords' && !songHasChords}
             onClick={() => chooseRound(r)}
-            className={`min-h-14 rounded-2xl text-xl font-bold disabled:opacity-30 ${r === round ? 'bg-control text-white' : 'bg-surface'}`}
+            className={`h-10 flex-1 rounded-xl text-base font-bold whitespace-nowrap disabled:opacity-30 ${r === round ? 'bg-control text-white' : 'bg-surface'}`}
           >
             {r === 'roots' ? T.soinnut.roundRoots : T.soinnut.roundChords}
           </button>
         ))}
+        <button
+          type="button"
+          onClick={() => setHelp(!help)}
+          aria-label="?"
+          className={`h-10 w-10 shrink-0 rounded-xl text-lg font-bold ${help ? 'bg-primary text-white' : 'bg-surface'}`}
+        >
+          ⓘ
+        </button>
       </div>
 
-      <div className="flex gap-2 overflow-x-auto px-4 pb-2">
+      <div className="flex gap-1 overflow-x-auto px-3 pb-2">
         {PART_IDS.map((p) => (
           <button
             key={p}
             type="button"
             disabled={round === 'chords' && !hasChords(song.parts[p])}
             onClick={() => choosePart(p)}
-            className={`min-h-14 min-w-16 shrink-0 rounded-2xl px-3 text-xl font-bold disabled:opacity-30 ${
-              p === part ? `${PART_COLORS[p]} ring-4 ring-control/30` : 'bg-surface text-ink'
+            className={`h-9 shrink-0 rounded-lg px-2.5 text-base font-bold whitespace-nowrap disabled:opacity-30 ${
+              p === part ? PART_COLORS[p] : 'bg-surface text-ink'
             }`}
           >
             {PART_LABELS[p]}
-            <span className="ml-1 text-sm opacity-70">{song.parts[p].length || ''}</span>
+            <span className="ml-1 text-xs opacity-70">{song.parts[p].length || ''}</span>
           </button>
         ))}
       </div>
 
-      {round === 'chords' && (
-        <>
-          {songKey ? <KeyPanel songKey={songKey} onChange={(k) => save(applyKey(song, k))} /> : null}
-          <p className="px-4 pt-2 text-center text-ink-muted">{T.soinnut.chordsHint}</p>
-        </>
+      {help && (
+        <p className="mx-3 mb-2 rounded-xl bg-surface p-2 text-sm leading-snug text-ink-muted">
+          {round === 'roots' ? (
+            <>
+              {T.soinnut.rootsHint} {T.soinnut.slotHint} {T.soinnut.beatHint}
+            </>
+          ) : (
+            T.soinnut.chordsHint
+          )}
+        </p>
       )}
 
-      <section className="grid grid-cols-2 gap-x-3 gap-y-4 px-4 pt-3">
-        {shown.map((bar, i) => (
-          <BarView
-            key={i}
-            bar={bar}
-            carried={carried[i]}
-            label={round === 'roots' ? 'root' : 'symbol'}
-            selected={round === 'roots' && i === cursor.bar}
-            selectedSlot={open ? cursor.slot : null}
-            onTapSlot={(slot) => tapSlot(i, slot)}
-          />
-        ))}
+      {round === 'chords' && songKey && <KeyPanel songKey={songKey} onChange={(k) => save(applyKey(song, k))} />}
+
+      <section className="mx-3 rounded-2xl bg-surface p-2">
+        <EditSheet
+          bars={shown}
+          carried={carried}
+          label={round === 'roots' ? 'root' : 'symbol'}
+          selectedBar={round === 'roots' ? cursor.bar : null}
+          selectedSlot={open ? cursor.slot : null}
+          onTapSlot={tapSlot}
+        />
       </section>
 
       {round === 'roots' && fills && !hasChords(bars) && (
-        <section className="flex flex-col gap-2 px-4 pt-4">
-          <p className="text-center text-ink-muted">{T.soinnut.oneTap}</p>
+        <section className="flex flex-wrap gap-1.5 px-3 pt-2">
           {fills.map((fill) => (
             <button
               key={fill.label}
               type="button"
               onClick={() => quickFill(fill)}
-              className="min-h-16 rounded-3xl border-2 border-control bg-surface text-xl font-bold"
+              className="h-10 rounded-xl border-2 border-control bg-surface px-3 text-sm font-bold whitespace-nowrap"
             >
               ✨ {fill.label}
             </button>
@@ -258,38 +271,29 @@ export function Soinnut() {
       )}
 
       {round === 'roots' && (
-        <section className="fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 border-t-2 border-control/10 bg-background/95 backdrop-blur">
-          <div className="mx-auto flex max-w-md flex-col gap-2 p-3">
-            <p className="text-center leading-tight font-semibold text-ink-muted">
-              {open ? T.soinnut.beatHint : T.soinnut.rootsHint}
-              {!open && <span className="block text-sm font-normal">{T.soinnut.slotHint}</span>}
-            </p>
-            <div className="grid grid-cols-6 gap-1.5">
+        <section className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 border-t border-control/10 bg-background/95 backdrop-blur">
+          <div className="mx-auto flex max-w-md flex-col gap-1 p-2">
+            <div className="grid grid-cols-6 gap-1">
               {ROOT_NAMES.map((name, root) => (
                 <button
                   key={name}
                   type="button"
                   onClick={() => tapRoot(root)}
-                  className={`font-display-fun h-14 rounded-xl text-2xl font-extrabold ${ROOT_COLORS[root]}`}
+                  className={`font-display-fun h-11 rounded-lg text-lg font-extrabold ${ROOT_COLORS[root]}`}
                 >
                   {name}
                 </button>
               ))}
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                disabled={!canUndo}
-                onClick={undo}
-                className="min-h-12 rounded-2xl bg-surface text-lg font-semibold disabled:opacity-30"
-              >
+            <div className="grid grid-cols-3 gap-1">
+              <button type="button" disabled={!canUndo} onClick={undo} className="h-9 rounded-lg bg-surface text-sm font-semibold whitespace-nowrap disabled:opacity-30">
                 {T.soinnut.undo}
               </button>
               <button
                 type="button"
                 disabled={cursor.bar >= bars.length}
                 onClick={clearSelected}
-                className="min-h-12 rounded-2xl bg-surface text-lg font-semibold disabled:opacity-30"
+                className="h-9 rounded-lg bg-surface text-sm font-semibold whitespace-nowrap disabled:opacity-30"
               >
                 {T.soinnut.clear}
               </button>
@@ -297,7 +301,7 @@ export function Soinnut() {
                 type="button"
                 disabled={cursor.bar >= bars.length}
                 onClick={removeBar}
-                className="min-h-12 rounded-2xl bg-surface text-lg font-semibold disabled:opacity-30"
+                className="h-9 rounded-lg bg-surface text-sm font-semibold whitespace-nowrap disabled:opacity-30"
               >
                 {T.soinnut.removeBar}
               </button>

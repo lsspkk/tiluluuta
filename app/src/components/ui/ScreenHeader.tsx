@@ -12,16 +12,16 @@ interface ScreenHeaderProps {
 /** Top bar: page name on the left, a big labelled back button on the right. */
 export function ScreenHeader({ title, subtitle, onBack, backLabel = T.common.back }: ScreenHeaderProps) {
   return (
-    <header className="sticky top-0 z-10 flex items-center gap-3 bg-background/95 px-4 py-3 backdrop-blur">
+    <header className="sticky top-0 z-10 flex items-center gap-2 bg-background/95 px-3 py-2 backdrop-blur">
       <div className="min-w-0 flex-1">
-        <h1 className="font-display-fun truncate text-3xl leading-tight font-extrabold text-primary">{title}</h1>
-        {subtitle && <p className="truncate text-ink-muted">{subtitle}</p>}
+        <h1 className="font-display-fun truncate text-2xl leading-tight font-extrabold text-primary">{title}</h1>
+        {subtitle && <p className="truncate text-sm leading-tight text-ink-muted">{subtitle}</p>}
       </div>
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="min-h-12 shrink-0 rounded-2xl border-2 border-control bg-surface px-4 text-lg font-bold active:translate-y-0.5"
+          className="h-10 shrink-0 rounded-xl border-2 border-control bg-surface px-3 text-base font-bold whitespace-nowrap active:translate-y-0.5"
         >
           ‹ {backLabel}
         </button>

@@ -97,9 +97,6 @@ export const T = {
     marssiHint: 'Reipas askel', // EN: Brisk steps
   },
   soitto: {
-    slow: 'Hidas', // EN: Slow (tempo preset)
-    medium: 'Keski', // EN: Medium (tempo preset)
-    fast: 'Nopea', // EN: Fast (tempo preset)
     firstChord: 'Lisää ensimmäinen sointu →', // EN: Add the first chord →
     bar: '{part} · tahti {n}', // EN: {part} · bar {n}
     ready: 'Valmiina?', // EN: Ready?
@@ -111,8 +108,9 @@ export const T = {
     stop: '■ Lopeta', // EN: Stop
     slower: 'Hitaammin', // EN: Slower (screen reader label)
     faster: 'Nopeammin', // EN: Faster (screen reader label)
-    bpm: 'lyöntiä minuutissa', // EN: beats per minute
-    tap: '👆 Napauta', // EN: Tap (tap tempo button)
+    bpm: 'iskua minuutissa', // EN: beats per minute
+    tap: 'Napauta', // EN: Tap (small line on the tap tempo button)
+    tapTempo: 'Tempo', // EN: Tempo (big line on the tap tempo button)
   },
   viritin: {
     title: 'Viritin', // EN: Tuner

@@ -14,6 +14,12 @@
   --font-body: system-ui, sans-serif;
 }
 
+/* No text inflation: the layout is made for phones (docs/web/mdn-text-size-adjust.txt). */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   background-color: var(--color-background);
   color: var(--color-ink);

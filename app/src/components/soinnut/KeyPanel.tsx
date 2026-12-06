@@ -14,14 +14,14 @@ export function KeyPanel({ songKey, onChange }: KeyPanelProps) {
   const name = fill(songKey.mode === 'minor' ? T.soinnut.keyMinor : T.soinnut.keyMajor, { root: ROOT_NAMES[songKey.tonic] })
 
   return (
-    <section className="mx-4 rounded-3xl bg-surface p-3">
+    <section className="mx-3 mb-2 rounded-2xl bg-surface p-2">
       <div className="flex items-center gap-3">
-        <span className="text-lg text-ink-muted">{T.soinnut.key}</span>
-        <span className="font-display-fun flex-1 text-3xl font-extrabold">{name}</span>
+        <span className="text-sm text-ink-muted">{T.soinnut.key}</span>
+        <span className="font-display-fun flex-1 text-xl font-extrabold whitespace-nowrap">{name}</span>
         <button
           type="button"
           onClick={() => setChoosing(!choosing)}
-          className="min-h-12 rounded-2xl border-2 border-control px-4 text-lg font-bold"
+          className="h-9 rounded-lg border-2 border-control px-3 text-sm font-bold"
         >
           {T.soinnut.changeKey}
         </button>
@@ -34,7 +34,7 @@ export function KeyPanel({ songKey, onChange }: KeyPanelProps) {
                 key={n}
                 type="button"
                 onClick={() => onChange({ ...songKey, tonic })}
-                className={`font-display-fun h-12 rounded-xl text-xl font-extrabold ${ROOT_COLORS[tonic]} ${
+                className={`font-display-fun h-10 rounded-lg text-lg font-extrabold ${ROOT_COLORS[tonic]} ${
                   tonic === songKey.tonic ? 'ring-4 ring-control' : ''
                 }`}
               >
@@ -48,7 +48,7 @@ export function KeyPanel({ songKey, onChange }: KeyPanelProps) {
                 key={mode}
                 type="button"
                 onClick={() => onChange({ ...songKey, mode })}
-                className={`min-h-12 rounded-2xl text-lg font-bold ${mode === songKey.mode ? 'bg-control text-white' : 'bg-background'}`}
+                className={`h-9 rounded-lg text-sm font-bold ${mode === songKey.mode ? 'bg-control text-white' : 'bg-background'}`}
               >
                 {mode === 'major' ? T.qualities.maj : T.qualities.min}
               </button>

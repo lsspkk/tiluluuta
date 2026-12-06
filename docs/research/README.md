@@ -12,7 +12,9 @@ or `docs/dev/`, and those win.
 
 ## The tools
 
-Both are Node built-ins only, and run on Ubuntu without installs.
+`repo-study.mjs` is Node built-ins only. `webfetch.mjs` needs `uv`: it runs `scripts/webextract.py`
+(trafilatura keeps only the article as markdown; headless Chromium via Playwright for JS-only pages).
+The whole search → save → write-up habit is the project skill `.claude/skills/web-research/`.
 
 ```bash
 node scripts/webfetch.mjs <name> '<url>' "<summary>"   # save a page to docs/web/, read it from <name>.txt

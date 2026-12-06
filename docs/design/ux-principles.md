@@ -40,6 +40,18 @@ works alone.
 12. **Downloads explain themselves.** A soundbank download shows what it is, how big, progress,
     and works offline afterwards; a child never sees a raw error.
 
+13. **Text scaling must not break a screen.** Browser text inflation and pinch zoom are off
+    (`text-size-adjust: 100%`, viewport `user-scalable=no`;
+    [mdn-text-size-adjust](../web/mdn-text-size-adjust.txt)). A phone's own zoom setting can still
+    enlarge everything, so key rows don't wrap (`whitespace-nowrap`, fixed heights) and are tried
+    with the phone's largest text size. (The user's call, 2026-12-06.)
+
+14. **Space is scarce: edit on the chart you play from.** The chord editor shows the same sheet
+    as the player (4 bars per row), with one compact keypad at the bottom, like iReal Pro's editor
+    ([ireal-editor-buttons](../web/ireal-editor-buttons.txt)). Help text sits behind an ⓘ button,
+    not between controls. Secondary buttons are small (h-9…h-11, text-sm…text-lg); only the main
+    action is big. Don't repeat on screen what the sheet already shows. (The user's call, 2026-12-06.)
+
 ## Checklist for a UI task
 
 - Which principle does it rely on; does it break one?

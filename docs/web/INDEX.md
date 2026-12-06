@@ -53,3 +53,6 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | fi-linnut | 2026-12-06 | https://fi.wikipedia.org/wiki/Luettelo_Suomen_linnuista | Finnish Wikipedia: birds of Finland (song-name nouns) |
 | fi-leivonnainen | 2026-12-06 | https://fi.wikipedia.org/wiki/Leivonnainen | Finnish Wikipedia: pastries, cakes, buns (song-name nouns) |
 | fi-kakku | 2026-12-06 | https://fi.wikipedia.org/wiki/Kakku | Finnish Wikipedia: cakes (song-name nouns) |
+| leadsheet-wikipedia | 2026-12-06 | https://en.wikipedia.org/wiki/Lead_sheet | Wikipedia: lead sheet - melody, chord symbols, lyrics; what it contains and omits |
+| mdn-text-size-adjust | 2026-12-06 | https://developer.mozilla.org/en-US/docs/Web/CSS/text-size-adjust | MDN text-size-adjust: stop mobile browsers from inflating text |
+| ireal-editor-buttons | 2026-12-06 | https://technimo.helpshift.com/hc/en/3-ireal-pro/faq/245-editor-s-buttons/ | iReal Pro editor buttons: chart grid, letter + quality entry, cursor, size change |
