@@ -72,7 +72,9 @@ Read [`design/ux-principles.md`](design/ux-principles.md) as before; on top of t
     band from GeneralUser GS (free licence), trimmed to an SF3.
   - **Tone.js `Sampler`** (MIT) with our own permissive samples — fallback only.
   Licences checked 2026-12-06; the table and the pick procedure are in `todo.md` Task 3.
-  Out: WebAudioFont (GPL-3), js-synthesizer (LGPL fluidsynth), any CC-BY-SA or GPL sounds.
+  **Picked 2026-12-06: smplr.** SpessaSynth is a v2 second engine (`epics.md` § v2 Sound).
+  The app is GPL-3.0-or-later (decided 2026-12-06), so GPL sounds and code are allowed
+  (GPLv2 only if "or later"). Still out: js-synthesizer, any CC-BY-SA sounds.
 - **Four roles only**: drums, bass, chords (piano or guitar), and nothing else. A pad or melody
   is v2.
 - **Sound files are fetched from the site** and cached by the browser. A download manager,

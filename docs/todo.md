@@ -98,7 +98,7 @@ in `epics.md`.
 
 Settle UI language, tuning reference and screen names with the user; write each into the doc it
 belongs to (`docs/dev/react-instructions.md`, `docs/audio/README.md`, `docs/screens/README.md`).
-The licence is **not** decided here: see Task 2.
+App licence: **GPL-3.0-or-later**, decided 2026-12-06 (`LICENSE`).
 
 ---
 
@@ -108,8 +108,8 @@ The licence is **not** decided here: see Task 2.
 **Epic:** 0 (decided right after R1 and R2)
 **Blocked by:** Epic R1 (MMA studied), Epic R2 (soundbanks and players picked)
 
-**Moved to v2** (*v2 Research* in `epics.md`): the MVP ships only our own patterns. The MVP's app
-licence is decided in Task 3 from the chosen sounds.
+**Moved to v2** (*v2 Research* in `epics.md`): the MVP ships only our own patterns. The app licence
+was decided 2026-12-06: GPL-3.0-or-later.
 
 ### Goal
 

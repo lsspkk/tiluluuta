@@ -34,7 +34,9 @@ The only research in the MVP. Pick by ear, then build on it. Two tasks:
   projects' demos on the phone, pick written to `docs/audio/engine-decision.md`.
 - **Build:** the core on the winner: Web Audio clock with look-ahead scheduling, note events in beats,
   play / stop / tempo, audio unlock on first tap.
-- Decide the app licence from the chosen library and banks; write `LICENSE`.
+- Licence: decided 2026-12-06, GPL-3.0-or-later (`LICENSE`), so the GPL sounds are allowed.
+- Listening 2026-12-06: the user preferred the smplr demo. smplr is the MVP engine; SpessaSynth
+  goes to *v2 Sound*.
 - Output: `docs/audio/engine-decision.md`, `docs/audio/sound-library.md` rows.
 
 ## M3 — Chords (Soinnut)
@@ -114,6 +116,9 @@ anything cut from the MVP.
   ([web/mdn-storage-quotas.txt](web/mdn-storage-quotas.txt), [web/mdn-opfs.txt](web/mdn-opfs.txt)).
 - Mixer: per-instrument volume, reverb.
 - Better or more banks; own curated sample sets for the main roles.
+- Second engine: **SpessaSynth** (Apache-2.0, SF2/SF3 + GeneralUser GS), behind the same
+  note-event interface as smplr, so a soundbank picks its engine. The user liked it; smplr won
+  for the MVP (2026-12-06).
 
 ## v2 Styles and instruments (Tyyli, Soittimet)
 

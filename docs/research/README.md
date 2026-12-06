@@ -61,14 +61,14 @@ reading raw files.
 
 ## Licence policy
 
-What we ship decides the app's licence, so this is checked **before** anything enters `app/`.
+The app is **GPL-3.0-or-later** (`LICENSE`, decided 2026-12-06), so GPL-compatible sources may ship. Still check every source **before** it enters `app/`.
 
 | Source licence | Ideas & structure (how a groove is built) | Copy data/files into the app | Copy code |
 | -------------- | ---------------------------------------- | ---------------------------- | --------- |
 | CC0, public domain, MIT, BSD, ISC, Apache-2.0 | yes | yes, with a credit row | yes, keep the notice |
 | CC-BY | yes | yes, with the required credit in app + docs | n/a |
 | CC-BY-SA | yes | only into a separate download (soundbank), credited, ShareAlike kept | n/a |
-| GPL / LGPL | yes | only if the app becomes GPL (Epic 0 decision) | only if the app becomes GPL |
+| GPL / LGPL | yes | yes: the app is GPL-3.0-or-later (decided 2026-12-06). GPLv2 **only** is incompatible, needs "v2 or later" | yes, same rule |
 | CC-NC, "free for personal use", no licence | yes, ideas only | **no** | **no** |
 | Commercial apps (iReal Pro, Band-in-a-Box, ChordPulse) | UX ideas only, from public pages | **no** | **no** |
 

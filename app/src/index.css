@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+/* Starting palette from scales' "blueberry" theme (src/lib/theme.ts there). */
+@theme {
+  --color-background: #f4f7fc;
+  --color-surface: #ffffff;
+  --color-ink: #1e293b;
+  --color-ink-muted: #64748b;
+  --color-control: #1e293b;
+  --color-primary: #3f7fe0;
+  --color-highlight: #e85d90;
+
+  --font-display-fun: 'Baloo 2', cursive;
+  --font-body: system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}

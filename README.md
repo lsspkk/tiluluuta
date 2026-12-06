@@ -58,7 +58,7 @@ node scripts/archive-done-tasks.mjs                              # move done tas
 
 ## Licence
 
-Not chosen yet — it depends on which patterns and soundbanks we ship (see
-[`docs/research/README.md`](docs/research/README.md) § Licence policy). Decided right after the
-research epics R1 and R2 (`docs/todo.md` Task 2). We want to ship ready-made tools and data, MMA's
-grooves first, so GPL is on the table.
+Tiluluuta is free software under the [GNU General Public License v3.0 or later](LICENSE)
+(`GPL-3.0-or-later`). You may use, change and share it, but anything you ship that is built from
+it must also be GPL and come with its source. The bundled sounds and patterns keep their own
+licences, listed in `docs/audio/sound-library.md` and `docs/patterns/sources.md`.
