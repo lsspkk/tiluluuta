@@ -116,6 +116,7 @@ anything cut from the MVP.
   ([web/mdn-storage-quotas.txt](web/mdn-storage-quotas.txt), [web/mdn-opfs.txt](web/mdn-opfs.txt)).
 - Mixer: per-instrument volume, reverb.
 - Better or more banks; own curated sample sets for the main roles.
+- Reverb on the band (smplr `Reverb`), a guitar for the chords role (FluidR3 CC-BY).
 - Second engine: **SpessaSynth** (Apache-2.0, SF2/SF3 + GeneralUser GS), behind the same
   note-event interface as smplr, so a soundbank picks its engine. The user liked it; smplr won
   for the MVP (2026-12-06).
@@ -126,6 +127,7 @@ anything cut from the MVP.
   humppa, valssi; Marssi, Bossa, Blues.
 - *Soittimet* screen: per role (rummut, basso, komppi, lisä) an instrument picture, on/off,
   simple / busy. A fourth role (pad, melody).
+- Hear a style before picking it (one bar preview on tap).
 
 ## v2 Keep and share
 
@@ -136,8 +138,8 @@ anything cut from the MVP.
 
 Reuses scales' pitch detection and downtempo's tap tempo ([dev/reuse.md](dev/reuse.md)).
 
-- Tap tempo. Tempo trainer (start slow, speed up each round).
-- Tuner (*Viritin*) from scales.
+- Tempo trainer (start slow, speed up each round). (Tap tempo and the tuner shipped in Task 4.)
+- Loop a part or the whole song while practising.
 - Play a note, get a chord; record a bass line or melody by playing it; follow the player.
 - Big music-stand view while playing.
 - Melody line tapped by the kid; record yourself over the track.

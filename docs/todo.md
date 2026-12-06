@@ -15,10 +15,71 @@ Tasks are separated by a line with three dashes, and each starts with `## Task N
 
 ---
 
+## Task 4: First version — make a song, play it at your tempo, tune the violin
+
+**Status:** review
+**Epic:** M1–M5 in one slice (the user asked for a working first version in 1.5 hours, 2026-12-06)
+
+### Goal
+
+The whole MVP flow (`mvp.md` steps 1–6) works on the phone in a first, rough form, plus a violin
+tuner (the user's request; reused from `../scales`). Speed over polish; tests skipped.
+
+### Decisions (locked)
+
+- Engine: **smplr** (user's pick). Sounds: Splendid Grand Piano (PD) for chords, Smolken double
+  bass pizzicato (royalty-free) for bass, Hydrogen GM acoustic kit (GPLv2+, allowed since the app
+  is GPL-3.0-or-later) through smplr's `Sampler`. Fetched from smplr's hosting for now.
+- Scheduler: smplr's `Sequencer`, one long track per instrument, built from chords × style.
+- Screens: Laulut (list, new, tuner), Soinnut (parts + chords), Kappale (form, three styles, name),
+  Soitto (play, tempo), Viritin (tuner). State-based navigation, no router.
+- Four styles written by us as code data: Pop, Rock, Balladi, Swing. Loppu plays one held ending.
+- One bar of count-in clicks before the song (helps a player come in).
+- Tuner: A = 440, the scales `Tuner` class (pitchy MPM) with its calm defaults, kid text.
+
+### Out of scope
+
+Mirroring samples to our own site, reverb, fills, loop playback, chord kinds beyond duuri / molli
+/ 7, tests. New finds go to `epics.md` v2 or a new task.
+
+### Files (likely)
+
+`app/src/lib/theory/`, `lib/song/`, `lib/styles/`, `lib/audio/`, `stores/`, `screens/`,
+`components/ui/`, `hooks/useMicPitch.ts`.
+
+### Done when
+
+On the phone: make a new song, tap A and B chords (each tap sounds), fill Intro / Väli / Loppu
+with one tap each, keep the default form, pick three styles, press Soita and hear the band with
+the current chord big on screen, change the tempo; open Viritin and tune the violin.
+
+---
+
+## Task 5: Serve the samples from our own site
+
+**Status:** draft
+**Epic:** M2 (found in Task 4)
+
+### Goal
+
+The band loads from `smpldsnds.github.io` today; smplr warns that host rate-limits. Copy only the
+samples we use (piano layers we need, Smolken pizz, the 8 Hydrogen `-Med` files) into
+`app/public/sounds/`, point smplr's `baseUrl` / our `Sampler` URLs there, and check each set's
+licence in its own repo (`docs/audio/sound-library.md` says which are still unverified).
+
+### Done when
+
+The app plays with the network tab showing no requests to `smpldsnds.github.io`.
+
+---
+
 ## Task 3: Sound pick — choose the tool and the sounds (research, time-boxed)
 
 **Status:** pending
 **Epic:** M2 (first half). Runs before M1: needs no `app/`.
+
+**Mostly settled by Task 4:** the user picked smplr by ear; Task 4 chose the sets (see
+`docs/audio/sound-library.md`). Left: write `docs/audio/engine-decision.md` from that.
 
 ### Goal
 

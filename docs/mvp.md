@@ -27,6 +27,8 @@ The MVP is done when this exact story works on a phone, start to finish:
 
 Anything not needed for steps 1–6 is **not MVP**.
 
+**Added by the user (2026-12-06):** a simple violin tuner (*Viritin*), reused from `../scales`.
+
 ## Strict rules
 
 1. **Is it in the flow above?** No → write **one line** under the matching *v2* heading in

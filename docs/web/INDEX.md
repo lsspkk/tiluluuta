@@ -44,3 +44,5 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | demo-smpldsnds-retrodrums | 2026-12-06 | https://smpldsnds.github.io/sfzinstruments-tictokmen-retrodrums1/ | smpldsnds retrodrums1 (Sonic Pi, CC0) sample browser |
 | demo-smpldsnds-drum-machines | 2026-12-06 | https://smpldsnds.github.io/drum-machines/ | smpldsnds drum-machines sample browser (public domain) |
 | demo-smpldsnds-vcsl | 2026-12-06 | https://smpldsnds.github.io/sgossner-vcsl/ | smpldsnds VCSL (CC0) sample browser |
+| nng-children-ux | 2026-12-06 | https://www.nngroup.com/articles/childrens-websites-usability-issues/ | NN/g: usability of websites and apps for children, design guidelines |
+| nng-kids-physical | 2026-12-06 | https://www.nngroup.com/articles/children-ux-physical-development/ | NN/g: children's UX and physical development, target sizes, motor skills by age |

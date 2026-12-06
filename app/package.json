@@ -19,8 +19,11 @@
   "dependencies": {
     "@fontsource/baloo-2": "^5.2.7",
     "@tailwindcss/vite": "^4.2.2",
+    "pitchy": "^4.1.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "tailwindcss": "^4.2.2"
+    "smplr": "^1.3.0",
+    "tailwindcss": "^4.2.2",
+    "zustand": "^5.1.0"
   }
 }
