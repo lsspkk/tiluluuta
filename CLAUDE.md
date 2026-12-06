@@ -28,7 +28,7 @@ status (**plan** / **built** / **superseded**), so a reader gets the point witho
 | Folder           | Contains |
 | ---------------- | -------- |
 | `docs/dev/`      | Stack and conventions (**read `react-instructions.md` before any work in `app/src/`**), architecture, deployment to GitHub Pages |
-| `docs/design/`   | UX principles for a 9-year-old on a phone, theme, shared UI — **read `ux-principles.md` before any screen change** |
+| `docs/design/`   | UX principles for a 9-year-old on a phone, theme, shared UI — **read `ux-principles.md` and `ux-patterns.md` before any screen change; a UI change is written into `ux-patterns.md` first, then coded** |
 | `docs/screens/`  | One spec per screen: Soinnut (chord picker), Kappale (parts), Tyyli (style), Soittimet (instruments), Soitto (player) |
 | `docs/audio/`    | How the app makes sound: the playback engine, soundbanks, device storage, licences — **start at `docs/audio/README.md`** |
 | `docs/patterns/` | The musical content: groove/pattern format, chord vocabulary, where each pattern came from and its licence |

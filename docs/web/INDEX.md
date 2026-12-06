@@ -56,3 +56,26 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | leadsheet-wikipedia | 2026-12-06 | https://en.wikipedia.org/wiki/Lead_sheet | Wikipedia: lead sheet - melody, chord symbols, lyrics; what it contains and omits |
 | mdn-text-size-adjust | 2026-12-06 | https://developer.mozilla.org/en-US/docs/Web/CSS/text-size-adjust | MDN text-size-adjust: stop mobile browsers from inflating text |
 | ireal-editor-buttons | 2026-12-06 | https://technimo.helpshift.com/hc/en/3-ireal-pro/faq/245-editor-s-buttons/ | iReal Pro editor buttons: chart grid, letter + quality entry, cursor, size change |
+| pat-drums-producerhive-10-beats | 2026-12-06 | https://producerhive.com/songwriting/common-drum-beats-every-drummer-should-know/ | ProducerHive: 10 basic drum beats every drummer should know (rock, pop, shuffle, four-on-floor...) |
+| pat-drums-landr-10-beats | 2026-12-06 | https://blog.landr.com/drum-beats | LANDR: the 10 drum beats every drummer needs to know |
+| pat-drums-ninja-15-beats | 2026-12-06 | https://thedrumninja.com/common-drum-beats/ | Drum Ninja: 15 common drum beats with notation |
+| pat-guitar-travis-justin | 2026-12-06 | https://justinguitar.com/guitar-lessons/basic-travis-picking-fo-108 | JustinGuitar: basic Travis picking (alternating thumb bass + fingers) |
+| pat-guitar-5-strums | 2026-12-06 | https://www.guitarworld.com/lessons/beginner-lessons/5-essential-strumming-patterns-for-acoustic-guitar | Guitar World: 5 essential acoustic strumming patterns |
+| pat-piano-lefthand-dummies | 2026-12-06 | https://www.dummies.com/article/academics-the-arts/music/instruments/piano/great-left-hand-accompaniment-patterns-for-the-piano-or-keyboard-153052/ | Dummies: great left-hand accompaniment patterns for piano (fixed chords, arpeggios, octaves, boogie) |
+| pat-humppa-wikipedia | 2026-12-06 | https://en.wikipedia.org/wiki/Humppa | Wikipedia: humppa, Finnish 2/4 dance music, tempo, instruments |
+| pat-nordic-dance-wikipedia | 2026-12-06 | https://en.wikipedia.org/wiki/Traditional_Nordic_dance_music | Wikipedia: traditional Nordic dance music (pelimanni): polska, schottis, waltz, polka, masurka, instruments |
+| pat-polska-wikipedia | 2026-12-06 | https://en.wikipedia.org/wiki/Polska_(dance) | Wikipedia: polska dance, 3/4 not like a waltz, varieties |
+| pat-mazurka-wikipedia | 2026-12-06 | https://en.wikipedia.org/wiki/Mazurka | Wikipedia: mazurka, 3/4 with accent on beat 2 or 3 |
+| pat-schottische-wikipedia | 2026-12-06 | https://en.wikipedia.org/wiki/Schottische | Wikipedia: schottische (Finnish jenkka), rhythm and spread |
+| pat-nordic-sfcv-cold-climates | 2026-12-06 | https://sfcv.org/article/hot-music-from-cold-climates | SFCV: Nordic folk, 3/4 everywhere but not oom-pah-pah waltzes |
+| pat-accordion-7-bass | 2026-12-06 | https://accordionlifeacademy.com/articles/7-bass-patterns-to-play-on-your-accordion | Accordion Life Academy: 7 accordion bass patterns (oom-pah, waltz, alternating bass...) |
+| pat-polka-soundbrenner | 2026-12-06 | https://www.soundbrenner.com/blogs/articles/polka-rhythm | Soundbrenner: polka rhythm, oom-pah 2/4, instruments |
+| feel-drums-musicradar-real | 2026-12-06 | https://www.musicradar.com/how-to/how-to-program-drums-that-sound-like-they-were-played-by-a-real-drummer | MusicRadar: program drums that sound like a real drummer |
+| feel-drums-audio-issues | 2026-12-06 | https://www.audio-issues.com/keeping-track/tips-for-programming-realistic-sounding-midi-drums/ | Audio Issues: tips for realistic MIDI drums (velocity, timing, limbs) |
+| feel-drums-kvr-humanise | 2026-12-06 | https://www.kvraudio.com/forum/viewtopic.php?p=8942946 | KVR forum thread: how do you humanise your drum patterns |
+| fi-fmq-pounding-the-keys | 2026-12-06 | https://www.fmq.fi/articles/pounding-the-keys | FMQ: harmonium and piano in Finnish folk music - harmony role, pedal harmonium |
+| fi-etno-grooving-few-notes | 2026-12-06 | https://etno.net/?p=3594 | etno.net: Grooving with a few notes - playing for dance as a solo musician |
+| apple-hig-tab-bars | 2026-12-06 | https://developer.apple.com/design/human-interface-guidelines/tab-bars.md | Apple HIG tab bars: navigation between areas, 2-5 tabs |
+| apple-hig-toolbars | 2026-12-06 | https://developer.apple.com/design/human-interface-guidelines/toolbars.md | Apple HIG toolbars: actions for the current screen; never with a tab bar |
+| android-touch-target | 2026-12-06 | https://support.google.com/accessibility/android/answer/7101858?hl=en | Google: touch targets at least 48dp |
+| bjango-interaction-density | 2026-12-06 | https://bjango.com/articles/interactiondensity/ | Bjango: interaction density, 44pt minimum hit target |

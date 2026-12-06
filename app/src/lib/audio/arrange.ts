@@ -7,7 +7,7 @@
  */
 import type { SequencerNote } from 'smplr'
 import type { Chord } from '../theory/chords'
-import { bassRoot, chordSymbol, pianoVoicing, thirdOf } from '../theory/chords'
+import { bassRoot, chordSymbol, fifthOf, pianoVoicing, thirdOf } from '../theory/chords'
 import type { PartId, Song } from '../song/song'
 import { isFramePart, meterOf } from '../song/song'
 import type { BassDegree, Meter, StyleDef } from '../styles/styles'
@@ -45,13 +45,13 @@ function bassNote(deg: BassDegree, chord: Chord, next: Chord | undefined): numbe
     case 'R':
       return root
     case '5':
-      return root + 7
+      return root + fifthOf(chord)
     case '8':
       return root + 12
     case '3':
       return root + thirdOf(chord)
     case 'approach': {
-      if (!next || next.root === chord.root) return root + 7
+      if (!next || next.root === chord.root) return root + fifthOf(chord)
       const target = bassRoot(next.root)
       // Step into the next root from a semitone below or above, whichever is closer to here.
       return Math.abs(target - 1 - root) <= Math.abs(target + 1 - root) ? target - 1 : target + 1

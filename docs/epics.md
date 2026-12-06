@@ -16,6 +16,20 @@ Loppu made from it in a tap, saved with a silly Finnish name, three styles, play
 
 # MVP
 
+## Where we are (2026-12-06): big picture
+
+The MVP flow exists end to end, but the user's phone tests show it isn't usable yet. Before new
+features, close these, in order:
+
+1. **Playing works** (Task 11): the core promise. Nothing else matters if Soitto fails.
+2. **Sound is good** (Task 9): real MMA grooves, at least 3 per time signature, and a measured
+   mix.
+3. **Entering a real song is easy** (Task 10 review, then Task 12 repeats). Test with a real
+   song, not a 4-bar toy.
+4. **Every screen fits a phone with large text** (ux-principles 13–14), checked screen by screen.
+5. **Clean up the task list:** Tasks 4, 6, 7 and 10 wait in `review`; Tasks 1–3 and 5 are stale
+   drafts. Mark each done or drop it, so `todo.md` shows only the real open work.
+
 ## M1 — App skeleton, theme and deploy
 
 - `app/` scaffold copied from scales' setup ([dev/reuse.md](dev/reuse.md)): React 19, Vite,
@@ -105,6 +119,7 @@ anything cut from the MVP.
 - "Surprise me": a random but musical progression.
 
 ## v2 Song form
+- 1st and 2nd endings (volta brackets) for repeats; the MVP has plain repeats only (Task 12).
 
 - Drag blocks, repeat counts, a C part, custom part names.
 - Fills at part ends, a real ending pattern instead of a held chord.

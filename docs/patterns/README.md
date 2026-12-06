@@ -9,6 +9,7 @@ and the record of where every pattern came from.
 | `format.md` | Our pattern format (Epic R1 output): how a style is a set of parts (main A/B, fill, intro, ending), how a pattern is written relative to the chord, how it is transposed and voiced |
 | `styles.md` | The styles we ship and what each contains |
 | `sources.md` | One row per shipped pattern or style: written by us / adapted from X / generated; licence; credit |
+| `recommended.md` | How a pattern earns its place (candidate → written → ear-tested → shipped), feel rules, the catalogue of well-regarded pop / folk / Nordic patterns and the instruments that suit them |
 
 ## Where patterns can come from
 

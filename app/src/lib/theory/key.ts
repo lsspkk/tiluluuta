@@ -14,10 +14,10 @@ export interface Key {
 
 /** Kind of the chord on each scale step, by interval from the tonic. */
 const DIATONIC: Record<Mode, Record<number, Quality>> = {
-  // I ii iii IV V vi vii(°, played as minor)
-  major: { 0: 'maj', 2: 'min', 4: 'min', 5: 'maj', 7: 'maj', 9: 'min', 11: 'min' },
-  // i ii(°) III iv V (major: the dominant of harmonic minor) VI VII
-  minor: { 0: 'min', 2: 'min', 3: 'maj', 5: 'min', 7: 'maj', 8: 'maj', 10: 'maj' },
+  // I ii iii IV V vi vii°
+  major: { 0: 'maj', 2: 'min', 4: 'min', 5: 'maj', 7: 'maj', 9: 'min', 11: 'dim' },
+  // i ii° III iv V (major: the dominant of harmonic minor) VI VII
+  minor: { 0: 'min', 2: 'dim', 3: 'maj', 5: 'min', 7: 'maj', 8: 'maj', 10: 'maj' },
 }
 
 /** The chord kind a root gets in a key; roots outside the key are played major. */

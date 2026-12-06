@@ -2,7 +2,7 @@
 
 **Status: built** (2026-12-06, Task 4). Every sample set the app plays: source, licence, credit.
 All are loaded at run time through smplr from its sample host `smpldsnds.github.io` (mirroring them
-to our own site is a follow-up task). The in-app credit line is at the bottom of *Laulut*.
+to our own site is a follow-up task). The in-app credits are on the *Tietoa* screen (bottom bar of the song list).
 
 | Role | Set | Source | Licence | Credit line | Evidence |
 | ---- | --- | ------ | ------- | ----------- | -------- |

@@ -5,13 +5,16 @@
  * The arranger (lib/audio/arrange.ts) turns style × chord into notes.
  */
 import { T } from '../texts/fi'
+import { NORDIC } from './nordic'
 
 /** Beats per bar; the beat is a quarter note. */
 export type Meter = 2 | 3 | 4
 
 export const METERS: Meter[] = [4, 3, 2]
 
-export type StyleId = 'pop' | 'rock' | 'balladi' | 'swing' | 'valssi' | 'kehtolaulu' | 'polkka' | 'marssi'
+export type StyleId =
+  | 'pop' | 'rock' | 'balladi' | 'swing' | 'valssi' | 'kehtolaulu' | 'polkka' | 'marssi'
+  | 'pelimannivalssi' | 'hidasvalssi' | 'polska' | 'sottiisi' | 'jenkka' // lib/styles/nordic.ts
 
 export type DrumName = 'kick' | 'snare' | 'stick' | 'hat' | 'hatOpen' | 'hatPedal' | 'ride' | 'crash'
 
@@ -231,6 +234,7 @@ export const STYLES: StyleDef[] = [
       { beat: 1, len: 0.45, vel: 80 },
     ],
   },
+  ...NORDIC,
 ]
 
 /** The styles of one time signature, in display order. */

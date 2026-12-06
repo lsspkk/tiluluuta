@@ -12,6 +12,7 @@ const Soinnut = lazy(() => import('./screens/Soinnut').then((m) => ({ default: m
 const Kappale = lazy(() => import('./screens/Kappale').then((m) => ({ default: m.Kappale })))
 const Tyyli = lazy(() => import('./screens/Tyyli').then((m) => ({ default: m.Tyyli })))
 const Soitto = lazy(() => import('./screens/Soitto').then((m) => ({ default: m.Soitto })))
+const Tietoa = lazy(() => import('./screens/Tietoa').then((m) => ({ default: m.Tietoa })))
 const Viritin = lazy(() => import('./screens/Viritin').then((m) => ({ default: m.Viritin })))
 
 /** App root: picks the screen from the nav store. Song screens fall back to the list without a song. */
@@ -29,6 +30,7 @@ export function App() {
       {shown === 'tyyli' && <Tyyli />}
       {shown === 'soitto' && <Soitto />}
       {shown === 'viritin' && <Viritin />}
+      {shown === 'tietoa' && <Tietoa />}
     </Suspense>
   )
 }

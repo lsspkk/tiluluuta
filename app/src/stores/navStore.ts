@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type Screen = 'laulut' | 'soinnut' | 'kappale' | 'tyyli' | 'soitto' | 'viritin'
+export type Screen = 'laulut' | 'soinnut' | 'kappale' | 'tyyli' | 'soitto' | 'viritin' | 'tietoa'
 
 interface NavState {
   screen: Screen

@@ -1,10 +1,10 @@
 /**
- * Chord vocabulary for the MVP: 12 roots × three kinds (duuri, molli, 7).
+ * Chord vocabulary: 12 roots × seven kinds (duuri, molli, 7, maj7, m7, dim, sus4).
  * Pure music theory, no audio, no React.
  */
 import { T } from '../texts/fi'
 
-export type Quality = 'maj' | 'min' | '7'
+export type Quality = 'maj' | 'min' | '7' | 'maj7' | 'm7' | 'dim' | 'sus4'
 
 export interface Chord {
   /** Pitch class 0..11, C = 0. */
@@ -19,23 +19,37 @@ export const QUALITIES: { id: Quality; label: string }[] = [
   { id: 'maj', label: T.qualities.maj },
   { id: 'min', label: T.qualities.min },
   { id: '7', label: '7' },
+  { id: 'maj7', label: 'maj7' },
+  { id: 'm7', label: 'm7' },
+  { id: 'dim', label: 'dim' },
+  { id: 'sus4', label: 'sus4' },
 ]
 
 const INTERVALS: Record<Quality, number[]> = {
   maj: [0, 4, 7],
   min: [0, 3, 7],
   '7': [0, 4, 7, 10],
+  maj7: [0, 4, 7, 11],
+  m7: [0, 3, 7, 10],
+  dim: [0, 3, 6],
+  sus4: [0, 5, 7],
 }
 
-/** "C", "Am", "G7". */
+const SUFFIX: Record<Quality, string> = { maj: '', min: 'm', '7': '7', maj7: 'maj7', m7: 'm7', dim: 'dim', sus4: 'sus4' }
+
+/** "C", "Am", "G7", "Fmaj7", "Hdim", "Dsus4". */
 export function chordSymbol(chord: Chord): string {
-  const suffix = chord.quality === 'min' ? 'm' : chord.quality === '7' ? '7' : ''
-  return ROOT_NAMES[chord.root] + suffix
+  return ROOT_NAMES[chord.root] + SUFFIX[chord.quality]
 }
 
-/** Interval in semitones from the root to the third. */
+/** Interval in semitones from the root to the third (the fourth in sus4). */
 export function thirdOf(chord: Chord): number {
-  return chord.quality === 'min' ? 3 : 4
+  return INTERVALS[chord.quality][1]
+}
+
+/** Interval in semitones from the root to the fifth (diminished in dim). */
+export function fifthOf(chord: Chord): number {
+  return INTERVALS[chord.quality][2]
 }
 
 /**

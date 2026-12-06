@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { chordSymbol } from '../lib/theory/chords'
 import { chordsOf } from '../lib/song/song'
 import { getBand } from '../lib/audio/band'
@@ -6,7 +7,7 @@ import { useNavStore } from '../stores/navStore'
 import { useSongStore } from '../stores/songStore'
 import { T } from '../lib/texts/fi'
 
-/** Home: the song list, a big "new song" button and the tuner. */
+/** Home: the song list gets the space; new song, tuner and about sit in a small bottom bar. */
 export function Laulut() {
   const songs = useSongStore((s) => s.songs)
   const createSong = useSongStore((s) => s.createSong)
@@ -28,35 +29,28 @@ export function Laulut() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col px-4 pt-8 pb-10">
-      <header className="text-center">
-        <h1 className="font-display-fun text-6xl font-extrabold text-primary">tiluluuta</h1>
-        <p className="mt-1 text-xl text-ink-muted">{T.laulut.tagline}</p>
-      </header>
+    <div className="mx-auto min-h-dvh max-w-md pb-20">
+      <ScreenHeader title="tiluluuta" subtitle={T.laulut.tagline} />
 
-      <section className="mt-8 flex flex-1 flex-col gap-3">
-        {songs.length === 0 && (
-          <p className="rounded-3xl bg-surface p-6 text-center text-lg text-ink-muted">
-            {T.laulut.empty}
-          </p>
-        )}
+      <main className="flex flex-col gap-1.5 px-3">
+        {songs.length === 0 && <p className="rounded-xl bg-surface p-3 text-center text-ink-muted">{T.laulut.empty}</p>}
         {songs.map((song) => (
-          <div key={song.id} className="flex items-stretch gap-2">
+          <div key={song.id} className="flex items-stretch gap-1.5">
             <button
               type="button"
               onClick={() => handleOpen(song.id)}
-              className="flex min-h-20 flex-1 flex-col justify-center rounded-3xl border-2 border-control bg-surface px-5 text-left shadow-[0_4px_0_0_var(--color-control)] active:translate-y-1 active:shadow-none"
+              className="flex h-14 min-w-0 flex-1 flex-col justify-center rounded-xl bg-surface px-3 text-left"
             >
-              <span className="font-display-fun text-2xl leading-tight font-bold">{song.name}</span>
-              <span className="truncate text-ink-muted">
-                {chordsOf(song.parts.A).slice(0, 6).map(chordSymbol).join(' · ') || T.laulut.noChords}
+              <span className="font-display-fun truncate text-lg leading-tight font-bold">{song.name}</span>
+              <span className="truncate text-sm leading-tight text-ink-muted">
+                {chordsOf(song.parts.A).slice(0, 8).map(chordSymbol).join(' · ') || T.laulut.noChords}
               </span>
             </button>
             {confirmId === song.id ? (
               <button
                 type="button"
                 onClick={() => deleteSong(song.id)}
-                className="w-24 rounded-3xl bg-red-600 text-lg font-bold text-white"
+                className="w-20 shrink-0 rounded-xl bg-red-600 text-sm font-bold whitespace-nowrap text-white"
               >
                 {T.laulut.deleteConfirm}
               </button>
@@ -65,37 +59,36 @@ export function Laulut() {
                 type="button"
                 onClick={() => setConfirmId(song.id)}
                 aria-label={T.laulut.deleteLabel}
-                className="w-16 rounded-3xl bg-background text-2xl text-ink-muted"
+                className="w-11 shrink-0 rounded-xl bg-surface text-base text-ink-muted"
               >
                 🗑️
               </button>
             )}
           </div>
         ))}
-      </section>
+      </main>
 
-      <div className="sticky bottom-4 mt-8 flex flex-col gap-3">
-        <button
-          type="button"
-          onClick={handleNew}
-          className="font-display-fun min-h-20 rounded-3xl border-4 border-control bg-highlight text-3xl font-extrabold text-white shadow-[0_6px_0_0_var(--color-control)] active:translate-y-1.5 active:shadow-none"
-        >
-          {T.laulut.newSong}
-        </button>
-        <button
-          type="button"
-          onClick={() => go('viritin')}
-          className="min-h-16 rounded-3xl border-2 border-control bg-surface text-xl font-bold"
-        >
-          {T.laulut.tuner}
-        </button>
-      </div>
-
-      <footer className="mt-6 text-center text-xs text-ink-muted">
-        {T.laulut.credits}
-        <br />
-        <a className="underline" href="https://github.com/lsspkk/tiluluuta">tiluluuta</a> {T.laulut.licence}
-      </footer>
-    </main>
+      <nav className="fixed inset-x-0 bottom-0 z-10 border-t-2 border-control/10 bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+        <div className="mx-auto flex max-w-md gap-1 p-1.5">
+          <button
+            type="button"
+            onClick={handleNew}
+            className="h-12 flex-[2] rounded-xl bg-highlight text-base font-bold whitespace-nowrap text-white"
+          >
+            {T.laulut.newSong}
+          </button>
+          <button
+            type="button"
+            onClick={() => go('viritin')}
+            className="h-12 flex-[1.4] rounded-xl bg-background text-sm font-bold whitespace-nowrap"
+          >
+            {T.laulut.tuner}
+          </button>
+          <button type="button" onClick={() => go('tietoa')} className="h-12 flex-1 rounded-xl bg-background text-sm font-bold whitespace-nowrap">
+            {T.laulut.about}
+          </button>
+        </div>
+      </nav>
+    </div>
   )
 }

@@ -10,7 +10,7 @@ import { createTapTempo } from '../lib/audio/tapTempo'
 import { MAX_BPM, MIN_BPM } from '../lib/song/song'
 import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
-import { fill, T } from '../lib/texts/fi'
+import { T } from '../lib/texts/fi'
 
 type Status = 'stopped' | 'loading' | 'playing'
 
@@ -114,75 +114,38 @@ export function Soitto() {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col pb-28">
-      <ScreenHeader title={T.nav.play} subtitle={song.name} onBack={() => go('laulut')} />
+    <div className="mx-auto flex h-dvh max-w-md flex-col pb-[calc(3rem+env(safe-area-inset-bottom))]">
+      <ScreenHeader title={song.name} onBack={() => go('laulut')} compact />
 
-      {/* Count-in: the only extra line, shown while the drummer counts */}
-      <div className="font-display-fun h-8 px-4 text-center text-2xl leading-8 font-extrabold text-primary">
-        {countIn ? (position?.beat ?? 0) + 1 : ''}
-      </div>
-
-      {/* Chord sheet, 4 bars per row */}
-      <section className="mx-3 mb-2 min-h-0 flex-1 overflow-y-auto rounded-2xl bg-surface p-2">
+      {/* The sheet gets all the room; the count-in shows big on top of it */}
+      <section className="relative min-h-0 flex-1 overflow-y-auto px-2">
         <ChordSheet arrangement={arr} beatIndex={beatIndex} />
+        {countIn && (
+          <div className="font-display-fun pointer-events-none absolute inset-0 flex items-center justify-center text-8xl font-extrabold text-primary/70">
+            {(position?.beat ?? 0) + 1}
+          </div>
+        )}
       </section>
 
-      {/* Play / stop */}
-      <div className="px-4">
+      {/* One transport row: tempo − | number + tap | tempo + | play */}
+      <div className="flex items-center gap-1 border-t border-control/10 px-2 py-1.5 whitespace-nowrap">
+        <button type="button" onClick={() => changeBpm(song.bpm - 10)} aria-label={T.soitto.slower} className="h-11 w-10 shrink-0 rounded-lg bg-surface text-sm font-bold">−10</button>
+        <button type="button" onClick={() => changeBpm(song.bpm - 1)} aria-label={T.soitto.slower} className="h-11 w-10 shrink-0 rounded-lg bg-surface text-sm font-bold">−1</button>
+        <button type="button" onClick={handleTap} className="flex h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-lg bg-amber-300 leading-none text-ink">
+          <span className="font-display-fun text-xl font-extrabold">{taps > 0 && taps < 4 ? `${taps}/4` : song.bpm}</span>
+          <span className="text-[10px] font-semibold">{T.soitto.tap}</span>
+        </button>
+        <button type="button" onClick={() => changeBpm(song.bpm + 1)} aria-label={T.soitto.faster} className="h-11 w-10 shrink-0 rounded-lg bg-surface text-sm font-bold">+1</button>
+        <button type="button" onClick={() => changeBpm(song.bpm + 10)} aria-label={T.soitto.faster} className="h-11 w-10 shrink-0 rounded-lg bg-surface text-sm font-bold">+10</button>
         <button
           type="button"
           onClick={handlePlay}
-          className={`font-display-fun min-h-20 w-full rounded-3xl border-4 border-control text-3xl font-extrabold text-white shadow-[0_6px_0_0_var(--color-control)] active:translate-y-1.5 active:shadow-none ${
-            status === 'stopped' ? 'bg-highlight' : 'bg-ink'
-          }`}
+          aria-label={status === 'stopped' ? T.soitto.play : T.soitto.stop}
+          className={`h-11 w-16 shrink-0 rounded-lg text-xl font-bold text-white ${status === 'stopped' ? 'bg-highlight' : 'bg-ink'}`}
         >
-          {status === 'stopped'
-            ? T.soitto.play
-            : status === 'loading'
-              ? fill(T.soitto.loading, { n: Math.round(progress * 100) })
-              : T.soitto.stop}
+          {status === 'stopped' ? '▶' : status === 'loading' ? `${Math.round(progress * 100)}%` : '■'}
         </button>
       </div>
-
-      {/* Tempo: −10 −1 [number + tap tempo] +1 +10, one row that never wraps */}
-      <section className="mt-1 px-4">
-        <div className="flex items-stretch gap-1.5 whitespace-nowrap">
-          {[-10, -1].map((step) => (
-            <button
-              key={step}
-              type="button"
-              onClick={() => changeBpm(song.bpm + step)}
-              aria-label={T.soitto.slower}
-              className="h-20 w-14 shrink-0 rounded-2xl border-2 border-control bg-surface text-xl font-bold"
-            >
-              −{Math.abs(step)}
-            </button>
-          ))}
-          <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1">
-            <div className="font-display-fun text-4xl leading-none font-extrabold">{song.bpm}</div>
-            <div className="text-xs leading-none text-ink-muted">{T.soitto.bpm}</div>
-            <button
-              type="button"
-              onClick={handleTap}
-              className="flex h-8 items-center gap-1 rounded-full bg-amber-300 px-3 leading-none text-ink"
-            >
-              <span className="text-xs font-semibold">{T.soitto.tap}</span>
-              <span className="text-sm font-bold">{taps > 0 && taps < 4 ? `${taps}/4` : T.soitto.tapTempo}</span>
-            </button>
-          </div>
-          {[1, 10].map((step) => (
-            <button
-              key={step}
-              type="button"
-              onClick={() => changeBpm(song.bpm + step)}
-              aria-label={T.soitto.faster}
-              className="h-20 w-14 shrink-0 rounded-2xl border-2 border-control bg-surface text-xl font-bold"
-            >
-              +{step}
-            </button>
-          ))}
-        </div>
-      </section>
 
       <SongNav />
     </div>

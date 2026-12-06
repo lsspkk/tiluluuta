@@ -7,21 +7,23 @@ interface ScreenHeaderProps {
   subtitle?: string
   onBack?: () => void
   backLabel?: string
+  /** One slim line (the player): more room for the sheet. */
+  compact?: boolean
 }
 
 /** Top bar: page name on the left, a big labelled back button on the right. */
-export function ScreenHeader({ title, subtitle, onBack, backLabel = T.common.back }: ScreenHeaderProps) {
+export function ScreenHeader({ title, subtitle, onBack, backLabel = T.common.back, compact = false }: ScreenHeaderProps) {
   return (
-    <header className="sticky top-0 z-10 flex items-center gap-2 bg-background/95 px-3 py-2 backdrop-blur">
+    <header className={`sticky top-0 z-10 flex items-center gap-2 bg-background/95 px-3 backdrop-blur ${compact ? 'py-1' : 'py-2'}`}>
       <div className="min-w-0 flex-1">
-        <h1 className="font-display-fun truncate text-2xl leading-tight font-extrabold text-primary">{title}</h1>
+        <h1 className={`font-display-fun truncate leading-tight font-extrabold text-primary ${compact ? 'text-lg' : 'text-2xl'}`}>{title}</h1>
         {subtitle && <p className="truncate text-sm leading-tight text-ink-muted">{subtitle}</p>}
       </div>
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="h-10 shrink-0 rounded-xl border-2 border-control bg-surface px-3 text-base font-bold whitespace-nowrap active:translate-y-0.5"
+          className={`shrink-0 rounded-xl border-2 border-control bg-surface px-3 font-bold whitespace-nowrap active:translate-y-0.5 ${compact ? 'h-8 text-sm' : 'h-10 text-base'}`}
         >
           ‹ {backLabel}
         </button>
