@@ -20,7 +20,7 @@ function InfoBlock({ head, children }: InfoBlockProps) {
   )
 }
 
-/** About: licence, source code, privacy, sound and library credits. Minimal text, all of it. */
+/** About: licence, source code, privacy, sound credits. Minimal text, all of it. */
 export function Tietoa() {
   const go = useNavStore((s) => s.go)
   return (
@@ -40,7 +40,6 @@ export function Tietoa() {
         </InfoBlock>
         <InfoBlock head={T.tietoa.privacyHead}>
           <p>{T.tietoa.privacy}</p>
-          <p className="mt-1">{T.tietoa.network}</p>
         </InfoBlock>
         <InfoBlock head={T.tietoa.soundsHead}>
           <p>{T.tietoa.sounds}</p>
@@ -48,8 +47,11 @@ export function Tietoa() {
             {T.tietoa.soundsLink}
           </a>
         </InfoBlock>
-        <InfoBlock head={T.tietoa.librariesHead}>
-          <p>{T.tietoa.libraries}</p>
+        <InfoBlock head={T.tietoa.stylesHead}>
+          <p>{T.tietoa.styles}</p>
+          <a className="text-primary underline" href={`${REPO}/blob/main/docs/patterns/sources.md`}>
+            {T.tietoa.stylesLink}
+          </a>
         </InfoBlock>
       </div>
     </div>

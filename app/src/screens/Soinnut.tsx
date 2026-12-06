@@ -1,4 +1,8 @@
 import { useState } from 'react'
+import { ChevronLeft, ChevronRight, Delete, Info, Trash2, Undo2, Wand2 } from 'lucide-react'
+import { Button } from '../components/ui/Button'
+import { IconButton } from '../components/ui/IconButton'
+import { SegmentedControl } from '../components/ui/SegmentedControl'
 import { BarZoom } from '../components/soinnut/BarZoom'
 import { EditSheet } from '../components/soinnut/EditSheet'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
@@ -28,6 +32,7 @@ import { useCurrentSong, useSongStore } from '../stores/songStore'
 import { T } from '../lib/texts/fi'
 
 type Round = 'roots' | 'chords'
+
 
 interface QuickFill {
   label: string
@@ -109,9 +114,21 @@ export function Soinnut() {
     setSel(0)
   }
 
+  /** Index of the chord sounding at a bar and beat: the last one that starts at or before it. */
+  function chordIndexAt(bar: number, slot: number): number {
+    let found = 0
+    positions.forEach((p, i) => {
+      if (p.bar < bar || (p.bar === bar && p.slot <= slot)) found = i
+    })
+    return found
+  }
+
   function chooseRound(r: Round) {
+    if (r === round) return
     setRound(r)
-    setSel(0)
+    // Keep the place: the same bar and chord in the other round.
+    if (r === 'chords') setSel(chordIndexAt(Math.min(cursor.bar, Math.max(0, bars.length - 1)), cursor.slot ?? 0))
+    else if (selPos) setCursor({ bar: selPos.bar, slot: selPos.slot > 0 ? selPos.slot : null })
     if (r !== 'chords' || !song) return
     // Round 2 only shows parts that have chords: move off an empty one.
     if (!hasChords(song.parts[part])) {
@@ -203,44 +220,34 @@ export function Soinnut() {
   }
 
   const fills = QUICK_FILLS[part]
-  const songHasChords = PART_IDS.some((p) => hasChords(song.parts[p]))
   const songKey = keyOf(song)
 
   return (
-    <div className={`mx-auto min-h-dvh max-w-md ${round === 'roots' ? 'pb-80' : 'pb-64'}`}>
-      <ScreenHeader title={T.nav.chords} subtitle={song.name} onBack={() => go('laulut')} />
+    <div className={`mx-auto min-h-dvh max-w-md pb-64`}>
+      <ScreenHeader title={song.name} onBack={() => go('laulut')} />
 
       {/* One compact row: rounds + help */}
       <div className="flex gap-1.5 px-3 pb-1.5">
-        {(['roots', 'chords'] as Round[]).map((r) => (
-          <button
-            key={r}
-            type="button"
-            disabled={r === 'chords' && !songHasChords}
-            onClick={() => chooseRound(r)}
-            className={`h-10 flex-1 rounded-xl text-base font-bold whitespace-nowrap disabled:opacity-30 ${r === round ? 'bg-control text-white' : 'bg-surface'}`}
-          >
-            {r === 'roots' ? T.soinnut.roundRoots : T.soinnut.roundChords}
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={() => setHelp(!help)}
-          aria-label="?"
-          className={`h-10 w-10 shrink-0 rounded-xl text-lg font-bold ${help ? 'bg-primary text-white' : 'bg-surface'}`}
-        >
-          ⓘ
-        </button>
+        <SegmentedControl<Round>
+          label={T.nav.chords}
+          className="flex-1"
+          value={round}
+          onChange={chooseRound}
+          options={[
+            { value: 'roots', label: T.soinnut.roundRoots },
+            { value: 'chords', label: T.soinnut.roundChords },
+          ]}
+        />
+        <IconButton icon={Info} label={T.nav.help} pressed={help} onClick={() => setHelp(!help)} />
       </div>
 
-      <div className="flex gap-1 overflow-x-auto px-3 pb-2">
+      <div className="flex gap-1 overflow-x-auto px-3 py-1">
         {PART_IDS.map((p) => (
           <button
             key={p}
             type="button"
-            disabled={round === 'chords' && !hasChords(song.parts[p])}
             onClick={() => choosePart(p)}
-            className={`h-9 shrink-0 rounded-lg px-2.5 text-base font-bold whitespace-nowrap disabled:opacity-30 ${
+            className={`relative h-9 shrink-0 rounded-lg px-2.5 text-base font-bold whitespace-nowrap before:absolute before:-inset-y-1 before:inset-x-0 before:content-[''] ${
               p === part ? PART_COLORS[p] : 'bg-surface text-ink'
             }`}
           >
@@ -262,13 +269,22 @@ export function Soinnut() {
         </p>
       )}
 
-      {round === 'chords' && songKey && <KeyPanel songKey={songKey} onChange={(k) => save(applyKey(song, k))} />}
+      {songKey && <KeyPanel songKey={songKey} guessed={!song.key} onChange={(k) => save(applyKey(song, k))} />}
+
+      {round === 'chords' && !selChord && (
+        <section className="mx-3 mb-2 flex items-center gap-2 rounded-xl bg-surface p-2">
+          <p className="flex-1 text-sm leading-snug text-ink-muted">{T.soinnut.emptyPart}</p>
+          <Button onClick={() => chooseRound('roots')} className="shrink-0">
+            {T.soinnut.toRoots}
+          </Button>
+        </section>
+      )}
 
       <section className="mx-3 rounded-2xl bg-surface p-2">
         <EditSheet
           bars={shown}
           carried={carried}
-          label={round === 'roots' ? 'root' : 'symbol'}
+          label="symbol"
           selectedBar={round === 'roots' ? cursor.bar : (selPos?.bar ?? null)}
           selectedSlot={round === 'roots' ? cursor.slot : (selPos?.slot ?? null)}
           onTapSlot={tapSlot}
@@ -278,22 +294,21 @@ export function Soinnut() {
       {round === 'roots' && fills && !hasChords(bars) && (
         <section className="flex flex-wrap gap-1.5 px-3 pt-2">
           {fills.map((fill) => (
-            <button
-              key={fill.label}
-              type="button"
-              onClick={() => quickFill(fill)}
-              className="h-10 rounded-xl border-2 border-control bg-surface px-3 text-sm font-bold whitespace-nowrap"
-            >
-              ✨ {fill.label}
-            </button>
+            <Button key={fill.label} icon={Wand2} onClick={() => quickFill(fill)}>
+              {fill.label}
+            </Button>
           ))}
         </section>
       )}
 
       {round === 'roots' && (
-        <section className="fixed inset-x-0 bottom-[calc(3rem+env(safe-area-inset-bottom))] z-10 border-t border-control/10 bg-background/95 backdrop-blur">
+        <section className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 border-t border-ink/10 bg-background/95 backdrop-blur">
           <div className="mx-auto flex max-w-md flex-col gap-1 p-2">
-            <BarZoom bar={shown[cursor.bar] ?? emptyBar(meter)} carried={carried[cursor.bar]} slot={cursor.slot} onTapBeat={tapBeat} />
+            <BarZoom bar={shown[cursor.bar] ?? emptyBar(meter)} carried={carried[cursor.bar]} slot={cursor.slot} onTapBeat={tapBeat}>
+              <IconButton icon={Undo2} label={T.soinnut.undo} disabled={!canUndo} onClick={undo} />
+              <IconButton icon={Delete} label={T.soinnut.clear} disabled={cursor.bar >= bars.length} onClick={clearSelected} />
+              <IconButton icon={Trash2} label={T.soinnut.removeBar} disabled={cursor.bar >= bars.length} onClick={removeBar} />
+            </BarZoom>
             <div className="grid grid-cols-6 gap-1">
               {ROOT_NAMES.map((name, root) => (
                 <button
@@ -306,42 +321,17 @@ export function Soinnut() {
                 </button>
               ))}
             </div>
-            <div className="grid grid-cols-3 gap-1">
-              <button type="button" disabled={!canUndo} onClick={undo} className="h-9 rounded-lg bg-surface text-sm font-semibold whitespace-nowrap disabled:opacity-30">
-                {T.soinnut.undo}
-              </button>
-              <button
-                type="button"
-                disabled={cursor.bar >= bars.length}
-                onClick={clearSelected}
-                className="h-9 rounded-lg bg-surface text-sm font-semibold whitespace-nowrap disabled:opacity-30"
-              >
-                {T.soinnut.clear}
-              </button>
-              <button
-                type="button"
-                disabled={cursor.bar >= bars.length}
-                onClick={removeBar}
-                className="h-9 rounded-lg bg-surface text-sm font-semibold whitespace-nowrap disabled:opacity-30"
-              >
-                {T.soinnut.removeBar}
-              </button>
-            </div>
           </div>
         </section>
       )}
 
       {round === 'chords' && selChord && (
-        <section className="fixed inset-x-0 bottom-[calc(3rem+env(safe-area-inset-bottom))] z-10 border-t border-control/10 bg-background/95 backdrop-blur">
+        <section className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 border-t border-ink/10 bg-background/95 backdrop-blur">
           <div className="mx-auto flex max-w-md flex-col gap-1 p-2">
             <div className="flex items-center gap-1">
-              <button type="button" onClick={() => selectChord(sel - 1)} aria-label={T.soinnut.prevChord} className="h-12 w-14 rounded-lg bg-surface text-2xl font-bold">
-                ‹
-              </button>
+              <IconButton icon={ChevronLeft} label={T.soinnut.prevChord} onClick={() => selectChord(sel - 1)} className="w-14" />
               <div className="font-display-fun flex-1 text-center text-3xl font-extrabold whitespace-nowrap">{chordSymbol(selChord)}</div>
-              <button type="button" onClick={() => selectChord(sel + 1)} aria-label={T.soinnut.nextChord} className="h-12 w-14 rounded-lg bg-surface text-2xl font-bold">
-                ›
-              </button>
+              <IconButton icon={ChevronRight} label={T.soinnut.nextChord} onClick={() => selectChord(sel + 1)} className="w-14" />
             </div>
             <div className="grid grid-cols-4 gap-1">
               {QUALITIES.map((q) => (
@@ -349,7 +339,7 @@ export function Soinnut() {
                   key={q.id}
                   type="button"
                   onClick={() => setQuality(q.id)}
-                  className={`h-11 rounded-lg text-base font-bold whitespace-nowrap ${q.id === selChord.quality ? 'bg-control text-white' : 'bg-surface'}`}
+                  className={`h-11 rounded-lg text-base font-bold whitespace-nowrap ${q.id === selChord.quality ? 'bg-primary text-white' : 'bg-primary/10'}`}
                 >
                   {q.label}
                 </button>

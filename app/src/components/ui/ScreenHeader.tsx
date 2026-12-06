@@ -1,33 +1,37 @@
+import type { ReactNode } from 'react'
+import type { LucideIcon } from 'lucide-react'
+import { ListMusic } from 'lucide-react'
+import { IconButton } from './IconButton'
 import { T } from '../../lib/texts/fi'
 
 interface ScreenHeaderProps {
-  /** The page's name, big on the left, so it is clear where you are. */
+  /** A small control at the right end, e.g. the about link on the song list. */
+  action?: ReactNode
+  /** The song name inside a song (the tab bar says which screen); the screen name elsewhere. */
   title: string
-  /** Small line under the title, e.g. the song's name. */
+  /** Small line under the title (the home tagline). */
   subtitle?: string
   onBack?: () => void
+  /** Screen reader label of the back button. */
   backLabel?: string
-  /** One slim line (the player): more room for the sheet. */
-  compact?: boolean
+  /** The back button's icon: the song list by default. */
+  backIcon?: LucideIcon
+  /** The app's own title on the home screen: 1.5 × the normal size. */
+  large?: boolean
 }
 
-/** Top bar: page name on the left, a big labelled back button on the right. */
-export function ScreenHeader({ title, subtitle, onBack, backLabel = T.common.back, compact = false }: ScreenHeaderProps) {
+/** Top bar (ux-patterns §3): title on the left, an icon back button on the right. */
+export function ScreenHeader({ title, subtitle, onBack, backLabel = T.common.back, backIcon = ListMusic, action = null, large = false }: ScreenHeaderProps) {
   return (
-    <header className={`sticky top-0 z-10 flex items-center gap-2 bg-background/95 px-3 backdrop-blur ${compact ? 'py-1' : 'py-2'}`}>
+    <header className="sticky top-0 z-10 flex min-h-12 items-center gap-2 bg-background/95 py-1 pr-1 pl-3 backdrop-blur">
       <div className="min-w-0 flex-1">
-        <h1 className={`font-display-fun truncate leading-tight font-extrabold text-primary ${compact ? 'text-lg' : 'text-2xl'}`}>{title}</h1>
+        <h1 className={`font-display-fun truncate leading-tight font-extrabold text-primary ${large ? 'text-3xl' : 'text-xl'}`}>{title}</h1>
         {subtitle && <p className="truncate text-sm leading-tight text-ink-muted">{subtitle}</p>}
       </div>
       {onBack && (
-        <button
-          type="button"
-          onClick={onBack}
-          className={`shrink-0 rounded-xl border-2 border-control bg-surface px-3 font-bold whitespace-nowrap active:translate-y-0.5 ${compact ? 'h-8 text-sm' : 'h-10 text-base'}`}
-        >
-          ‹ {backLabel}
-        </button>
+        <IconButton icon={backIcon} label={backLabel} onClick={onBack} className="text-primary" />
       )}
+      {action}
     </header>
   )
 }

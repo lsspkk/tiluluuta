@@ -12,6 +12,7 @@ export const T = {
     back: 'Kappaleet', // EN: (back button to the song list) Songs
   },
   nav: {
+    help: 'Ohje', // new · EN: Help (screen reader label of the Info toggle)
     chords: 'Soinnut', // EN: Chords
     song: 'Kappale', // EN: Song (form, styles, name)
     play: 'Soita', // EN: Play
@@ -30,11 +31,13 @@ export const T = {
     tagline: 'Tee omat taustanauhat!', // EN: Make your own backing band!
     empty: 'Kappaleita ei ole vielä tallennettu.', // EN: No songs yet. Make the first one!
     noChords: 'ei sointuja', // EN: no chords
-    deleteConfirm: 'Poista!', // EN: Delete! (second tap confirms)
+    deleteAsk: 'Poistetaanko kappale?', // EN: Delete the song? (dialog title; the song name is shown under it)
+    deleteYes: 'Poista', // EN: Delete (red dialog button)
+    deleteCancel: 'Peruuta', // EN: Cancel (dialog button: keep the song)
     deleteLabel: 'Poista kappale', // EN: Delete song (screen reader label)
-    newSong: '+ Uusi kappale', // EN: + New song
+    newSong: 'Uusi kappale', // EN: New song (a Plus icon is shown before it)
     about: 'Tietoa', // new · EN: About (bottom bar button on the song list: licence, privacy, credits)
-    tuner: 'Viritysmittari', // EN: Tuner (button on the song list; violin and guitar)
+    tuner: 'Viritin', // new · EN: Tuner (button on the song list, next to a gauge icon)
   },
   soinnut: {
     fillIntro4: 'B:n 4 viimeistä', // EN: Last 4 chords of B
@@ -42,28 +45,31 @@ export const T = {
     fillVali: '2 viimeistä tahtia', // EN: The last 2 bars
     fillLoppu: 'Kotisointu', // EN: The home chord
     oneTap: 'Painalluksella:', // EN: With one tap:
-    undo: '↩ Peru', // EN: Undo
-    roundRoots: '1. Sävelet', // EN: Step 1: Notes (tap the chord roots, fast)
-    roundChords: '2. Soinnut', // EN: Step 2: Chords (major, minor, 7 from the key)
+    undo: 'Peru', // EN: Undo (screen reader label of the undo icon)
+    roundRoots: 'Sävelet', // EN: Step 1: Notes (tap the chord roots, fast)
+    roundChords: 'Soinnut', // EN: Step 2: Chords (major, minor, 7 from the key)
     rootsHint: 'Klikkaa nuotti.', // EN: Tap a note. It fills the whole bar.
-    slotHint: 'Klikkaa tahtia, niin se aukeaa isona. Valitse isku ja klikkaa nuotti.', // new · EN: Tap a bar and it opens big. Pick a beat and tap a note.
+    slotHint: 'Klikkaa tahtia, niin se aukeaa isona. Valitse isku ja klikkaa nuotti.', // EN: Tap a bar and it opens big. Pick a beat and tap a note.
     clear: 'Tyhjennä', // EN: Clear (the chosen beat, or the whole bar)
     removeBar: 'Poista tahti', // EN: Delete bar
     key: 'Sävellaji:', // EN: Key: (label before the key name)
     keyMajor: '{root}-duuri', // EN: {root} major (name of a key)
     keyMinor: '{root}-molli', // EN: {root} minor (name of a key)
-    changeKey: 'Vaihda', // EN: Change (the key)
-    chordsHint: 'Valitse sointu ja klikkaa sen laji. Nuolilla pääset edelliseen ja seuraavaan.', // new · EN: Pick a chord and tap its kind. The arrows go to the previous and next chord.
-    prevChord: 'Edellinen sointu', // new · EN: Previous chord (screen reader label of ‹)
-    nextChord: 'Seuraava sointu', // new · EN: Next chord (screen reader label of ›)
+    keyGuessed: '(arvattu)', // new · EN: (guessed) — shown after the key until the child chooses one
+    changeKey: 'Vaihda sävellaji', // new · EN: Change the key (screen reader label of the chevron button)
+    chordsHint: 'Valitse sointu ja klikkaa sen laji. Nuolilla pääset edelliseen ja seuraavaan.', // EN: Pick a chord and tap its kind. The arrows go to the previous and next chord.
+    prevChord: 'Edellinen sointu', // EN: Previous chord (screen reader label of ‹)
+    emptyPart: 'Osassa ei ole sointuja, valitse nuotit vaiheessa 1.', // EN: This part has no chords yet. Enter the notes in step 1.
+    toRoots: 'Vaiheeseen 1', // EN: To step 1 (button that goes to round 1)
+    nextChord: 'Seuraava sointu', // EN: Next chord (screen reader label of ›)
   },
   kappale: {
     title: 'Kappale', // EN: Song
     nameLabel: 'Kappaleen nimi', // EN: Song name
-    newName: '🎲 Uusi', // EN: New (random name)
+    newName: 'Uusi', // EN: New (random name; a dice icon is shown before it)
     form: 'Järjestys', // EN: Order (of the parts)
     formEmpty: 'Lisää osia alta.', // EN: Add parts below.
-    removeLast: '⌫ Pois viimeinen', // EN: Remove the last one
+    removeLast: 'Pois viimeinen', // EN: Remove the last one
     standardForm: '⭐ Perusmuoto', // EN: Basic form (Intro A B Interlude A B Ending)
     emptyParts: 'Tyhjät osat ohitetaan:', // EN: Empty parts are skipped:
     addChords: 'Lisää soinnut →', // EN: Add chords →
@@ -77,16 +83,40 @@ export const T = {
     meter4: 'tavallinen', // EN: (under 4/4) the usual one
     meter3: 'valssi', // EN: (under 3/4) waltz
     meter2: 'polkka, marssi', // EN: (under 2/4) polka, march
+    styles: 'Tyylit', // new · EN: Styles (section title)
+    slotA: 'A-osa', // new · EN: Part A (row label in the style list)
+    slotB: 'B-osa', // new · EN: Part B
+    slotFrame: 'Intro, väli, loppu', // new · EN: Intro, interlude, ending (row label)
+    splitParts: 'Osat erikseen', // new · EN: Parts separately (opens a style choice per part: A, B, intro/ending)
+    chosen: 'Valittu', // new · EN: Chosen (screen reader label of the check mark)
   },
   styles: {
     pop: 'Pop', // EN: Pop
     popHint: 'Iloinen ja tasainen', // EN: Happy and steady
+    disko: 'Disko', // new · EN: Disco (four on the floor, the Eurovision dance-floor sound)
+    diskoHint: 'Eurovision dance-meininkiä', // EN: Eurovision dance fun
+    dance: 'Dance', // new · EN: Dance (club beat with claps, like K-pop dance tracks)
+    danceHint: 'K-pop Club Beat', // EN: K-pop club beat
+    purkkapop: 'Purkkapop', // new · EN: Bubblegum pop
+    purkkapopHint: 'Pirteä ja rytmikäs', // EN: Bright and rhythmic
     rock: 'Rock', // EN: Rock
     rockHint: 'Kova ja reipas', // EN: Loud and lively
     balladi: 'Balladi', // EN: Ballad
     balladiHint: 'Hidas ja kaunis', // EN: Slow and beautiful
     swing: 'Swing', // EN: Swing
     swingHint: 'Keinuva jazz', // EN: Swinging jazz
+    folk: 'Folk', // new · EN: Folk (4/4, light strummed chords and a tambourine)
+    folkHint: 'Kevyt ja leppoisa', // new · EN: Light and easy-going
+    country: 'Country', // new · EN: Country (4/4 country swing)
+    countryHint: 'Reipas ja keinuva', // new · EN: Brisk and swinging
+    bossa: 'Bossa', // new · EN: Bossa nova (4/4, Brazilian)
+    bossaHint: 'Pehmeä Brasilian rytmi', // new · EN: A soft Brazilian rhythm
+    kantrivalssi: 'Kantrivalssi', // new · EN: Country waltz (3/4)
+    kantrivalssiHint: 'Kitaravalssi', // new · EN: A guitar waltz
+    jazzvalssi: 'Jazzvalssi', // new · EN: Jazz waltz (3/4)
+    jazzvalssiHint: 'Keinuva jazz kolmeen', // new · EN: Swinging jazz in three
+    dixie: 'Dixie', // new · EN: Dixieland march (2/4)
+    dixieHint: 'Positiivinen torvisoittokunnan marssi', // new · EN: A happy brass-band march
     valssi: 'Valssi', // EN: Waltz (3/4)
     valssiHint: 'Keinuva tanssi', // EN: A turning dance
     kehtolaulu: 'Kehtolaulu', // EN: Lullaby (3/4)
@@ -106,33 +136,39 @@ export const T = {
     jenkka: 'Jenkka', // EN: Jenkka, Finnish schottische, faster (4/4)
     jenkkaHint: 'Nopea ja hyppivä', // EN: Fast and hopping
   },
+  mixer: {
+    title: 'Soittimet', // new · EN: Instruments (section title of the mixer)
+    drums: 'Rummut', // new · EN: Drums
+    bass: 'Basso', // new · EN: Bass
+    piano: 'Piano', // new · EN: Piano (plays the chords)
+  },
   soitto: {
-    firstChord: 'Lisää ensimmäinen sointu →', // EN: Add the first chord →
+    firstChord: 'Lisää ensimmäinen sointu', // EN: Add the first chord (a Music icon is shown before it)
     bar: '{part} · tahti {n}', // EN: {part} · bar {n}
     ready: 'Valmiina?', // EN: Ready?
     countIn: 'Rumpali laskee kappaleen käyntiin.', // EN: The band counts 1 2 3 4 first.
     next: 'Seuraava:', // EN: Next:
     end: 'loppu', // EN: the end (no next chord)
-    play: '▶ Soita', // EN: Play
+    play: 'Soita', // EN: Play (a Play icon is shown before it)
     loadingLine: 'Ladataan soittimia…', // new · EN: Loading the instruments… (line over the sheet before the first play)
-    stop: '■ Lopeta', // EN: Stop
+    stop: 'Lopeta', // EN: Stop (a Square icon is shown before it)
     slower: 'Hitaammin', // EN: Slower (screen reader label)
     faster: 'Nopeammin', // EN: Faster (screen reader label)
-    tap: 'Napauta', // EN: Tap (small line on the tap tempo button)
+    tap: 'Tempo', // new · EN: Tempo (small line on the tap tempo button, under the number)
   },
   viritin: {
     title: 'Viritin', // EN: Tuner
     dial: 'Viritysmittari', // EN: Tuning meter (screen reader label)
     playString: 'Soita yhtä kieltä pitkään.', // EN: Play one string, long.
     notOpenString: 'Tämä ei ole avoin kieli.', // EN: This is not an open string.
-    inTune: 'Hyvä! Kieli on vireessä 🎉', // EN: Good! The string is in tune
+    inTune: 'Hyvä! Kieli on vireessä', // EN: Good! The string is in tune
     tooLow: 'Liian matala: kiristä vähän', // EN: Too low: tighten a little
     tooHigh: 'Liian korkea: löysää vähän', // EN: Too high: loosen a little
     start: 'Avaa mikrofoni ja soita.', // EN: Open the microphone and play.
     micError: 'Mikrofonia ei saa päälle, tarkista selaimen asetukset.', // EN: The microphone did not open. Allow it in the browser settings.
     hearString: 'Kuuntele', // EN: Listen (above the string buttons, a tap plays the note)
-    micOn: '🎤 Avaa mikrofoni', // EN: Open the microphone
-    micOff: '■ Sulje mikrofoni', // EN: Close the microphone
+    micOn: 'Avaa mikrofoni', // EN: Open the microphone (a Mic icon is shown before it)
+    micOff: 'Sulje mikrofoni', // EN: Close the microphone (a MicOff icon is shown before it)
     violin: 'Viulu', // EN: Violin (label above the violin strings)
     guitar: 'Kitara', // EN: Guitar (label above the guitar strings)
     reference: 'Ohjelman viritystaso: A = 440Hz', // EN: The band plays at A = 440 Hz. Tune to the same.
@@ -148,17 +184,17 @@ export const T = {
   tietoa: {
     title: 'Tietoa', // new · EN: About (screen title)
     licenceHead: 'Lisenssi', // new · EN: Licence
-    licence: 'tiluluuta on vapaa ohjelma (GPL-3.0-or-later). Saat käyttää, muuttaa ja jakaa sitä. Ohjelmalla ei ole takuuta.', // new · EN: tiluluuta is free software (GPL-3.0-or-later). You may use, change and share it. It comes with no warranty.
+    licence: 'Tiluluuta on ilmainen avoimen lähdekoodin sovellus (GPL-3.0-or-later). Saat käyttää, muuttaa ja jakaa sitä.', // EN: Tiluluuta is a free, open-source app (GPL-3.0-or-later). You may use, change and share it.
     licenceLink: 'Lisenssin teksti', // new · EN: The licence text (link)
     sourceHead: 'Lähdekoodi', // new · EN: Source code
     privacyHead: 'Yksityisyys', // new · EN: Privacy
-    privacy: 'Ei evästeitä, ei mainoksia eikä seurantaa. Kappaleet tallentuvat vain tähän laitteeseen. Mikrofonia käytetään vain viritysmittarissa: ääntä ei tallenneta eikä lähetetä.', // new · EN: No cookies, no ads, no tracking. Songs are saved only on this device. The microphone is used only in the tuner: sound is not recorded or sent.
-    network: 'Sivu on GitHub Pagesissa. Soitinäänet ladataan osoitteesta smpldsnds.github.io.', // new · EN: The site is on GitHub Pages. Instrument sounds are downloaded from smpldsnds.github.io.
+    privacy: 'Ei evästeitä, ei mainoksia eikä seurantaa. Kappaleet tallennetaan laitteeseen, jolla käytät selainta.', // EN: No cookies, no ads, no tracking. Songs are saved on the device whose browser you use.
     soundsHead: 'Äänet', // new · EN: Sounds
     sounds: 'Splendid Grand Piano (Public Domain) · Smolken double bass (vapaa käyttö) · Hydrogen drum samples (GPL-2.0-or-later)', // new · EN: sound credits; "vapaa käyttö" = free to use
     soundsLink: 'Äänten lähteet ja lisenssit', // new · EN: Sound sources and licences (link)
-    librariesHead: 'Ohjelmakirjastot', // new · EN: Software libraries
-    libraries: 'React, smplr, Zustand, pitchy, Tailwind CSS (MIT) · Baloo 2 -fontti (OFL-1.1)', // new · EN: libraries and their licences
+    stylesHead: 'Tyylit', // new · EN: Styles (heading of the style credits)
+    styles: 'Useimmat tyylit ovat Bob van der Poelin MMA-ohjelmasta (Musical MIDI Accompaniment, GPL-2.0-or-later).', // new · EN: Most styles come from Bob van der Poel's MMA program (Musical MIDI Accompaniment, GPL-2.0-or-later).
+    stylesLink: 'Tyylien lähteet', // new · EN: Style sources (link)
   },
 } as const
 

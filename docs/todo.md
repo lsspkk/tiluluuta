@@ -15,9 +15,82 @@ Tasks are separated by a line with three dashes, and each starts with `## Task N
 
 ---
 
+## Task 24: Disko, Dance and Purkkapop styles
+
+**Status:** review (built 2026-12-07)
+**Epic:** M8 (the user's request: modern pop, Eurovision, K-pop)
+
+- Three MMA stdlib grooves with verse / chorus / intro / ending: Disko (`boneym`, BoneyM →
+  BoneyMPlus), Dance (`trance`, Trance → Trance1), Purkkapop (`bubblerock`, BubbleRock →
+  BubbleRockPlus). Their synth and guitar tracks play on our piano and bass.
+- Not used: MMA's `casio/` and `zoom/` sets (copied from commercial keyboards; licence policy).
+- Gap: a K-pop or Eurovision sound needs synths (pads, plucks, synth bass) and an electronic kit.
+  New line in epics.md v2.
+Done when: the three styles play on the phone and sound like dance music, not a lounge band.
+
+---
+
+## Task 23: One style per song, with intro / verse / chorus / ending variations
+
+**Status:** review (built 2026-12-07)
+**Epic:** M8 (the user's request, 2026-12-07)
+
+- `scripts/mma-groove.mjs` now takes four grooves per MMA file: verse (base), chorus (the
+  livelier variation), intro, ending. A file without an intro gets the verse with the drums at half
+  volume (the user's call); without an ending, our held chord (only Kehtolaulu).
+- Arranger: A → verse, B → chorus, Intro and Väli → intro, Loppu → ending. Intro and ending
+  grooves are aligned to the end of their part (a 2-bar Väli plays the intro's lead-in bars; the
+  song's last bar plays the ending's last bar).
+- Tyyli: the style list is on the screen; one tap sets the whole song and plays a short preview
+  (4 bars of A without a count-in, or C F G7 C), or switches on the next beat while playing.
+  "Osat erikseen" opens the per-part rows (Task 15's picker). New songs get one style.
+Done when: on the phone, picking Pop plays it at once; the song's A sounds calmer than B, the
+intro and ending sound like an intro and an ending.
+
+---
+
+## Task 21: Faster chord entry — the key and chord kinds visible from the first tap
+
+**Status:** review (built 2026-12-07)
+**Epic:** M3 (the user's request, 2026-12-07)
+
+The user: entering chords must be much simpler and faster than in other apps; identify the key
+from the first and last chord and suggest major / minor before round 2; an optional way to choose
+the key. Built: round 1 shows full chord symbols (the kinds the guessed key gives) and the key
+panel, marked "(arvattu)" until chosen; choosing fixes the key for new chords too.
+Done when: tapping roots C A F G shows C Am F G at once, the panel says "C-duuri (arvattu)", and
+choosing A-molli turns C into C, A into Am, and so on.
+
+---
+
+## Task 22: A key change for a part or a run of bars
+
+**Status:** draft
+**Epic:** M3 (the user's request, 2026-12-07)
+
+Problem: a song can modulate (B in another key, or the last chorus a step up); chord kinds then
+come from the wrong key. Sketch: a part may have its own key (`Song.partKeys`), found from its own
+first and last roots when it differs clearly from the song's, shown on the key panel as "B-osa:
+D-duuri"; later a key from a given bar on. Study how iReal Pro and chord-chart apps show it first.
+
+---
+
+## Task 20: Mixer — the child sets each instrument off / quiet / normal / loud
+
+**Status:** review (built 2026-12-07)
+**Epic:** M5 (the user's request, 2026-12-07)
+
+Per song, `song.mix` holds a level 0–10 per instrument (drums, bass, piano), 5 = normal. Levels
+are dB on top of the measured volumes (`lib/audio/mix.ts`: 3 dB a step below 5, 0.8 dB above, 0 =
+off). UI: three sliders with the number and a tick mark at normal, `components/tyyli/Mixer.tsx`, at
+the end of Tyyli (ux-patterns §4; sliders were the user's call after first seeing segments). Applied when play starts and at once on a change.
+Done when: on the phone, turning the bass off or the drums quiet while playing changes the sound.
+
+---
+
 ## Task 14: UX review 1 — make every screen follow the pattern book
 
-**Status:** pending (review written; no code changed yet)
+**Status:** superseded (2026-12-07) by Task 18's rewritten ux-patterns.md and Tasks 15–17, 19, built on it. 14a–14c shipped; 14e (large-text pass) is left: check every screen with the largest phone text size.
 **Epic:** M6 (the user's request, 2026-12-06)
 
 The review is in `docs/design/ux-review.md` (13 findings, each tied to a rule in
@@ -27,25 +100,197 @@ update `ux-patterns.md` §4 if the behaviour changes, then code, then stop at `r
 1. **14a — Player** [**review**: focus mode while playing, loading line, both sheets h-11/text-lg; the two sheet components are still separate files] (findings 1, 3, 2): one shared sheet component; while playing, hide the
    header and tabs so the transport row replaces the tab bar; a loading line before the first
    play. Covers Task 11.
-2. **14b — Soinnut fit** (5, 6, 4): measure at 360 × 640; 44 px tap targets; stay within the
+2. **14b — Soinnut fit** [**review**: icon buttons in the zoom row, 44 px chip tap area, nothing disabled but undo/clear] (5, 6, 4): measure at 360 × 640; 44 px tap targets; stay within the
    chrome budget; no disabled tabs, explain empty parts instead.
-3. **14c — Settings screens** (8, 9): Kappale, Tyyli, Viritin restyled per §3.
-4. **14d — Repeats** (13): spec in §4, then build (= Task 12).
+3. **14c — Settings screens** [**review**: Kappale, Tyyli, Viritin restyled per §3] (8, 9): Kappale, Tyyli, Viritin restyled per §3.
+4. **14d — Repeats** (13): **moved out** to Task 12 (needs a UX study first, the user's call
+   2026-12-07).
 5. **14e — Large-text pass and leftovers** (12, 7, 10, 11).
+
+## Task 15: Optimise the style picker (Tyyli)
+
+**Status:** review (built 2026-12-07: three style rows open a list picker with a check mark, ux-patterns §4 Tyyli)
+**Epic:** M3 (the user's test, 2026-12-06)
+
+**Problem (not a solution):** the Tyyli screen shows the same list of styles three times (for A,
+for B, for the frame parts). It is long and hard to read, and the user found the UX horrible.
+
+*To decide in the task, with the user:* what the child actually needs to choose, how often, and
+what the best way to show it is. Study existing apps (iReal Pro, band-in-a-box style pickers, and
+so on) and save pages with the web-research skill. Offer a few options with trade-offs, let the
+user pick, and only then spec it in `ux-patterns.md` §4 and build. No design is decided yet.
+
+---
+
+## Task 16: Optimise the navigation — one clear place to move between screens
+
+**Status:** review (built 2026-12-07: header shows the song name, the bottom bar is the only navigation, Lucide icon over label with an active pill; ux-patterns N1–N6)
+**Epic:** M6 (the user's request, 2026-12-07)
+
+**Problem (not a solution):** the song screens have two navigation systems at once. The top-left
+page title (Soinnut, Kappale, Tyyli, Soitto) repeats the selected tab in the bottom bar, so the
+same information is shown twice, and the header's "‹ Kappaleet" back button is a third way to
+move. Kappaleet (the list) and Tietoa (about) are also destinations. The whole structure needs
+to be optimised for a 9-year-old on a phone.
+
+*To decide in the task, with the user:* what the destinations are and in what order (Kappaleet,
+Soinnut, Kappale, Tyyli, Soita, maybe Tietoa and Viritin), which of them need to be one tap away,
+whether the bottom bar alone is enough (perhaps icons only, perhaps icon plus a short label),
+what the header is for once the bar shows where you are, and how the player's distraction-free
+mode fits. Start from `ux-patterns.md` §1 (Apple tab bar and toolbar rules) and the saved
+pages, offer a few options with trade-offs, let the user pick, then update §2–§4 and build. No
+design is decided yet. It touches every screen, so it may change what Task 14b/14c built.
+
+---
+
+## Task 18: UX research — proper guidelines before more UI work
+
+**Status:** review (2026-12-07: `ux-patterns.md` rewritten from Apple HIG buttons / segmented controls / icons, Material 3 navigation bar and buttons, NN/g navigation and children; every rule cites its page. The user asked to build on it right away, so Tasks 15–17, 19 were built on it in the same session.)
+**Epic:** M6 (the user's request, 2026-12-07)
+
+### Problem (not a solution)
+
+The UI so far was designed by agents without real research, and the user finds the result
+horrible: two navigation systems at once, a style list shown three times, a delete prompt that
+broke the standard, emoji and hand-drawn icons, buttons styled one by one. `ux-principles.md` and
+`ux-patterns.md` exist, but they were written quickly from a few pages, and the code doesn't
+follow them consistently.
+
+### Goal
+
+A researched, trustworthy set of guidelines that every later UI task follows. It covers:
+
+- Phone app basics from the established design systems: Apple HIG and Material 3. That means
+  navigation, buttons and their hierarchy, dialogs and confirmations, lists, forms, icons,
+  typography, spacing, colour, and large text.
+- Designing for children of about 9: reading level, tap accuracy, what they understand without
+  words, and where they get lost. Sources: NN/g's research on children, plus published
+  guidelines for kids' apps.
+- Music apps a child might know or that do our job well (iReal Pro, GarageBand, Chordbot, …):
+  what they show on one screen and how they enter chords and play.
+
+### Steps
+
+1. Research with the web-research skill. Save every page relied on to `docs/web/`.
+2. Rewrite `ux-principles.md` and `ux-patterns.md` from the research. Each rule cites its
+   source, with no rules made up by us. Keep both files short, and write them without bold.
+3. Audit every current screen against the new rules: a short list of what breaks which rule.
+   It replaces `ux-review.md`.
+4. The user reads the guidelines and agrees to them before any UI task builds on them.
+
+### Done when
+
+The user has read the new guidelines and the audit, and says they are a good base.
+
+### Blocks
+
+Task 19 (component library). It should also come before Tasks 12 (repeats), 15 (style picker),
+16 (navigation) and 14e (large-text pass), so they build on these rules.
+
+---
+
+## Task 19: A small library of common UI components
+
+**Status:** review (2026-12-07: `Button`, `IconButton`, `SegmentedControl` in `components/ui/`, used by every screen; ux-patterns §3)
+**Epic:** M6 (the user's request, 2026-12-07)
+**Blocked by:** Task 18 (the guidelines decide what the components look like)
+
+### Problem (not a solution)
+
+`app/src/components/ui/` has almost no shared pieces: the header, the tab bar, the chord sheet,
+the tuner dial, and `ConfirmDialog` (added 2026-12-07). Every screen writes its own buttons and
+chips with copied Tailwind classes, so sizes and styles drift.
+
+### Sketch (decide after Task 18)
+
+- A few components that match the guidelines' size table: Button (main / secondary / danger),
+  IconButton (with a Lucide icon, see Task 17), Chip, ConfirmDialog, and whatever else the
+  guidelines name.
+- Every screen moves to them. No screen keeps its own one-off button classes.
+- Probably done together with Task 17 (icons), so each screen is touched once.
+
+### Done when
+
+Every button, chip and dialog in the app comes from `components/ui/`, and they look the same on
+every screen on the phone.
+
+---
+
+## Task 17: One icon style — Lucide everywhere, no emoji or hand-drawn icons
+
+**Status:** review (2026-12-07: icon table in ux-patterns §3; every emoji and symbol icon replaced; `TunerGaugeIcon.tsx` deleted)
+**Epic:** M6 (the user's request, 2026-12-07)
+
+Best done together with Task 19 (components), after Task 18 (UX research), so each screen is
+changed once.
+
+### Goal
+
+Every icon in the app comes from one modern library with one look (same stroke width, same
+size grid, one colour: the text colour). Today the icons are a mix: emoji (🗑️ 🥁 🎹 🎤 🎲 🎉 ✨
+🧩), text symbols (ⓘ ↩ ⌫ ▶ ■ ‹ › « »), and a hand-made SVG (`TunerGaugeIcon`, copied from
+Boxicons). The user: "not funny coloured random icons".
+
+### Decisions (locked)
+
+- Library: Lucide (`lucide-react`). Why: about 1,600 icons in one consistent outline style
+  (24 px grid, 2 px stroke), one React component per icon so only the used ones are bundled,
+  actively maintained, ISC licence (permissive, fine for our GPL-3.0-or-later app). `../scales`
+  already uses it, and epic M1 named it.
+- Every emoji and symbol used as an icon is replaced, including the tuner gauge (Lucide `Gauge`)
+  and the TunerGaugeIcon file is deleted. ♯ and ♭ in chord names are music text, not icons: they stay.
+- Icons take the current text colour (`currentColor`). The root note colours stay on the keypad
+  and the sheet, never on icons.
+- An icon keeps its short visible word where it has one now (ux-principles 4). Icon-only buttons
+  keep their `aria-label`.
+
+### Decide during the task
+
+- The icon for each place, as a table in `ux-patterns.md` §3 (for example: delete `Trash2`, about
+  `Info`, undo `Undo2`, clear `Delete`, play `Play`, stop `Square`, steps `ChevronLeft` /
+  `ChevronsLeft`, tuner `Gauge`, mic `Mic`, random name `Dices`, tabs `Music`, `ListMusic`,
+  `Drum`, `Play`). Shown to the user before coding.
+- One icon size per component (for example 20 px in `h-11` buttons, 24 px in the tab bar).
+
+### Watch out
+
+- Read the Lucide licence in its repo and save the page with `webfetch.mjs`. The Tietoa screen
+  lists no software libraries (the user's call, 2026-12-07), so no credit line there; ISC asks
+  that its notice is kept with copies: check how the built bundle keeps it (as for the other
+  MIT libraries).
+- `lucide-react` is already installed (2026-12-07), and its first icon is `Info` in the song
+  list header.
+
+### Files (likely)
+
+`app/package.json`, `components/ui/SongNav.tsx`, `ScreenHeader.tsx`, `screens/*.tsx`,
+`components/soinnut/*`, `components/ui/TunerGaugeIcon.tsx` (deleted), `docs/design/ux-patterns.md`
+§3, `app/src/lib/texts/fi.ts`.
+
+### Done when
+
+On the phone: no emoji or symbol icons left on any screen, every icon has the same line style
+and colour, and the tab bar and buttons still fit with the largest text size.
+
+---
 
 ## Task 11: Playing a song is impossible — find out why and fix
 
-**Status:** pending
+**Status:** done
 **Epic:** M5 (the user's test, 2026-12-06)
 
-The user: "playing the song was impossible." No details yet. Start by asking what happened:
-no sound, wrong timing, the screen, the controls? Then fix. Probably mixes with Task 9 (loud
-bass, invented styles) and with the latest Soitto layout (tempo row, sheet only, no now/next).
+The user: "playing the song was impossible." Cause (the user, 2026-12-07): the play button was
+not visible at all. Fixed with Task 14a's player layout (transport row replaces the tab bar).
 
 ## Task 12: Repeats — a simple way to repeat bars or a part
 
 **Status:** draft
 **Epic:** M4 (the user's test, 2026-12-06)
+
+**Later (the user's call, 2026-12-07):** the repeat UI can't be done well without a proper UX
+study first — how other apps (iReal Pro, notation and chord-chart apps) let you enter repeats,
+saved with the web-research skill, options with trade-offs, the user picks. Not before the
+higher-priority MVP work.
 
 A song the user entered had repeats, and there was no simple way to enter them. Sketch: a
 "repeat ×2" toggle on a part, or repeat signs around a run of bars in Soinnut, shown as |: :| in
@@ -67,7 +312,7 @@ both sheets; the arranger plays the bars twice. 1st/2nd endings are v2 (see epic
 
 ## Task 9: Real styles from MMA grooves, and a measured mix
 
-**Status:** pending
+**Status:** review (built 2026-12-07)
 **Epic:** M3 (found in the user's test, 2026-12-06)
 
 ### Goal
@@ -130,6 +375,19 @@ unplanned. Replace the styles with grooves converted from MMA and set the mix fr
   and one bass note to equal loudness at velocity 90, then let MMA's track `Volume`s set the
   balance. Keep one small `MIX` trim table (dB per instrument, 0 by default) in
   `lib/audio/mix.ts`, so the user can say "bass −3".
+
+### Built (2026-12-07)
+
+- `scripts/mma-groove.mjs` converts 14 MMA base grooves into `app/src/lib/styles/mma-grooves.gen.ts`
+  (7 in 4/4, 4 in 3/4, 3 in 2/4). New ids: folk, country, bossa, kantrivalssi, jazzvalssi, dixie.
+- Groove format `lib/styles/groove.ts`: 1–8 bars, tracks with roles drums / bass / walk / piano /
+  arp, MMA humanising applied in the arranger with a fixed seed. Our Nordic dances use the same
+  format through `fromSimple`.
+- Kit grows from 8 to 17 drums (toms, clap, cowbell, ride bell, shaker, clave, conga), all from the
+  same Hydrogen sets.
+- Mix: the simple measured method in `docs/audio/mix.md` (the user's call 2026-12-07, no stem
+  renderer). `scripts/measure-samples.mjs` → `lib/audio/mix.gen.ts`; trims in `lib/audio/mix.ts`.
+- Tietoa credits MMA.
 
 ### Decisions (locked)
 
@@ -301,11 +559,12 @@ The app plays with the network tab showing no requests to `smpldsnds.github.io`.
 
 ## Task 3: Sound pick — choose the tool and the sounds (research, time-boxed)
 
-**Status:** pending
+**Status:** done (closed without the full comparison, the user's call 2026-12-07)
 **Epic:** M2 (first half). Runs before M1: needs no `app/`.
 
-**Mostly settled by Task 4:** the user picked smplr by ear; Task 4 chose the sets (see
-`docs/audio/sound-library.md`). Left: write `docs/audio/engine-decision.md` from that.
+**Closed:** the user picked smplr by ear from the demos; Task 4 chose the sets (see
+`docs/audio/sound-library.md`). The thorough comparison of engines below was **never done**. It
+moved to `epics.md` § v2 Sound (*Engine study*), and the licence table here is its starting point.
 
 ### Goal
 

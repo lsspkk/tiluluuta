@@ -1,5 +1,8 @@
 # UX review 1 — the app measured against `ux-patterns.md`
 
+Status: superseded (2026-12-07). The rules now live in ux-patterns.md (rewritten from research, Task 18); the findings below were fixed by Tasks 14a–c and 15–19.
+
+
 **Status:** plan (2026-12-06). Review only: no app code was changed. Each finding names the
 pattern-book rule it breaks (§ = section of `ux-patterns.md`), and the planned change. The work is
 split into tasks in `docs/todo.md` (Task 14 and the tasks after it).

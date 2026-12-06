@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useNavStore } from './stores/navStore'
 import { useCurrentSong } from './stores/songStore'
 
@@ -21,6 +21,11 @@ export function App() {
   const hasSong = useCurrentSong() != null
   const songScreen = screen === 'soinnut' || screen === 'kappale' || screen === 'tyyli' || screen === 'soitto'
   const shown = songScreen && !hasSong ? 'laulut' : screen
+
+  // The band plays across the song tabs; leaving the song (list, tuner, about) stops it.
+  useEffect(() => {
+    if (!songScreen || !hasSong) void import('./lib/audio/player').then((m) => m.stop())
+  }, [songScreen, hasSong])
 
   return (
     <Suspense fallback={<LoadingSpinner />}>

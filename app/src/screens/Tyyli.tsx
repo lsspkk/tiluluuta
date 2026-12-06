@@ -1,5 +1,12 @@
+import { useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { StyleList } from '../components/tyyli/StyleList'
+import { Button } from '../components/ui/Button'
+import { Mixer } from '../components/tyyli/Mixer'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
+import { SegmentedControl } from '../components/ui/SegmentedControl'
 import { SongNav } from '../components/ui/SongNav'
+import { getPlayback, preview, restyle, stop } from '../lib/audio/player'
 import type { Song } from '../lib/song/song'
 import { meterOf, resizeBars } from '../lib/song/song'
 import type { Meter, StyleId } from '../lib/styles/styles'
@@ -8,74 +15,116 @@ import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
 import { T } from '../lib/texts/fi'
 
+type Slot = keyof Song['styles']
+
 const METER_HINTS: Record<Meter, string> = { 4: T.tyyli.meter4, 3: T.tyyli.meter3, 2: T.tyyli.meter2 }
 
-const STYLE_SLOTS: { key: keyof Song['styles']; label: string }[] = [
-  { key: 'A', label: T.tyyli.styleA },
-  { key: 'B', label: T.tyyli.styleB },
-  { key: 'frame', label: T.tyyli.styleFrame },
+/** `label` is the short row label, `title` the picker screen's title. */
+const STYLE_SLOTS: { key: Slot; label: string; title: string }[] = [
+  { key: 'A', label: T.tyyli.slotA, title: T.tyyli.styleA },
+  { key: 'B', label: T.tyyli.slotB, title: T.tyyli.styleB },
+  { key: 'frame', label: T.tyyli.slotFrame, title: T.tyyli.styleFrame },
 ]
 
-/** How the band plays: the time signature and a style for A, for B and for the frame parts. */
+/**
+ * How the band plays: time signature, one style for the whole song (a tap plays it), per-part
+ * styles behind "Osat erikseen", and the mixer (ux-patterns §4 Tyyli).
+ */
 export function Tyyli() {
   const song = useCurrentSong()
   const updateSong = useSongStore((s) => s.updateSong)
   const go = useNavStore((s) => s.go)
+  const [picking, setPicking] = useState<Slot | null>(null)
+  /** "Osat erikseen" opened: per-part rows shown even while all parts share a style. */
+  const [split, setSplit] = useState(false)
   if (!song) return null
 
   const meter = meterOf(song)
   const setMeter = (m: Meter) => {
-    if (m !== meter) updateSong((s) => ({ ...s, meter: m, styles: defaultStyles(m), parts: resizeBars(s, m) }))
+    if (m === meter) return
+    stop()
+    updateSong((s) => ({ ...s, meter: m, styles: defaultStyles(m), parts: resizeBars(s, m) }))
   }
-  const setStyle = (key: keyof Song['styles'], id: StyleId) =>
-    updateSong((s) => ({ ...s, styles: { ...s.styles, [key]: id } }))
+  // A tap is heard at once: a short preview when stopped, the next beat while playing.
+  const setStyle = (key: Slot, id: StyleId) => {
+    const next = { ...song, styles: { ...song.styles, [key]: id } }
+    updateSong(() => next)
+    if (getPlayback().status === 'playing') restyle(next)
+    else void preview(next, id)
+  }
+  /** One style for the whole song: A plays its verse, B its chorus, the frame its intro and ending. */
+  const setSongStyle = (id: StyleId) => {
+    const next = { ...song, styles: { frame: id, A: id, B: id } }
+    updateSong(() => next)
+    void preview(next, id)
+  }
+  const { A, B, frame } = song.styles
+  const same = A === B && B === frame
+  const showParts = split || !same
+
+  if (picking) {
+    const slot = STYLE_SLOTS.find((s) => s.key === picking)
+    return (
+      <div className="mx-auto min-h-dvh max-w-md pb-20">
+        <ScreenHeader title={slot?.title ?? ''} onBack={() => setPicking(null)} backLabel={T.nav.style} backIcon={ChevronLeft} />
+        <div className="px-3">
+          <StyleList styles={stylesFor(meter)} chosen={getStyle(song.styles[picking], meter).id} onPick={(id) => setStyle(picking, id)} />
+        </div>
+        <SongNav />
+      </div>
+    )
+  }
 
   return (
-    <div className="mx-auto min-h-dvh max-w-md pb-28">
-      <ScreenHeader title={T.tyyli.title} subtitle={song.name} onBack={() => go('laulut')} />
+    <div className="mx-auto min-h-dvh max-w-md pb-20">
+      <ScreenHeader title={song.name} onBack={() => go('laulut')} />
 
-      <section className="px-4">
-        <h2 className="text-lg font-semibold text-ink-muted">{T.tyyli.meter}</h2>
-        <div className="mt-2 grid grid-cols-3 gap-2">
-          {METERS.map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMeter(m)}
-              className={`flex min-h-16 flex-col items-center justify-center rounded-2xl border-2 ${
-                m === meter ? 'border-control bg-primary text-white' : 'border-transparent bg-surface'
-              }`}
-            >
-              <span className="font-display-fun text-2xl leading-none font-extrabold">{m}/4</span>
-              <span className={`text-sm ${m === meter ? 'text-white/85' : 'text-ink-muted'}`}>{METER_HINTS[m]}</span>
-            </button>
-          ))}
-        </div>
+      <section className="px-3">
+        <SegmentedControl<Meter>
+          label={T.tyyli.meter}
+          className="mt-1"
+          value={meter}
+          onChange={setMeter}
+          options={METERS.map((m) => ({ value: m, label: `${m}/4` }))}
+        />
+        <p className="mt-0.5 text-sm text-ink-muted">{METER_HINTS[meter]}</p>
       </section>
 
-      {STYLE_SLOTS.map((slot) => (
-        <section key={slot.key} className="mt-6 px-4">
-          <h2 className="text-lg font-semibold text-ink-muted">{slot.label}</h2>
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            {stylesFor(meter).map((style) => {
-              const active = getStyle(song.styles[slot.key], meter).id === style.id
+      <section className="mt-2 px-3">
+        <StyleList styles={stylesFor(meter)} chosen={same ? getStyle(A, meter).id : null} onPick={setSongStyle} />
+      </section>
+
+      <section className="mt-2 px-3">
+        {!showParts && (
+          <Button variant="text" icon={ChevronRight} onClick={() => setSplit(true)} className="px-1">
+            {T.tyyli.splitParts}
+          </Button>
+        )}
+        {showParts && (
+          <ul aria-label={T.tyyli.splitParts} className="divide-y divide-ink/10 overflow-hidden rounded-xl bg-surface">
+            {STYLE_SLOTS.map((slot) => {
+              const style = getStyle(song.styles[slot.key], meter)
               return (
-                <button
-                  key={style.id}
-                  type="button"
-                  onClick={() => setStyle(slot.key, style.id)}
-                  className={`flex min-h-16 flex-col items-start justify-center rounded-2xl border-2 px-3 text-left ${
-                    active ? 'border-control bg-primary text-white' : 'border-transparent bg-surface'
-                  }`}
-                >
-                  <span className="text-xl font-bold">{style.name}</span>
-                  <span className={`text-sm ${active ? 'text-white/85' : 'text-ink-muted'}`}>{style.hint}</span>
-                </button>
+                <li key={slot.key}>
+                  <button
+                    type="button"
+                    onClick={() => setPicking(slot.key)}
+                    className="flex min-h-14 w-full items-center gap-3 px-3 py-1.5 text-left active:bg-primary/10"
+                  >
+                    <span className="w-20 shrink-0 text-sm leading-tight font-semibold text-ink-muted">{slot.label}</span>
+                    <span className="min-w-0 flex-1 truncate text-lg leading-tight font-bold">{style.name}</span>
+                    <ChevronRight size={22} className="shrink-0 text-ink-muted" aria-hidden />
+                  </button>
+                </li>
               )
             })}
-          </div>
-        </section>
-      ))}
+          </ul>
+        )}
+      </section>
+
+      <div className="mt-4">
+        <Mixer />
+      </div>
 
       <SongNav />
     </div>

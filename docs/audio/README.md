@@ -1,12 +1,13 @@
 # Audio docs
 
-**Status: plan** (2026-12-06). How Tiluluuta makes sound. Nothing is built yet; the engine is
-chosen in Epic R2 by listening on a real phone.
+Status: built in part (2026-12-07). How Tiluluuta makes sound. The engine is smplr (picked by ear,
+Task 3); the arranger is `app/src/lib/audio/arrange.ts`, the band `band.ts`, the mix `mix.ts`.
 
 | File (when it exists) | Contents |
 | --------------------- | -------- |
 | `engine-decision.md` | Epic R2's pick: which playback path, measured how, why |
 | `architecture.md` | The built engine: clock and scheduling, voices, mixing, storage of banks |
+| `mix.md` | How loud each instrument plays: measured sample loudness, the mixing rules from research, the child's levels |
 | `sound-library.md` | Every soundbank and sample we ship or download: source, licence, credit line, size |
 | `storage.md` | How banks are downloaded, kept (Cache API / OPFS), counted against quota, and freed |
 

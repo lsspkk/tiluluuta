@@ -94,7 +94,7 @@ Read [`design/ux-principles.md`](design/ux-principles.md) as before; on top of t
 | Chord names | Finnish: H and B (= B♭), the user's call 2026-12-06 |
 | Bars and beats | 4/4, 3/4 or 2/4 per song (Task 6, the user's call), one chord per bar |
 | Chord kinds | duuri, molli, 7 (maj7, m7, sus4, dim are v2) |
-| Patterns | 3–4 small styles written by us (e.g. Pop, Rock, Balladi, Swing) as code data; MMA grooves are v2 |
+| Patterns | MMA grooves converted by a script, at least 3 per time signature (Task 9, the user's call 2026-12-06), plus our Nordic dances |
 | App licence | Decided in M2 together with the sound pick, from the chosen library's and soundbank's licences |
 
 ## How a task is planned under this guide

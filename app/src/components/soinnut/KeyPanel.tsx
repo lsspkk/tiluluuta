@@ -1,15 +1,20 @@
 import { useState } from 'react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
+import { IconButton } from '../ui/IconButton'
+import { SegmentedControl } from '../ui/SegmentedControl'
 import { ROOT_COLORS, ROOT_NAMES } from '../../lib/theory/chords'
 import type { Key, Mode } from '../../lib/theory/key'
 import { fill, T } from '../../lib/texts/fi'
 
 interface KeyPanelProps {
   songKey: Key
+  /** True while the key is found from the roots (not chosen yet). */
+  guessed?: boolean
   onChange: (key: Key) => void
 }
 
-/** "Key: A minor" with a button that opens the note and major/minor choice. */
-export function KeyPanel({ songKey, onChange }: KeyPanelProps) {
+/** "Key: A minor (guessed)" with a button that opens the note and major/minor choice; choosing fixes the key. */
+export function KeyPanel({ songKey, guessed = false, onChange }: KeyPanelProps) {
   const [choosing, setChoosing] = useState(false)
   const name = fill(songKey.mode === 'minor' ? T.soinnut.keyMinor : T.soinnut.keyMajor, { root: ROOT_NAMES[songKey.tonic] })
 
@@ -17,14 +22,11 @@ export function KeyPanel({ songKey, onChange }: KeyPanelProps) {
     <section className="mx-3 mb-2 rounded-2xl bg-surface p-2">
       <div className="flex items-center gap-3">
         <span className="text-sm text-ink-muted">{T.soinnut.key}</span>
-        <span className="font-display-fun flex-1 text-xl font-extrabold whitespace-nowrap">{name}</span>
-        <button
-          type="button"
-          onClick={() => setChoosing(!choosing)}
-          className="h-9 rounded-lg border-2 border-control px-3 text-sm font-bold"
-        >
-          {T.soinnut.changeKey}
-        </button>
+        <span className="flex min-w-0 flex-1 items-baseline gap-1.5 whitespace-nowrap">
+          <span className="font-display-fun text-xl font-extrabold">{name}</span>
+          {guessed && <span className="text-xs text-ink-muted">{T.soinnut.keyGuessed}</span>}
+        </span>
+        <IconButton icon={choosing ? ChevronUp : ChevronDown} label={T.soinnut.changeKey} pressed={choosing} onClick={() => setChoosing(!choosing)} />
       </div>
       {choosing && (
         <div className="mt-3 flex flex-col gap-2">
@@ -34,26 +36,23 @@ export function KeyPanel({ songKey, onChange }: KeyPanelProps) {
                 key={n}
                 type="button"
                 onClick={() => onChange({ ...songKey, tonic })}
-                className={`font-display-fun h-10 rounded-lg text-lg font-extrabold ${ROOT_COLORS[tonic]} ${
-                  tonic === songKey.tonic ? 'ring-4 ring-control' : ''
+                className={`font-display-fun h-11 rounded-lg text-lg font-extrabold ${ROOT_COLORS[tonic]} ${
+                  tonic === songKey.tonic ? 'ring-4 ring-ink' : ''
                 }`}
               >
                 {n}
               </button>
             ))}
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            {(['major', 'minor'] as Mode[]).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => onChange({ ...songKey, mode })}
-                className={`h-9 rounded-lg text-sm font-bold ${mode === songKey.mode ? 'bg-control text-white' : 'bg-background'}`}
-              >
-                {mode === 'major' ? T.qualities.maj : T.qualities.min}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl<Mode>
+            label={T.soinnut.key}
+            value={songKey.mode}
+            onChange={(mode) => onChange({ ...songKey, mode })}
+            options={[
+              { value: 'major', label: T.qualities.maj },
+              { value: 'minor', label: T.qualities.min },
+            ]}
+          />
         </div>
       )}
     </section>

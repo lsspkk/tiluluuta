@@ -1,4 +1,8 @@
 import { useState } from 'react'
+import { Gauge, Info, Plus, Trash2 } from 'lucide-react'
+import { Button } from '../components/ui/Button'
+import { IconButton } from '../components/ui/IconButton'
+import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { chordSymbol } from '../lib/theory/chords'
 import { chordsOf } from '../lib/song/song'
@@ -7,7 +11,7 @@ import { useNavStore } from '../stores/navStore'
 import { useSongStore } from '../stores/songStore'
 import { T } from '../lib/texts/fi'
 
-/** Home: the song list gets the space; new song, tuner and about sit in a small bottom bar. */
+/** Home: the song list gets the space; new song and tuner sit in a small bottom bar, about in the header. */
 export function Laulut() {
   const songs = useSongStore((s) => s.songs)
   const createSong = useSongStore((s) => s.createSong)
@@ -15,6 +19,7 @@ export function Laulut() {
   const deleteSong = useSongStore((s) => s.deleteSong)
   const go = useNavStore((s) => s.go)
   const [confirmId, setConfirmId] = useState<string | null>(null)
+  const confirmSong = songs.find((s) => s.id === confirmId)
 
   function handleNew() {
     getBand() // start loading the sounds now, so the first chord tap plays at once
@@ -29,8 +34,22 @@ export function Laulut() {
   }
 
   return (
-    <div className="mx-auto min-h-dvh max-w-md pb-20">
-      <ScreenHeader title="tiluluuta" subtitle={T.laulut.tagline} />
+    <div className="mx-auto min-h-dvh max-w-md pb-24">
+      <ScreenHeader
+        title="Tiluluuta"
+        large
+        subtitle={T.laulut.tagline}
+        action={
+          <button
+            type="button"
+            onClick={() => go('tietoa')}
+            className="flex h-11 min-w-11 shrink-0 flex-col items-center justify-center text-ink-muted"
+          >
+            <Info size={16} aria-hidden="true" />
+            <span className="text-xs leading-tight">{T.laulut.about}</span>
+          </button>
+        }
+      />
 
       <main className="flex flex-col gap-1.5 px-3">
         {songs.length === 0 && <p className="rounded-xl bg-surface p-3 text-center text-ink-muted">{T.laulut.empty}</p>}
@@ -46,47 +65,33 @@ export function Laulut() {
                 {chordsOf(song.parts.A).slice(0, 8).map(chordSymbol).join(' · ') || T.laulut.noChords}
               </span>
             </button>
-            {confirmId === song.id ? (
-              <button
-                type="button"
-                onClick={() => deleteSong(song.id)}
-                className="w-20 shrink-0 rounded-xl bg-red-600 text-sm font-bold whitespace-nowrap text-white"
-              >
-                {T.laulut.deleteConfirm}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setConfirmId(song.id)}
-                aria-label={T.laulut.deleteLabel}
-                className="w-11 shrink-0 rounded-xl bg-surface text-base text-ink-muted"
-              >
-                🗑️
-              </button>
-            )}
+            <IconButton icon={Trash2} label={T.laulut.deleteLabel} onClick={() => setConfirmId(song.id)} className="h-14 bg-surface text-ink-muted" />
           </div>
         ))}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-10 border-t-2 border-control/10 bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-        <div className="mx-auto flex max-w-md gap-1 p-1.5">
-          <button
-            type="button"
-            onClick={handleNew}
-            className="h-12 flex-[2] rounded-xl bg-highlight text-base font-bold whitespace-nowrap text-white"
-          >
-            {T.laulut.newSong}
-          </button>
-          <button
-            type="button"
-            onClick={() => go('viritin')}
-            className="h-12 flex-[1.4] rounded-xl bg-background text-sm font-bold whitespace-nowrap"
-          >
+      {confirmSong && (
+        <ConfirmDialog
+          title={T.laulut.deleteAsk}
+          detail={confirmSong.name}
+          cancelLabel={T.laulut.deleteCancel}
+          confirmLabel={T.laulut.deleteYes}
+          onCancel={() => setConfirmId(null)}
+          onConfirm={() => {
+            deleteSong(confirmSong.id)
+            setConfirmId(null)
+          }}
+        />
+      )}
+
+      <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-ink/10 bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+        <div className="mx-auto flex max-w-md items-center gap-2 p-2">
+          <Button icon={Gauge} onClick={() => go('viritin')} size="lg">
             {T.laulut.tuner}
-          </button>
-          <button type="button" onClick={() => go('tietoa')} className="h-12 flex-1 rounded-xl bg-background text-sm font-bold whitespace-nowrap">
-            {T.laulut.about}
-          </button>
+          </Button>
+          <Button icon={Plus} variant="filled" size="lg" onClick={handleNew} className="ml-auto">
+            {T.laulut.newSong}
+          </Button>
         </div>
       </nav>
     </div>

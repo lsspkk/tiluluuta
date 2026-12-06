@@ -42,14 +42,22 @@ export function chordSymbol(chord: Chord): string {
   return ROOT_NAMES[chord.root] + SUFFIX[chord.quality]
 }
 
-/** Interval in semitones from the root to the third (the fourth in sus4). */
-export function thirdOf(chord: Chord): number {
-  return INTERVALS[chord.quality][1]
+/**
+ * The scale a bass line uses over a chord, as 7 steps in semitones from the root (degree 1–7).
+ * Degrees 3, 5 and 7 are the chord's own notes where it has them (sus4: the 4th stands in for 3).
+ */
+const SCALES: Record<Quality, number[]> = {
+  maj: [0, 2, 4, 5, 7, 9, 11],
+  min: [0, 2, 3, 5, 7, 8, 10],
+  '7': [0, 2, 4, 5, 7, 9, 10],
+  maj7: [0, 2, 4, 5, 7, 9, 11],
+  m7: [0, 2, 3, 5, 7, 9, 10],
+  dim: [0, 2, 3, 5, 6, 8, 9],
+  sus4: [0, 2, 5, 5, 7, 9, 10],
 }
 
-/** Interval in semitones from the root to the fifth (diminished in dim). */
-export function fifthOf(chord: Chord): number {
-  return INTERVALS[chord.quality][2]
+export function scaleOf(chord: Chord): number[] {
+  return SCALES[chord.quality]
 }
 
 /**

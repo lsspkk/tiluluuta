@@ -79,3 +79,17 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | apple-hig-toolbars | 2026-12-06 | https://developer.apple.com/design/human-interface-guidelines/toolbars.md | Apple HIG toolbars: actions for the current screen; never with a tab bar |
 | android-touch-target | 2026-12-06 | https://support.google.com/accessibility/android/answer/7101858?hl=en | Google: touch targets at least 48dp |
 | bjango-interaction-density | 2026-12-06 | https://bjango.com/articles/interactiondensity/ | Bjango: interaction density, 44pt minimum hit target |
+| apple-hig-alerts | 2026-12-06 | https://developer.apple.com/design/human-interface-guidelines/alerts.md | Apple HIG alerts: destructive confirmation, button titles, Cancel placement |
+| mix-reverb-kick-bass | 2026-12-06 | https://reverb.com/news/video-3-tips-for-balancing-kick-drums-and-bass-in-your-mix | Maas: bass peak about 1.5-4 dB under the kick, lower in rock |
+| mix-masteringthemix-balance | 2026-12-06 | https://masteringthemix.com/blogs/learn/how-to-balance-all-the-elements-in-a-mix | Balance workflow: snare anchor, kick near snare, rest around them |
+| mix-avid-static-mix | 2026-12-06 | https://www.avid.com/resource-center/volume-balancing-setting-levels-static-mix | Avid: volume balancing and setting levels for a static mix |
+| mix-arxiv-automix-review | 2026-12-06 | https://arxiv.org/abs/2404.17821 | arXiv 2404.17821 abstract (automatic mixing) |
+| mix-deman-ismir2014-loudness | 2026-12-07 | https://archives.ismir.net/ismir2014/paper/000293.pdf | Measured relative loudness in pro mixes: kick -13, snare -17, rest drums -13, bass -9.5, vocal -2.7 LU; equal loudness except the lead |
+| mix-ward-reiss-equal-loudness | 2026-12-07 | https://joshreiss.github.io/documents/2012/WardReissAthwal-AES133-Multitrackmixingusingamodelofloudnessandpartialloudness.pdf | AES133: automatic mixing from the idea that a balanced mix has equal loudness for all instruments |
+| apple-hig-buttons | 2026-12-06 | https://developer.apple.com/design/human-interface-guidelines/buttons.md | Apple HIG buttons: styles, hierarchy, sizes, one prominent action |
+| apple-hig-segmented | 2026-12-06 | https://developer.apple.com/design/human-interface-guidelines/segmented-controls.md | Apple HIG segmented controls: few exclusive options, equal widths |
+| apple-hig-sf-symbols-icons | 2026-12-06 | https://developer.apple.com/design/human-interface-guidelines/icons.md | Apple HIG interface icons: simple, consistent stroke, labels |
+| m3-navigation-bar | 2026-12-06 | https://m3.material.io/components/navigation-bar/guidelines | Material 3 navigation bar: 3-5 destinations, icon + label, active indicator |
+| m3-buttons | 2026-12-06 | https://m3.material.io/components/buttons/guidelines | Material 3 common buttons: filled, tonal, outlined, text; emphasis hierarchy |
+| nng-mobile-nav-patterns | 2026-12-06 | https://www.nngroup.com/articles/mobile-navigation-patterns/ | NN/g: mobile navigation patterns, tab bars visible, labels |
+| style-biab-substyles | 2026-12-06 | https://www.pgmusic.com/manuals/bbm2024full/chapter13.htm | Band-in-a-Box StyleMaker: a substyle laid-back (verse), b substyle chorus/bridge, 2-bar endings |

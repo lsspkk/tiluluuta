@@ -8,6 +8,7 @@ import type { Chord } from '../theory/chords'
 import type { Key } from '../theory/key'
 import { detectKey, qualityInKey, tonicChordQuality } from '../theory/key'
 import type { Meter, StyleId } from '../styles/styles'
+import type { Mix } from '../audio/mix'
 import { defaultStyles } from '../styles/styles'
 import { sillyName } from './sillyNames'
 import { T } from '../texts/fi'
@@ -54,6 +55,8 @@ export interface Song {
   /** Set in the chords round; until then chord kinds follow the detected key. */
   key?: Key
   bpm: number
+  /** The child's level per instrument; none = all normal. */
+  mix?: Mix
   updatedAt: number
 }
 

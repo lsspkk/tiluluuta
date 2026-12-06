@@ -5,28 +5,34 @@
 import { Sampler, Smolken, SplendidGrandPiano } from 'smplr'
 import type { Chord } from '../theory/chords'
 import { bassRoot, pianoVoicing } from '../theory/chords'
-import type { DrumName } from '../styles/styles'
+import type { DrumName } from '../styles/groove'
 import { getAudioContext, unlockAudio } from './context'
+import type { Mix } from './mix'
+import { levelOf, volumeFor } from './mix'
 
-/** Hydrogen "GMRockKit" samples (GPL-2.0-or-later), hosted by smplr's sample site. */
 /**
- * Instrument volumes (0..127). smplr squares them: gain = (v/127)², so +6 dB = ×1.41 in v.
- * Phone test 2026-12-06: the bass was far too loud and the piano inaudible, so bass −9 dB and
- * piano +6 dB against the first guesses (bass 120, piano 85). One place to trim by ear; the
- * measured sample loudness is in docs/todo.md Task 9.
+ * Hydrogen "GMRockKit" samples, the -Med layer (GPL-2.0-or-later), plus three from its TR-808 set
+ * for shaker, clave and conga, hosted by smplr's sample site.
  */
-const MIX = { piano: 120, bass: 70, drums: 95 }
-
 const KIT_URL = 'https://smpldsnds.github.io/hydrogen-drum-samples/'
 const DRUM_FILES: Record<DrumName, string> = {
   kick: 'h2ogmbd/Kick-Med.m4a',
   snare: 'h2ogmsn/Snare-Med.m4a',
   stick: 'h2ogmsn/SideStick-Med.m4a',
+  clap: 'h2ogmcp/HandClap.m4a',
   hat: 'h2ogmhh/HatClosed-Med.m4a',
   hatOpen: 'h2ogmhh/HatOpen-Med.m4a',
   hatPedal: 'h2ogmhh/HatPedal-Med.m4a',
   ride: 'h2ogmcy/Ride-Med.m4a',
+  rideBell: 'h2ogmcy/Bell-Med.m4a',
   crash: 'h2ogmcy/Crash-Med.m4a',
+  tomHi: 'h2ogmht/Tom1-Med.m4a',
+  tomMid: 'h2ogmmt/Tom2-Med.m4a',
+  tomLow: 'h2ogmft/TomFloor-Med.m4a',
+  cowbell: 'h2ogmcb/Cowbell-Med.m4a',
+  shaker: 'h2o808/808_Shaker.m4a',
+  clave: 'h2o808/808_Clave.m4a',
+  conga: 'h2o808/808_Conga.m4a',
 }
 
 export interface Band {
@@ -65,10 +71,10 @@ export function getBand(): Band {
     reportProgress()
   }
 
-  const piano = SplendidGrandPiano(context, { volume: MIX.piano, decayTime: 0.4, onLoadProgress: track('piano') })
-  const bass = Smolken(context, { instrument: 'Pizzicato', volume: MIX.bass, onLoadProgress: track('bass') })
+  const piano = SplendidGrandPiano(context, { volume: volumeFor('piano'), decayTime: 0.4, onLoadProgress: track('piano') })
+  const bass = Smolken(context, { instrument: 'Pizzicato', volume: volumeFor('bass'), onLoadProgress: track('bass') })
   const buffers = Object.fromEntries(Object.entries(DRUM_FILES).map(([name, file]) => [name, KIT_URL + file]))
-  const drums = Sampler(context, { buffers, volume: MIX.drums, onLoadProgress: track('drums') })
+  const drums = Sampler(context, { buffers, volume: volumeFor('drums'), onLoadProgress: track('drums') })
 
   const ready = Promise.all([piano.ready, bass.ready, drums.ready]).then(() => {
     loaded = total
@@ -91,6 +97,14 @@ export function previewChord(chord: Chord): void {
 export function playNote(midi: number): void {
   const ac = unlockAudio()
   getBand().piano.start({ note: midi, time: ac.currentTime + 0.02, duration: 2.5, velocity: 90 })
+}
+
+/** Sets the child's level per instrument; works while playing. */
+export function setMix(mix?: Partial<Mix>): void {
+  const { piano, bass, drums } = getBand()
+  piano.output.volume = volumeFor('piano', levelOf(mix, 'piano'))
+  bass.output.volume = volumeFor('bass', levelOf(mix, 'bass'))
+  drums.output.volume = volumeFor('drums', levelOf(mix, 'drums'))
 }
 
 /** Stops everything that sounds or is scheduled. */

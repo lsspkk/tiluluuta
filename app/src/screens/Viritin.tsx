@@ -1,3 +1,5 @@
+import { Mic, MicOff } from 'lucide-react'
+import { Button } from '../components/ui/Button'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { TunerDial } from '../components/ui/TunerDial'
 import { useMicPitch } from '../hooks/useMicPitch'
@@ -55,40 +57,40 @@ export function Viritin() {
   const noteLetter = pitch.noteName?.replace(/-?\d+$/, '').replace('#', '♯') ?? '–'
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col pb-8">
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col pb-3">
       <ScreenHeader title={T.viritin.title} onBack={() => go('laulut')} />
 
-      <section className="flex flex-1 flex-col items-center gap-4 px-4 pt-4">
+      <section className="flex flex-1 flex-col items-center gap-3 px-3 pt-2">
         <TunerDial cents={pitch.cents} accuracyCents={ACCURACY_CENTS} />
         <div
           className={`font-display-fun -mt-4 text-8xl leading-none font-extrabold ${inTune ? 'text-green-600' : 'text-ink'}`}
         >
           {noteLetter}
         </div>
-        <p className="h-8 text-center text-xl font-semibold" aria-live="polite">
+        <p className="h-7 text-center text-lg font-semibold" aria-live="polite">
           {pitch.listening ? advice(pitch.cents, string != null) : T.viritin.start}
         </p>
         {pitch.error && <p className="text-center text-red-700">{T.viritin.micError}</p>}
 
-        <p className="-mb-2 self-start font-semibold text-ink-muted">{T.viritin.hearString}</p>
+        <p className="-mb-1 self-start text-sm font-semibold text-ink-muted">{T.viritin.hearString}</p>
         {[
           { label: T.viritin.violin, strings: VIOLIN, cols: 'grid-cols-4' },
           { label: T.viritin.guitar, strings: GUITAR, cols: 'grid-cols-6' },
         ].map((row) => (
           <div key={row.label} className="w-full">
             <div className="mb-1 text-sm font-semibold text-ink-muted">{row.label}</div>
-            <div className={`grid gap-1.5 ${row.cols}`}>
+            <div className={`grid gap-2 ${row.cols}`}>
               {row.strings.map((s) => (
                 <button
                   key={s.midi}
                   type="button"
                   onClick={() => playNote(s.midi)}
-                  className={`font-display-fun h-16 rounded-2xl border-2 text-3xl font-extrabold ${
+                  className={`font-display-fun h-11 rounded-lg border-2 text-xl font-extrabold ${
                     string?.midi === s.midi
                       ? inTune
                         ? 'border-green-700 bg-green-500 text-white'
-                        : 'border-control bg-amber-300'
-                      : 'border-transparent bg-surface'
+                        : 'border-primary bg-primary/15'
+                      : 'border-transparent bg-primary/10'
                   }`}
                 >
                   {s.name}
@@ -97,19 +99,19 @@ export function Viritin() {
             </div>
           </div>
         ))}
-        <p className="text-center text-ink-muted">{T.viritin.reference}</p>
+        <p className="text-center text-sm text-ink-muted">{T.viritin.reference}</p>
       </section>
 
-      <div className="px-4">
-        <button
-          type="button"
+      <div className="px-3">
+        <Button
+          variant={pitch.listening ? 'tonal' : 'filled'}
+          size="lg"
+          icon={pitch.listening ? MicOff : Mic}
           onClick={() => (pitch.listening ? pitch.stop() : void pitch.start())}
-          className={`font-display-fun min-h-20 w-full rounded-3xl border-4 border-control text-3xl font-extrabold text-white shadow-[0_6px_0_0_var(--color-control)] active:translate-y-1.5 active:shadow-none ${
-            pitch.listening ? 'bg-ink' : 'bg-primary'
-          }`}
+          className="w-full"
         >
           {pitch.listening ? T.viritin.micOff : T.viritin.micOn}
-        </button>
+        </Button>
       </div>
     </div>
   )

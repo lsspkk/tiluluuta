@@ -1,10 +1,10 @@
 # Epics
 
-**Status: plan** (2026-12-06, rewritten for the MVP). The big blocks of work. Two tracks:
+Status: plan (2026-12-06, rewritten for the MVP). The big blocks of work. Two tracks:
 
-- **MVP (M1–M6)** — done in order, as fast as possible, under the strict rules of
-  [`mvp.md`](mvp.md). **Read `mvp.md` first.** One task per epic is the target.
-- **v2** — everything else, grouped by topic. Not planned, not built until the MVP is done.
+- MVP (M1–M6) — done in order, as fast as possible, under the strict rules of
+  [`mvp.md`](mvp.md). Read `mvp.md` first. One task per epic is the target.
+- v2 — everything else, grouped by topic. Not planned, not built until the MVP is done.
   Anything cut from the MVP lands here as one line.
 
 Each epic is broken into tasks in [`todo.md`](todo.md) only when it is next.
@@ -21,13 +21,16 @@ Loppu made from it in a tap, saved with a silly Finnish name, three styles, play
 The MVP flow exists end to end, but the user's phone tests show it isn't usable yet. Before new
 features, close these, in order:
 
-1. **Playing works** (Task 11): the core promise. Nothing else matters if Soitto fails.
-2. **Sound is good** (Task 9): real MMA grooves, at least 3 per time signature, and a measured
+1. Playing works (Task 11): done 2026-12-07 — the play button was hidden; fixed in Task 14a.
+2. Sound is good (Task 9): real MMA grooves, at least 3 per time signature, and a measured
    mix.
-3. **Entering a real song is easy** (Task 10 review, then Task 12 repeats). Test with a real
-   song, not a 4-bar toy.
-4. **Every screen fits a phone with large text** (ux-principles 13–14), checked screen by screen.
-5. **Clean up the task list:** Tasks 4, 6, 7 and 10 wait in `review`; Tasks 1–3 and 5 are stale
+3. Entering a real song is easy (Task 10 done). Test with a real song, not a 4-bar toy.
+   Repeats (Task 12) come later, after a UX study.
+4. UX done properly (the user's call, 2026-12-07): research and real guidelines first (Task 18),
+   then shared components and one icon style (Tasks 19 and 17), then navigation, the style
+   picker and repeats (Tasks 16, 15, 12) on top of them.
+5. Every screen fits a phone with large text (ux-principles 13–14), checked screen by screen.
+6. Clean up the task list: Tasks 4, 6, 7 and 10 wait in `review`; Tasks 1–3 and 5 are stale
    drafts. Mark each done or drop it, so `todo.md` shows only the real open work.
 
 ## M1 — App skeleton, theme and deploy
@@ -43,10 +46,10 @@ features, close these, in order:
 
 The only research in the MVP. Pick by ear, then build on it. Two tasks:
 
-- **Research (todo Task 3, runs before M1):** licences are checked; finalists smplr and
+- Research (todo Task 3, runs before M1): licences are checked; finalists smplr and
   SpessaSynth. Desk check of fit and size, best allowed sound per role, the user listens to the
   projects' demos on the phone, pick written to `docs/audio/engine-decision.md`.
-- **Build:** the core on the winner: Web Audio clock with look-ahead scheduling, note events in beats,
+- Build: the core on the winner: Web Audio clock with look-ahead scheduling, note events in beats,
   play / stop / tempo, audio unlock on first tap.
 - Licence: decided 2026-12-06, GPL-3.0-or-later (`LICENSE`), so the GPL sounds are allowed.
 - Listening 2026-12-06: the user preferred the smplr demo. smplr is the MVP engine; SpessaSynth
@@ -65,8 +68,8 @@ Flow step 1.
 
 Flow steps 2–4.
 
-- One-tap frame parts: **Intro** = last N bars of B (default 4), **Väli** = last N bars
-  (default 2), **Loppu** = one held home chord. Each can be edited like A and B.
+- One-tap frame parts: Intro = last N bars of B (default 4), Väli = last N bars
+  (default 2), Loppu = one held home chord. Each can be edited like A and B.
 - The form as a row of big letter blocks, built by tapping: default
   `Intro · A · B · Väli · A · B · Loppu`; tap a block to remove it.
 - Save with a name; the name is pre-filled with a silly Finnish song name, one tap for another.
@@ -89,6 +92,34 @@ Flow steps 5–6.
 - No clicks, no drop-outs, iOS ring switch handled, screen stays on while playing.
 - Credit lines for sounds that need them (a small *Tietoa* view).
 
+## M8 — Style variations: one style per song, with energy per part (the user's request, 2026-12-07)
+
+Backing-track programs give each style variations, so the intro, verse and chorus differ in
+energy. Band-in-a-Box styles have an "a" substyle (laid back, the verse) and a "b" substyle (the
+chorus), plus 2-bar endings ([style-biab-substyles](web/style-biab-substyles.txt)). MMA files
+carry the same: a base groove, livelier variations (`…Plus`, `…1`), `…Intro` and `…End`.
+
+- One tap picks the style for the whole song; the tap plays it (a preview when stopped).
+- A plays the verse, B the chorus, Intro and Väli the intro groove, Loppu the ending groove.
+- Per-part styles stay one level down ("Osat erikseen").
+- Started with Task 23. Later: fills before a part changes (MMA `…Fill`), a "more energy" choice
+  per part, variations for our own Nordic dances.
+
+## M7 — Export and import songs (the user's request, 2026-12-07)
+
+Songs live only in one browser on one device today, so a song can't be moved to a new phone,
+backed up, or shared with a friend or teacher. Not started; broken into tasks when the user picks it.
+
+- Export one song or all songs as a small file (JSON with a format version, `.tiluluuta.json`),
+  through the phone's share sheet where it exists (Web Share API with files), else a download.
+- Import from a file: the songs are added (a song already there is kept, the copy gets a new id
+  and name suffix); a file from a newer app version or a broken file gives a child-friendly message.
+- Share as a link: the song packed into the URL fragment (compressed), so opening the link imports
+  it. No server, nothing leaves the device unless the user shares it.
+- Saved songs keep migrating through the song store's `version` (as Task 7 did).
+- To study first: Web Share API support on iOS Safari and Android Chrome, file pickers on phones,
+  URL length limits for the link form. Save the pages with the web-research skill.
+
 ---
 
 # v2
@@ -98,7 +129,7 @@ anything cut from the MVP.
 
 ## v2 Decisions
 
-- Finnish **H** / B naming, or a setting. UI in English too (Paraglide, like downtempo).
+- Finnish H / B naming, or a setting. UI in English too (Paraglide, like downtempo).
 - Tuning reference setting (A=440 / 442).
 
 ## v2 Research
@@ -122,7 +153,9 @@ anything cut from the MVP.
 - 1st and 2nd endings (volta brackets) for repeats; the MVP has plain repeats only (Task 12).
 
 - Drag blocks, repeat counts, a C part, custom part names.
-- Fills at part ends, a real ending pattern instead of a held chord.
+- Electronic sounds for modern pop (K-pop, Eurovision): a synth soundbank (pad, pluck, synth
+  bass) and an 808/909 kit, with a GPL/CC0 source; Disko/Dance/Purkkapop (Task 24) use them.
+- Fills at part ends (MMA `…Fill` grooves). Intros, endings and verse/chorus variations: epic M8.
 
 ## v2 Sound
 
@@ -132,9 +165,16 @@ anything cut from the MVP.
 - Mixer: per-instrument volume, reverb.
 - Better or more banks; own curated sample sets for the main roles.
 - Reverb on the band (smplr `Reverb`), a guitar for the chords role (FluidR3 CC-BY).
-- Second engine: **SpessaSynth** (Apache-2.0, SF2/SF3 + GeneralUser GS), behind the same
-  note-event interface as smplr, so a soundbank picks its engine. The user liked it; smplr won
-  for the MVP (2026-12-06).
+- Engine study (never done properly): smplr was picked by ear from demos for speed (Task 3,
+  closed 2026-12-07). Do a thorough comparison of all the alternatives — smplr, SpessaSynth,
+  Tone.js, others found — for sound, phone support, size and licence. The licence table in the
+  archived Task 3 (`completed-tasks.md`) is the starting point.
+- Several engines side by side: the arranger already makes nearly engine-neutral note events (`arrange.ts`
+  only borrows smplr's `SequencerNote` type), so
+  an engine is a small playback module behind one interface, and a soundbank (or the user)
+  picks it. This can also mean entirely different ways of making sound (sampler, SoundFont/MIDI
+  synth, a synth built on Web Audio). The first candidate is SpessaSynth (Apache-2.0,
+  SF2/SF3 + GeneralUser GS). The user liked it, but smplr won for the MVP (2026-12-06).
 
 ## v2 Styles and instruments (Tyyli, Soittimet)
 
@@ -147,7 +187,7 @@ anything cut from the MVP.
 ## v2 Keep and share
 
 - Ready example songs. Copy a song.
-- Export / import as a small file or link (no server); export MIDI or audio.
+- Export MIDI or audio. (Song files and links moved to epic M7.)
 
 ## v2 Practice helpers
 
