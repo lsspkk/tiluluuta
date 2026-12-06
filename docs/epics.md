@@ -98,7 +98,7 @@ anything cut from the MVP.
 
 ## v2 Chords
 
-- Two chords per bar, other time signatures (3/4 for valssi).
+- Two chords per bar; 6/8 and other compound meters; changing meter inside a song (4/4, 3/4, 2/4 shipped in Task 6).
 - More kinds: maj7, m7, sus4, dim, aug, 6, 9 — behind a "Lisää" button.
 - Long-press to copy a bar; copy a whole row; undo.
 - Transpose the whole song; Roman-numeral view; chord-shape helper (guitar, ukulele, piano, kantele).

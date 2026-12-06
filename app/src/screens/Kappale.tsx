@@ -1,23 +1,15 @@
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SongNav } from '../components/ui/SongNav'
 import { sillyName } from '../lib/song/sillyNames'
-import type { PartId, Song } from '../lib/song/song'
+import type { PartId } from '../lib/song/song'
 import { emptyPartsInForm, PART_COLORS, PART_LABELS, STANDARD_FORM } from '../lib/song/song'
-import type { StyleId } from '../lib/styles/styles'
-import { STYLES } from '../lib/styles/styles'
 import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
 import { T } from '../lib/texts/fi'
 
 const ADDABLE: PartId[] = ['intro', 'A', 'B', 'vali', 'loppu']
 
-const STYLE_SLOTS: { key: keyof Song['styles']; label: string }[] = [
-  { key: 'A', label: T.kappale.styleA },
-  { key: 'B', label: T.kappale.styleB },
-  { key: 'frame', label: T.kappale.styleFrame },
-]
-
-/** The song as a whole: its form (blocks in order), three styles and the name. */
+/** The song as a whole: its name and its form (part blocks in order). */
 export function Kappale() {
   const song = useCurrentSong()
   const updateSong = useSongStore((s) => s.updateSong)
@@ -25,14 +17,12 @@ export function Kappale() {
   if (!song) return null
 
   const setForm = (form: PartId[]) => updateSong((s) => ({ ...s, form }))
-  const setStyle = (key: keyof Song['styles'], id: StyleId) =>
-    updateSong((s) => ({ ...s, styles: { ...s.styles, [key]: id } }))
   const setName = (name: string) => updateSong((s) => ({ ...s, name }), false)
   const empty = emptyPartsInForm(song)
 
   return (
     <div className="mx-auto min-h-dvh max-w-md pb-28">
-      <ScreenHeader title={T.kappale.title} onBack={() => go('laulut')} />
+      <ScreenHeader title={T.kappale.title} subtitle={song.name} onBack={() => go('laulut')} />
 
       <section className="px-4">
         <label className="block text-lg font-semibold text-ink-muted" htmlFor="song-name">
@@ -104,30 +94,6 @@ export function Kappale() {
           </button>
         )}
       </section>
-
-      {STYLE_SLOTS.map((slot) => (
-        <section key={slot.key} className="mt-6 px-4">
-          <h2 className="text-lg font-semibold text-ink-muted">{slot.label}</h2>
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            {STYLES.map((style) => {
-              const active = song.styles[slot.key] === style.id
-              return (
-                <button
-                  key={style.id}
-                  type="button"
-                  onClick={() => setStyle(slot.key, style.id)}
-                  className={`flex min-h-16 flex-col items-start justify-center rounded-2xl border-2 px-3 text-left ${
-                    active ? 'border-control bg-primary text-white' : 'border-transparent bg-surface'
-                  }`}
-                >
-                  <span className="text-xl font-bold">{style.name}</span>
-                  <span className={`text-sm ${active ? 'text-white/85' : 'text-ink-muted'}`}>{style.hint}</span>
-                </button>
-              )
-            })}
-          </div>
-        </section>
-      ))}
 
       <SongNav />
     </div>

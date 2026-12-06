@@ -12,8 +12,8 @@ export interface Chord {
   quality: Quality
 }
 
-/** International names (B, B♭), the MVP default; Finnish H is v2. */
-export const ROOT_NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'] as const
+/** Finnish / German names: H is the note a semitone below C, B is the one below H. */
+export const ROOT_NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B', 'H'] as const
 
 export const QUALITIES: { id: Quality; label: string }[] = [
   { id: 'maj', label: T.qualities.maj },

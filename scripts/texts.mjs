@@ -4,10 +4,12 @@
 //   node scripts/texts.mjs              list unchecked (`new`) texts, numbered
 //   node scripts/texts.mjs all          list every text
 //   node scripts/texts.mjs set 12 'Valmis?'   replace text 12 and mark it checked
+//   node scripts/texts.mjs set soitto.ready 'Valmis?'   same, by key (safe: keys never move)
 //   node scripts/texts.mjs ok 1-5,8     mark texts checked as they are
 //   node scripts/texts.mjs ok new       mark every unchecked text checked
 //
-// Numbers are stable: they count every text in file order, checked or not.
+// Numbers count every text in file order, so adding a text shifts the numbers after it.
+// Claude applies fixes by key, after looking the number up in the list the human saw.
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -63,7 +65,7 @@ if (!cmd || cmd === 'all') {
   for (const e of shown) console.log(`${String(e.n).padStart(3)}  ${e.fi.padEnd(42)} ← ${e.en}   [${e.key}]`)
   console.log(`\n${entries.filter((e) => e.isNew).length} unchecked of ${entries.length}`)
 } else if (cmd === 'set') {
-  const e = entries.find((x) => x.n === Number(arg))
+  const e = entries.find((x) => x.n === Number(arg) || x.key === arg)
   if (!e || !rest.length) throw new Error('usage: set <n> <text>')
   e.fi = rest.join(' ')
   e.isNew = false

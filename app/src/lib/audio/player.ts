@@ -4,13 +4,13 @@
  */
 import { Sequencer } from 'smplr'
 import type { Song } from '../song/song'
-import { arrange, BEATS_PER_BAR, PPQ } from './arrange'
+import { arrange, PPQ } from './arrange'
 import type { Arrangement } from './arrange'
 import { getBand, silenceBand } from './band'
 import { unlockAudio } from './context'
 
 export interface PlayCallbacks {
-  /** `bar` is -1 during the count-in, then the index into `arrangement.bars`. */
+  /** `bar` is negative during the count-in (-2, -1 in 2/4), then the index into `arrangement.bars`. */
   onBeat: (bar: number, beat: number) => void
   onEnd: () => void
 }
@@ -36,14 +36,16 @@ export async function play(song: Song, callbacks: PlayCallbacks): Promise<Arrang
   await band.ready
   if (mySession !== session) return arrangement
 
-  const s = Sequencer(context, { bpm: song.bpm, ppq: PPQ, timeSignature: BEATS_PER_BAR, loop: false, loopEnd: arrangement.totalTicks })
+  const s = Sequencer(context, { bpm: song.bpm, ppq: PPQ, timeSignature: arrangement.meter, loop: false, loopEnd: arrangement.totalTicks })
   s.addTrack(band.drums, arrangement.drums, { id: 'drums' })
   s.addTrack(band.bass, arrangement.bass, { id: 'bass' })
   s.addTrack(band.piano, arrangement.piano, { id: 'piano' })
   s.on('beat', (beatNumber: number, time: number) => {
     const delay = Math.max(0, (time - context.currentTime) * 1000)
     const index = beatNumber - 1
-    timers.push(window.setTimeout(() => callbacks.onBeat(Math.floor(index / BEATS_PER_BAR) - 1, index % BEATS_PER_BAR), delay))
+    const { meter } = arrangement
+    const bar = Math.floor(index / meter) - arrangement.countInBars
+    timers.push(window.setTimeout(() => callbacks.onBeat(bar, index % meter), delay))
   })
   s.on('end', () => {
     if (mySession === session) {

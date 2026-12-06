@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { chordSymbol } from '../lib/theory/chords'
+import { chordsOf } from '../lib/song/song'
 import { getBand } from '../lib/audio/band'
 import { useNavStore } from '../stores/navStore'
 import { useSongStore } from '../stores/songStore'
@@ -48,7 +49,7 @@ export function Laulut() {
             >
               <span className="font-display-fun text-2xl leading-tight font-bold">{song.name}</span>
               <span className="truncate text-ink-muted">
-                {song.parts.A.slice(0, 6).map(chordSymbol).join(' · ') || T.laulut.noChords}
+                {chordsOf(song.parts.A).slice(0, 6).map(chordSymbol).join(' · ') || T.laulut.noChords}
               </span>
             </button>
             {confirmId === song.id ? (

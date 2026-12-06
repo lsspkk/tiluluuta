@@ -17,13 +17,27 @@ const SETTINGS: Partial<TunerSettings> = {
   confirmFrames: 4,
 }
 
-/** The violin's open strings, low to high. */
-const STRINGS = [
+interface OpenString {
+  name: string
+  midi: number
+}
+
+/** Open strings, low to high, with Finnish names (H, not B). */
+const VIOLIN: OpenString[] = [
   { name: 'G', midi: 55 },
   { name: 'D', midi: 62 },
   { name: 'A', midi: 69 },
   { name: 'E', midi: 76 },
 ]
+const GUITAR: OpenString[] = [
+  { name: 'E', midi: 40 },
+  { name: 'A', midi: 45 },
+  { name: 'D', midi: 50 },
+  { name: 'G', midi: 55 },
+  { name: 'H', midi: 59 },
+  { name: 'E', midi: 64 },
+]
+const ALL_STRINGS = [...VIOLIN, ...GUITAR]
 
 function advice(cents: number | null, onString: boolean): string {
   if (cents == null) return T.viritin.playString
@@ -32,11 +46,11 @@ function advice(cents: number | null, onString: boolean): string {
   return cents < 0 ? T.viritin.tooLow : T.viritin.tooHigh
 }
 
-/** Violin tuner: open the mic, play a string, follow the needle. Tap a string to hear it. */
+/** Tuner for violin and guitar: open the mic, play a string, follow the needle. Tap a string to hear it. */
 export function Viritin() {
   const go = useNavStore((s) => s.go)
   const pitch = useMicPitch(SETTINGS)
-  const string = STRINGS.find((s) => s.midi === pitch.midi)
+  const string = ALL_STRINGS.find((s) => s.midi === pitch.midi)
   const inTune = string != null && pitch.cents != null && Math.abs(pitch.cents) <= ACCURACY_CENTS
   const noteLetter = pitch.noteName?.replace(/-?\d+$/, '').replace('#', '♯') ?? '–'
 
@@ -56,25 +70,34 @@ export function Viritin() {
         </p>
         {pitch.error && <p className="text-center text-red-700">{T.viritin.micError}</p>}
 
-        <div className="grid w-full grid-cols-4 gap-2">
-          {STRINGS.map((s) => (
-            <button
-              key={s.name}
-              type="button"
-              onClick={() => playNote(s.midi)}
-              className={`font-display-fun h-20 rounded-2xl border-2 text-4xl font-extrabold ${
-                string?.name === s.name
-                  ? inTune
-                    ? 'border-green-700 bg-green-500 text-white'
-                    : 'border-control bg-amber-300'
-                  : 'border-transparent bg-surface'
-              }`}
-            >
-              {s.name}
-            </button>
-          ))}
-        </div>
-        <p className="text-center text-ink-muted">{T.viritin.hearString}</p>
+        <p className="-mb-2 self-start font-semibold text-ink-muted">{T.viritin.hearString}</p>
+        {[
+          { label: T.viritin.violin, strings: VIOLIN, cols: 'grid-cols-4' },
+          { label: T.viritin.guitar, strings: GUITAR, cols: 'grid-cols-6' },
+        ].map((row) => (
+          <div key={row.label} className="w-full">
+            <div className="mb-1 text-sm font-semibold text-ink-muted">{row.label}</div>
+            <div className={`grid gap-1.5 ${row.cols}`}>
+              {row.strings.map((s) => (
+                <button
+                  key={s.midi}
+                  type="button"
+                  onClick={() => playNote(s.midi)}
+                  className={`font-display-fun h-16 rounded-2xl border-2 text-3xl font-extrabold ${
+                    string?.midi === s.midi
+                      ? inTune
+                        ? 'border-green-700 bg-green-500 text-white'
+                        : 'border-control bg-amber-300'
+                      : 'border-transparent bg-surface'
+                  }`}
+                >
+                  {s.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p className="text-center text-ink-muted">{T.viritin.reference}</p>
       </section>
 
       <div className="px-4">

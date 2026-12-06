@@ -5,10 +5,11 @@ import { T } from '../../lib/texts/fi'
 const STEPS: { screen: Screen; label: string; emoji: string }[] = [
   { screen: 'soinnut', label: T.nav.chords, emoji: '🎹' },
   { screen: 'kappale', label: T.nav.song, emoji: '🧩' },
+  { screen: 'tyyli', label: T.nav.style, emoji: '🥁' },
   { screen: 'soitto', label: T.nav.play, emoji: '▶️' },
 ]
 
-/** Bottom bar inside a song: the three steps as big labelled buttons, in thumb reach. */
+/** Bottom bar inside a song: the four steps as big labelled buttons, in thumb reach. */
 export function SongNav() {
   const screen = useNavStore((s) => s.screen)
   const go = useNavStore((s) => s.go)
@@ -20,7 +21,7 @@ export function SongNav() {
             key={step.screen}
             type="button"
             onClick={() => go(step.screen)}
-            className={`flex min-h-16 flex-1 flex-col items-center justify-center rounded-2xl text-lg font-bold ${
+            className={`flex min-h-16 flex-1 flex-col items-center justify-center rounded-2xl text-base font-bold ${
               screen === step.screen ? 'bg-primary text-white' : 'bg-background text-ink'
             }`}
           >

@@ -23,8 +23,10 @@ Finnish is not good enough to ship unchecked, so the human checks every new text
    ok 1-40
    ```
    `n = text` replaces text n; `ok …` accepts texts as they are (`ok new` accepts all unchecked).
-3. Claude applies each line with `node scripts/texts.mjs set <n> '<text>'` and
-   `node scripts/texts.mjs ok <list>`, then shows the list again if anything is left.
+3. Claude applies each line **by key** (`node scripts/texts.mjs set <key> '<text>'`), taking the
+   key from the list the human answered, and `node scripts/texts.mjs ok <list>` right after that
+   list was printed. Then it shows the list again if anything is left.
 
-Numbers count every text in file order, so they don't shift while texts get checked.
+Numbers count every text in file order, so adding a text shifts the numbers after it: an old
+number may point at a different text now. That is why fixes go in by key.
 `node scripts/texts.mjs all` lists every text, checked or not.

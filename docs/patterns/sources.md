@@ -4,4 +4,4 @@
 
 | Pattern / style | Origin (ours / adapted / generated) | Source and commit | Licence | Credit line |
 | --------------- | ----------------------------------- | ----------------- | ------- | ----------- |
-| Pop, Rock, Balladi, Swing, ending, count-in (`app/src/lib/styles/styles.ts`) | ours | written for Task 4 from common musical knowledge | GPL-3.0-or-later (the app's) | none needed |
+| 4/4 Pop, Rock, Balladi, Swing; 3/4 Valssi, Kehtolaulu; 2/4 Polkka, Marssi; ending, count-in (`app/src/lib/styles/styles.ts`) | ours | written for Tasks 4 and 6 from common musical knowledge | GPL-3.0-or-later (the app's) | none needed |

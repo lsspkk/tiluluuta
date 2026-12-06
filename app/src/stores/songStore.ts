@@ -1,9 +1,18 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { Song } from '../lib/song/song'
-import { newSong } from '../lib/song/song'
+import type { Chord } from '../lib/theory/chords'
+import type { PartId, Song } from '../lib/song/song'
+import { meterOf, newSong, wholeBar } from '../lib/song/song'
 
 const UNDO_LIMIT = 50
+
+/** Version 0 stored one chord per bar (`Chord[]`); version 1 stores bars of beat slots. */
+function barsFromChords(song: Song): Song {
+  const meter = meterOf(song)
+  const old = song.parts as unknown as Record<PartId, Chord[]>
+  const parts = Object.fromEntries(Object.entries(old).map(([p, chords]) => [p, chords.map((c) => wholeBar(c, meter))]))
+  return { ...song, parts: parts as Song['parts'] }
+}
 
 interface SongState {
   songs: Song[]
@@ -51,7 +60,13 @@ export const useSongStore = create<SongState>()(
     }),
     {
       name: 'tiluluuta-songs',
+      version: 1,
       partialize: (s) => ({ songs: s.songs, currentId: s.currentId }),
+      migrate: (persisted, version) => {
+        const state = persisted as { songs: Song[]; currentId: string | null }
+        if (version === 0) state.songs = state.songs.map(barsFromChords)
+        return state
+      },
     },
   ),
 )

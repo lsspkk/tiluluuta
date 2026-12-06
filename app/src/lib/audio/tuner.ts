@@ -18,9 +18,9 @@ import { hzToMidiAndCents, midiToNoteName } from './tuning'
 // reliably: viola open-C (≈131 Hz) is only ~5–6 cycles in a 2048 window but
 // ~11 in 4096. Costs a little latency, fine for tuning.
 export const TUNER_FFT_SIZE = 4096
-// Below the viola open-C (C3 ≈ 131 Hz at A=442) so it isn't clamped away, but
-// well above its ~66 Hz sub-harmonic so octave errors are still rejected.
-export const TUNER_MIN_HZ = 120
+// Tiluluuta: lowered from scales' 120 Hz so the guitar's low E (E2 ≈ 82 Hz) and A (110 Hz)
+// are heard. Still above E2's ~41 Hz sub-harmonic, so that octave error stays rejected.
+export const TUNER_MIN_HZ = 70
 export const TUNER_MAX_HZ = 2800
 
 // MPM accept gate: surface a note only when clarity ≥ this. Practical ranges by

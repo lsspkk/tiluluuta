@@ -54,8 +54,9 @@ Anything not needed for steps 1–6 is **not MVP**.
 
 Read [`design/ux-principles.md`](design/ux-principles.md) as before; on top of that:
 
-- **Few screens, few buttons.** The whole MVP is four screens: *Laulut* (song list + new),
-  *Soinnut* (parts and chords), *Kappale* (form + three styles + name), *Soitto* (play).
+- **Few screens, few buttons.** The song list (*Kappaleet*), then inside a song the bottom bar
+  *Soinnut* (parts and chords) · *Kappale* (name + form) · *Tyyli* (time signature + three styles)
+  · *Soita* (play); plus *Viritin*. Tyyli split from Kappale on the user's call (2026-12-06).
   Fewer is better; don't add a fifth without a reason that's in the flow.
 - **Big, colourful, obvious.** Each root note has its own colour everywhere it appears. Thumb-
   sized targets. Text short, in Finnish.
@@ -90,8 +91,8 @@ Read [`design/ux-principles.md`](design/ux-principles.md) as before; on top of t
 | -------- | ----------- |
 | UI language | Finnish only |
 | Tuning | A=440, one constant |
-| Chord names | International (B, B♭); Finnish H is v2 |
-| Bars and beats | 4/4, one chord per bar (waltz styles add 3/4 in v2) |
+| Chord names | Finnish: H and B (= B♭), the user's call 2026-12-06 |
+| Bars and beats | 4/4, 3/4 or 2/4 per song (Task 6, the user's call), one chord per bar |
 | Chord kinds | duuri, molli, 7 (maj7, m7, sus4, dim are v2) |
 | Patterns | 3–4 small styles written by us (e.g. Pop, Rock, Balladi, Swing) as code data; MMA grooves are v2 |
 | App licence | Decided in M2 together with the sound pick, from the chosen library's and soundbank's licences |

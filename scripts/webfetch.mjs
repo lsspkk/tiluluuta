@@ -13,7 +13,8 @@ import { fileURLToPath } from 'node:url'
 
 const WEB_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'web')
 const INDEX = resolve(WEB_DIR, 'INDEX.md')
-const USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
+// WEBFETCH_UA overrides the browser-like default, e.g. for Wikimedia, which wants scripts to say what they are.
+const USER_AGENT = process.env.WEBFETCH_UA || 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
 

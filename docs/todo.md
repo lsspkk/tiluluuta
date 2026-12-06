@@ -55,6 +55,69 @@ the current chord big on screen, change the tempo; open Viritin and tune the vio
 
 ---
 
+## Task 7: Fast chord entry in two rounds, chord sheet while playing, Finnish note names
+
+**Status:** review
+**Epic:** M3 + M5 (the user's call after testing Task 4, 2026-12-06)
+
+### Goal
+
+Entering a song is fast: round 1 *Sävelet* is only note names, each tap fills a whole bar and
+moves on; a second tap on a bar opens its beats for mid-bar changes. Round 2 *Soinnut* finds the
+key from the first and last roots and gives every chord its kind (in minor the dominant is major);
+the key can be changed, a chord tapped to cycle duuri / molli / 7. Soitto shows a fake-book chord
+sheet, 4 bars per row, following the music. Note names are Finnish (H, B). Song names are
+adjective + noun from sourced word lists.
+
+### Decisions (locked)
+
+- A bar is one slot per beat: the chord starting there or null (keeps sounding). Saved songs
+  migrate (store version 1).
+- Until round 2 sets the key, chord kinds follow the key detected from the A and B roots after
+  every tap. Changing the key re-applies all kinds.
+- Held bass and piano notes split where a chord changes mid-bar.
+- Bottom bar Soinnut · Kappale · Tyyli · Soita (Tyyli = meter + styles, split from Kappale).
+  Headers: page name big on the left, song name under it, "‹ Kappaleet" on the right.
+- Word sources: fi.wikipedia Leivonnainen, Kakku, Makeinen, Leipä, Lelu, lists of Finnish mammals
+  and birds (`docs/web/fi-*.txt`). Adjectives written by Claude, checked by the human.
+
+### Done when
+
+On the phone: tap 8 roots into A in 8 taps, split one bar, open round 2 and see the right key and
+kinds, play and follow the chord sheet; old songs still open and play.
+
+---
+
+## Task 6: Time signatures 4/4, 3/4 and 2/4
+
+**Status:** review
+**Epic:** M5 (the user's call after Task 4, 2026-12-06: 4/4 only is not enough)
+
+### Goal
+
+A song has a time signature (4/4, 3/4 or 2/4), picked on Kappale. Styles exist per time
+signature, the count-in, the ending, the beat dots and the player follow it.
+
+### Decisions (locked)
+
+- `Song.meter` = beats per bar (2, 3, 4), quarter-note beat. Old saved songs have none: read as 4.
+- Styles carry their meter; Kappale shows only the styles of the song's meter. Changing the meter
+  resets the three styles to that meter's defaults.
+- New styles: 3/4 Valssi, Kehtolaulu; 2/4 Polkka, Marssi. Written by us.
+- Count-in: one bar, two bars in 2/4 (so there are always at least 3 clicks to come in on).
+- New UI texts go to `fi.ts` marked `new` for the human to check.
+
+### Out of scope
+
+6/8 and other compound meters, changing the meter inside a song (v2).
+
+### Done when
+
+On the phone: switch a song to 3/4, pick Valssi, play: the drummer counts 3, the band plays a
+waltz, three beat dots. Same with 2/4 and Polkka. A 4/4 song saved before this still plays.
+
+---
+
 ## Task 5: Serve the samples from our own site
 
 **Status:** draft

@@ -46,3 +46,10 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | demo-smpldsnds-vcsl | 2026-12-06 | https://smpldsnds.github.io/sgossner-vcsl/ | smpldsnds VCSL (CC0) sample browser |
 | nng-children-ux | 2026-12-06 | https://www.nngroup.com/articles/childrens-websites-usability-issues/ | NN/g: usability of websites and apps for children, design guidelines |
 | nng-kids-physical | 2026-12-06 | https://www.nngroup.com/articles/children-ux-physical-development/ | NN/g: children's UX and physical development, target sizes, motor skills by age |
+| fi-lelut | 2026-12-06 | https://fi.wikipedia.org/wiki/Lelu | Finnish Wikipedia: toys (song-name nouns) |
+| fi-makeiset | 2026-12-06 | https://fi.wikipedia.org/wiki/Makeinen | Finnish Wikipedia: sweets / candy (song-name nouns) |
+| fi-leipa | 2026-12-06 | https://fi.wikipedia.org/wiki/Leipä | Finnish Wikipedia: bread and bread types (song-name nouns) |
+| fi-nisakkaat | 2026-12-06 | https://fi.wikipedia.org/wiki/Luettelo_Suomen_nisäkkäistä | Finnish Wikipedia: mammals of Finland (song-name nouns) |
+| fi-linnut | 2026-12-06 | https://fi.wikipedia.org/wiki/Luettelo_Suomen_linnuista | Finnish Wikipedia: birds of Finland (song-name nouns) |
+| fi-leivonnainen | 2026-12-06 | https://fi.wikipedia.org/wiki/Leivonnainen | Finnish Wikipedia: pastries, cakes, buns (song-name nouns) |
+| fi-kakku | 2026-12-06 | https://fi.wikipedia.org/wiki/Kakku | Finnish Wikipedia: cakes (song-name nouns) |

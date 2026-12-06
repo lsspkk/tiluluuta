@@ -10,6 +10,7 @@ function LoadingSpinner() {
 const Laulut = lazy(() => import('./screens/Laulut').then((m) => ({ default: m.Laulut })))
 const Soinnut = lazy(() => import('./screens/Soinnut').then((m) => ({ default: m.Soinnut })))
 const Kappale = lazy(() => import('./screens/Kappale').then((m) => ({ default: m.Kappale })))
+const Tyyli = lazy(() => import('./screens/Tyyli').then((m) => ({ default: m.Tyyli })))
 const Soitto = lazy(() => import('./screens/Soitto').then((m) => ({ default: m.Soitto })))
 const Viritin = lazy(() => import('./screens/Viritin').then((m) => ({ default: m.Viritin })))
 
@@ -17,7 +18,7 @@ const Viritin = lazy(() => import('./screens/Viritin').then((m) => ({ default: m
 export function App() {
   const screen = useNavStore((s) => s.screen)
   const hasSong = useCurrentSong() != null
-  const songScreen = screen === 'soinnut' || screen === 'kappale' || screen === 'soitto'
+  const songScreen = screen === 'soinnut' || screen === 'kappale' || screen === 'tyyli' || screen === 'soitto'
   const shown = songScreen && !hasSong ? 'laulut' : screen
 
   return (
@@ -25,6 +26,7 @@ export function App() {
       {shown === 'laulut' && <Laulut />}
       {shown === 'soinnut' && <Soinnut />}
       {shown === 'kappale' && <Kappale />}
+      {shown === 'tyyli' && <Tyyli />}
       {shown === 'soitto' && <Soitto />}
       {shown === 'viritin' && <Viritin />}
     </Suspense>

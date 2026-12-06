@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ChordSheet } from '../components/ui/ChordSheet'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SongNav } from '../components/ui/SongNav'
 import type { Arrangement } from '../lib/audio/arrange'
@@ -7,7 +8,7 @@ import { onBandProgress } from '../lib/audio/band'
 import { play, setBpm, stop } from '../lib/audio/player'
 import { createTapTempo } from '../lib/audio/tapTempo'
 import { chordSymbol, ROOT_COLORS } from '../lib/theory/chords'
-import { MAX_BPM, MIN_BPM, PART_COLORS, PART_LABELS } from '../lib/song/song'
+import { MAX_BPM, meterOf, MIN_BPM, PART_LABELS } from '../lib/song/song'
 import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
 import { fill, T } from '../lib/texts/fi'
@@ -57,7 +58,8 @@ export function Soitto() {
   )
 
   if (!song) return null
-  const bars = arrangement?.bars ?? arrange(song).bars
+  const arr = arrangement ?? arrange(song)
+  const bars = arr.bars
 
   function changeBpm(bpm: number) {
     const clamped = Math.max(MIN_BPM, Math.min(MAX_BPM, Math.round(bpm)))
@@ -98,15 +100,20 @@ export function Soitto() {
     setArrangement(arr)
   }
 
-  const bar = position?.bar ?? -2
-  const now = bar >= 0 ? bars[bar] : undefined
-  const next = bar >= -1 ? bars[bar + 1] : bars[0]
-  const countIn = bar === -1
+  const bar = position?.bar
+  const now = bar != null && bar >= 0 ? bars[bar] : undefined
+  const beatIndex = bar != null && bar >= 0 && position ? bar * arr.meter + position.beat : -1
+  const nowChord = beatIndex >= 0 ? arr.beatChords[beatIndex] : undefined
+  const nextChord = arr.beatChords
+    .slice(beatIndex + 1)
+    .find((c) => c && (!nowChord || chordSymbol(c) !== chordSymbol(nowChord)))
+  const countIn = bar != null && bar < 0
+  const beatDots = Array.from({ length: meterOf(song) }, (_, i) => i)
 
   if (bars.length === 0) {
     return (
       <div className="mx-auto min-h-dvh max-w-md pb-28">
-        <ScreenHeader title={song.name} onBack={() => go('laulut')} />
+        <ScreenHeader title={T.nav.play} subtitle={song.name} onBack={() => go('laulut')} />
         <button
           type="button"
           onClick={() => go('soinnut')}
@@ -121,57 +128,45 @@ export function Soitto() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col pb-28">
-      <ScreenHeader title={song.name} onBack={() => go('laulut')} />
-
-      {/* Form strip: where we are in the song */}
-      <div className="flex flex-wrap gap-1.5 px-4">
-        {song.form.map((p, i) => (
-          <span
-            key={i}
-            className={`rounded-lg px-2 py-1 text-sm font-bold ${PART_COLORS[p]} ${
-              now && now.formIndex === i ? 'ring-4 ring-control' : now ? 'opacity-50' : ''
-            }`}
-          >
-            {PART_LABELS[p]}
-          </span>
-        ))}
-      </div>
+      <ScreenHeader title={T.nav.play} subtitle={song.name} onBack={() => go('laulut')} />
 
       {/* Now and next */}
-      <section className="flex flex-1 flex-col items-center justify-center gap-3 px-4 py-4">
+      <section className="flex items-stretch gap-3 px-4">
         {countIn ? (
-          <div className="font-display-fun flex h-48 w-full items-center justify-center rounded-[2.5rem] bg-surface text-9xl font-extrabold text-primary">
+          <div className="font-display-fun flex h-24 flex-1 items-center justify-center rounded-3xl bg-surface text-7xl font-extrabold text-primary">
             {(position?.beat ?? 0) + 1}
           </div>
-        ) : now ? (
-          <div
-            className={`font-display-fun flex h-48 w-full flex-col items-center justify-center rounded-[2.5rem] ${ROOT_COLORS[now.chord.root]}`}
-          >
-            <span className="text-9xl leading-none font-extrabold">{chordSymbol(now.chord)}</span>
-            <span className="mt-1 text-lg font-semibold opacity-80">
+        ) : now && nowChord ? (
+          <div className={`font-display-fun flex h-24 flex-1 flex-col items-center justify-center rounded-3xl ${ROOT_COLORS[nowChord.root]}`}>
+            <span className="text-6xl leading-none font-extrabold">{chordSymbol(nowChord)}</span>
+            <span className="text-sm font-semibold opacity-80">
               {fill(T.soitto.bar, { part: PART_LABELS[now.part], n: now.partBar + 1 })}
             </span>
           </div>
         ) : (
-          <div className="flex h-48 w-full flex-col items-center justify-center rounded-[2.5rem] bg-surface text-center">
-            <span className="font-display-fun text-4xl font-extrabold text-primary">{T.soitto.ready}</span>
-            <span className="mt-1 text-lg text-ink-muted">{T.soitto.countIn}</span>
+          <div className="flex h-24 flex-1 flex-col items-center justify-center rounded-3xl bg-surface px-2 text-center">
+            <span className="font-display-fun text-3xl font-extrabold text-primary">{T.soitto.ready}</span>
+            <span className="text-sm leading-tight text-ink-muted">{T.soitto.countIn}</span>
           </div>
         )}
-
-        <div className="flex gap-3" aria-hidden>
-          {[0, 1, 2, 3].map((b) => (
-            <span
-              key={b}
-              className={`h-4 w-4 rounded-full ${position && position.beat === b ? 'bg-highlight' : 'bg-ink-muted/25'}`}
-            />
-          ))}
+        <div className="flex w-28 flex-col items-center justify-center gap-2 rounded-3xl bg-surface">
+          <span className="text-sm text-ink-muted">{T.soitto.next}</span>
+          {nextChord ? (
+            <b className="font-display-fun text-3xl leading-none">{chordSymbol(nextChord)}</b>
+          ) : (
+            <b className="text-ink">{T.soitto.end}</b>
+          )}
+          <div className="flex gap-1.5" aria-hidden>
+            {beatDots.map((b) => (
+              <span key={b} className={`h-3 w-3 rounded-full ${position && position.beat === b ? 'bg-highlight' : 'bg-ink-muted/25'}`} />
+            ))}
+          </div>
         </div>
+      </section>
 
-        <p className="text-xl text-ink-muted">
-          {T.soitto.next}{' '}
-          {next ? <b className="font-display-fun text-3xl text-ink">{chordSymbol(next.chord)}</b> : <b className="text-ink">{T.soitto.end}</b>}
-        </p>
+      {/* Chord sheet, 4 bars per row */}
+      <section className="mx-4 my-3 max-h-[40vh] flex-1 overflow-y-auto rounded-3xl bg-surface p-3">
+        <ChordSheet arrangement={arr} beatIndex={beatIndex} />
       </section>
 
       {/* Play / stop */}

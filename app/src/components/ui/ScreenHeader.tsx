@@ -1,25 +1,31 @@
 import { T } from '../../lib/texts/fi'
 
 interface ScreenHeaderProps {
+  /** The page's name, big on the left, so it is clear where you are. */
   title: string
+  /** Small line under the title, e.g. the song's name. */
+  subtitle?: string
   onBack?: () => void
   backLabel?: string
 }
 
-/** Top bar: a big labelled back button and the screen title. */
-export function ScreenHeader({ title, onBack, backLabel = T.common.back }: ScreenHeaderProps) {
+/** Top bar: page name on the left, a big labelled back button on the right. */
+export function ScreenHeader({ title, subtitle, onBack, backLabel = T.common.back }: ScreenHeaderProps) {
   return (
     <header className="sticky top-0 z-10 flex items-center gap-3 bg-background/95 px-4 py-3 backdrop-blur">
+      <div className="min-w-0 flex-1">
+        <h1 className="font-display-fun truncate text-3xl leading-tight font-extrabold text-primary">{title}</h1>
+        {subtitle && <p className="truncate text-ink-muted">{subtitle}</p>}
+      </div>
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="min-h-12 rounded-2xl border-2 border-control bg-surface px-4 text-lg font-bold active:translate-y-0.5"
+          className="min-h-12 shrink-0 rounded-2xl border-2 border-control bg-surface px-4 text-lg font-bold active:translate-y-0.5"
         >
           ‹ {backLabel}
         </button>
       )}
-      <h1 className="font-display-fun truncate text-3xl font-extrabold text-primary">{title}</h1>
     </header>
   )
 }
