@@ -1,9 +1,15 @@
 name: Deploy to GitHub Pages
 
-# Copied from ../scales. Run by hand (Actions → Deploy to GitHub Pages → Run workflow).
+# Copied from ../scales. Runs on every push to main that changes the app (or this file),
+# and can also be run by hand (Actions → Deploy to GitHub Pages → Run workflow).
 # Builds in CI, so dist/ is NOT tracked in this repo (unlike scales).
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - '.github/workflows/deploy-to-github-pages.yml'
   workflow_dispatch:
     inputs:
       base_path:
