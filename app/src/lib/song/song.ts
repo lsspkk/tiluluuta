@@ -13,15 +13,23 @@ import { defaultStyles } from '../styles/styles'
 import { sillyName } from './sillyNames'
 import { T } from '../texts/fi'
 
-export type PartId = 'intro' | 'A' | 'B' | 'vali' | 'loppu'
+/**
+ * A and B are the song's main parts; C and D are extra parts for a second ending or a bridge
+ * (C plays like A, D like B: the same style slot and variation). Intro, Väli, Väli 2 and Loppu
+ * are the frame.
+ */
+export type PartId = 'intro' | 'A' | 'B' | 'C' | 'D' | 'vali' | 'vali2' | 'loppu'
 
-export const PART_IDS: PartId[] = ['A', 'B', 'intro', 'vali', 'loppu']
+export const PART_IDS: PartId[] = ['A', 'B', 'C', 'D', 'intro', 'vali', 'vali2', 'loppu']
 
 export const PART_LABELS: Record<PartId, string> = {
   intro: T.parts.intro,
   A: 'A',
   B: 'B',
+  C: 'C',
+  D: 'D',
   vali: T.parts.vali,
+  vali2: T.parts.vali2,
   loppu: T.parts.loppu,
 }
 
@@ -30,6 +38,9 @@ export const PART_COLORS: Record<PartId, string> = {
   intro: 'bg-slate-500 text-white',
   A: 'bg-primary text-white',
   B: 'bg-highlight text-white',
+  C: 'bg-emerald-600 text-white',
+  D: 'bg-violet-600 text-white',
+  vali2: 'bg-stone-400 text-white',
   vali: 'bg-slate-400 text-white',
   loppu: 'bg-slate-700 text-white',
 }
@@ -38,7 +49,18 @@ export const STANDARD_FORM: PartId[] = ['intro', 'A', 'B', 'vali', 'A', 'B', 'lo
 
 /** Frame parts (Intro, Väli, Loppu) share one style; A and B have their own. */
 export function isFramePart(part: PartId): boolean {
-  return part === 'intro' || part === 'vali' || part === 'loppu'
+  return part === 'intro' || part === 'vali' || part === 'vali2' || part === 'loppu'
+}
+
+/** Which style slot a part plays in: the frame, A (A and C) or B (B and D). */
+export function styleSlotOf(part: PartId): 'frame' | 'A' | 'B' {
+  if (isFramePart(part)) return 'frame'
+  return part === 'A' || part === 'C' ? 'A' : 'B'
+}
+
+/** Every part, empty where the song has none (songs saved before C, D and Väli 2 existed). */
+export function emptyParts(): Record<PartId, Bar[]> {
+  return { intro: [], A: [], B: [], C: [], D: [], vali: [], vali2: [], loppu: [] }
 }
 
 /** One slot per beat: the chord that starts there, or null (the chord before keeps sounding). */
@@ -68,7 +90,7 @@ export function newSong(): Song {
   return {
     id: crypto.randomUUID(),
     name: sillyName(),
-    parts: { intro: [], A: [], B: [], vali: [], loppu: [] },
+    parts: emptyParts(),
     form: [...STANDARD_FORM],
     styles: defaultStyles(4),
     meter: 4,
@@ -107,7 +129,7 @@ export function resizeBars(song: Song, meter: Meter): Song['parts'] {
 /** The song's key: the one set in the chords round, else the one found from the A and B roots. */
 export function keyOf(song: Song): Key | null {
   if (song.key) return song.key
-  return detectKey(chordsOf([...song.parts.A, ...song.parts.B]).map((c) => c.root))
+  return detectKey(chordsOf([...song.parts.A, ...song.parts.B, ...song.parts.C, ...song.parts.D]).map((c) => c.root))
 }
 
 /** Every chord gets the kind its root has in `key`. */
@@ -115,6 +137,17 @@ export function applyKey(song: Song, key: Key): Song {
   const fix = (c: Chord | null) => (c ? { ...c, quality: qualityInKey(c.root, key) } : null)
   const parts = Object.fromEntries(Object.entries(song.parts).map(([p, bars]) => [p, bars.map((b) => b.map(fix))]))
   return { ...song, key, parts: parts as Song['parts'] }
+}
+
+/**
+ * Moves the whole song by `steps` semitones (transpose): every chord root and the key move
+ * together, the chord kinds stay. A guessed key stays guessed (it is found again from the roots).
+ */
+export function transpose(song: Song, steps: number): Song {
+  const move = (pc: number) => (((pc + steps) % 12) + 12) % 12
+  const fix = (c: Chord | null) => (c ? { ...c, root: move(c.root) } : null)
+  const parts = Object.fromEntries(Object.entries(song.parts).map(([p, bars]) => [p, bars.map((b) => b.map(fix))]))
+  return { ...song, parts: parts as Song['parts'], key: song.key ? { ...song.key, tonic: move(song.key.tonic) } : undefined }
 }
 
 /** Intro = the last `count` bars of B (or A if B is empty). */
@@ -132,9 +165,4 @@ export function valiFromEnd(song: Song): Bar[] {
 export function homeChord(song: Song): Bar[] {
   const key = keyOf(song)
   return key ? [wholeBar({ root: key.tonic, quality: tonicChordQuality(key) }, meterOf(song))] : []
-}
-
-/** The parts in the form that have no chords; playing skips them. */
-export function emptyPartsInForm(song: Song): PartId[] {
-  return [...new Set(song.form)].filter((p) => !hasChords(song.parts[p]))
 }

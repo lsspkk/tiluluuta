@@ -14,6 +14,20 @@
   /* Handwriting, for the Italian tempo words on the player's tempo slider. */
   --font-hand: 'Dancing Script', cursive;
   --font-body: system-ui, sans-serif;
+
+  /* Kappale: a pad with chords breathes a soft glow of its own colour (ux-patterns §4 Kappale).
+     Only opacity changes, which the browser can do without repainting
+     (docs/web/anim-ahlin-box-shadow.txt). */
+  --animate-pad-glow: pad-glow 3.2s ease-in-out infinite;
+  @keyframes pad-glow {
+    0%,
+    100% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 0.85;
+    }
+  }
 }
 
 /* No text inflation: the layout is made for phones (docs/web/mdn-text-size-adjust.txt). */

@@ -6,7 +6,7 @@ import { Mixer } from '../components/tyyli/Mixer'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
 import { SongNav } from '../components/ui/SongNav'
-import { getPlayback, preview, restyle, stop } from '../lib/audio/player'
+import { preview, stop } from '../lib/audio/player'
 import type { Song } from '../lib/song/song'
 import { meterOf, resizeBars } from '../lib/song/song'
 import type { Meter, StyleId } from '../lib/styles/styles'
@@ -45,18 +45,17 @@ export function Tyyli() {
     stop()
     updateSong((s) => ({ ...s, meter: m, styles: defaultStyles(m), parts: resizeBars(s, m) }))
   }
-  // A tap is heard at once: a short preview when stopped, the next beat while playing.
+  // A tap is heard at once: the part's preview when stopped, the next beat while the song plays.
   const setStyle = (key: Slot, id: StyleId) => {
     const next = { ...song, styles: { ...song.styles, [key]: id } }
     updateSong(() => next)
-    if (getPlayback().status === 'playing') restyle(next)
-    else void preview(next, id)
+    void preview(next, key)
   }
   /** One style for the whole song: A plays its verse, B its chorus, the frame its intro and ending. */
   const setSongStyle = (id: StyleId) => {
     const next = { ...song, styles: { frame: id, A: id, B: id } }
     updateSong(() => next)
-    void preview(next, id)
+    void preview(next)
   }
   const { A, B, frame } = song.styles
   const same = A === B && B === frame

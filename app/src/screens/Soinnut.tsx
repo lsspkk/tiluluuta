@@ -11,7 +11,7 @@ import { KeyPanel } from '../components/soinnut/KeyPanel'
 import { previewChord } from '../lib/audio/band'
 import type { Chord, Quality } from '../lib/theory/chords'
 import { chordSymbol, QUALITIES, ROOT_COLORS, ROOT_NAMES } from '../lib/theory/chords'
-import { qualityInKey } from '../lib/theory/key'
+import { qualityInKey, tonicChordQuality } from '../lib/theory/key'
 import type { Bar, PartId, Song } from '../lib/song/song'
 import {
   applyKey,
@@ -24,6 +24,7 @@ import {
   PART_COLORS,
   PART_IDS,
   PART_LABELS,
+  transpose,
   valiFromEnd,
   wholeBar,
 } from '../lib/song/song'
@@ -46,6 +47,7 @@ const QUICK_FILLS: Partial<Record<PartId, QuickFill[]>> = {
     { label: T.soinnut.fillIntro2, make: (s) => introFromEnd(s, 2) },
   ],
   vali: [{ label: T.soinnut.fillVali, make: valiFromEnd }],
+  vali2: [{ label: T.soinnut.fillVali, make: valiFromEnd }],
   loppu: [{ label: T.soinnut.fillLoppu, make: homeChord }],
 }
 
@@ -219,6 +221,15 @@ export function Soinnut() {
     if (first) previewChord(first)
   }
 
+  /** Moves the whole song and plays the new home chord, so the child hears where it went. */
+  function transposeSong(steps: number) {
+    if (!song) return
+    const moved = transpose(song, steps)
+    save(moved)
+    const key = keyOf(moved)
+    if (key) previewChord({ root: key.tonic, quality: tonicChordQuality(key) })
+  }
+
   const fills = QUICK_FILLS[part]
   const songKey = keyOf(song)
 
@@ -269,7 +280,9 @@ export function Soinnut() {
         </p>
       )}
 
-      {songKey && <KeyPanel songKey={songKey} guessed={!song.key} onChange={(k) => save(applyKey(song, k))} />}
+      {songKey && (
+        <KeyPanel songKey={songKey} guessed={!song.key} onChange={(k) => save(applyKey(song, k))} onTranspose={transposeSong} />
+      )}
 
       {round === 'chords' && !selChord && (
         <section className="mx-3 mb-2 flex items-center gap-2 rounded-xl bg-surface p-2">

@@ -104,3 +104,18 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | lic-hydrogen-drums-readme | 2026-12-07 | https://raw.githubusercontent.com/smpldsnds/hydrogen-drum-samples/main/README.md | smpldsnds Hydrogen drum samples README: source and licence |
 | lic-hydrogen-drums-license | 2026-12-07 | https://raw.githubusercontent.com/smpldsnds/hydrogen-drum-samples/main/LICENSE | smpldsnds Hydrogen drum samples LICENSE file (GPL-2.0) |
 | fi-singingcarrots-pitch-monitor | 2026-12-07 | https://singingcarrots.com/fi/pitch-monitor | Singing Carrots pitch monitor in Finnish: real Finnish UI wording of a pitch detector (microphone, start/stop) |
+| form-garageband-song-sections | 2026-12-07 | https://support.apple.com/guide/garageband-iphone/chs3c3ef5dc/ios | GarageBand iPhone: song sections, add, duplicate, reorder by drag in an Edit list, delete |
+| chord-garageband-custom-chords | 2026-12-07 | https://support.apple.com/guide/garageband-iphone/chsab9d1c4c/ios | GarageBand iPhone: chord strips and editing custom chords (root, quality, extensions, bass) |
+| chord-hookpad3-guide | 2026-12-07 | https://www.hooktheory.com/hookpad-3-user-guide | Hookpad 3 user guide: diatonic chord palette by scale degree, sections, playback |
+| chord-chordbot-appstore | 2026-12-07 | https://apps.apple.com/us/app/chordbot/id394754767 | Chordbot App Store listing: chord progressions, repeatable sections with own style |
+| nng-drag-drop | 2026-12-07 | https://www.nngroup.com/articles/drag-drop/ | NN/g drag and drop: when to use, signifiers, alternatives for reordering |
+| nng-recognition-recall | 2026-12-07 | https://www.nngroup.com/articles/recognition-and-recall/ | NN/g recognition over recall: show options instead of making users remember |
+| nng-power-of-defaults | 2026-12-07 | https://www.nngroup.com/articles/the-power-of-defaults/ | NN/g power of defaults: users keep defaults, pick sensible ones |
+| form-garageband-arrangement-markers | 2026-12-07 | https://support.apple.com/guide/garageband/gbnd704aca5e/mac | GarageBand Mac: arrangement track markers, drag to move, option-drag to copy, delete |
+| apple-hig-lists-tables | 2026-12-07 | https://developer.apple.com/design/human-interface-guidelines/lists-and-tables.md | Apple HIG lists and tables: rows, selection, editing, reordering |
+| apple-hig-drag-and-drop | 2026-12-07 | https://developer.apple.com/design/human-interface-guidelines/drag-and-drop.md | Apple HIG drag and drop: feedback, placeholders, drop targets in lists |
+| anim-ahlin-box-shadow | 2026-12-07 | https://tobiasahlin.com/blog/how-to-animate-box-shadow/ | Tobias Ahlin: animate a glow by fading a pseudo-element's box-shadow (opacity), not box-shadow itself |
+| anim-webdev-reduced-motion | 2026-12-07 | https://web.dev/articles/prefers-reduced-motion | web.dev: prefers-reduced-motion, run animations only with no-preference |
+| style-nng-glassmorphism | 2026-12-07 | https://www.nngroup.com/articles/glassmorphism/ | NN/g glassmorphism: what makes glass look glassy, accessibility, restraint |
+| style-apple-hig-materials | 2026-12-07 | https://developer.apple.com/design/human-interface-guidelines/materials.md | Apple HIG materials and Liquid Glass: use sparingly, specular highlights, reduce motion/transparency |
+| style-alistapart-zebra | 2026-12-07 | https://alistapart.com/article/zebrastripingdoesithelp/ | A List Apart: zebra striping study, users prefer it, small or no speed gain; contrast and grouping matter |

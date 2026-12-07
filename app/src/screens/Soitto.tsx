@@ -2,13 +2,15 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { ChevronDown, ChevronUp, Drum, Music, Play, Square } from 'lucide-react'
 import { Button, VARIANT_CLASSES } from '../components/ui/Button'
 import { ChordSheet } from '../components/ui/ChordSheet'
+import { StylePanel } from '../components/soitto/StylePanel'
 import { TempoPanel } from '../components/soitto/TempoPanel'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SongNav } from '../components/ui/SongNav'
 import { arrange } from '../lib/audio/arrange'
 import { onBandProgress } from '../lib/audio/band'
-import { getPlayback, play, setBpm, stop, subscribe } from '../lib/audio/player'
+import { getPlayback, play, preview, setBpm, stop, subscribe } from '../lib/audio/player'
 import { MAX_BPM, MIN_BPM } from '../lib/song/song'
+import type { StyleId } from '../lib/styles/styles'
 import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
 import { T } from '../lib/texts/fi'
@@ -18,9 +20,15 @@ export function Soitto() {
   const song = useCurrentSong()
   const updateSong = useSongStore((s) => s.updateSong)
   const go = useNavStore((s) => s.go)
-  const { status, position, arrangement } = useSyncExternalStore(subscribe, getPlayback)
+  const playback = useSyncExternalStore(subscribe, getPlayback)
+  // A style preview is not the song: the sheet stays the whole song, stopped, while it plays.
+  const { status, position, arrangement } = playback.preview ? { status: 'stopped' as const, position: null, arrangement: null } : playback
   const [progress, setProgress] = useState(0)
-  const [tempoOpen, setTempoOpen] = useState(false)
+  /** The one open panel above the transport row, if any (ux-patterns §4 Soitto). */
+  const [panel, setPanel] = useState<'tempo' | 'style' | null>(null)
+  const toggle = (p: 'tempo' | 'style') => setPanel((open) => (open === p ? null : p))
+  const tempoOpen = panel === 'tempo'
+  const styleOpen = panel === 'style'
   /** While playing the header and tabs hide; a tap on the sheet shows them again. */
   const [revealed, setRevealed] = useState(false)
 
@@ -30,13 +38,21 @@ export function Soitto() {
   }, [status])
 
   if (!song) return null
-  const arr = arrangement ?? arrange(song)
+  const arr = status !== 'stopped' && arrangement ? arrangement : arrange(song)
   const bars = arr.bars
 
   function changeBpm(bpm: number) {
     const clamped = Math.max(MIN_BPM, Math.min(MAX_BPM, Math.round(bpm)))
     updateSong((s) => ({ ...s, bpm: clamped }), false)
     setBpm(clamped)
+  }
+
+  /** One style for the whole song: heard on the next beat while playing, as a preview when stopped. */
+  function pickStyle(id: StyleId) {
+    if (!song) return
+    const next = { ...song, styles: { frame: id, A: id, B: id } }
+    updateSong(() => next)
+    void preview(next)
   }
 
   function handlePlay() {
@@ -85,20 +101,24 @@ export function Soitto() {
       </section>
 
       {tempoOpen && <TempoPanel bpm={song.bpm} onChange={changeBpm} />}
+      {styleOpen && <StylePanel song={song} onPick={pickStyle} />}
 
       {/* One transport row, one height: Tyyli | tempo (opens the panel) | play (ux-patterns §4 Soitto) */}
       <div className="flex items-center gap-2 border-t border-ink/10 px-2 py-1.5 whitespace-nowrap">
         <button
           type="button"
-          onClick={() => go('tyyli')}
-          className={`inline-flex h-14 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl active:translate-y-px ${VARIANT_CLASSES.tonal}`}
+          onClick={() => toggle('style')}
+          aria-expanded={styleOpen}
+          className={`inline-flex h-14 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl active:translate-y-px ${
+            styleOpen ? 'bg-primary/25 text-ink' : VARIANT_CLASSES.tonal
+          }`}
         >
           <Drum size={22} aria-hidden />
           <span className="text-xs leading-none font-semibold">{T.nav.style}</span>
         </button>
         <button
           type="button"
-          onClick={() => setTempoOpen((o) => !o)}
+          onClick={() => toggle('tempo')}
           aria-expanded={tempoOpen}
           className={`relative flex h-14 min-w-0 flex-1 flex-col items-center justify-center rounded-xl leading-none active:translate-y-px ${VARIANT_CLASSES.tonal}`}
         >

@@ -12,7 +12,7 @@ import type { SequencerNote } from 'smplr'
 import type { Chord } from '../theory/chords'
 import { bassRoot, chordSymbol, pianoVoicing, scaleOf } from '../theory/chords'
 import type { PartId, Song } from '../song/song'
-import { isFramePart, meterOf } from '../song/song'
+import { meterOf, styleSlotOf } from '../song/song'
 import type { Groove, GrooveNote, GrooveTrack, Meter, Variant } from '../styles/groove'
 import { countIn, countInBars, ending, getStyle } from '../styles/styles'
 
@@ -71,9 +71,9 @@ function bassNote(deg: string, chord: Chord, next: Chord | undefined): number {
   return root + step + accidental + octaves
 }
 
-/** The style chosen for a part: A and B have their own slot, the frame parts share one. */
+/** The style chosen for a part: A (and C), B (and D), or the frame parts' shared one. */
 function styleIdFor(song: Song, part: PartId) {
-  return isFramePart(part) ? song.styles.frame : song.styles[part as 'A' | 'B']
+  return song.styles[styleSlotOf(part)]
 }
 
 /** A walking line: up through the chord, and a step into the next chord before it changes. */
@@ -212,7 +212,8 @@ export function arrange(song: Song, { countIn: withCountIn = true } = {}): Arran
       return play(end, grooveBar(end, at, len, true))
     }
     const style = getStyle(styleIdFor(song, info.part), meter)
-    const variant: Variant = info.part === 'A' ? 'verse' : info.part === 'B' ? 'chorus' : 'intro'
+    const slot = styleSlotOf(info.part)
+    const variant: Variant = slot === 'A' ? 'verse' : slot === 'B' ? 'chorus' : 'intro'
     const groove = style.variants[variant] ?? style.variants.verse
     play(groove, grooveBar(groove, info.partBar, partLen, variant === 'intro'))
   })

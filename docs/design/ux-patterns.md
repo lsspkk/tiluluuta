@@ -100,7 +100,9 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 | Bottom navigation | `SongNav.tsx` | N1: 4 items, each a 24 px Lucide icon over a `text-xs` label; active: a `h-7 w-14` pill bg-primary/15 behind the icon, icon stroke 2.5, label bold, primary colour; inactive ink-muted. Height 56 px plus the safe area. |
 | Chip | (in screens) | `h-9`, `text-base`, hit area 44 px (`before:-inset-y-1`). Part tabs (A, B, intro…), quick fills. |
 | Keypad key | (Soinnut) | `h-11`, a 6 × 2 grid of note names; root colours from `ROOT_COLORS`. |
-| Sheet bar | `ChordSheet.tsx` | `h-11`, 4 bars per row, `border-l-2` bar lines. |
+| Sheet bar | `ChordSheet.tsx`, `EditSheet.tsx`, shared look in `sheetLook.ts` | 4 bars per row, rows `h-8` with a `gap-2.5` light gap between them. The bars of each row sit on a faint grey band (`bg-ink/[0.018]`), every other band a little darker (`bg-ink/[0.065]`), so the light gaps separate the rows and the eye stays on its row (zebra striping, preferred by most readers, only with low contrast: [style-alistapart-zebra](../web/style-alistapart-zebra.txt)); the part gutter has no band. Bar lines thin and light (`w-0.5`, `ink/50`), exactly the band's height, one more at the row's end (the user's calls 2026-12-08: lines not longer than the row, bands with light gaps between). On Soinnut each beat's tap area reaches 6 px into the gaps: 44 px (B5). The playing / selected bar: a tint. |
+| Chord symbol | `ChordSymbol.tsx` | Root and kind on one line, one size: `font-display-fun text-lg font-extrabold` ("Am", "G7"). No raised kinds and no root colours on the sheet (the user's call 2026-12-08: the raised "m" was hard to read, the colour lines too much). |
+| Part badge | `PartBadge.tsx` | A rehearsal mark, as charts box their section letters ([ireal-editor-buttons](../web/ireal-editor-buttons.txt): "rehearsal letters"): a small flat pad in PART_COLORS, `h-7 min-w-7 px-1`, bold, `text-base` for one letter, 11 px for Intro / Väli / Loppu; no shadows, crisp edges (`rounded`, 4 px; no light border: it made the edge look soft, the user's call 2026-12-08). Slightly glassy and still: a gentle gradient on the top half (`from-white/20`), as glass reads on a plain background ([style-nng-glassmorphism](../web/style-nng-glassmorphism.txt): gradients, used sparingly). No animation: glass effects go sparingly on custom controls and their shine follows movement, not a timer ([style-apple-hig-materials](../web/style-apple-hig-materials.txt)); a breathing glow and a timed shine sweep were tried and turned down by the user (2026-12-08). In a `w-11` gutter left of the row where a part starts. |
 | Confirm dialog | `ConfirmDialog.tsx` | D1. Box `max-w-xs`, two `h-12` buttons half width each. |
 
 ### Icon table (Lucide)
@@ -123,10 +125,13 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 | Player: open / close the tempo panel | `ChevronUp` / `ChevronDown` | the tempo number and "Tempo" |
 | Tempo panel: tap tempo | `Hand` | Napauta |
 | Tempo panel: steps | (no icon) | −10, −1, +1, +10 |
-| Player: to the style screen | `Drum` | Tyyli |
+| Player: open / close the style panel | `Drum` | Tyyli |
 | Play / stop | `Play` / `Square`, filled | (icon only, aria-label Soita / Lopeta) |
-| New random name | `Dices` | Uusi |
+| New random name | `Dices` | (icon only, aria-label) |
 | Quick fill | `Wand2` | the fill's name |
+| Kappale: copy a block | `Copy` | Tuplaa |
+| Kappale: remove a block | `Trash2` | Poista |
+| Kappale: play from a block | `Play` | Soita |
 | Open / close the key choice | `ChevronDown` / `ChevronUp` | (icon only, aria-label Vaihda) |
 | Microphone on / off | `Mic` / `MicOff` | the action |
 
@@ -143,6 +148,8 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 
 ### Song screens: Soinnut, Kappale, Tyyli, Soita
 - Header: the song name as the title, the song list icon button on the right. No page name (N6).
+  Except Kappale: its header says "Kappale", because the song name is edited right
+  under it and would show twice (the user's call 2026-12-08).
 - Bottom navigation (N1): Soinnut · Kappale · Tyyli · Soita, always there (N2).
 
 ### Soinnut (chord entry)
@@ -151,6 +158,11 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 - The key panel shows in both rounds: the key found from the first and last roots, marked
   "(arvattu)" until the child chooses one: a `ChevronDown` icon button (aria-label Vaihda) opens
   the note and duuri/molli choice, `ChevronUp` closes it (the user's call 2026-12-07; Task 21). Choosing fixes the key.
+  Under the duuri/molli control, the transpose row (Task 22a, 2026-12-08): "Siirrä koko
+  kappaletta" then two tonal `h-11 w-14` buttons `−1` `+1` (a semitone each; the number is the
+  word, as the tempo steps). Every chord and the key move together, the kinds stay; the key name
+  in the panel's title changes and the new home chord sounds on each tap (principle 1). Kept
+  apart from the note grid, which keeps its one meaning: "the song is in this key" (kinds follow).
 - Row under the header: the rounds as a segmented control (Sävelet / Soinnut; switching keeps the same bar and chord selected) and the
   `Info` help toggle; then the part chips.
 - Action panel, round 1: zoom row with Undo · Clear · Delete bar as icon buttons at its end, then
@@ -161,15 +173,18 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
   dim, sus4).
 
 ### Soitto (player): a distraction-free view
-- Main content: the sheet, full height, current bar highlighted and scrolled into view; the
-  count-in as a big number over the sheet.
+- Main content: the sheet, full height, current bar highlighted; the count-in as a big number
+  over the sheet. While playing, the sheet scrolls when a new row starts: the playing row goes
+  second from the top, one row of what was just played above it, so the rest of the screen shows
+  the rows coming next, at least two ahead (the user's call 2026-12-08). The sheet's rows are
+  tight (`gap-1`) and part names sit in the left gutter, so more rows fit.
 - Transport row, the screen's toolbar (Task 25, 2026-12-07): one line, one height (h-14):
   Tyyli · tempo · play/stop. Configuration stays apart from the transport, and the tempo controls
   sit together around the one value they change
   ([ux-metronome-tempo-countin](../web/ux-metronome-tempo-countin.txt)).
   - Tyyli: a tonal `h-14 w-14` button, `Drum` icon over the word "Tyyli" (`text-xs`), as the tab
-    shows it (principle 4); it opens Tyyli and the band keeps playing (while playing the tabs
-    hide, so this is the child's way to the style).
+    shows it (principle 4); it opens and closes the style panel (`aria-expanded`; Task 30), and is
+    shown pressed (bg-primary/25) while the panel is open.
   - Tempo: a tonal `h-14` button that takes the rest of the row: the BPM big (`text-2xl`) over the
     word "Tempo" (`text-xs`), a `ChevronUp` / `ChevronDown` at its right end. It opens and closes
     the tempo panel (`aria-expanded`). The number is always on screen (principle 6).
@@ -193,6 +208,20 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
     by stepper, big jumps by the slider or tap ([apple-hig-steppers](../web/apple-hig-steppers.txt)).
     The middle is tap tempo: a `Hand` icon and "Napauta", showing "2/4" while the taps are counted.
   - The panel stays open until closed, also across play and stop.
+- Style panel (Task 30, 2026-12-08): the same kind of nonmodal panel in the same place, so the
+  sheet stays in view while the child changes the style (the user: "the kid won't want to click
+  away from the song notes"). Only one panel is open at a time: opening one closes the other.
+  Two rows:
+  - The chosen style's hint, centred, in the handwriting font (`text-lg`, primary), as the tempo
+    word: what this style is like, in words (ux-principles 6). When the parts have different
+    styles: "Osilla eri tyylit".
+  - The time signature's styles as one row of chips (`h-11`, `text-base`, bold), scrolled sideways;
+    the song's style filled (bg-primary, white) and scrolled into view when the panel opens, the
+    rest tonal. A horizontal row and not a list, so the panel stays as low as the tempo panel
+    (a list of 13 styles would cover the sheet); the cut-off chip at the right edge shows there
+    are more. A tap sets one style for the whole song, as the main list on Tyyli does: while
+    playing it takes over on the next beat; when stopped it plays the 4-bar preview (principle 1).
+  - Time signature, per-part styles and the mixer stay on Tyyli; the panel is the quick change.
 - Chrome when stopped, panel closed: 48 + 64 + 56 = 168 px (26 % of 640). Panel open: + 124 =
   292 px (46 %), over the 40 % budget only while the child is changing the tempo when stopped; while
   playing, header and tabs hide: 64 + 124 = 188 px (29 %) with the panel open (§2).
@@ -210,13 +239,87 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 - Under the list a text button "Osat erikseen" (`ChevronRight`) opens three rows (A-osa, B-osa,
   Intro/väli/loppu) with the style of each; a row opens the same list for that part (Task 15).
   The rows stay open while the parts have different styles, and the main list then has no check.
+  A tap in a part's list plays that part (Task 27b): A-osa the first 4 bars of A in the verse,
+  B-osa the first 4 bars of B in the chorus, Intro/väli/loppu the intro (up to 4 bars) and then
+  Loppu as the ending. A part with no chords borrows A's, then C F G7 C (`lib/song/preview.ts`).
 - Mixer (Task 20, the user's call 2026-12-07: sliders): one row per instrument (Rummut, Basso,
   Piano): label, a slider 0–10 (44 px tall hit area), a small tick mark under its middle (normal), and
   the number at the right end. 0 is off, 5 normal. A slider suits a rough setting where the exact
   value doesn't matter ([design-nng-sliders](../web/design-nng-sliders.txt)); the number and the
   mark show the state (ux-principles 6). It changes the sound at once, also while playing.
 
-### Kappale, Viritin, Tietoa
+### Kappale (the song's structure; Task 28, 2026-12-08, reworked on the user's review)
+The header says "Kappale"; under it the name field, then the form. The form is a grid of equal squares, 4 per row, in playing
+order (the user's call 2026-12-08: "a grid with squares; if a line is not full, the slots are
+still squares"). Equal tiles replace the wrapped chips of random widths ("it looks bad"). The
+grid is read like text, left to right, row by row.
+```
+┌ Kappale                               ⌂ ┐
+│ [Hassu Hauki Hyppää            ] [dice] │  the name, no label
+│ ┌──────┐┌──────┐┌──────┐┌──────┐        │
+│ │Intro ││  A   ││  B   ││ Väli │        │  squares: part name big, bar count small
+│ │  4   ││  8   ││  8   ││  0   │        │  selected = ring; no chords = faded
+│ └──────┘└──────┘└──────┘└──────┘        │
+│ ┌──────┐┌──────┐┌──────┐┌ ─ ─ ┐         │
+│ │  A   ││  B   ││Loppu │   (empty slot,  │  the last row filled with dashed squares
+│ └──────┘└──────┘└──────┘└ ─ ─ ┘  dashed) │
+│ 39 tahtia · noin 1:35                   │
+│ [ Tuplaa ] [ Poista ] [ Soita ]         │  for the selected square
+│ [+Intro] [+A] [+B] [+C]                 │  tap = add after the selected; drag = drop into the grid
+│ [+D] [+Väli] [+Väli 2] [+Loppu]         │
+└ Soinnut · Kappale · Tyyli · Soita ──────┘
+```
+- Look: a pad controller, "techno squares" (the user's call 2026-12-08, like the pad grids of
+  Ableton Live controllers, but only rows of 4). The grid sits on a dark panel (`bg-slate-900
+  rounded-2xl p-2.5`); each block is a lit pad: `aspect-square rounded-lg` in PART_COLORS with a
+  soft top highlight and a drop shadow; the part name centred (`text-xl` bold), the bar count
+  under it small in mono. A part without chords is a dim pad (it is skipped when playing; the line under the grid says so). Empty
+  slots to the end of the last row are unlit pads (`bg-white/5`, a faint border), not tappable;
+  an empty form shows one row of them. A pad with chords glows softly in its own colour and the
+  glow breathes slowly (3.2 s, opacity 0.3 to 0.85; the user's call 2026-12-08: "subtle, make the
+  ones that have chords appear glowing"): a blurred copy of the pad behind it, and only its
+  opacity is animated, never box-shadow, which would repaint every frame
+  ([anim-ahlin-box-shadow](../web/anim-ahlin-box-shadow.txt)). Neighbouring pads start out of
+  step, so the grid shimmers. With the phone's reduced-motion setting the glow stands still
+  ([anim-webdev-reduced-motion](../web/anim-webdev-reduced-motion.txt)). Dim pads don't glow:
+  the glow is what says "this part plays". A tap on a pad selects it: a white ring and a white glow
+  (`aria-pressed`); a tap on the selected one unselects it.
+- Drag and drop (the user's call 2026-12-08), following Apple's drag and drop guidance
+  ([apple-hig-drag-and-drop](../web/apple-hig-drag-and-drop.txt)) and GarageBand's arrangement track
+  (drop a marker between two others and the rest move to make room:
+  [form-garageband-arrangement-markers](../web/form-garageband-arrangement-markers.txt)):
+  - A tile moves by dragging it; a new block comes by dragging a `+Part` button into the grid.
+    Tiles and add buttons are `touch-none`, so the page scrolls from anywhere else. A drag starts
+    after 8 px, so a tap stays a tap.
+  - While dragging, a square copy of the tile follows the finger, the tile being moved fades, and a
+    glowing white insertion bar (`w-1`, rounded, in the gap) shows before the tile where it will land, or
+    after the last tile (HIG: show an insertion point only where a drop is accepted). The nearest
+    tile decides: left half = before it, right half = after it. Outside the grid, no bar, and
+    letting go does nothing.
+  - Near the top or bottom of the screen the page scrolls (HIG: scroll the destination).
+  - After the drop the block is selected (HIG: keep the dropped content selected).
+  - Ways without dragging (HIG: offer alternatives): tap `+Part` to add after the selected tile
+    (or at the end); Tuplaa; Poista. Undo stays on Soinnut.
+- Toolbar under the grid: three tonal `h-11` buttons with icon and word, disabled while nothing
+  is selected: `Copy` "Tuplaa" (a duplicate right after it: A becomes A A), `Trash2` "Poista",
+  `Play` "Soita" (plays from this block on and opens Soita).
+- Add row: `+Intro +A +B +C` / `+D +Väli +Väli 2 +Loppu`, two rows of four in the part colours,
+  `h-11`, no label over it (C, D and Väli 2: Task 34).
+- No "standard form" button: a new song already starts as Intro A B Väli A B Loppu.
+- The length line under the grid: total bars and the time at the song's tempo (ux-principles 6).
+- Last in the section, after the add row (so the buttons stay where the thumb expects them),
+  only when the form has parts without chords, a quiet line in the same muted
+  `text-sm` (not a coloured box): "Osat Intro, Väli ja Loppu ohitetaan, koska niihin ei ole
+  merkitty sointuja." It explains the dim pads (the user's call 2026-12-08).
+- The name: the first row, under the header: the input (`h-11`, no visible label, aria-label
+  "Kappaleen nimi") and an icon-only `Dices` button (aria-label "Arvo uusi nimi"); the user's
+  call 2026-12-08.
+- Studied and not taken: a vertical list with drag handles, GarageBand's phone layout
+  ([form-garageband-song-sections](../web/form-garageband-song-sections.txt),
+  [apple-hig-lists-tables](../web/apple-hig-lists-tables.txt)): tidy, but one row per block makes a
+  14-block song taller than the screen; the grid shows the whole song at once.
+
+### Viritin, Tietoa
 - Settings-like screens: short labelled sections, no action panel, the page may scroll. Section
   titles `text-sm`, `px-3`, `gap-2`; rows and buttons `h-11`.
 - Viritin's dial (2026-12-07, the user's call): our colours (grey track, green in-tune zone, pink

@@ -21,6 +21,7 @@ export const T = {
   parts: {
     intro: 'Intro', // EN: Intro
     vali: 'Väli', // EN: Interlude (between verses)
+    vali2: 'Väli 2', // EN: Interlude 2 (a second, different interlude)
     loppu: 'Loppu', // EN: Ending
   },
   qualities: {
@@ -57,6 +58,9 @@ export const T = {
     keyMinor: '{root}-molli', // EN: {root} minor (name of a key)
     keyGuessed: '(arvattu)', // new · EN: (guessed) — shown after the key until the child chooses one
     changeKey: 'Vaihda sävellaji', // new · EN: Change the key (screen reader label of the chevron button)
+    transpose: 'Transponoi kappale', // EN: Move the whole song (transpose; label before the −1 / +1 buttons in the key panel)
+    transposeDown: 'Puoli sävelaskelta alas', // EN: Move a semitone down (screen reader label of −1)
+    transposeUp: 'Puoli sävelaskelta ylös', // EN: Move a semitone up (screen reader label of +1)
     chordsHint: 'Valitse sointu ja klikkaa sen laji. Nuolilla pääset edelliseen ja seuraavaan.', // EN: Pick a chord and tap its kind. The arrows go to the previous and next chord.
     prevChord: 'Edellinen sointu', // EN: Previous chord (screen reader label of ‹)
     emptyPart: 'Osassa ei ole sointuja, valitse nuotit vaiheessa 1.', // EN: This part has no chords yet. Enter the notes in step 1.
@@ -65,27 +69,29 @@ export const T = {
   },
   kappale: {
     title: 'Kappale', // EN: Song
-    nameLabel: 'Kappaleen nimi', // EN: Song name
-    newName: 'Uusi', // EN: New (random name; a dice icon is shown before it)
+    nameLabel: 'Kappaleen nimi', // EN: Song name (screen reader label of the name field)
+    newName: 'Arvo uusi nimi', // EN: Pick a new random name (screen reader label of the icon-only dice button)
     form: 'Järjestys', // EN: Order (of the parts)
-    formEmpty: 'Lisää osia alta.', // EN: Add parts below.
-    removeLast: 'Pois viimeinen', // EN: Remove the last one
-    standardForm: '⭐ Perusmuoto', // EN: Basic form (Intro A B Interlude A B Ending)
-    emptyParts: 'Tyhjät osat ohitetaan:', // EN: Empty parts are skipped:
-    addChords: 'Lisää soinnut →', // EN: Add chords →
+    length: '{bars} tahtia · noin {time}', // EN: {bars} bars · about {time} (the song's length under the blocks, time like 1:35)
+    copy: 'Tuplaa', // EN: Copy (puts a duplicate of the selected block right after it; a Copy icon before it)
+    remove: 'Poista', // EN: Remove (removes the selected block)
+    skippedOne: 'Osa {parts} ohitetaan, koska siihen ei ole merkitty sointuja.', // EN: The part {parts} is skipped, because no chords are marked in it (quiet hint under the grid; one part)
+    skippedMany: 'Osat {parts} ohitetaan, koska niihin ei ole merkitty sointuja.', // EN: The parts {parts} are skipped, because no chords are marked in them (several parts, e.g. "Intro, Väli ja Loppu")
+    and: 'ja', // EN: and (joins the last two part names in the hint above)
+    playFrom: 'Soita', // EN: Play (plays the song from the selected block on, and opens the player)
   },
   tyyli: {
     title: 'Tyyli', // EN: Style (screen title: time signature and band styles)
-    styleA: 'A-osan tyyli', // EN: Style of part A
-    styleB: 'B-osan tyyli', // EN: Style of part B
+    styleA: 'A- ja C-osan tyyli', // EN: Style of parts A and C (C plays like A)
+    styleB: 'B- ja D-osan tyyli', // EN: Style of parts B and D (D plays like B)
     styleFrame: 'Intron ja välisoiton tyyli', // EN: Style of the intro, interlude and ending
     meter: 'Tahtilaji', // EN: Time signature
     meter4: 'tavallinen', // EN: (under 4/4) the usual one
     meter3: 'valssi', // EN: (under 3/4) waltz
     meter2: 'polkka, marssi', // EN: (under 2/4) polka, march
     styles: 'Tyylit', // new · EN: Styles (section title)
-    slotA: 'A-osa', // new · EN: Part A (row label in the style list)
-    slotB: 'B-osa', // new · EN: Part B
+    slotA: 'A- ja C-osa', // EN: Parts A and C (row label in the style list)
+    slotB: 'B- ja D-osa', // EN: Parts B and D
     slotFrame: 'Intro, väli, loppu', // new · EN: Intro, interlude, ending (row label)
     splitParts: 'Osat erikseen', // new · EN: Parts separately (opens a style choice per part: A, B, intro/ending)
     chosen: 'Valittu', // new · EN: Chosen (screen reader label of the check mark)
@@ -155,6 +161,7 @@ export const T = {
     tap: 'Tempo', // new · EN: Tempo (small line on the tempo button, under the number; it opens the tempo panel)
     tapAlong: 'Napauta', // new · EN: Tap (tap tempo: tap along with the beat, 4 taps)
     slider: 'Tempo', // new · EN: Tempo (screen reader label of the tempo slider)
+    mixedStyles: 'Käytä eri tyylejä', // EN: The parts have different styles (line over the style chips on the player when A, B and the intro differ)
   },
   /** Italian tempo words: the current one in handwriting over the tempo slider (musical terms, kept in Italian). */
   tempoTerms: {

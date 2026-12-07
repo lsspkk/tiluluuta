@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
 import type { Arrangement } from '../../lib/audio/arrange'
 import { chordSymbol } from '../../lib/theory/chords'
-import { PART_COLORS, PART_LABELS } from '../../lib/song/song'
+import { ChordSymbol } from './ChordSymbol'
+import { PartBadge } from './PartBadge'
+import { BAR_HEIGHT, BAR_LINE, BAR_LINE_END, BEAT_COLS, rowBand } from './sheetLook'
 
 interface ChordSheetProps {
   arrangement: Arrangement
@@ -30,7 +32,8 @@ function layoutRows(arrangement: Arrangement): Row[] {
 }
 
 /**
- * Accompaniment chord sheet: chord symbols on the beats where they change, bar lines, part labels.
+ * Accompaniment chord sheet: chord symbols on the beats where they change, short bar lines, a
+ * part's rehearsal mark in the gutter of its first row (ux-patterns §3).
  * The bar and chord playing now are highlighted and the sheet scrolls along.
  */
 export function ChordSheet({ arrangement, beatIndex }: ChordSheetProps) {
@@ -41,23 +44,25 @@ export function ChordSheet({ arrangement, beatIndex }: ChordSheetProps) {
   const currentRow = rows.findIndex((r) => r.bars.includes(currentBar))
 
   useEffect(() => {
-    if (currentRow >= 0) rowRefs.current[currentRow]?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    // The playing row goes near the top, one row of what was just played above it (scroll-mt-12),
+    // so the rest of the screen shows the rows coming next (ux-patterns §4 Soitto).
+    if (currentRow >= 0) rowRefs.current[currentRow]?.scrollIntoView({ block: 'start', behavior: 'smooth' })
   }, [currentRow])
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2.5">
       {rows.map((row, r) => {
         const part = bars[row.bars[0]].part
         return (
-          <div key={r} ref={(el) => void (rowRefs.current[r] = el)}>
-            {row.startsPart && (
-              <span className={`mb-1 inline-block rounded-lg px-2 text-sm font-bold ${PART_COLORS[part]}`}>{PART_LABELS[part]}</span>
-            )}
-            <div className="grid grid-cols-4 border-r-2 border-ink">
+          <div key={r} ref={(el) => void (rowRefs.current[r] = el)} className="flex scroll-mt-12 items-center gap-1">
+            {/* The gutter: a part's rehearsal mark on its first row */}
+            <div className="flex w-11 shrink-0 justify-center">{row.startsPart && <PartBadge part={part} />}</div>
+            {/* The stripe covers the bars only, not the part gutter */}
+            <div className={`grid min-w-0 flex-1 grid-cols-4 ${rowBand(r)}`}>
               {row.bars.map((barIndex, k) => (
                 <div
                   key={barIndex}
-                  className={`grid h-11 border-l-2 border-ink ${meter === 4 ? 'grid-cols-4' : meter === 3 ? 'grid-cols-3' : 'grid-cols-2'} ${
+                  className={`grid ${BAR_HEIGHT} ${BEAT_COLS[meter]} ${BAR_LINE} ${k === row.bars.length - 1 ? BAR_LINE_END : ''} ${
                     barIndex === currentBar ? 'bg-highlight/15' : ''
                   }`}
                 >
@@ -68,13 +73,12 @@ export function ChordSheet({ arrangement, beatIndex }: ChordSheetProps) {
                     const show = chord && (changes || (beat === 0 && k === 0))
                     const now = g === beatIndex
                     return (
-                      <span
-                        key={beat}
-                        className={`font-display-fun flex items-center overflow-visible pl-0.5 text-lg font-extrabold whitespace-nowrap ${
-                          now ? 'text-highlight' : 'text-ink'
-                        }`}
-                      >
-                        {show ? chordSymbol(chord) : now ? '•' : ''}
+                      <span key={beat} className="flex items-center overflow-visible pl-1.5">
+                        {show ? (
+                          <ChordSymbol chord={chord} now={now} />
+                        ) : now ? (
+                          <span className="font-display-fun text-lg font-extrabold text-highlight">•</span>
+                        ) : null}
                       </span>
                     )
                   })}

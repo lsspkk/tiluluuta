@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Chord } from '../lib/theory/chords'
 import type { PartId, Song } from '../lib/song/song'
-import { meterOf, newSong, wholeBar } from '../lib/song/song'
+import { emptyParts, meterOf, newSong, wholeBar } from '../lib/song/song'
 
 const UNDO_LIMIT = 50
 
@@ -60,11 +60,13 @@ export const useSongStore = create<SongState>()(
     }),
     {
       name: 'tiluluuta-songs',
-      version: 1,
+      version: 2,
       partialize: (s) => ({ songs: s.songs, currentId: s.currentId }),
       migrate: (persisted, version) => {
         const state = persisted as { songs: Song[]; currentId: string | null }
         if (version === 0) state.songs = state.songs.map(barsFromChords)
+        // Version 2 added the parts C, D and Väli 2.
+        if (version < 2) state.songs = state.songs.map((s) => ({ ...s, parts: { ...emptyParts(), ...s.parts } }))
         return state
       },
     },

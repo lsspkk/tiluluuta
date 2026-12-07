@@ -16,6 +16,24 @@ Loppu made from it in a tap, saved with a silly Finnish name, three styles, play
 
 # MVP
 
+## Versions (the user's plan, 2026-12-07)
+
+- v1.0: done (2026-12-07). Everything built up to Task 25 and Task 5, accepted after the user's
+  tests.
+- v1.1: make the app easier to use; this is the purpose of the app. In this order:
+  1. Task 27(b): the style sample on Tyyli plays the part being chosen (bug fix).
+  2. Task 30: change the style on the player without leaving the sheet.
+  3. Task 22(a): transpose the whole song with −1 / +1 in the key panel.
+  4. Task 28 with Task 12 and alternative endings: the song structure on Kappale (study, mock-ups,
+     then build).
+  5. Task 29: chord entry with fewer taps and obvious steps, from a research round on the best
+     sources (easy-to-use chord apps, basic UX), not from a manual test.
+  Progress (2026-12-08): steps 1–4 built, in review, plus Task 34 (parts C, D, Väli 2, so
+  different endings are their own parts). 2nd endings (Task 12) and changes to chord entry
+  (Task 29) are on hold by the user's call: the two-phase entry stays.
+- v1.2: the fun release: Task 26 (pop sound: 808 kit, own synth, one K-pop / Eurovision style)
+  and Task 31 (the "where are we" indicator).
+
 ## Priorities (the user, 2026-12-07)
 
 The app's weak points now, in the user's words: the song structure (Task 28, with repeats and

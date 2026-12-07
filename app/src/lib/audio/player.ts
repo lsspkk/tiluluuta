@@ -5,8 +5,8 @@
 import { Sequencer } from 'smplr'
 import type { SequencerNote } from 'smplr'
 import type { Song } from '../song/song'
-import { meterOf, wholeBar } from '../song/song'
-import type { StyleId } from '../styles/styles'
+import type { PreviewSlot } from '../song/preview'
+import { previewSong } from '../song/preview'
 import { arrange, PPQ } from './arrange'
 import type { Arrangement } from './arrange'
 import { getBand, setMix, silenceBand } from './band'
@@ -19,6 +19,8 @@ export interface Playback {
   status: PlayStatus
   position: { bar: number; beat: number } | null
   arrangement: Arrangement | null
+  /** True while a style preview plays (Tyyli, the style panel): not the song, so the sheet ignores it. */
+  preview: boolean
 }
 
 type Seq = ReturnType<typeof Sequencer>
@@ -31,7 +33,9 @@ let seq: Seq | null = null
 let timers: number[] = []
 let session = 0
 let wakeLock: WakeLockSentinelLike | null = null
-let state: Playback = { status: 'stopped', position: null, arrangement: null }
+/** Where in the form the playing song starts ("Soita tästä" on Kappale); restyle keeps it. */
+let formStart = 0
+let state: Playback = { status: 'stopped', position: null, arrangement: null, preview: false }
 const listeners = new Set<() => void>()
 
 /** The player outlives the screens: playing goes on while you move between the song tabs. */
@@ -104,12 +108,21 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number | nu
   s.start()
 }
 
-/** Builds the arrangement, waits for the samples, and starts playing from the count-in. */
-export async function play(song: Song): Promise<void> {
+/** The song from form block `formStart` on. */
+function fromStart(song: Song): Song {
+  return formStart > 0 ? { ...song, form: song.form.slice(formStart) } : song
+}
+
+/**
+ * Builds the arrangement, waits for the samples, and starts playing from the count-in.
+ * `fromForm` starts at that block of the form (Kappale's "Soita").
+ */
+export async function play(song: Song, fromForm = 0): Promise<void> {
   stop()
   const mySession = session
-  const arrangement = arrange(song)
-  setState({ status: 'loading', position: null, arrangement })
+  formStart = Math.max(0, Math.min(fromForm, song.form.length - 1))
+  const arrangement = arrange(fromStart(song))
+  setState({ status: 'loading', position: null, arrangement, preview: false })
   await requestWakeLock()
   await getBand().ready
   if (mySession !== session) return
@@ -118,21 +131,17 @@ export async function play(song: Song): Promise<void> {
 }
 
 /**
- * Hear a style at once (Tyyli): while the band plays, it switches on the next beat; when
- * stopped, the first 4 bars of A (or C F G C) play in that style without a count-in, the last
- * bar as the style's ending.
+ * Hear a style at once (Tyyli): while the band plays, the new styles take over on the next beat;
+ * when stopped, the part being chosen plays for a few bars without a count-in (previewSong).
  */
-export async function preview(song: Song, id: StyleId): Promise<void> {
-  const styled = { ...song, styles: { frame: id, A: id, B: id } }
-  if (state.status === 'playing') return restyle(styled)
+export async function preview(song: Song, slot: PreviewSlot = 'A'): Promise<void> {
+  // The song is playing: the new style takes over on the next beat. A preview is just restarted.
+  if (state.status === 'playing' && !state.preview) return restyle(song)
   stop()
   const mySession = session
-  const meter = meterOf(song)
-  const C = (root: number, quality: 'maj' | '7' = 'maj') => wholeBar({ root, quality }, meter)
-  const A = song.parts.A.length ? song.parts.A.slice(0, 4) : [C(0), C(5), C(7, '7'), C(0)]
-  const short = { ...styled, form: ['A' as const], parts: { ...song.parts, A } }
+  const short = previewSong(song, slot)
   const arrangement = arrange(short, { countIn: false })
-  setState({ status: 'loading', position: null, arrangement })
+  setState({ status: 'loading', position: null, arrangement, preview: true })
   await getBand().ready
   if (mySession !== session) return
   setMix(song.mix)
@@ -157,8 +166,8 @@ export function stop(): void {
  * that stops the band.
  */
 export function restyle(song: Song): void {
-  if (state.status !== 'playing' || !state.arrangement) return
-  const arrangement = arrange(song)
+  if (state.status !== 'playing' || !state.arrangement || state.preview) return
+  const arrangement = arrange(fromStart(song))
   if (arrangement.meter !== state.arrangement.meter || arrangement.bars.length !== state.arrangement.bars.length) {
     stop()
     return

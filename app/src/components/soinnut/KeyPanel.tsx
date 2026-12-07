@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
+import { Button } from '../ui/Button'
 import { IconButton } from '../ui/IconButton'
 import { SegmentedControl } from '../ui/SegmentedControl'
 import { ROOT_COLORS, ROOT_NAMES } from '../../lib/theory/chords'
@@ -11,10 +12,16 @@ interface KeyPanelProps {
   /** True while the key is found from the roots (not chosen yet). */
   guessed?: boolean
   onChange: (key: Key) => void
+  /** Moves the whole song up or down by semitones (Task 22a). */
+  onTranspose: (steps: number) => void
 }
 
-/** "Key: A minor (guessed)" with a button that opens the note and major/minor choice; choosing fixes the key. */
-export function KeyPanel({ songKey, guessed = false, onChange }: KeyPanelProps) {
+/**
+ * "Key: A minor (guessed)" with a button that opens the note and major/minor choice (choosing fixes
+ * the key: the chords stay, their kinds follow the key) and the transpose stepper (the whole song
+ * moves, the kinds stay; ux-patterns §4 Soinnut).
+ */
+export function KeyPanel({ songKey, guessed = false, onChange, onTranspose }: KeyPanelProps) {
   const [choosing, setChoosing] = useState(false)
   const name = fill(songKey.mode === 'minor' ? T.soinnut.keyMinor : T.soinnut.keyMajor, { root: ROOT_NAMES[songKey.tonic] })
 
@@ -53,6 +60,15 @@ export function KeyPanel({ songKey, guessed = false, onChange }: KeyPanelProps) 
               { value: 'minor', label: T.qualities.min },
             ]}
           />
+          <div className="flex items-center gap-2 whitespace-nowrap">
+            <span className="min-w-0 flex-1 text-sm leading-tight text-ink-muted">{T.soinnut.transpose}</span>
+            <Button onClick={() => onTranspose(-1)} className="w-14 shrink-0 px-0" ariaLabel={T.soinnut.transposeDown}>
+              −1
+            </Button>
+            <Button onClick={() => onTranspose(1)} className="w-14 shrink-0 px-0" ariaLabel={T.soinnut.transposeUp}>
+              +1
+            </Button>
+          </div>
         </div>
       )}
     </section>

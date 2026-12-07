@@ -12,6 +12,8 @@ interface ButtonProps {
   icon?: LucideIcon
   className?: string
   disabled?: boolean
+  /** Screen reader label when the visible word is not enough (e.g. "+1"). */
+  ariaLabel?: string
 }
 
 export const VARIANT_CLASSES: Record<ButtonVariant, string> = {
@@ -22,12 +24,13 @@ export const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 }
 
 /** The app's button (ux-patterns §1 B1–B5, §3). Use filled once per screen. */
-export function Button({ children, onClick, variant = 'tonal', size = 'md', icon: Icon, className = '', disabled = false }: ButtonProps) {
+export function Button({ children, onClick, variant = 'tonal', size = 'md', icon: Icon, className = '', disabled = false, ariaLabel }: ButtonProps) {
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
+      aria-label={ariaLabel}
       className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 font-bold whitespace-nowrap active:translate-y-px disabled:opacity-40 ${
         size === 'lg' ? 'h-14 text-lg' : 'h-11 text-base'
       } ${VARIANT_CLASSES[variant]} ${className}`}
