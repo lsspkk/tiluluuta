@@ -152,23 +152,35 @@ export const T = {
     play: 'Soita', // EN: Play (a Play icon is shown before it)
     loadingLine: 'Ladataan soittimia…', // new · EN: Loading the instruments… (line over the sheet before the first play)
     stop: 'Lopeta', // EN: Stop (a Square icon is shown before it)
-    slower: 'Hitaammin', // EN: Slower (screen reader label)
-    faster: 'Nopeammin', // EN: Faster (screen reader label)
-    tap: 'Tempo', // new · EN: Tempo (small line on the tap tempo button, under the number)
+    tap: 'Tempo', // new · EN: Tempo (small line on the tempo button, under the number; it opens the tempo panel)
+    tapAlong: 'Napauta', // new · EN: Tap (tap tempo: tap along with the beat, 4 taps)
+    slider: 'Tempo', // new · EN: Tempo (screen reader label of the tempo slider)
+  },
+  /** Italian tempo words: the current one in handwriting over the tempo slider (musical terms, kept in Italian). */
+  tempoTerms: {
+    largo: 'Largo', // new · EN: Largo (broad, very slow; up to 59)
+    larghetto: 'Larghetto', // new · EN: Larghetto (rather broad; 60–65)
+    adagio: 'Adagio', // new · EN: Adagio (slow, at ease; 66–72)
+    adagietto: 'Adagietto', // new · EN: Adagietto (a little faster than adagio; 73–79)
+    andante: 'Andante', // new · EN: Andante (walking pace; 80–95)
+    andantino: 'Andantino', // new · EN: Andantino (a little faster than andante; 96–107)
+    moderato: 'Moderato', // new · EN: Moderato (moderate; 108–111)
+    allegretto: 'Allegretto', // new · EN: Allegretto (moderately fast; 112–119)
+    allegro: 'Allegro', // new · EN: Allegro (fast, cheerful; 120–155)
+    vivace: 'Vivace', // new · EN: Vivace (lively and fast; 156–167)
+    presto: 'Presto', // new · EN: Presto (very fast; 168–199)
+    prestissimo: 'Prestissimo', // new · EN: Prestissimo (as fast as possible; 200, the app's top speed)
   },
   viritin: {
     title: 'Viritin', // EN: Tuner
     dial: 'Viritysmittari', // EN: Tuning meter (screen reader label)
-    playString: 'Soita yhtä kieltä pitkään.', // EN: Play one string, long.
+    playString: 'Kuuntelen säveltä', // new · EN: Listening for a note (shown while the tuner hears nothing; the user's wording)
     notOpenString: 'Tämä ei ole avoin kieli.', // EN: This is not an open string.
     inTune: 'Hyvä! Kieli on vireessä', // EN: Good! The string is in tune
     tooLow: 'Liian matala: kiristä vähän', // EN: Too low: tighten a little
     tooHigh: 'Liian korkea: löysää vähän', // EN: Too high: loosen a little
-    start: 'Avaa mikrofoni ja soita.', // EN: Open the microphone and play.
     micError: 'Mikrofonia ei saa päälle, tarkista selaimen asetukset.', // EN: The microphone did not open. Allow it in the browser settings.
-    hearString: 'Kuuntele', // EN: Listen (above the string buttons, a tap plays the note)
-    micOn: 'Avaa mikrofoni', // EN: Open the microphone (a Mic icon is shown before it)
-    micOff: 'Sulje mikrofoni', // EN: Close the microphone (a MicOff icon is shown before it)
+    micOn: 'Mikrofoni päälle', // new · EN: Microphone on (only shown when the mic is off: after the app was in the background, or the phone wants a tap; a Mic icon before it)
     violin: 'Viulu', // EN: Violin (label above the violin strings)
     guitar: 'Kitara', // EN: Guitar (label above the guitar strings)
     reference: 'Ohjelman viritystaso: A = 440Hz', // EN: The band plays at A = 440 Hz. Tune to the same.
@@ -190,7 +202,7 @@ export const T = {
     privacyHead: 'Yksityisyys', // new · EN: Privacy
     privacy: 'Ei evästeitä, ei mainoksia eikä seurantaa. Kappaleet tallennetaan laitteeseen, jolla käytät selainta.', // EN: No cookies, no ads, no tracking. Songs are saved on the device whose browser you use.
     soundsHead: 'Äänet', // new · EN: Sounds
-    sounds: 'Splendid Grand Piano (Public Domain) · Smolken double bass (vapaa käyttö) · Hydrogen drum samples (GPL-2.0-or-later)', // new · EN: sound credits; "vapaa käyttö" = free to use
+    sounds: 'Splendid Grand Piano (Public Domain) · Smolken double bass (CC0) · Hydrogen drum samples (GPL-2.0)', // new · EN: sound credits (licences as each set's repository states them)
     soundsLink: 'Äänten lähteet ja lisenssit', // new · EN: Sound sources and licences (link)
     stylesHead: 'Tyylit', // new · EN: Styles (heading of the style credits)
     styles: 'Useimmat tyylit ovat Bob van der Poelin MMA-ohjelmasta (Musical MIDI Accompaniment, GPL-2.0-or-later).', // new · EN: Most styles come from Bob van der Poel's MMA program (Musical MIDI Accompaniment, GPL-2.0-or-later).

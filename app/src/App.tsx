@@ -25,6 +25,9 @@ export function App() {
   // The band plays across the song tabs; leaving the song (list, tuner, about) stops it.
   useEffect(() => {
     if (!songScreen || !hasSong) void import('./lib/audio/player').then((m) => m.stop())
+    // Inside a song the instruments load at once (piano and bass first), so a chord tap or play
+    // doesn't wait; the first call starts the download, later calls do nothing.
+    else void import('./lib/audio/band').then((m) => m.getBand())
   }, [songScreen, hasSong])
 
   return (

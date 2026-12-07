@@ -7,13 +7,15 @@
  *     sfz defaults are lovel=0, hivel=127.
  *   - `seq_length` (the round-robin) is read only on `<group>`; this file puts it on each
  *     `<region>`, so all four takes of a note sound together instead of taking turns.
- * Same samples, URLs and sound otherwise. Sources: docs/audio/sound-library.md.
+ * Same samples and sound otherwise, served from our own site (sounds.ts). Sources: docs/audio/sound-library.md.
  */
 import { Instrument } from 'smplr'
 import type { Curve, SmplrGroup, SmplrPreset, SmplrRegion } from 'smplr'
+import { sampleStorage } from './sampleCache'
+import { SOUNDS, noteRange, soundsUrl } from './sounds'
 
-const BASE_URL = 'https://smpldsnds.github.io/sfzinstruments-dsmolken-double-bass'
-const SFZ_URL = `${BASE_URL}/d_smolken_rubner_bass_pizz.sfz`
+const BASE_URL = soundsUrl('bass')
+const SFZ_URL = `${BASE_URL}${SOUNDS.bass.sfz}`
 
 type Props = Record<string, string>
 
@@ -81,15 +83,17 @@ export function bassPreset(sfz: string): SmplrPreset {
       group.regions.push(region)
     }
   }
-  return { samples: { baseUrl: BASE_URL, formats: ['ogg', 'm4a'] }, groups: groups.filter((g) => g.regions.length) }
+  return { samples: { baseUrl: BASE_URL, formats: ['m4a'] }, groups: groups.filter((g) => g.regions.length) }
 }
 
 /** The pizzicato double bass as a smplr instrument (same options as smplr's own instruments). */
 export const DoubleBass = Instrument<object>((_ctx, _options, smplr) =>
-  fetch(SFZ_URL)
+  sampleStorage
+    .fetch(SFZ_URL)
     .then((r) => {
       if (!r.ok) throw new Error(`bass sfz: ${r.status}`)
       return r.text()
     })
-    .then((sfz) => smplr.loadInstrument(bassPreset(sfz))),
+    // Only the notes the band plays: the sfz's noise regions and top notes are not on our site.
+    .then((sfz) => smplr.loadInstrument(bassPreset(sfz), { notesToLoad: { notes: noteRange(SOUNDS.bass), fallback: 'nearest' } })),
 )

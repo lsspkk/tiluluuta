@@ -1,0 +1,33 @@
+{
+  "comment": "What the band loads, read by the app (lib/audio/band.ts, doubleBass.ts) and by scripts/fetch-sounds.mjs, which copies exactly these files into app/public/sounds/. MIDI note ranges; m4a (AAC) only, it plays on every browser.",
+  "piano": {
+    "low": 48,
+    "high": 84
+  },
+  "bass": {
+    "low": 24,
+    "high": 67,
+    "sfz": "d_smolken_rubner_bass_pizz.sfz"
+  },
+  "drums": {
+    "kick": "h2ogmbd/Kick-Med.m4a",
+    "snare": "h2ogmsn/Snare-Med.m4a",
+    "stick": "h2ogmsn/SideStick-Med.m4a",
+    "clap": "h2ogmcp/HandClap.m4a",
+    "hat": "h2ogmhh/HatClosed-Med.m4a",
+    "hatOpen": "h2ogmhh/HatOpen-Med.m4a",
+    "hatPedal": "h2ogmhh/HatPedal-Med.m4a",
+    "ride": "h2ogmcy/Ride-Med.m4a",
+    "rideBell": "h2ogmcy/Bell-Med.m4a",
+    "crash": "h2ogmcy/Crash-Med.m4a",
+    "tomHi": "h2ogmht/Tom1-Med.m4a",
+    "tomMid": "h2ogmmt/Tom2-Med.m4a",
+    "tomLow": "h2ogmft/TomFloor-Med.m4a",
+    "cowbell": "h2ogmcb/Cowbell-Med.m4a",
+    "shaker": "h2o808/808_Shaker.m4a",
+    "clave": "h2o808/808_Clave.m4a",
+    "conga": "h2o808/808_Conga.m4a"
+  },
+  "version": "15fe6650",
+  "bytes": 16939657
+}

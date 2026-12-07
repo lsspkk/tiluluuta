@@ -62,3 +62,18 @@ Tiluluuta is free software under the [GNU General Public License v3.0 or later](
 (`GPL-3.0-or-later`). You may use, change and share it, but anything you ship that is built from
 it must also be GPL and come with its source. The bundled sounds and patterns keep their own
 licences, listed in `docs/audio/sound-library.md` and `docs/patterns/sources.md`.
+
+### Fonts
+
+Baloo 2 (headings) and Dancing Script (the handwritten tempo words on the player) are bundled from
+the `@fontsource` npm packages; both are under the SIL Open Font License 1.1, which allows
+bundling them with any software.
+
+### Sounds copied from other projects
+
+The audio samples in `app/public/sounds/` are not ours: the piano (Akai, Public Domain), the
+double bass (D. Smolken, CC0) and the drums (Hydrogen kits, GPL-2.0). What exactly was copied,
+from where, who made it and why its licence lets us copy it:
+[`app/public/sounds/README.md`](app/public/sounds/README.md); every single file with its source
+URL: [`app/public/sounds/FILES.md`](app/public/sounds/FILES.md). The licence texts are next to the
+files (`bass/LICENSE`, `drums/LICENSE`).

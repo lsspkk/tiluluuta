@@ -11,6 +11,8 @@
   --color-highlight: #e85d90;
 
   --font-display-fun: 'Baloo 2', cursive;
+  /* Handwriting, for the Italian tempo words on the player's tempo slider. */
+  --font-hand: 'Dancing Script', cursive;
   --font-body: system-ui, sans-serif;
 }
 

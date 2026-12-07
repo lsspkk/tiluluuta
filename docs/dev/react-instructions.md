@@ -237,3 +237,5 @@ it('renders navigation options', () => {
 ```
 
 Run tests with `npx vitest`.
+
+Tiluluuta (2026-12-07): vitest is installed, `npm test` in `app/` runs `vitest run`; no jsdom yet, only `src/lib/` tests (`*.test.ts`, next to the module). `tsconfig.json` excludes `*.test.ts`, so the build's `tsc` doesn't type-check node-only test code.

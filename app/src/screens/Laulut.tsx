@@ -6,7 +6,6 @@ import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { chordSymbol } from '../lib/theory/chords'
 import { chordsOf } from '../lib/song/song'
-import { getBand } from '../lib/audio/band'
 import { useNavStore } from '../stores/navStore'
 import { useSongStore } from '../stores/songStore'
 import { T } from '../lib/texts/fi'
@@ -22,13 +21,11 @@ export function Laulut() {
   const confirmSong = songs.find((s) => s.id === confirmId)
 
   function handleNew() {
-    getBand() // start loading the sounds now, so the first chord tap plays at once
     createSong()
     go('soinnut')
   }
 
   function handleOpen(id: string) {
-    getBand()
     openSong(id)
     go('soitto')
   }

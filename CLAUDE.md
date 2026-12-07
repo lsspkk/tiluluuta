@@ -5,7 +5,8 @@ duuri / molli / 7 / …), arranges them into parts (A, B, intro, ending), picks 
 instruments, and presses play. The band plays from sample-based soundbanks, kept on the device.
 
 Name: *tilulii* (the old poetic "I'm playing a little tune") + *luuta* (a broom) — one funny word
-that a search engine can find. Lowercase `tiluluuta` for the folder, repo and URL.
+that a search engine can find. Lowercase `tiluluuta` only for the folder, repo, URL and storage keys; everywhere the name is
+shown (page title, headers, texts) it is `Tiluluuta`.
 
 Sibling of `../scales` (https://github.com/lsspkk/scales, MIT: same stack, task workflow, GitHub
 Pages deploy, note naming, the pitch tuner) and `../downtempo` (https://github.com/lsspkk/downtempo,

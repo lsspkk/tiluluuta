@@ -1,4 +1,4 @@
-/** Copied from ../scales (MIT, same author): live tuner hook. */
+/** Copied from ../scales (MIT, same author): live tuner hook. Changed here: one permission request at a time. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Tuner, TUNER_FFT_SIZE, DEFAULT_TUNER_SETTINGS } from '../lib/audio/tuner'
 import type { TunerReading, TunerSettings } from '../lib/audio/tuner'
@@ -45,6 +45,10 @@ export function useMicPitch(settings: Partial<TunerSettings> = {}) {
   // it after each await and bails (releasing its stream) if it's been torn down
   // or superseded — so unmounting mid-permission-prompt can't leave the mic on.
   const sessionRef = useRef(0)
+  // The permission request still waiting for an answer. A second start() (React StrictMode runs
+  // effects twice in development, or a quick re-tap) reuses it: a second getUserMedia call
+  // could make the browser ask again, after the child already left the tuner page.
+  const pendingRef = useRef<Promise<MediaStream> | null>(null)
   const tunerRef = useRef<Tuner>(new Tuner())
   // Mirror the latest settings into a ref the rAF loop reads, so changes apply
   // live without restarting the mic. No deps array: re-merge after every commit
@@ -69,13 +73,20 @@ export function useMicPitch(settings: Partial<TunerSettings> = {}) {
     if (streamRef.current) return
     const session = ++sessionRef.current
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-      })
-      // Unmounted or stopped while the permission prompt was open: don't go live,
-      // just release the mic we were just granted.
+      const request =
+        pendingRef.current ??
+        (pendingRef.current = navigator.mediaDevices
+          .getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+          .finally(() => {
+            pendingRef.current = null
+          }))
+      const stream = await request
+      // Unmounted or stopped while the permission prompt was open: don't go live. A newer start()
+      // may be awaiting the same request and take the stream; release it only if none did.
       if (session !== sessionRef.current) {
-        stream.getTracks().forEach((t) => t.stop())
+        setTimeout(() => {
+          if (streamRef.current !== stream) stream.getTracks().forEach((t) => t.stop())
+        }, 0)
         return
       }
       streamRef.current = stream

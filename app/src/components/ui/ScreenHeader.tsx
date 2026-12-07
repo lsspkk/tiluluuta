@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { ListMusic } from 'lucide-react'
+import { House } from 'lucide-react'
 import { IconButton } from './IconButton'
 import { T } from '../../lib/texts/fi'
 
@@ -21,7 +21,7 @@ interface ScreenHeaderProps {
 }
 
 /** Top bar (ux-patterns §3): title on the left, an icon back button on the right. */
-export function ScreenHeader({ title, subtitle, onBack, backLabel = T.common.back, backIcon = ListMusic, action = null, large = false }: ScreenHeaderProps) {
+export function ScreenHeader({ title, subtitle, onBack, backLabel = T.common.back, backIcon = House, action = null, large = false }: ScreenHeaderProps) {
   return (
     <header className="sticky top-0 z-10 flex min-h-12 items-center gap-2 bg-background/95 py-1 pr-1 pl-3 backdrop-blur">
       <div className="min-w-0 flex-1">

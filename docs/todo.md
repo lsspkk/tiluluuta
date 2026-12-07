@@ -15,6 +15,134 @@ Tasks are separated by a line with three dashes, and each starts with `## Task N
 
 ---
 
+## Task 31: Fancy "where are we" indicator on the player, chosen by the child
+
+Status: draft (the user, 2026-12-07: "kids like fancy indicators of where the song is at; perhaps
+the child can choose a style for that indicator")
+Epic: M6
+
+Today the player highlights the current bar and chord and scrolls the sheet (ChordSheet.tsx).
+Ideas to try: a bouncing ball or a little animal hopping beat by beat over the chords (the
+karaoke ball), a glowing beat dot per beat in the bar, the current chord's root colour filling
+the bar as it plays, confetti on the last chord. Each must stay readable while playing an
+instrument from a music stand, keep the chord symbols visible, and respect reduced motion.
+Where the choice lives: `mvp.md` says "no settings screens", so the user decides: a small
+"look" button on the player that cycles the indicators (no settings screen), or the app's first
+settings screen. Timing comes from the player's position (beat), not from CSS animation, so the
+picture stays on the beat.
+Done when: the child picks an indicator and wants to watch it while playing.
+
+---
+
+## Task 30: Change the style while playing, without leaving the sheet
+
+Status: draft (the user, 2026-12-07: "style selection is too clumsy; the kid won't want to click
+away from the song notes")
+Epic: M6. Related: Task 27 (listening on Tyyli), Task 25 (the tempo panel this would copy).
+
+Today the player's Tyyli button opens the Tyyli screen: the sheet disappears while the child
+chooses. Idea that reuses Task 25's pattern: the Tyyli button opens a style panel in place, above
+the transport row, like the tempo panel: the time signature's styles as a short scrollable row
+or list of chips, the current one checked; a tap switches the band on the next beat (restyle) and
+the sheet stays in view. Open questions: chips vs. a list (style names are long: "Pelimannivalssi");
+whether per-part styles belong here or only on Tyyli; whether tempo and style panels can be open
+together (probably one at a time).
+Done when: while the band plays, the child changes the style in two taps and never loses sight
+of the chords.
+
+---
+
+## Task 29: Chord entry usability — roots, chord kinds, major / minor
+
+Status: draft (the user, 2026-12-07: chord entry is one of the app's weak points)
+Epic: M3. Builds on Tasks 7, 10 and 21 (all in review).
+
+Before designing: the user's concrete notes from testing Tasks 7, 10 and 21 on the phone (what
+was slow, what was confusing, where the child got stuck). Then a short UX study (iReal Pro's
+editor is saved: ireal-editor-buttons; Chordbot, Hookpad, GarageBand chord strips), options, the
+user picks. Likely topics: the two rounds (Sävelet / Soinnut) vs. one keypad with the kind next
+to the root; how a child finds 7, maj7, sus4 without a wall of buttons; hearing every choice.
+Done when: the child enters a real 16-bar song's chords alone, faster than today.
+
+---
+
+## Task 28: Kappale as the place to build the song's structure
+
+Status: draft (the user's call, 2026-12-07: "the Kappale screen is not so good; it should focus
+on how easily the song structure can be entered"). UX study first, options, the user picks.
+Epic: M4
+
+What the screen has today: the name field with a dice button on top; the form as a row of
+coloured blocks that can only grow at the end (+Intro, +A, +B, +Väli, +Loppu), "remove last" and
+"standard form" buttons; a note when a part in the form has no chords.
+
+Problems seen in the code (to check with the user on the phone):
+- A block in the middle can't be removed, moved or replaced: a mistake early in the form means
+  removing everything after it.
+- The blocks are not tappable: they don't play, don't show their bars, don't open the part.
+- The name takes the top of the screen, though it is set once; the structure is the work here.
+- Only five fixed parts (Intro, A, B, Väli, Loppu): no C part (a bridge), no second intro.
+- How long each part is (bars) is not visible, so the length of the song isn't either.
+
+Questions for the study (save pages with the web-research skill): how song-structure editors on a
+phone do it: GarageBand's song sections, Band-in-a-Box / iReal Pro form, Chordbot and Hookpad
+sections, DAW arrangement tracks for beginners; drag to reorder vs. select + move buttons for a
+9-year-old (drag is hard for children: nng-kids-physical); a timeline vs. a wrapped row.
+
+Alternative endings (1st / 2nd) are part of the same design: see Task 12's note.
+
+Where repeats belong (to decide with Task 12): a repeat of a whole part is structure, so it fits
+here ("A ×2" as one block with a count, or two A blocks shown as one); a repeat of some bars
+inside a part (|: 4 bars :|) is chord entry and stays on Soinnut. Task 12's option (a) "part ×2"
+would then move to this screen.
+
+Sketch of a direction (not decided): tap a block to select it; a small toolbar for the selected
+block: ← → (move), ×2 (repeat), Trash (remove), and "Soita tästä" (play from here); new blocks are
+inserted after the selected one, not only at the end; the name moves to a smaller row or the
+header.
+
+Done when: the user can build `Intro · A · B · Väli · A · B · Loppu`, fix a wrong block in the
+middle and repeat a part, on the phone, without help.
+
+---
+
+## Task 27: Listen on Tyyli — play / stop, each part's style, each variation
+
+Status: draft (the user's test, 2026-12-07). Options below; the user picks, then spec in
+ux-patterns §4 Tyyli and build.
+Epic: M8
+
+Problem (the user): on Tyyli it is not clear where to play or stop the song; when choosing the
+style of A, B or the intro, there is no way to hear that part; and no way to hear a style's
+variations (intro, verse, chorus, ending).
+
+What the code does today (2026-12-07):
+- Tapping a style in the main list plays a 4-bar preview: the first 4 bars of A (or C F G7 C) in
+  the verse variation, the last bar as the ending. While the song plays, the tap switches the
+  style on the next beat instead. There is no visible play or stop on Tyyli; the preview stops by
+  itself, a full song only from the Soita tab.
+- In the per-part picker (Osat erikseen), picking a style for B or for the intro / väli / loppu
+  also previews A's first 4 bars in the verse variation: the child never hears B's chords, the
+  chorus, or the intro.
+- A style's four variations can only be heard by playing a whole song.
+
+Options:
+- (a) Play / stop on Tyyli: the same round play/stop button as Soitto, fixed above the tab bar
+  (it plays the whole song; the band keeps playing when the child leaves). Shows that Tyyli can
+  play, and gives a stop for the preview.
+- (b) The preview plays the part being chosen: B's first 4 bars in the chorus variation; the frame
+  row plays the intro's bars in the intro variation, then the ending. A small fix to `preview()`.
+- (c) Variation chips on the chosen style: Intro · Säkeistö · Kertosäe · Loppu as a row of chips
+  under the checked style; a tap plays that variation for 4 bars over the song's chords (or
+  C F G7 C). Lets the child hear what A, B and the frame will sound like before choosing.
+- Recommendation: (b) first, it is a bug in what the child hears; then (a); (c) if the user wants
+  to compare variations, since (b) already plays each part's own variation.
+
+Done when: on the phone, choosing a style for B plays B in the chorus variation, and the child
+can stop or start the band on Tyyli without hunting.
+
+---
+
 ## Task 26: Eurovision and K-pop styles, with synths and more instruments
 
 Status: draft
@@ -43,11 +171,36 @@ measured (`scripts/measure-samples.mjs`), so new instruments go through it.
 
 Done when: the child picks a Eurovision or K-pop style and says it sounds like the real thing.
 
+Found so far (2026-12-07, groundwork for the design chat; nothing built):
+
+- Electronic kit: smplr `DrumMachine` sets (TR-808, LM-2, Casio-RZ1, MFB-512 and six more) from
+  smpldsnds `drum-machines`, "a collection of public domain samples"
+  ([lic-smpldsnds-drum-machines](web/lic-smpldsnds-drum-machines.txt)). Same engine and host as
+  today, a few hundred kB per kit, and Task 5's `fetch-sounds.mjs` can copy one. The TR-808 is the
+  classic clap / kick of dance pop.
+- Not usable: smplr `DrumAbuse` (the Synthabuse collection): its smpldsnds repos carry no licence.
+- Synth sounds, two legal paths:
+  - FluidR3_GM through smplr `Soundfont` (CC-BY 3.0, credit line;
+    [lic-midijs-soundfonts-readme](web/lic-midijs-soundfonts-readme.txt)): Synth Bass 1, Pad 2
+    warm, Lead 2 sawtooth, Synth Strings 1 are 2.4–3.9 MB each as the prerendered ogg .js files
+    (all 88 notes; our own trimmed copy would be smaller). Sound quality: FluidR3 is a 2000s GM
+    bank, its synths are thin next to modern K-pop.
+  - Our own Web Audio synth (oscillators + filter + envelope), wrapped in the same
+    `start({ note, time, duration, velocity })` face smplr's `Sequencer` tracks use: zero download,
+    no licence question, and pads, plucks, supersaw leads and synth bass are exactly what
+    subtractive synthesis makes, so "sounds like the real thing" is reachable. Costs our own code
+    and CPU care on old phones. A plain sine / saw is not enough; it needs detune, filter envelope
+    and a little reverb (smplr has a `Reverb` effect).
+- Recommendation for the chat: the TR-808 kit plus our own small synth (bass, pad, pluck) for one
+  strong style first (K-pop / Eurovision dance pop, four-on-the-floor), then judge by ear on the
+  phone. Patterns: MMA has `trance`, `boneym` (already used in Task 24) but nothing K-pop; write our
+  own from studied references.
+
 ---
 
 ## Task 25: Redesign the player (Soitto) controls
 
-Status: pending
+Status: review (built 2026-12-07: transport row Tyyli · tempo · play, all h-14; the tempo button opens a tempo panel with a tempo slider 40–200 (ticks every 25, the current Italian tempo word big in handwriting above it; replaced Hidas / Keski / Nopea on the user's call) and −10 −1 [Napauta] +1 +10; ux-patterns §4 Soitto. Options weighed: tempo as its own row always shown (more chrome), a modal sheet (hides the sheet while playing), the panel (picked: nonmodal, shown only when wanted).)
 Epic: M6 (the user's request, 2026-12-07)
 
 Problem (not a solution): the transport row does too much in one line: tempo −10 / −1, the tempo
@@ -117,7 +270,7 @@ choosing A-molli turns C into C, A into Am, and so on.
 
 ---
 
-## Task 22: A key change for a part or a run of bars
+## Task 22: Transpose the song, and a key change for a part — in the key panel
 
 **Status:** draft
 **Epic:** M3 (the user's request, 2026-12-07)
@@ -126,6 +279,28 @@ Problem: a song can modulate (B in another key, or the last chorus a step up); c
 come from the wrong key. Sketch: a part may have its own key (`Song.partKeys`), found from its own
 first and last roots when it differs clearly from the song's, shown on the key panel as "B-osa:
 D-duuri"; later a key from a given bar on. Study how iReal Pro and chord-chart apps show it first.
+
+Note (2026-12-07): the key only decides which kind a new chord gets (`qualityInKey`) and the
+round-1 symbols; a chord the child set by hand in round 2 keeps its kind. So the cheapest fix is
+a per-part key (`Song.partKeys`, the same key panel with a part name on it), and changing it
+re-derives only that part's chords. A key from a given bar on can wait until a song needs it.
+
+The user's call (2026-12-07): key change and transpose belong in the key panel (Sävellaji), the
+same group of actions. Two different things to keep apart there:
+- Today a tap on a note in the open panel says "this song IS in that key": the chords stay where
+  they are and only their kinds are re-derived (fixing the guess).
+- Transpose says "MOVE the song to another key": every chord moves by the same step, the key
+  moves with it, the kinds stay. (A practice need too: a key that suits the violin or the voice.)
+Options for the panel:
+- (a) A stepper row under the note grid: "Siirrä" with −1 and +1 (a semitone each), the new key
+  shown in the panel's title as it changes, the new home chord heard on each tap (ux-principles 1).
+  Clear and safe: the note grid keeps its one meaning.
+- (b) A segmented control on top of the panel: "Sävellaji · Siirrä"; in Siirrä the note grid
+  moves the song to the tapped key. One grid, fewer buttons, but the same tap does two different
+  things depending on a mode the child must notice.
+- Per-part key (B in another key, the sketch above) as a third row: "Oma sävellaji tälle osalle",
+  shown only when a part is selected; it can follow after transpose.
+Recommendation: (a) for transpose first (whole song), then the per-part key.
 
 ---
 
@@ -349,6 +524,35 @@ higher-priority MVP work.
 A song the user entered had repeats, and there was no simple way to enter them. Sketch: a
 "repeat ×2" toggle on a part, or repeat signs around a run of bars in Soinnut, shown as |: :| in
 both sheets; the arranger plays the bars twice. 1st/2nd endings are v2 (see epics.md).
+
+Options for the user to pick (study 2026-12-07; sources: [ireal-editor-buttons](web/ireal-editor-buttons.txt)
+— iReal Pro's editor puts the open / close repeat barlines and the 1st / 2nd / 3rd endings on the
+bottom row of its keypad, and a repeat count is a text "3x"; its player goes back to the start of
+the form by itself, so a whole-form repeat needs no sign):
+
+- Already possible: a whole part twice is `A A` in the form (Kappale). The gap is a repeat inside
+  a part, as in sheet music `|: 4 bars :|`, and a form that is hard to read when long.
+- (a) Part ×2: a `1× / 2×` segmented control on the part chip row of Soinnut; the part plays
+  twice wherever it is in the form; the sheet shows `|:` `:|` around it and Kappale shows
+  "A ×2". One tap, no new symbols to learn; can't repeat half a part.
+- (b) Repeat signs on bars (the iReal Pro way): two icon buttons in the round-1 zoom row, "repeat
+  starts here" and "repeat ends here" (Lucide `Repeat` family), on the selected bar. Matches the
+  sheet music the child copies from; two taps on two bars and a new idea to learn; a lone open
+  sign needs a rule (ignored, or repeats to the part's end).
+- (c) Write it out: a quick fill "copy bars 1–4 to 5–8" (like the existing Wand2 fills). No new
+  model at all; the child edits the copy twice if it changes.
+- Recommendation: (a) now, it covers the common case with one control and no arranger risk;
+  (b) when 1st / 2nd endings come (v2), because endings need the bar-level signs anyway.
+
+Alternative endings (the user, 2026-12-07: "common in melodies; they could speed up song writing
+here too"). A part often repeats with only its last bars changed (1st / 2nd ending, volta).
+Sketch of a model that fits ours: a part may have a second ending, the last N bars (1–4) entered
+again on Soinnut as "Loppu 2" of that part; the 1st time the part comes in the form it plays its
+own last bars, the 2nd time the alternative, then alternating. The child enters the shared bars
+once. The sheet shows the volta brackets "1." and "2." over the alternatives. Entry on Soinnut
+(it's bars), and the form on Kappale (Task 28) shows "A" and "A (2.)" so the child sees which pass
+plays which ending. epics.md lists endings as v2; the user decides whether they come now, with
+Task 12 and Task 28, since repeats, endings and the form are one design.
 
 ## Task 10: Chord editor — bar zoom, chord stepping, more chord kinds
 
@@ -595,7 +799,7 @@ waltz, three beat dots. Same with 2/4 and Polkka. A 4/4 song saved before this s
 
 ## Task 5: Serve the samples from our own site
 
-**Status:** draft
+**Status:** review (built 2026-12-07: `scripts/fetch-sounds.mjs` copies the notes we play (`app/src/lib/audio/sounds.json`: piano 48–84 all layers, bass 24–67, 17 drum files), m4a only, into `app/public/sounds/` (17 MB, with LICENSE files and a README); band.ts and doubleBass.ts load from there with smplr `notesToLoad`, fallback nearest. Licences checked in each repo: piano PD, bass CC0 1.0, drums GPL-2.0. Provenance: `app/public/sounds/README.md` and `FILES.md`, linked from the main README. The samples are kept on the device in the Cache API (`lib/audio/sampleCache.ts`), downloaded once.)
 **Epic:** M2 (found in Task 4)
 
 ### Goal

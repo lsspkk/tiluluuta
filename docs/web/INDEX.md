@@ -93,3 +93,14 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | m3-buttons | 2026-12-06 | https://m3.material.io/components/buttons/guidelines | Material 3 common buttons: filled, tonal, outlined, text; emphasis hierarchy |
 | nng-mobile-nav-patterns | 2026-12-06 | https://www.nngroup.com/articles/mobile-navigation-patterns/ | NN/g: mobile navigation patterns, tab bars visible, labels |
 | style-biab-substyles | 2026-12-06 | https://www.pgmusic.com/manuals/bbm2024full/chapter13.htm | Band-in-a-Box StyleMaker: a substyle laid-back (verse), b substyle chorus/bridge, 2-bar endings |
+| apple-hig-steppers | 2026-12-07 | https://developer.apple.com/design/human-interface-guidelines/steppers.md | Apple HIG steppers: two segments for small fixed increments; pair with a field for big jumps |
+| ireal-about-player | 2026-12-07 | https://technimo.helpshift.com/hc/en/3-ireal-pro/faq/103-about-the-player/?p=ios | iReal Pro: about the player screen and its controls |
+| ireal-practicing-tips | 2026-12-07 | https://technimo.helpshift.com/hc/en/3-ireal-pro/faq/326-practicing-tips | iReal Pro practicing tips: tempo, auto tempo increase, transpose |
+| ux-metronome-tempo-countin | 2026-12-07 | https://screensdesign.com/articles/mobile-metronome-tempo-count-in-ux/ | Design review of mobile metronome / tempo UIs: BPM readout, plus/minus, tap, dial |
+| nng-bottom-sheet | 2026-12-07 | https://www.nngroup.com/articles/bottom-sheet/ | NN/g: bottom sheets, when to use, dismissal, back action |
+| lic-splendid-piano-readme | 2026-12-07 | https://raw.githubusercontent.com/smpldsnds/sfzinstruments-splendid-grand-piano/main/README.md | smpldsnds Splendid Grand Piano README: source and licence of the piano samples |
+| lic-smolken-bass-license | 2026-12-07 | https://raw.githubusercontent.com/smpldsnds/sfzinstruments-dsmolken-double-bass/main/LICENSE | smpldsnds Smolken double bass LICENSE file |
+| lic-smolken-bass-readme | 2026-12-07 | https://raw.githubusercontent.com/smpldsnds/sfzinstruments-dsmolken-double-bass/main/README.md | smpldsnds Smolken double bass README: source and licence |
+| lic-hydrogen-drums-readme | 2026-12-07 | https://raw.githubusercontent.com/smpldsnds/hydrogen-drum-samples/main/README.md | smpldsnds Hydrogen drum samples README: source and licence |
+| lic-hydrogen-drums-license | 2026-12-07 | https://raw.githubusercontent.com/smpldsnds/hydrogen-drum-samples/main/LICENSE | smpldsnds Hydrogen drum samples LICENSE file (GPL-2.0) |
+| fi-singingcarrots-pitch-monitor | 2026-12-07 | https://singingcarrots.com/fi/pitch-monitor | Singing Carrots pitch monitor in Finnish: real Finnish UI wording of a pitch detector (microphone, start/stop) |

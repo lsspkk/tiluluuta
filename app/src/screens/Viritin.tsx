@@ -1,4 +1,5 @@
-import { Mic, MicOff } from 'lucide-react'
+import { useEffect } from 'react'
+import { Mic } from 'lucide-react'
 import { Button } from '../components/ui/Button'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { TunerDial } from '../components/ui/TunerDial'
@@ -48,13 +49,20 @@ function advice(cents: number | null, onString: boolean): string {
   return cents < 0 ? T.viritin.tooLow : T.viritin.tooHigh
 }
 
-/** Tuner for violin and guitar: open the mic, play a string, follow the needle. Tap a string to hear it. */
+/** Tuner for violin and guitar: it listens as soon as the page opens; play a string, follow the needle. Tap a string to hear it. */
 export function Viritin() {
   const go = useNavStore((s) => s.go)
   const pitch = useMicPitch(SETTINGS)
+  const { start, stop } = pitch
+  // The tap that opened this page starts the tuner: no button to press first. Leaving the page,
+  // locking the phone or switching apps turns the mic off (useMicPitch).
+  useEffect(() => {
+    void start()
+  }, [start])
   const string = ALL_STRINGS.find((s) => s.midi === pitch.midi)
   const inTune = string != null && pitch.cents != null && Math.abs(pitch.cents) <= ACCURACY_CENTS
-  const noteLetter = pitch.noteName?.replace(/-?\d+$/, '').replace('#', '♯') ?? '–'
+  // Nothing heard: an empty line of the same height, so the page doesn't jump when a note comes.
+  const noteLetter = pitch.noteName?.replace(/-?\d+$/, '').replace('#', '♯') ?? '\u00a0'
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col pb-3">
@@ -68,11 +76,10 @@ export function Viritin() {
           {noteLetter}
         </div>
         <p className="h-7 text-center text-lg font-semibold" aria-live="polite">
-          {pitch.listening ? advice(pitch.cents, string != null) : T.viritin.start}
+          {pitch.listening && advice(pitch.cents, string != null)}
         </p>
         {pitch.error && <p className="text-center text-red-700">{T.viritin.micError}</p>}
 
-        <p className="-mb-1 self-start text-sm font-semibold text-ink-muted">{T.viritin.hearString}</p>
         {[
           { label: T.viritin.violin, strings: VIOLIN, cols: 'grid-cols-4' },
           { label: T.viritin.guitar, strings: GUITAR, cols: 'grid-cols-6' },
@@ -102,17 +109,24 @@ export function Viritin() {
         <p className="text-center text-sm text-ink-muted">{T.viritin.reference}</p>
       </section>
 
-      <div className="px-3">
-        <Button
-          variant={pitch.listening ? 'tonal' : 'filled'}
-          size="lg"
-          icon={pitch.listening ? MicOff : Mic}
-          onClick={() => (pitch.listening ? pitch.stop() : void pitch.start())}
-          className="w-full"
-        >
-          {pitch.listening ? T.viritin.micOff : T.viritin.micOn}
-        </Button>
-      </div>
+      {/* Only when the mic is off: back from the background, permission refused, or the phone
+          wanted a tap to start (iPhone). stop() first: a start still waiting is dropped. */}
+      {!pitch.listening && (
+        <div className="px-3">
+          <Button
+            variant="filled"
+            size="lg"
+            icon={Mic}
+            onClick={() => {
+              stop()
+              void start()
+            }}
+            className="w-full"
+          >
+            {T.viritin.micOn}
+          </Button>
+        </div>
+      )}
     </div>
   )
 }

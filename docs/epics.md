@@ -16,6 +16,13 @@ Loppu made from it in a tap, saved with a silly Finnish name, three styles, play
 
 # MVP
 
+## Priorities (the user, 2026-12-07)
+
+The app's weak points now, in the user's words: the song structure (Task 28, with repeats and
+endings, Task 12), the pop styles the child loves (Tasks 24, 26), entering chords (Task 29), and
+playing: choosing a style without leaving the sheet (Task 30) and a fancy position indicator the
+child can choose (Task 31). Most built work still waits in `review` for the phone test.
+
 ## Where we are (2026-12-06): big picture
 
 The MVP flow exists end to end, but the user's phone tests show it isn't usable yet. Before new
