@@ -15,6 +15,46 @@ Tasks are separated by a line with three dashes, and each starts with `## Task N
 
 ---
 
+## Task 36: Router — back by swiping, screens as links
+
+Status: review (built 2026-12-08 as option A, the user's pick: no router library. `navStore.go()`
+writes the address with pushState / replaceState and a popstate listener sets the screen and the
+open song from it; Tyyli's part list is a sub-view (`openSub` / `closeSub`) with its own history
+step. Decisions taken by the recommendations below (the user didn't pick): (1) replace for tabs,
+(2) keep playing. ux-patterns N7. Option B, React Router as in scales, stays possible later.)
+The user, 2026-12-08: "the app should support back navigation by swiping, perhaps main areas
+should be links".
+Epic: M10
+
+How it works today: `stores/navStore.ts` holds the screen; `go(screen)` swaps it; the song open is
+`currentId` in songStore. Nothing touches the browser history, so back leaves the app.
+
+Proposal (the sibling `../scales` stack, read its `main.tsx` and `App.tsx` before copying):
+- React Router v7 with `HashRouter`. Addresses: `#/` song list, `#/viritin`, `#/tietoa`,
+  `#/laulu/<id>/soinnut`, `…/kappale`, `…/tyyli`, `…/soita`; Tyyli's per-part picker as
+  `…/tyyli/A` (so back closes it, as the ChevronLeft does).
+- The bottom bar's tabs and the song list rows become links (`NavLink`, the active pill from
+  `isActive`); `go()` callers move to `useNavigate`. The open song comes from the address, so
+  `currentId` is set from the route.
+- The band keeps playing across screens (the player lives outside React), as now.
+- Lazy screens stay lazy (react-instructions §5).
+
+To decide (the user):
+- (1) Tabs inside a song: push or replace? Push: back steps through the tabs you visited
+  (Soita → Tyyli → Soinnut → list). Replace: back from any tab goes to the song list in one
+  step. Recommendation: replace, so back always means "up one level" and a child never swipes
+  back through ten tab visits.
+- (2) Back while the band plays on Soita: stop the band, or keep it playing on the screen you go
+  back to? Recommendation: keep playing (as tab switches do now); the Stop button is there.
+- (3) An address with a song id that no longer exists (deleted, other phone): go to the song
+  list. (Default, no question unless the user wants otherwise.)
+
+Done when: on an iPhone and an Android phone, the back swipe from a song's tab returns to the
+song list, from Tyyli's part picker returns to Tyyli, and from the song list leaves the app;
+reloading a song's page opens the same song and tab.
+
+---
+
 ## Task 35: Chord sheet look — rehearsal marks, short bar lines, chord symbols, scrolling ahead
 
 Status: review (built 2026-12-08, the user's review: "the chord chart looks very plain; bar lines

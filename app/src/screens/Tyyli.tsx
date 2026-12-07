@@ -34,7 +34,11 @@ export function Tyyli() {
   const song = useCurrentSong()
   const updateSong = useSongStore((s) => s.updateSong)
   const go = useNavStore((s) => s.go)
-  const [picking, setPicking] = useState<Slot | null>(null)
+  // The per-part style list is a sub-view with its own history step: back closes it (Task 36).
+  const sub = useNavStore((s) => s.sub)
+  const openSub = useNavStore((s) => s.openSub)
+  const closeSub = useNavStore((s) => s.closeSub)
+  const picking = STYLE_SLOTS.some((slot) => slot.key === sub) ? (sub as Slot) : null
   /** "Osat erikseen" opened: per-part rows shown even while all parts share a style. */
   const [split, setSplit] = useState(false)
   if (!song) return null
@@ -65,7 +69,7 @@ export function Tyyli() {
     const slot = STYLE_SLOTS.find((s) => s.key === picking)
     return (
       <div className="mx-auto min-h-dvh max-w-md pb-20">
-        <ScreenHeader title={slot?.title ?? ''} onBack={() => setPicking(null)} backLabel={T.nav.style} backIcon={ChevronLeft} />
+        <ScreenHeader title={slot?.title ?? ''} onBack={closeSub} backLabel={T.nav.style} backIcon={ChevronLeft} />
         <div className="px-3">
           <StyleList styles={stylesFor(meter)} chosen={getStyle(song.styles[picking], meter).id} onPick={(id) => setStyle(picking, id)} />
         </div>
@@ -107,7 +111,7 @@ export function Tyyli() {
                 <li key={slot.key}>
                   <button
                     type="button"
-                    onClick={() => setPicking(slot.key)}
+                    onClick={() => openSub(slot.key)}
                     className="flex min-h-14 w-full items-center gap-3 px-3 py-1.5 text-left active:bg-primary/10"
                   >
                     <span className="w-20 shrink-0 text-sm leading-tight font-semibold text-ink-muted">{slot.label}</span>

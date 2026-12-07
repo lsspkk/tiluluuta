@@ -25,6 +25,14 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 - N5. No hamburger menu ([nng-hamburger-menus](../web/nng-hamburger-menus.txt)).
 - N6. The same information is not shown twice: the active tab already says which screen you are
   on, so the header doesn't repeat it (the user's call, 2026-12-07, Task 16).
+- N7. The phone's back gesture goes back one step inside the app (the user's call 2026-12-08,
+  Task 36). Every screen has an address (`#/`, `#/viritin`, `#/tietoa`, `#/laulu/<id>/soinnut`
+  … `/soita`, Tyyli's part list `#/laulu/<id>/tyyli/A`). Opening a song, the tuner or About adds
+  a history step; switching tabs inside a song does not, so back from any tab goes straight to
+  the song list ("up one level"); the part list on Tyyli is its own step, so back closes it.
+  The House button and the part list's ChevronLeft do the same as back. Reloading opens the same
+  screen; an address with an unknown song opens the song list. The band keeps playing on tab
+  changes; leaving the song stops it, as before.
 
 ### Buttons
 

@@ -165,6 +165,18 @@ backed up, or shared with a friend or teacher. Not started; broken into tasks wh
 
 ---
 
+## M10 — Back navigation and links: every screen has a URL (the user's request, 2026-12-08)
+
+The phone's back gesture (iPhone edge swipe, Android back) must go back one step inside the app,
+not out of it. Today the screen is only state in `navStore`, so the browser has no history and
+back leaves the app. Every screen gets its own address and the main areas become links, as in
+the sibling `../scales` (React Router v7, `HashRouter`, `#/…` addresses, which GitHub Pages serves
+without any server setup). Bonus: a song's link can be reloaded or saved to the home screen and
+opens the same screen. Tasks: Task 36 (built as a small history layer in navStore; React Router
+only if real links are ever needed).
+
+---
+
 # v2
 
 Topics, not ordered. Each becomes one or more epics when the MVP is done. Add one line here for
