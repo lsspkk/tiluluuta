@@ -15,6 +15,60 @@ Tasks are separated by a line with three dashes, and each starts with `## Task N
 
 ---
 
+## Task 26: Eurovision and K-pop styles, with synths and more instruments
+
+Status: draft
+Epic: M9 (the user's request, 2026-12-07). Design in chat with the user first, then split into build tasks.
+
+Problem (not a solution): the child loves Eurovision and K-pop. Our band is piano, double bass
+and an acoustic kit, and that won't make those styles sound right: this music is built on
+synthesizers (pads, plucks, leads, synth bass), electronic drums and claps, and layers of more
+than three parts. We need good-quality patterns for these styles and nice instruments to play
+them, likely a fourth and fifth instrument in a pattern.
+
+To decide in the task, with the user:
+- Which sounds matter most (synth pad, pluck / arp, synth bass, electronic kit, maybe strings or
+  brass stabs) and where they come from: smplr's other instruments, SoundFont banks, our own
+  samples, or Web Audio synthesis. Licence and download size per source (research rules,
+  `docs/research/README.md` § Licence policy).
+- Where good patterns come from: MMA has few of these genres; look for openly licensed
+  pop / EDM / K-pop grooves and chord rhythms, or write our own from studied references.
+- How the groove format (`lib/styles/groove.ts`) and the arranger grow from three roles to five
+  or more, and what the mixer shows (one slider per instrument, or per role).
+- What a 9-year-old hears first: one or two strong styles done well beats many thin ones.
+
+Watch out: the MVP rules in `docs/mvp.md` (nice sound, simple UI); every new sample and pattern
+needs its row in `docs/audio/sound-library.md` or `docs/patterns/sources.md`; the mix is
+measured (`scripts/measure-samples.mjs`), so new instruments go through it.
+
+Done when: the child picks a Eurovision or K-pop style and says it sounds like the real thing.
+
+---
+
+## Task 25: Redesign the player (Soitto) controls
+
+Status: pending
+Epic: M6 (the user's request, 2026-12-07)
+
+Problem (not a solution): the transport row does too much in one line: tempo −10 / −1, the tempo
+number with tap tempo, +1 / +10, a Tyyli button and play/stop. A quick fix on 2026-12-07 stacked
+the tempo steps in pairs to make room for Tyyli (while playing the tabs hide, so the child had no
+way to change the style). The user finds the button heights on that row horrible and wants the
+whole thing redesigned; maybe the tempo gets its own row.
+
+To decide in the task, with the user: what the child needs while the band plays (play/stop,
+tempo, the style, the tabs?) and how often; whether tempo is its own row, a sheet that opens from
+the tempo number, or named presets (hidas / keski / nopea, ux-principles 11); how the
+distraction-free mode (N3, N4) fits; the chrome budget at 360 × 640 (ux-patterns §2). Look at
+how iReal Pro and other practice players lay out tempo and transport, save pages with the
+web-research skill, offer a few options with sketches and trade-offs, let the user pick, then
+spec it in `ux-patterns.md` §4 Soitto and build.
+
+Done when: every control on the player is one height family from §3, nothing wraps with the
+largest phone text, and the child can change tempo and style while playing without hunting.
+
+---
+
 ## Task 24: Disko, Dance and Purkkapop styles
 
 **Status:** review (built 2026-12-07)

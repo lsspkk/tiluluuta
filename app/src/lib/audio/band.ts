@@ -2,11 +2,12 @@
  * The band: piano (chords), double bass and an acoustic drum kit, loaded once through smplr.
  * Sources and licences: docs/audio/sound-library.md.
  */
-import { Sampler, Smolken, SplendidGrandPiano } from 'smplr'
+import { Sampler, SplendidGrandPiano } from 'smplr'
 import type { Chord } from '../theory/chords'
 import { bassRoot, pianoVoicing } from '../theory/chords'
 import type { DrumName } from '../styles/groove'
 import { getAudioContext, unlockAudio } from './context'
+import { DoubleBass } from './doubleBass'
 import type { Mix } from './mix'
 import { levelOf, volumeFor } from './mix'
 
@@ -37,7 +38,7 @@ const DRUM_FILES: Record<DrumName, string> = {
 
 export interface Band {
   piano: ReturnType<typeof SplendidGrandPiano>
-  bass: ReturnType<typeof Smolken>
+  bass: ReturnType<typeof DoubleBass>
   drums: ReturnType<typeof Sampler>
   ready: Promise<void>
 }
@@ -72,7 +73,7 @@ export function getBand(): Band {
   }
 
   const piano = SplendidGrandPiano(context, { volume: volumeFor('piano'), decayTime: 0.4, onLoadProgress: track('piano') })
-  const bass = Smolken(context, { instrument: 'Pizzicato', volume: volumeFor('bass'), onLoadProgress: track('bass') })
+  const bass = DoubleBass(context, { volume: volumeFor('bass'), onLoadProgress: track('bass') })
   const buffers = Object.fromEntries(Object.entries(DRUM_FILES).map(([name, file]) => [name, KIT_URL + file]))
   const drums = Sampler(context, { buffers, volume: volumeFor('drums'), onLoadProgress: track('drums') })
 

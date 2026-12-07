@@ -9,7 +9,9 @@ export type MixRole = 'drums' | 'bass' | 'piano'
 export const MIX_ROLES: MixRole[] = ['drums', 'bass', 'piano']
 
 /** Trim by ear after a phone test, in dB ("bass −3" = bass: -3). 0 = as measured. */
-export const TRIM_DB: Record<MixRole, number> = { drums: 0, bass: 0, piano: 0 }
+// 2026-12-07 phone test, after the bass sfz fix: drums 6, bass 4, piano 6 sounded even on almost
+// every style, i.e. the bass 3.8 dB under the other two (docs/audio/mix.md).
+export const TRIM_DB: Record<MixRole, number> = { drums: 0, bass: -3.8, piano: 0 }
 
 /** The child's level per instrument: 0 = off, 5 = normal (as measured), 10 = loudest. */
 export type Mix = Record<MixRole, number>

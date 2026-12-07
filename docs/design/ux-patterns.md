@@ -120,7 +120,8 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 | Undo | `Undo2` | (icon only, aria-label) |
 | Clear | `Delete` | (icon only, aria-label) |
 | Previous / next chord | `ChevronLeft` / `ChevronRight` | (icon only) |
-| Tempo −10 / −1 / +1 / +10 | `ChevronsLeft` / `ChevronLeft` / `ChevronRight` / `ChevronsRight` | (icon only) |
+| Tempo −10 over −1, +10 over +1 | `ChevronsLeft` over `ChevronLeft`, `ChevronsRight` over `ChevronRight` | (icon only) |
+| Player: to the style screen | `Drum` | Tyyli |
 | Play / stop | `Play` / `Square`, filled | (icon only, aria-label Soita / Lopeta) |
 | New random name | `Dices` | Uusi |
 | Quick fill | `Wand2` | the fill's name |
@@ -160,10 +161,17 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 ### Soitto (player): a distraction-free view
 - Main content: the sheet, full height, current bar highlighted and scrolled into view; the
   count-in as a big number over the sheet.
-- Transport row, the screen's toolbar: tempo −10 · −1 · [tempo, also tap tempo] · +1 · +10 ·
-  play/stop: a round 56 px filled button with a filled `Play` / `Square` icon only, the screen's
-  one main action. Round and icon-only so the tempo number keeps the width (the user's call
-  2026-12-07); play/stop is a universal media symbol, so it needs no word (nng-icon-usability).
+- Transport row, the screen's toolbar: [−10 over −1] · [tempo, also tap tempo] · [+10 over +1] ·
+  Tyyli · play/stop. The tempo steps are stacked pairs of `IconButton`s (`h-11 w-11`, `gap-1`):
+  slower left, faster right, the double chevrons (±10) on top, the single ones (±1) under them
+  (the user's call 2026-12-07), so the row is two buttons tall (92 px) and has room for the style button (the user's
+  call 2026-12-07: while playing the tabs hide, so the child had no way to change the style).
+  Tyyli: a tonal `h-14 w-14` button, `Drum` icon over the word "Tyyli" (`text-xs`), as the tab
+  shows it (principle 4); it opens Tyyli and the band keeps playing. Play/stop: a round 56 px
+  filled button with a filled `Play` / `Square` icon only, the screen's one main action. Round
+  and icon-only so the tempo number keeps the width (the user's call 2026-12-07); play/stop is a
+  universal media symbol, so it needs no word (nng-icon-usability). Chrome when stopped: 48 +
+  92 + 56 px = 31 % of 640 (§2).
 - While playing, header and tabs hide (N3, N4); a tap on the sheet shows them; stopping restores
   them. The band keeps playing across the song tabs; a new style takes effect on the next beat.
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Music, Play, Square } from 'lucide-react'
-import { Button } from '../components/ui/Button'
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Drum, Music, Play, Square } from 'lucide-react'
+import { Button, VARIANT_CLASSES } from '../components/ui/Button'
 import { ChordSheet } from '../components/ui/ChordSheet'
 import { IconButton } from '../components/ui/IconButton'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
@@ -92,16 +92,28 @@ export function Soitto() {
         )}
       </section>
 
-      {/* One transport row: tempo − | number + tap | tempo + | play */}
+      {/* One transport row: [−10 over −1] | number + tap | [+10 over +1] | Tyyli | play (ux-patterns §4 Soitto) */}
       <div className="flex items-center gap-1 border-t border-ink/10 px-2 py-1.5 whitespace-nowrap">
-        <IconButton icon={ChevronsLeft} label={T.soitto.slower} onClick={() => changeBpm(song.bpm - 10)} className="w-10" />
-        <IconButton icon={ChevronLeft} label={T.soitto.slower} onClick={() => changeBpm(song.bpm - 1)} className="w-10" />
-        <button type="button" onClick={handleTap} className="flex h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-xl bg-primary/10 leading-none text-ink">
-          <span className="font-display-fun text-xl font-extrabold">{taps > 0 && taps < 4 ? `${taps}/4` : song.bpm}</span>
-          <span className="text-[10px] font-semibold">{T.soitto.tap}</span>
+        <div className="flex shrink-0 flex-col gap-1">
+          <IconButton icon={ChevronsLeft} label={T.soitto.slower} onClick={() => changeBpm(song.bpm - 10)} />
+          <IconButton icon={ChevronLeft} label={T.soitto.slower} onClick={() => changeBpm(song.bpm - 1)} />
+        </div>
+        <button type="button" onClick={handleTap} className="flex h-14 min-w-0 flex-1 flex-col items-center justify-center rounded-xl bg-primary/10 leading-none text-ink">
+          <span className="font-display-fun text-2xl font-extrabold">{taps > 0 && taps < 4 ? `${taps}/4` : song.bpm}</span>
+          <span className="text-xs font-semibold">{T.soitto.tap}</span>
         </button>
-        <IconButton icon={ChevronRight} label={T.soitto.faster} onClick={() => changeBpm(song.bpm + 1)} className="w-10" />
-        <IconButton icon={ChevronsRight} label={T.soitto.faster} onClick={() => changeBpm(song.bpm + 10)} className="w-10" />
+        <div className="flex shrink-0 flex-col gap-1">
+          <IconButton icon={ChevronsRight} label={T.soitto.faster} onClick={() => changeBpm(song.bpm + 10)} />
+          <IconButton icon={ChevronRight} label={T.soitto.faster} onClick={() => changeBpm(song.bpm + 1)} />
+        </div>
+        <button
+          type="button"
+          onClick={() => go('tyyli')}
+          className={`ml-1 inline-flex h-14 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl active:translate-y-px ${VARIANT_CLASSES.tonal}`}
+        >
+          <Drum size={22} aria-hidden />
+          <span className="text-xs leading-none font-semibold">{T.nav.style}</span>
+        </button>
         <button
           type="button"
           onClick={handlePlay}

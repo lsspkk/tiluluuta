@@ -105,6 +105,24 @@ carry the same: a base groove, livelier variations (`…Plus`, `…1`), `…Intr
 - Started with Task 23. Later: fills before a part changes (MMA `…Fill`), a "more energy" choice
   per part, variations for our own Nordic dances.
 
+## M9 — Eurovision and K-pop: synths and a bigger band (the user's request, 2026-12-07; next after M8)
+
+The child loves Eurovision and K-pop. Piano, double bass and an acoustic kit can't make that
+sound: it is built on synthesizers (pads, plucks, leads, synth bass), electronic drums and claps,
+and four or five parts at once. This epic brings those styles with good-quality patterns and
+nice instruments. Task 26 holds the open questions.
+
+- Design first, with the user, in chat: which sounds matter most, where they come from (smplr's
+  other instruments, SoundFont banks, our own samples, Web Audio synthesis), licence and download
+  size; where good patterns come from (MMA has few of these genres). Research saved with the
+  web-research skill. Then break it into tasks and build.
+- The band grows past three roles: the groove format, the arranger, the player and the mixer
+  take a fourth and fifth instrument. Pulls in two v2 lines: "a fourth role (pad, melody)" and
+  "more banks".
+- One or two styles that sound like the real thing beat many thin ones.
+- Every new sample and pattern gets its row in `docs/audio/sound-library.md` or
+  `docs/patterns/sources.md`; new instruments go through `scripts/measure-samples.mjs`.
+
 ## M7 — Export and import songs (the user's request, 2026-12-07)
 
 Songs live only in one browser on one device today, so a song can't be moved to a new phone,

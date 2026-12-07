@@ -67,6 +67,12 @@ three moved down 2.8 dB for headroom).
   likely reason: the K-weighting in BS.1770 and small phone speakers both lose the double bass's
   40–60 Hz fundamental, so the bass is heard mostly through its overtones. If the phone test
   still disagrees, set `TRIM_DB` and write the result here.
+- Two real reasons, found 2026-12-07: smplr 1.3's `Smolken` misread the bass sfz and stacked
+  about 12 samples per note (fixed by `lib/audio/doubleBass.ts`, see sound-library.md), which made
+  the bass far too loud and hid the piano. After that fix the user's phone test still wanted
+  drums 6, bass 4, piano 6 on almost every style, so `TRIM_DB` is bass −3.8 dB (the whole gap on
+  the bass, so the mixer keeps its +4 dB headroom). The measurement's single-sample bass
+  assumption is right now; the remaining gap fits the K-weighting reason above.
 - The drum kit keeps the Hydrogen GM kit's own balance between its drums; MMA's velocities
   assume a GM kit.
 - Per-style loudness differences are left as MMA wrote them (a ballad is quieter than rock).
