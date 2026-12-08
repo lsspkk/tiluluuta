@@ -7,9 +7,9 @@
 import type { Chord } from '../theory/chords'
 import type { Key } from '../theory/key'
 import { detectKey, qualityInKey, tonicChordQuality } from '../theory/key'
-import type { Meter, StyleId } from '../styles/styles'
+import type { Meter, StyleId, TimeSig } from '../styles/styles'
 import type { Mix } from '../audio/mix'
-import { defaultStyles } from '../styles/styles'
+import { beatsOf, defaultStyles } from '../styles/styles'
 import { sillyName } from './sillyNames'
 import { T } from '../texts/fi'
 
@@ -72,8 +72,10 @@ export interface Song {
   parts: Record<PartId, Bar[]>
   form: PartId[]
   styles: { frame: StyleId; A: StyleId; B: StyleId }
-  /** Beats per bar. Songs saved before Task 6 have none: read it with `meterOf`. */
+  /** Felt beats per bar, kept in step with `time`. Songs saved before Task 6 have none: read it with `meterOf`. */
   meter?: Meter
+  /** The time signature (Task 37). Songs saved before it have none: read it with `timeOf`. */
+  time?: TimeSig
   /** Set in the chords round; until then chord kinds follow the detected key. */
   key?: Key
   bpm: number
@@ -92,15 +94,34 @@ export function newSong(): Song {
     name: sillyName(),
     parts: emptyParts(),
     form: [...STANDARD_FORM],
-    styles: defaultStyles(4),
+    styles: defaultStyles('4/4'),
     meter: 4,
+    time: '4/4',
     bpm: DEFAULT_BPM,
     updatedAt: Date.now(),
   }
 }
 
+/** The time signature; older songs have only a meter of quarter beats. */
+export function timeOf(song: Song): TimeSig {
+  return song.time ?? (`${song.meter ?? 4}/4` as TimeSig)
+}
+
+/** Felt beats per bar (2 in 6/8): chord slots per bar. */
 export function meterOf(song: Song): Meter {
-  return song.meter ?? 4
+  return beatsOf(timeOf(song))
+}
+
+/** A slow 6/8 beat (a dotted quarter) for a song moved into 6/8; the usual tempo when moved out. */
+const TEMPO_68 = 60
+
+/** The song in another time signature: bars resized, the time signature's default style, a fitting tempo. */
+export function withTime(song: Song, time: TimeSig): Song {
+  const from = timeOf(song)
+  if (time === from) return song
+  const meter = beatsOf(time)
+  const bpm = time === '6/8' ? TEMPO_68 : from === '6/8' ? DEFAULT_BPM : song.bpm
+  return { ...song, time, meter, bpm, styles: defaultStyles(time), parts: resizeBars(song, meter) }
 }
 
 export function emptyBar(meter: Meter): Bar {

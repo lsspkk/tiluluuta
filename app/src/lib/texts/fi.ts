@@ -48,6 +48,9 @@ export const T = {
     oneTap: 'Painalluksella:', // EN: With one tap:
     undo: 'Peru', // EN: Undo (screen reader label of the undo icon)
     roundRoots: 'Sävelet', // EN: Step 1: Notes (tap the chord roots, fast)
+    step: 'Askel', // new · EN: Step (screen reader label of the Tahti / ½ / Isku control: how much one note fills and how far the cursor moves)
+    stepBar: 'Tahti', // new · EN: Bar (a note fills the whole bar, then the next bar)
+    stepBeat: 'Isku', // new · EN: Beat (a note fills one beat, then the next beat)
     roundChords: 'Soinnut', // EN: Step 2: Chords (major, minor, 7 from the key)
     rootsHint: 'Klikkaa nuotti.', // EN: Tap a note. It fills the whole bar.
     slotHint: 'Klikkaa tahtia, niin se aukeaa isona. Valitse isku ja klikkaa nuotti.', // EN: Tap a bar and it opens big. Pick a beat and tap a note.
@@ -89,6 +92,7 @@ export const T = {
     meter4: 'tavallinen', // EN: (under 4/4) the usual one
     meter3: 'valssi', // EN: (under 3/4) waltz
     meter2: 'polkka, marssi', // EN: (under 2/4) polka, march
+    meter68: 'Keinurock', // EN: (under 6/8) a rocking six: two swaying beats of three (the user writes the Finnish)
     styles: 'Tyylit', // new · EN: Styles (section title)
     slotA: 'A- ja C-osa', // EN: Parts A and C (row label in the style list)
     slotB: 'B- ja D-osa', // EN: Parts B and D
@@ -123,6 +127,14 @@ export const T = {
     jazzvalssiHint: 'Keinuva jazz kolmeen', // new · EN: Swinging jazz in three
     dixie: 'Dixie', // new · EN: Dixieland march (2/4)
     dixieHint: 'Positiivinen torvisoittokunnan marssi', // new · EN: A happy brass-band march
+    tuutu68: 'Tuutulaulu', // new · EN: Lullaby (a 6/8 style: the piano rocks gently in eighth notes, a soft bass, no drums)
+    tuutu68Hint: 'Piano keinuttaa hiljaa, ei rumpuja', // new · EN: The piano rocks softly, no drums
+    swing68: 'Swing', // new · EN: Swing (a 6/8 swing: brushes, bass on both beats, the piano twice a bar)
+    swing68Hint: 'Keinuva swing kahdella iskulla', // new · EN: A swaying swing with two beats a bar
+    blues68: 'Blues', // new · EN: Blues (a slow 6/8 blues: the drums pulse every eighth)
+    blues68Hint: 'Hidas blues, rummut sykkivät tasaisesti', // new · EN: A slow blues, the drums pulse evenly
+    marssi68: 'Marssi', // new · EN: March (a 6/8 march: the drums march in two, the band answers in threes)
+    marssi68Hint: 'Reipas marssi kolmen askeleen keinunnalla', // new · EN: A brisk march with a lilt of three
     valssi: 'Valssi', // EN: Waltz (3/4)
     valssiHint: 'Keinuva tanssi', // EN: A turning dance
     kehtolaulu: 'Kehtolaulu', // EN: Lullaby (3/4)
@@ -156,11 +168,12 @@ export const T = {
     next: 'Seuraava:', // EN: Next:
     end: 'loppu', // EN: the end (no next chord)
     play: 'Soita', // EN: Play (a Play icon is shown before it)
-    loadingLine: 'Ladataan soittimia…', // new · EN: Loading the instruments… (line over the sheet before the first play)
+    loadingLine: 'Ladataan soittimia', // new · EN: Loading the instruments (small line on the tempo button, under the percentage, while the band loads before the first play)
     stop: 'Lopeta', // EN: Stop (a Square icon is shown before it)
     tap: 'Tempo', // new · EN: Tempo (small line on the tempo button, under the number; it opens the tempo panel)
     tapAlong: 'Napauta', // new · EN: Tap (tap tempo: tap along with the beat, 4 taps)
     slider: 'Tempo', // new · EN: Tempo (screen reader label of the tempo slider)
+    repairSound: 'Resetoi äänimoottori', // EN: Fix the sound (quiet button under the sheet when stopped: restarts the sound engine if the sound crackles)
     mixedStyles: 'Käytä eri tyylejä', // EN: The parts have different styles (line over the style chips on the player when A, B and the intro differ)
   },
   /** Italian tempo words: the current one in handwriting over the tempo slider (musical terms, kept in Italian). */

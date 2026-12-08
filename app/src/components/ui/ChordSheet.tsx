@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { Arrangement } from '../../lib/audio/arrange'
 import { chordSymbol } from '../../lib/theory/chords'
+import type { Key } from '../../lib/theory/key'
 import { ChordSymbol } from './ChordSymbol'
 import { PartBadge } from './PartBadge'
 import { BAR_HEIGHT, BAR_LINE, BAR_LINE_END, BEAT_COLS, rowBand } from './sheetLook'
@@ -9,6 +10,8 @@ interface ChordSheetProps {
   arrangement: Arrangement
   /** Song beat now playing (bar * meter + beat), or -1 when stopped. */
   beatIndex: number
+  /** The song's key: sharps or flats in the names. */
+  songKey: Key | null
 }
 
 interface Row {
@@ -36,7 +39,7 @@ function layoutRows(arrangement: Arrangement): Row[] {
  * part's rehearsal mark in the gutter of its first row (ux-patterns §3).
  * The bar and chord playing now are highlighted and the sheet scrolls along.
  */
-export function ChordSheet({ arrangement, beatIndex }: ChordSheetProps) {
+export function ChordSheet({ arrangement, beatIndex, songKey }: ChordSheetProps) {
   const { meter, beatChords, bars } = arrangement
   const rows = layoutRows(arrangement)
   const currentBar = beatIndex >= 0 ? Math.floor(beatIndex / meter) : -1
@@ -75,7 +78,7 @@ export function ChordSheet({ arrangement, beatIndex }: ChordSheetProps) {
                     return (
                       <span key={beat} className="flex items-center overflow-visible pl-1.5">
                         {show ? (
-                          <ChordSymbol chord={chord} now={now} />
+                          <ChordSymbol chord={chord} now={now} songKey={songKey} />
                         ) : now ? (
                           <span className="font-display-fun text-lg font-extrabold text-highlight">•</span>
                         ) : null}

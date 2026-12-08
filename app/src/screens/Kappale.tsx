@@ -4,7 +4,7 @@ import { Button } from '../components/ui/Button'
 import { IconButton } from '../components/ui/IconButton'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SongNav } from '../components/ui/SongNav'
-import { PAD_LIT } from '../components/ui/sheetLook'
+import { PAD_LIT, PAD_SELECTED } from '../components/ui/sheetLook'
 import type { DragSource } from '../components/kappale/useFormDrag'
 import { useFormDrag } from '../components/kappale/useFormDrag'
 import { play } from '../lib/audio/player'
@@ -26,7 +26,6 @@ const BAR_AFTER = "after:absolute after:inset-y-1 after:-right-[6px] after:w-1 a
 /** Pads start their glow out of step, so the grid shimmers instead of blinking together. */
 const GLOW_DELAYS = ['', '[animation-delay:-0.8s]', '[animation-delay:-1.6s]', '[animation-delay:-2.4s]', '[animation-delay:-1.2s]', '[animation-delay:-2s]']
 /** The selected pad glows white. */
-const PAD_SELECTED = 'ring-2 ring-white shadow-[0_0_16px_rgba(255,255,255,0.7)]'
 
 /**
  * The song as a whole: its structure as a grid of equal squares, edited by tap and by drag and

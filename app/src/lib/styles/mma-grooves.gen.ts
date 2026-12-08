@@ -8,7 +8,7 @@ import type { GrooveSet } from './groove'
 export const MMA_GROOVES: GrooveSet[] = [
  {
   "id": "pop",
-  "meter": 4,
+  "time": "4/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/8beat.mma, groove 8Beat",
@@ -730,6 +730,85 @@ export const MMA_GROOVES: GrooveSet[] = [
         }
        ]
       ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-GUITAR",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 1.5,
+         "len": 0.45,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 1.5,
+         "len": 0.45,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ]
+      ]
      }
     ]
    },
@@ -1388,6 +1467,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "skip": 0.4,
        "time": 0
       },
+      "octave": 0,
+      "arp": {
+       "range": 2,
+       "direction": "random"
+      },
       "bars": [
        [
         {
@@ -1569,6 +1653,85 @@ export const MMA_GROOVES: GrooveSet[] = [
          "beat": 3.5,
          "len": 0.9,
          "vel": 95
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-GUITAR",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 1.5,
+         "len": 0.45,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 1.5,
+         "len": 0.45,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
         }
        ]
       ]
@@ -2205,6 +2368,64 @@ export const MMA_GROOVES: GrooveSet[] = [
         }
        ]
       ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-GUITAR",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 1.5,
+         "len": 0.45,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 1.5,
+         "len": 0.45,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       []
+      ]
      }
     ]
    },
@@ -2499,7 +2720,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "rock",
-  "meter": 4,
+  "time": "4/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/basicrock.mma, groove BasicRock",
@@ -2853,6 +3074,51 @@ export const MMA_GROOVES: GrooveSet[] = [
          "beat": 3,
          "len": 0.4,
          "vel": 90
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-CLEAN2",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 72
+        },
+        {
+         "beat": 2.5,
+         "len": 0.45,
+         "vel": 72
+        },
+        {
+         "beat": 3.5,
+         "len": 0.45,
+         "vel": 72
+        }
+       ],
+       [
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 72
+        },
+        {
+         "beat": 2.5,
+         "len": 0.45,
+         "vel": 72
+        },
+        {
+         "beat": 3.5,
+         "len": 0.45,
+         "vel": 72
         }
        ]
       ]
@@ -3696,6 +3962,53 @@ export const MMA_GROOVES: GrooveSet[] = [
         }
        ]
       ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-CLEAN2",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 72
+        },
+        {
+         "beat": 2.5,
+         "len": 0.45,
+         "vel": 72
+        },
+        {
+         "beat": 3.5,
+         "len": 0.45,
+         "vel": 72
+        }
+       ],
+       [
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 72
+        },
+        {
+         "beat": 2.5,
+         "len": 0.45,
+         "vel": 72
+        },
+        {
+         "beat": 3.5,
+         "len": 0.45,
+         "vel": 72
+        }
+       ],
+       [],
+       []
+      ]
      }
     ]
    },
@@ -4013,7 +4326,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "balladi",
-  "meter": 4,
+  "time": "4/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/popballad.mma, groove PopBallad",
@@ -4697,6 +5010,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "vol": 0.1,
        "skip": 0.1,
        "time": 0.026
+      },
+      "octave": 0,
+      "arp": {
+       "range": 1,
+       "direction": "down"
       },
       "bars": [
        [
@@ -5733,6 +6051,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "skip": 0.1,
        "time": 0.026
       },
+      "octave": 0,
+      "arp": {
+       "range": 1,
+       "direction": "down"
+      },
       "bars": [
        [
         {
@@ -6679,6 +7002,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "skip": 0.1,
        "time": 0.026
       },
+      "octave": 0,
+      "arp": {
+       "range": 1,
+       "direction": "down"
+      },
       "bars": [
        [
         {
@@ -7205,7 +7533,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "swing",
-  "meter": 4,
+  "time": "4/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/swing.mma, groove Swing",
@@ -8008,6 +8336,65 @@ export const MMA_GROOVES: GrooveSet[] = [
         }
        ]
       ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-GUITAR",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ]
+      ]
      }
     ]
    },
@@ -8782,6 +9169,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "skip": 0.1,
        "time": 0
       },
+      "octave": 12,
+      "arp": {
+       "range": 1,
+       "direction": "up"
+      },
       "bars": [
        [
         {
@@ -8947,6 +9339,65 @@ export const MMA_GROOVES: GrooveSet[] = [
          "beat": 0,
          "len": 0.8,
          "vel": 74
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-GUITAR",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
         }
        ]
       ]
@@ -9657,6 +10108,43 @@ export const MMA_GROOVES: GrooveSet[] = [
         }
        ]
       ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-GUITAR",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 2,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       [],
+       []
+      ]
      }
     ]
    },
@@ -9923,6 +10411,30 @@ export const MMA_GROOVES: GrooveSet[] = [
         }
        ]
       ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-GUITAR",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 59
+        },
+        {
+         "beat": 3,
+         "len": 0.9,
+         "vel": 59
+        }
+       ],
+       []
+      ]
      }
     ]
    }
@@ -9930,7 +10442,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "folk",
-  "meter": 4,
+  "time": "4/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/folk.mma, groove Folk",
@@ -11065,7 +11577,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "country",
-  "meter": 4,
+  "time": "4/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/countryswing.mma, groove CountrySwing",
@@ -11753,6 +12265,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "vol": 0,
        "skip": 0.2,
        "time": 0
+      },
+      "octave": 0,
+      "arp": {
+       "range": 2,
+       "direction": "up"
       },
       "bars": [
        [
@@ -12455,7 +12972,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "disko",
-  "meter": 4,
+  "time": "4/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/boneym.mma, groove BoneyM",
@@ -19722,7 +20239,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "dance",
-  "meter": 4,
+  "time": "4/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/trance.mma, groove Trance",
@@ -22834,7 +23351,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "purkkapop",
-  "meter": 4,
+  "time": "4/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/bubblerock.mma, groove BubbleRock",
@@ -23985,6 +24502,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "skip": 0.5,
        "time": 0.0313
       },
+      "octave": 0,
+      "arp": {
+       "range": 1.5,
+       "direction": "random"
+      },
       "bars": [
        [
         {
@@ -25083,7 +25605,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "bossa",
-  "meter": 4,
+  "time": "4/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/bossanova.mma, groove BossaNova",
@@ -26777,6 +27299,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "vol": 0.1,
        "skip": 0.25,
        "time": 0.0521
+      },
+      "octave": 12,
+      "arp": {
+       "range": 0.9,
+       "direction": "random"
       },
       "bars": [
        [
@@ -28700,7 +29227,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "valssi",
-  "meter": 3,
+  "time": "3/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/waltz.mma, groove Waltz",
@@ -29289,6 +29816,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "vol": 0,
        "skip": 0.1,
        "time": 0
+      },
+      "octave": -12,
+      "arp": {
+       "range": 2,
+       "direction": "up"
       },
       "bars": [
        [],
@@ -30069,7 +30601,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "kehtolaulu",
-  "meter": 3,
+  "time": "3/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/arpeggiowaltz.mma, groove ArpeggioWaltz",
@@ -30082,6 +30614,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "vol": 0.05,
        "skip": 0,
        "time": 0.026
+      },
+      "octave": -12,
+      "arp": {
+       "range": 1,
+       "direction": "up"
       },
       "bars": [
        [
@@ -30210,6 +30747,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "vol": 0.05,
        "skip": 0,
        "time": 0.026
+      },
+      "octave": -12,
+      "arp": {
+       "range": 1,
+       "direction": "up"
       },
       "bars": [
        [
@@ -30399,6 +30941,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "skip": 0,
        "time": 0.026
       },
+      "octave": -12,
+      "arp": {
+       "range": 1,
+       "direction": "up"
+      },
       "bars": [
        [
         {
@@ -30509,7 +31056,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "kantrivalssi",
-  "meter": 3,
+  "time": "3/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/countrywaltz.mma, groove CountryWaltz",
@@ -30854,6 +31401,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "skip": 0.3,
        "time": 0
       },
+      "octave": 0,
+      "arp": {
+       "range": 1,
+       "direction": "down"
+      },
       "bars": [
        [
         {
@@ -31155,6 +31707,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "vol": 0.3,
        "skip": 0,
        "time": 0
+      },
+      "octave": 0,
+      "arp": {
+       "range": 2,
+       "direction": "down"
       },
       "bars": [
        [
@@ -31478,7 +32035,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "jazzvalssi",
-  "meter": 3,
+  "time": "3/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/jazzwaltz.mma, groove JazzWaltz",
@@ -32187,6 +32744,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "vol": 0.2,
        "skip": 0.2,
        "time": 0.0521
+      },
+      "octave": 12,
+      "arp": {
+       "range": 2,
+       "direction": "up"
       },
       "bars": [
        [
@@ -33006,7 +33568,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "polkka",
-  "meter": 2,
+  "time": "2/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/polka.mma, groove Polka",
@@ -33404,6 +33966,54 @@ export const MMA_GROOVES: GrooveSet[] = [
          "vel": 58
         }
        ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-GUITAR",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0.5,
+         "len": 0.4,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.4,
+         "vel": 46
+        }
+       ],
+       [
+        {
+         "beat": 0.5,
+         "len": 0.4,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.4,
+         "vel": 46
+        }
+       ],
+       [
+        {
+         "beat": 0.5,
+         "len": 0.4,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.4,
+         "vel": 46
+        }
+       ],
+       []
       ]
      }
     ]
@@ -33863,6 +34473,54 @@ export const MMA_GROOVES: GrooveSet[] = [
          "vel": 58
         }
        ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-GUITAR",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0.5,
+         "len": 0.4,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.4,
+         "vel": 46
+        }
+       ],
+       [
+        {
+         "beat": 0.5,
+         "len": 0.4,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.4,
+         "vel": 46
+        }
+       ],
+       [
+        {
+         "beat": 0.5,
+         "len": 0.4,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.4,
+         "vel": 46
+        }
+       ],
+       []
       ]
      }
     ]
@@ -34345,6 +35003,29 @@ export const MMA_GROOVES: GrooveSet[] = [
         }
        ]
       ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-GUITAR",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0.5,
+         "len": 0.4,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.4,
+         "vel": 46
+        }
+       ]
+      ]
      }
     ]
    }
@@ -34352,7 +35033,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "marssi",
-  "meter": 2,
+  "time": "2/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/march.mma, groove March",
@@ -35929,7 +36610,7 @@ export const MMA_GROOVES: GrooveSet[] = [
  },
  {
   "id": "dixie",
-  "meter": 2,
+  "time": "2/4",
   "variants": {
    "verse": {
     "source": "MMA lib/stdlib/dixiemarch.mma, groove DixieMarch",
@@ -36214,6 +36895,55 @@ export const MMA_GROOVES: GrooveSet[] = [
         }
        ]
       ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-BANJO",
+      "human": {
+       "vol": 0.2,
+       "skip": 0,
+       "time": 0.026
+      },
+      "octave": 12,
+      "bars": [
+       [
+        {
+         "beat": 0.5,
+         "len": 0.35,
+         "vel": 46
+        },
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 46
+        }
+       ],
+       [
+        {
+         "beat": 0.5,
+         "len": 0.35,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.35,
+         "vel": 46
+        }
+       ],
+       [
+        {
+         "beat": 0.5,
+         "len": 0.35,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.35,
+         "vel": 46
+        }
+       ],
+       []
+      ]
      }
     ]
    },
@@ -36445,6 +37175,11 @@ export const MMA_GROOVES: GrooveSet[] = [
        "skip": 0.2,
        "time": 0.026
       },
+      "octave": 0,
+      "arp": {
+       "range": 3,
+       "direction": "up"
+      },
       "bars": [
        [
         {
@@ -36658,6 +37393,55 @@ export const MMA_GROOVES: GrooveSet[] = [
          "vel": 95
         }
        ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-BANJO",
+      "human": {
+       "vol": 0.2,
+       "skip": 0,
+       "time": 0.026
+      },
+      "octave": 12,
+      "bars": [
+       [
+        {
+         "beat": 0.5,
+         "len": 0.35,
+         "vel": 46
+        },
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 46
+        }
+       ],
+       [
+        {
+         "beat": 0.5,
+         "len": 0.35,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.35,
+         "vel": 46
+        }
+       ],
+       [
+        {
+         "beat": 0.5,
+         "len": 0.35,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.35,
+         "vel": 46
+        }
+       ],
+       []
       ]
      }
     ]
@@ -36919,6 +37703,61 @@ export const MMA_GROOVES: GrooveSet[] = [
         }
        ]
       ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-BANJO",
+      "human": {
+       "vol": 0.2,
+       "skip": 0,
+       "time": 0.026
+      },
+      "octave": 12,
+      "bars": [
+       [
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.35,
+         "vel": 46
+        }
+       ],
+       [
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.35,
+         "vel": 46
+        }
+       ],
+       [
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.35,
+         "vel": 46
+        }
+       ],
+       [
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 46
+        }
+       ]
+      ]
      }
     ]
    },
@@ -37077,6 +37916,4502 @@ export const MMA_GROOVES: GrooveSet[] = [
          "beat": 0,
          "len": 1.6,
          "vel": 95
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD-BANJO",
+      "human": {
+       "vol": 0.2,
+       "skip": 0,
+       "time": 0.026
+      },
+      "octave": 12,
+      "bars": [
+       [],
+       [
+        {
+         "beat": 0.5,
+         "len": 0.35,
+         "vel": 46
+        },
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 46
+        },
+        {
+         "beat": 1.5,
+         "len": 0.35,
+         "vel": 46
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "tuutu68",
+  "time": "6/8",
+  "variants": {
+   "verse": {
+    "source": "MMA lib/stdlib/arpeggio68.mma, groove Arpeggio68",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "arp",
+      "mma": "ARPEGGIO",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0087
+      },
+      "octave": -12,
+      "arp": {
+       "range": 0.9,
+       "direction": "up"
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.533,
+         "vel": 90
+        },
+        {
+         "beat": 0.333,
+         "len": 0.533,
+         "vel": 88
+        },
+        {
+         "beat": 0.667,
+         "len": 0.533,
+         "vel": 85
+        },
+        {
+         "beat": 1,
+         "len": 0.533,
+         "vel": 82
+        },
+        {
+         "beat": 1.333,
+         "len": 0.533,
+         "vel": 77
+        },
+        {
+         "beat": 1.667,
+         "len": 0.533,
+         "vel": 70
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.533,
+         "vel": 90
+        },
+        {
+         "beat": 0.333,
+         "len": 0.533,
+         "vel": 88
+        },
+        {
+         "beat": 0.667,
+         "len": 0.533,
+         "vel": 85
+        },
+        {
+         "beat": 1,
+         "len": 0.533,
+         "vel": 82
+        },
+        {
+         "beat": 1.333,
+         "len": 0.533,
+         "vel": 77
+        },
+        {
+         "beat": 1.667,
+         "len": 0.533,
+         "vel": 70
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.533,
+         "vel": 90
+        },
+        {
+         "beat": 0.333,
+         "len": 0.533,
+         "vel": 88
+        },
+        {
+         "beat": 0.667,
+         "len": 0.533,
+         "vel": 85
+        },
+        {
+         "beat": 1,
+         "len": 0.533,
+         "vel": 82
+        },
+        {
+         "beat": 1.333,
+         "len": 0.533,
+         "vel": 77
+        },
+        {
+         "beat": 1.667,
+         "len": 0.533,
+         "vel": 70
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.533,
+         "vel": 90
+        },
+        {
+         "beat": 0.333,
+         "len": 0.533,
+         "vel": 88
+        },
+        {
+         "beat": 0.667,
+         "len": 0.533,
+         "vel": 85
+        },
+        {
+         "beat": 1,
+         "len": 0.533,
+         "vel": 82
+        },
+        {
+         "beat": 1.333,
+         "len": 0.533,
+         "vel": 77
+        },
+        {
+         "beat": 1.667,
+         "len": 0.533,
+         "vel": 70
+        }
+       ]
+      ]
+     },
+     {
+      "role": "bass",
+      "mma": "BASS",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0.0087
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 74,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 74,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 68,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 68,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 63,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 63,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 58,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 58,
+         "deg": "5"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "chorus": {
+    "source": "MMA lib/stdlib/arpeggio68.mma, groove Arpeggio68-816",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "arp",
+      "mma": "ARPEGGIO",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0087
+      },
+      "octave": -12,
+      "arp": {
+       "range": 0.9,
+       "direction": "up"
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.533,
+         "vel": 90
+        },
+        {
+         "beat": 0.333,
+         "len": 0.533,
+         "vel": 88
+        },
+        {
+         "beat": 0.667,
+         "len": 0.533,
+         "vel": 85
+        },
+        {
+         "beat": 1,
+         "len": 0.533,
+         "vel": 82
+        },
+        {
+         "beat": 1.333,
+         "len": 0.533,
+         "vel": 77
+        },
+        {
+         "beat": 1.667,
+         "len": 0.533,
+         "vel": 70
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.533,
+         "vel": 90
+        },
+        {
+         "beat": 0.333,
+         "len": 0.533,
+         "vel": 88
+        },
+        {
+         "beat": 0.667,
+         "len": 0.533,
+         "vel": 85
+        },
+        {
+         "beat": 1,
+         "len": 0.533,
+         "vel": 82
+        },
+        {
+         "beat": 1.333,
+         "len": 0.533,
+         "vel": 77
+        },
+        {
+         "beat": 1.667,
+         "len": 0.533,
+         "vel": 70
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.533,
+         "vel": 90
+        },
+        {
+         "beat": 0.333,
+         "len": 0.533,
+         "vel": 88
+        },
+        {
+         "beat": 0.667,
+         "len": 0.533,
+         "vel": 85
+        },
+        {
+         "beat": 1,
+         "len": 0.533,
+         "vel": 82
+        },
+        {
+         "beat": 1.333,
+         "len": 0.533,
+         "vel": 77
+        },
+        {
+         "beat": 1.667,
+         "len": 0.533,
+         "vel": 70
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 90
+        },
+        {
+         "beat": 0.167,
+         "len": 0.267,
+         "vel": 88
+        },
+        {
+         "beat": 0.333,
+         "len": 0.267,
+         "vel": 85
+        },
+        {
+         "beat": 0.5,
+         "len": 0.267,
+         "vel": 82
+        },
+        {
+         "beat": 0.667,
+         "len": 0.267,
+         "vel": 77
+        },
+        {
+         "beat": 0.833,
+         "len": 0.267,
+         "vel": 70
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 90
+        },
+        {
+         "beat": 1.167,
+         "len": 0.267,
+         "vel": 88
+        },
+        {
+         "beat": 1.333,
+         "len": 0.267,
+         "vel": 85
+        },
+        {
+         "beat": 1.5,
+         "len": 0.267,
+         "vel": 82
+        },
+        {
+         "beat": 1.667,
+         "len": 0.267,
+         "vel": 77
+        },
+        {
+         "beat": 1.833,
+         "len": 0.267,
+         "vel": 70
+        }
+       ]
+      ]
+     },
+     {
+      "role": "bass",
+      "mma": "BASS",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0.0087
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 74,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 74,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 68,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 68,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 63,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 63,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 58,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 58,
+         "deg": "5"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "intro": {
+    "source": "MMA lib/stdlib/arpeggio68.mma, groove Arpeggio68Intro",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "arp",
+      "mma": "ARPEGGIO",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0087
+      },
+      "octave": -12,
+      "arp": {
+       "range": 0.9,
+       "direction": "up"
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.533,
+         "vel": 90
+        },
+        {
+         "beat": 0.333,
+         "len": 0.533,
+         "vel": 88
+        },
+        {
+         "beat": 0.667,
+         "len": 0.533,
+         "vel": 85
+        },
+        {
+         "beat": 1,
+         "len": 0.533,
+         "vel": 82
+        },
+        {
+         "beat": 1.333,
+         "len": 0.533,
+         "vel": 77
+        },
+        {
+         "beat": 1.667,
+         "len": 0.533,
+         "vel": 70
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.533,
+         "vel": 90
+        },
+        {
+         "beat": 0.333,
+         "len": 0.533,
+         "vel": 88
+        },
+        {
+         "beat": 0.667,
+         "len": 0.533,
+         "vel": 85
+        },
+        {
+         "beat": 1,
+         "len": 0.533,
+         "vel": 82
+        },
+        {
+         "beat": 1.333,
+         "len": 0.533,
+         "vel": 77
+        },
+        {
+         "beat": 1.667,
+         "len": 0.533,
+         "vel": 70
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.533,
+         "vel": 90
+        },
+        {
+         "beat": 0.333,
+         "len": 0.533,
+         "vel": 88
+        },
+        {
+         "beat": 0.667,
+         "len": 0.533,
+         "vel": 85
+        },
+        {
+         "beat": 1,
+         "len": 0.533,
+         "vel": 82
+        },
+        {
+         "beat": 1.333,
+         "len": 0.533,
+         "vel": 77
+        },
+        {
+         "beat": 1.667,
+         "len": 0.533,
+         "vel": 70
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.6,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 1.6,
+         "vel": 90
+        }
+       ]
+      ]
+     },
+     {
+      "role": "bass",
+      "mma": "BASS",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0.0087
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 74,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 74,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 68,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 68,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 63,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 63,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 58,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 58,
+         "deg": "5"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "swing68",
+  "time": "6/8",
+  "variants": {
+   "verse": {
+    "source": "MMA lib/stdlib/68swing.mma, groove 68Swing",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0035
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 61
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 38
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 61
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 38
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 61
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 38
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 61
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 38
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "stick",
+      "mma": "DRUM-KICK",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "hatOpen",
+      "mma": "DRUM-HH",
+      "human": {
+       "vol": 0.1,
+       "skip": 0.1,
+       "time": 0.0174
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 26
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 26
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 26
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 26
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 26
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 26
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 26
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 26
+        }
+       ]
+      ]
+     },
+     {
+      "role": "walk",
+      "mma": "WALK",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0087
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.45,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.45,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.45,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 90
+        },
+        {
+         "beat": 0.667,
+         "len": 0.15,
+         "vel": 80
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 90
+        },
+        {
+         "beat": 1.667,
+         "len": 0.15,
+         "vel": 80
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.05,
+       "time": 0.0087
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.4,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.4,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.4,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.4,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.4,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.4,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.8,
+         "vel": 74
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "chorus": {
+    "source": "MMA lib/stdlib/68swing.mma, groove 68Swing2",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0035
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 61
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 38
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 61
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 38
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 61
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 38
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 61
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 38
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "stick",
+      "mma": "DRUM-KICK",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "hatOpen",
+      "mma": "DRUM-HH",
+      "human": {
+       "vol": 0.1,
+       "skip": 0.1,
+       "time": 0.0174
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 26
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 26
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 26
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 26
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 26
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 26
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 26
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 26
+        }
+       ]
+      ]
+     },
+     {
+      "role": "walk",
+      "mma": "WALK",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0087
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.45,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.45,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.45,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 90
+        },
+        {
+         "beat": 0.667,
+         "len": 0.15,
+         "vel": 80
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 90
+        },
+        {
+         "beat": 1.667,
+         "len": 0.15,
+         "vel": 80
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.05,
+       "time": 0.0087
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 74
+        },
+        {
+         "beat": 0.667,
+         "len": 0.133,
+         "vel": 66
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 74
+        },
+        {
+         "beat": 1.667,
+         "len": 0.133,
+         "vel": 66
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 74
+        },
+        {
+         "beat": 0.667,
+         "len": 0.133,
+         "vel": 66
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 74
+        },
+        {
+         "beat": 1.667,
+         "len": 0.133,
+         "vel": 66
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.267,
+         "vel": 74
+        },
+        {
+         "beat": 0.667,
+         "len": 0.133,
+         "vel": 66
+        },
+        {
+         "beat": 1,
+         "len": 0.267,
+         "vel": 74
+        },
+        {
+         "beat": 1.667,
+         "len": 0.133,
+         "vel": 66
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.133,
+         "vel": 74
+        },
+        {
+         "beat": 0.667,
+         "len": 0.133,
+         "vel": 66
+        },
+        {
+         "beat": 1,
+         "len": 0.133,
+         "vel": 74
+        },
+        {
+         "beat": 1.667,
+         "len": 0.133,
+         "vel": 66
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "intro": {
+    "source": "MMA lib/stdlib/68swing.mma, groove 68SwingIntro",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0035
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 61
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 38
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 61
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 38
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 69
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "stick",
+      "mma": "DRUM-KICK",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "hatOpen",
+      "mma": "DRUM-HH",
+      "human": {
+       "vol": 0.1,
+       "skip": 0.1,
+       "time": 0.0174
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 26
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 26
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 26
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 26
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 26
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 26
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 26
+        }
+       ]
+      ]
+     },
+     {
+      "role": "walk",
+      "mma": "WALK",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0087
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.45,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.45,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.45,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 90
+        },
+        {
+         "beat": 0.667,
+         "len": 0.15,
+         "vel": 80
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 70
+        },
+        {
+         "beat": 1.667,
+         "len": 0.15,
+         "vel": 50
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.6,
+         "vel": 90
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.05,
+       "time": 0.0087
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.4,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.4,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.4,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.4,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.4,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.4,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.8,
+         "vel": 74
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "ending": {
+    "source": "MMA lib/stdlib/68swing.mma, groove 68SwingEnd",
+    "bars": 2,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0035
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 69
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "stick",
+      "mma": "DRUM-KICK",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "hatOpen",
+      "mma": "DRUM-HH",
+      "human": {
+       "vol": 0.1,
+       "skip": 0.1,
+       "time": 0.0174
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 38
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 64
+        }
+       ]
+      ]
+     },
+     {
+      "role": "walk",
+      "mma": "WALK",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0087
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.45,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.6,
+         "vel": 70
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.6,
+         "vel": 90
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.05,
+       "time": 0.0087
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.8,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.8,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.533,
+         "vel": 74
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "blues68",
+  "time": "6/8",
+  "variants": {
+   "verse": {
+    "source": "MMA lib/stdlib/blues68.mma, groove Blues68",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0035
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "stick",
+      "mma": "DRUM-KICK",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 99
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 99
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 99
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 99
+        }
+       ]
+      ]
+     },
+     {
+      "role": "bass",
+      "mma": "BASS",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "1"
+        },
+        {
+         "beat": 0.667,
+         "len": 0.3,
+         "vel": 71,
+         "deg": "3"
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "5"
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "chorus": {
+    "source": "MMA lib/stdlib/blues68.mma, groove Blues68Walk",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0035
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "stick",
+      "mma": "DRUM-KICK",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 99
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 99
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 99
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 99
+        }
+       ]
+      ]
+     },
+     {
+      "role": "walk",
+      "mma": "WALK",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 106
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 106
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 106
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 106
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 106
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 106
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 106
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 106
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "intro": {
+    "source": "MMA lib/stdlib/blues68.mma, groove Blues68Intro",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0035
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.667,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        },
+        {
+         "beat": 1.333,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1.667,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        }
+       ]
+      ]
+     },
+     {
+      "role": "bass",
+      "mma": "BASS",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "1"
+        },
+        {
+         "beat": 0.667,
+         "len": 0.3,
+         "vel": 71,
+         "deg": "3"
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "5"
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 1,
+         "vel": 74
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "ending": {
+    "source": "MMA lib/stdlib/blues68.mma, groove Blues68End",
+    "bars": 2,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.0035
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 115
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "stick",
+      "mma": "DRUM-KICK",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        }
+       ],
+       []
+      ]
+     },
+     {
+      "role": "bass",
+      "mma": "BASS",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.3,
+         "vel": 106,
+         "deg": "5"
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0,
+       "skip": 0,
+       "time": 0
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.8,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.8,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.6,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.6,
+         "vel": 74
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "marssi68",
+  "time": "6/8",
+  "variants": {
+   "verse": {
+    "source": "MMA lib/stdlib/68march.mma, groove 68March",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "kick",
+      "mma": "DRUM-KICK",
+      "human": {
+       "vol": 0.1,
+       "skip": 0,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 57
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.07,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "hatOpen",
+      "mma": "DRUM-HH",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "rideBell",
+      "mma": "DRUM-3",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        }
+       ]
+      ]
+     },
+     {
+      "role": "bass",
+      "mma": "BASS",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.7,
+         "vel": 90,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.7,
+         "vel": 90,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.7,
+         "vel": 90,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "5"
+        },
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 90,
+         "deg": "5"
+        },
+        {
+         "beat": 1.66,
+         "len": 0.35,
+         "vel": 90,
+         "deg": "3"
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.05,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 1.35,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 1.35,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 1.35,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 1.35,
+         "vel": 90
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "chorus": {
+    "source": "MMA lib/stdlib/68march.mma, groove 68MarchPlus",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "kick",
+      "mma": "DRUM-KICK",
+      "human": {
+       "vol": 0.1,
+       "skip": 0,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 57
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.07,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "hatOpen",
+      "mma": "DRUM-HH",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "rideBell",
+      "mma": "DRUM-3",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        }
+       ]
+      ]
+     },
+     {
+      "role": "bass",
+      "mma": "BASS",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.7,
+         "vel": 90,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.7,
+         "vel": 90,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.7,
+         "vel": 90,
+         "deg": "5"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "5"
+        },
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 90,
+         "deg": "5"
+        },
+        {
+         "beat": 1.66,
+         "len": 0.35,
+         "vel": 90,
+         "deg": "3"
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.05,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 1.35,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 1.35,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 1.35,
+         "vel": 90
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 1.35,
+         "vel": 90
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "intro": {
+    "source": "MMA lib/stdlib/68march.mma, groove 68MarchIntro",
+    "bars": 4,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "kick",
+      "mma": "DRUM-KICK",
+      "human": {
+       "vol": 0.1,
+       "skip": 0,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 57
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.07,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.33,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.66,
+         "len": 0.05,
+         "vel": 32
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.33,
+         "len": 0.05,
+         "vel": 32
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.33,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.66,
+         "len": 0.05,
+         "vel": 32
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.33,
+         "len": 0.05,
+         "vel": 32
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.33,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.66,
+         "len": 0.05,
+         "vel": 32
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.33,
+         "len": 0.05,
+         "vel": 32
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.33,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 0.66,
+         "len": 0.05,
+         "vel": 32
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        },
+        {
+         "beat": 1.33,
+         "len": 0.05,
+         "vel": 32
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 45
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "hatOpen",
+      "mma": "DRUM-HH",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 45
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "rideBell",
+      "mma": "DRUM-3",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 44
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 44
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 44
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 44
+        }
+       ]
+      ]
+     },
+     {
+      "role": "bass",
+      "mma": "BASS",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 90,
+         "deg": "5"
+        },
+        {
+         "beat": 1.66,
+         "len": 0.35,
+         "vel": 70,
+         "deg": "3"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 90,
+         "deg": "5"
+        },
+        {
+         "beat": 1.66,
+         "len": 0.35,
+         "vel": 70,
+         "deg": "3"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 90,
+         "deg": "5"
+        },
+        {
+         "beat": 1.66,
+         "len": 0.35,
+         "vel": 70,
+         "deg": "3"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.4,
+         "vel": 90,
+         "deg": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.05,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 80
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 80
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 80
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.8,
+         "vel": 80
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "ending": {
+    "source": "MMA lib/stdlib/68march.mma, groove 68MarchEnd",
+    "bars": 2,
+    "tracks": [
+     {
+      "role": "drums",
+      "drum": "kick",
+      "mma": "DRUM-KICK",
+      "human": {
+       "vol": 0.1,
+       "skip": 0,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 74
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 74
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 82
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "snare",
+      "mma": "DRUM-SNARE",
+      "human": {
+       "vol": 0.07,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 81
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 64
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "hatOpen",
+      "mma": "DRUM-HH",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        },
+        {
+         "beat": 0.33,
+         "len": 0.05,
+         "vel": 51
+        },
+        {
+         "beat": 0.66,
+         "len": 0.05,
+         "vel": 45
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 38
+        },
+        {
+         "beat": 1.33,
+         "len": 0.05,
+         "vel": 32
+        },
+        {
+         "beat": 1.66,
+         "len": 0.05,
+         "vel": 26
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 58
+        }
+       ]
+      ]
+     },
+     {
+      "role": "drums",
+      "drum": "rideBell",
+      "mma": "DRUM-3",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.1,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        },
+        {
+         "beat": 1,
+         "len": 0.05,
+         "vel": 44
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 0.05,
+         "vel": 50
+        }
+       ]
+      ]
+     },
+     {
+      "role": "bass",
+      "mma": "BASS",
+      "human": {
+       "vol": 0.05,
+       "skip": 0,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 1.05,
+         "vel": 90,
+         "deg": "1"
+        },
+        {
+         "beat": 1,
+         "len": 0.35,
+         "vel": 90,
+         "deg": "5"
+        },
+        {
+         "beat": 1.66,
+         "len": 0.35,
+         "vel": 70,
+         "deg": "3"
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.4,
+         "vel": 90,
+         "deg": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "role": "piano",
+      "mma": "CHORD",
+      "human": {
+       "vol": 0.05,
+       "skip": 0.05,
+       "time": 0.026
+      },
+      "bars": [
+       [
+        {
+         "beat": 0,
+         "len": 0.9,
+         "vel": 90
+        },
+        {
+         "beat": 1,
+         "len": 0.9,
+         "vel": 80
+        }
+       ],
+       [
+        {
+         "beat": 0,
+         "len": 1.8,
+         "vel": 80
         }
        ]
       ]

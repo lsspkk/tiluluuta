@@ -10,10 +10,10 @@
  */
 import type { SequencerNote } from 'smplr'
 import type { Chord } from '../theory/chords'
-import { bassRoot, chordSymbol, pianoVoicing, scaleOf } from '../theory/chords'
+import { arpeggioNotes, bassRoot, chordSymbol, pianoVoicing, scaleOf } from '../theory/chords'
 import type { PartId, Song } from '../song/song'
-import { meterOf, styleSlotOf } from '../song/song'
-import type { Groove, GrooveNote, GrooveTrack, Meter, Variant } from '../styles/groove'
+import { meterOf, styleSlotOf, timeOf } from '../song/song'
+import type { Groove, GrooveNote, GrooveTrack, Meter, TimeSig, Variant } from '../styles/groove'
 import { countIn, countInBars, ending, getStyle } from '../styles/styles'
 
 export const PPQ = 480
@@ -27,7 +27,9 @@ export interface BarInfo {
 }
 
 export interface Arrangement {
+  /** Felt beats per bar (2 in 6/8). */
   meter: Meter
+  time: TimeSig
   /** Count-in bars before song bar 0. */
   countInBars: number
   /** Song bar i starts at sequencer bar i + countInBars (both from 0). */
@@ -76,14 +78,28 @@ function styleIdFor(song: Song, part: PartId) {
   return song.styles[styleSlotOf(part)]
 }
 
+/** Step `step` of an arpeggio over `tones` (low to high): up, down, up-and-down, or a seeded random note. */
+function arpNote(tones: number[], step: number, direction: 'up' | 'down' | 'both' | 'random', rnd: () => number): number {
+  const n = tones.length
+  if (direction === 'random') return tones[Math.floor(rnd() * n)]
+  if (direction === 'down') return tones[n - 1 - (step % n)]
+  if (direction === 'both' && n > 1) {
+    const cycle = 2 * n - 2
+    const i = step % cycle
+    return tones[i < n ? i : cycle - i]
+  }
+  return tones[step % n]
+}
+
 /** A walking line: up through the chord, and a step into the next chord before it changes. */
 const WALK = ['1', '3', '5', '6', '1+', '6', '5', '3']
 
 /** `countIn: false` starts on the first bar at once (the style preview). */
 export function arrange(song: Song, { countIn: withCountIn = true } = {}): Arrangement {
   const meter = meterOf(song)
+  const time = timeOf(song)
   const lead = withCountIn ? countInBars(meter) : 0
-  const out: Arrangement = { meter, countInBars: lead, bars: [], beatChords: [], drums: [], bass: [], piano: [], totalTicks: 0 }
+  const out: Arrangement = { meter, time, countInBars: lead, bars: [], beatChords: [], drums: [], bass: [], piano: [], totalTicks: 0 }
 
   // Lay the form out bar by bar and resolve the chord on every beat.
   let sounding: Chord | undefined
@@ -174,15 +190,17 @@ export function arrange(song: Song, { countIn: withCountIn = true } = {}): Arran
             arpChord = chord
             arpStep = 0
           }
-          const tones = pianoVoicing(chord).map((m) => m + 12)
-          const note = tones[arpStep % tones.length]
+          // MMA's arpeggio: the chord from the root up through its range, in its direction; it
+          // starts again from the root (or the top, going down) when the chord changes.
+          const tones = arpeggioNotes(chord, track.arp?.range ?? 1).map((m) => m + (track.octave ?? 0))
+          const note = arpNote(tones, arpStep, track.arp?.direction ?? 'up', rnd)
           arpStep++
           out.piano.push({ note, at: toTicks(start), duration: Math.max(1, Math.round(n.len * PPQ)), velocity: vel })
           return
         }
         case 'piano':
           addHeld(out.piano, start, n.len, vel, (chord) => {
-            const voicing = pianoVoicing(chord)
+            const voicing = pianoVoicing(chord).map((m) => m + (track.octave ?? 0))
             return n.top ? voicing.slice(-n.top) : voicing
           })
       }
@@ -204,14 +222,14 @@ export function arrange(song: Song, { countIn: withCountIn = true } = {}): Arran
 
     if (info.part === 'loppu' || isLast) {
       // The frame style's ending groove, its last bar on the song's last bar; without one, our held chord.
-      const style = getStyle(info.part === 'loppu' ? song.styles.frame : styleIdFor(song, info.part), meter)
+      const style = getStyle(info.part === 'loppu' ? song.styles.frame : styleIdFor(song, info.part), time)
       const end = style.variants.ending
       if (!end) return held()
       const len = info.part === 'loppu' ? partLen : 1
       const at = info.part === 'loppu' ? info.partBar : 0
       return play(end, grooveBar(end, at, len, true))
     }
-    const style = getStyle(styleIdFor(song, info.part), meter)
+    const style = getStyle(styleIdFor(song, info.part), time)
     const slot = styleSlotOf(info.part)
     const variant: Variant = slot === 'A' ? 'verse' : slot === 'B' ? 'chorus' : 'intro'
     const groove = style.variants[variant] ?? style.variants.verse

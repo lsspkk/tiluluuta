@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { ChevronDown, ChevronUp, Drum, Music, Play, Square } from 'lucide-react'
+import { ChevronDown, ChevronUp, Drum, LoaderCircle, Music, Bot, Play, Square } from 'lucide-react'
 import { Button, VARIANT_CLASSES } from '../components/ui/Button'
 import { ChordSheet } from '../components/ui/ChordSheet'
 import { StylePanel } from '../components/soitto/StylePanel'
@@ -8,8 +8,8 @@ import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SongNav } from '../components/ui/SongNav'
 import { arrange } from '../lib/audio/arrange'
 import { onBandProgress } from '../lib/audio/band'
-import { getPlayback, play, preview, setBpm, stop, subscribe } from '../lib/audio/player'
-import { MAX_BPM, MIN_BPM } from '../lib/song/song'
+import { getPlayback, play, preview, resetSound, setBpm, stop, subscribe } from '../lib/audio/player'
+import { keyOf, MAX_BPM, MIN_BPM } from '../lib/song/song'
 import type { StyleId } from '../lib/styles/styles'
 import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
@@ -89,10 +89,15 @@ export function Soitto() {
         className="relative min-h-0 flex-1 overflow-y-auto px-2"
         onClick={() => status !== 'stopped' && setRevealed((r) => !r)}
       >
-        {status === 'loading' && (
-          <p className="mb-1 rounded-lg bg-surface px-2 py-1 text-center text-sm text-ink-muted">{T.soitto.loadingLine}</p>
+        <ChordSheet arrangement={arr} beatIndex={beatIndex} songKey={keyOf(song)} />
+        {status === 'stopped' && (
+          // Out of the way at the song's end: starts the sound engine afresh (Task 45)
+          <div className="flex justify-center py-3">
+            <Button variant="text" icon={Bot} onClick={resetSound}>
+              {T.soitto.repairSound}
+            </Button>
+          </div>
         )}
-        <ChordSheet arrangement={arr} beatIndex={beatIndex} />
         {countIn && (
           <div className="font-display-fun pointer-events-none absolute inset-0 flex items-center justify-center text-8xl font-extrabold text-primary/70">
             {(position?.beat ?? 0) + 1}
@@ -122,8 +127,21 @@ export function Soitto() {
           aria-expanded={tempoOpen}
           className={`relative flex h-14 min-w-0 flex-1 flex-col items-center justify-center rounded-xl leading-none active:translate-y-px ${VARIANT_CLASSES.tonal}`}
         >
-          <span className="font-display-fun text-2xl font-extrabold">{song.bpm}</span>
-          <span className="text-xs font-semibold">{T.soitto.tap}</span>
+          {status === 'loading' ? (
+            // Loading shows right by the play button (ux-patterns §4 Soitto, Task 40)
+            <>
+              <span className="font-display-fun text-2xl font-extrabold">{Math.round(progress * 100)} %</span>
+              <span className="text-xs font-semibold">{T.soitto.loadingLine}</span>
+              <span className="absolute inset-x-3 bottom-1 h-1 overflow-hidden rounded-full bg-ink/10">
+                <span className="block h-full rounded-full bg-primary transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="font-display-fun text-2xl font-extrabold">{song.bpm}</span>
+              <span className="text-xs font-semibold">{T.soitto.tap}</span>
+            </>
+          )}
           {tempoOpen ? (
             <ChevronDown size={20} className="absolute right-2" aria-hidden />
           ) : (
@@ -137,7 +155,7 @@ export function Soitto() {
           className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-white shadow-md active:translate-y-px ${status === 'stopped' ? 'bg-primary' : 'bg-ink'}`}
         >
           {status === 'loading' ? (
-            <span className="text-sm font-bold">{Math.round(progress * 100)}%</span>
+            <LoaderCircle size={26} className="animate-spin" aria-hidden />
           ) : status === 'stopped' ? (
             <Play size={28} fill="currentColor" className="translate-x-0.5" aria-hidden />
           ) : (

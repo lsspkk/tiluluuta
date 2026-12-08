@@ -8,16 +8,16 @@ import { SegmentedControl } from '../components/ui/SegmentedControl'
 import { SongNav } from '../components/ui/SongNav'
 import { preview, stop } from '../lib/audio/player'
 import type { Song } from '../lib/song/song'
-import { meterOf, resizeBars } from '../lib/song/song'
-import type { Meter, StyleId } from '../lib/styles/styles'
-import { defaultStyles, getStyle, METERS, stylesFor } from '../lib/styles/styles'
+import { timeOf, withTime } from '../lib/song/song'
+import type { StyleId, TimeSig } from '../lib/styles/styles'
+import { getStyle, stylesFor, TIME_SIGS } from '../lib/styles/styles'
 import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
 import { T } from '../lib/texts/fi'
 
 type Slot = keyof Song['styles']
 
-const METER_HINTS: Record<Meter, string> = { 4: T.tyyli.meter4, 3: T.tyyli.meter3, 2: T.tyyli.meter2 }
+const METER_HINTS: Record<TimeSig, string> = { '4/4': T.tyyli.meter4, '3/4': T.tyyli.meter3, '2/4': T.tyyli.meter2, '6/8': T.tyyli.meter68 }
 
 /** `label` is the short row label, `title` the picker screen's title. */
 const STYLE_SLOTS: { key: Slot; label: string; title: string }[] = [
@@ -43,11 +43,11 @@ export function Tyyli() {
   const [split, setSplit] = useState(false)
   if (!song) return null
 
-  const meter = meterOf(song)
-  const setMeter = (m: Meter) => {
-    if (m === meter) return
+  const time = timeOf(song)
+  const setTime = (t: TimeSig) => {
+    if (t === time) return
     stop()
-    updateSong((s) => ({ ...s, meter: m, styles: defaultStyles(m), parts: resizeBars(s, m) }))
+    updateSong((s) => withTime(s, t))
   }
   // A tap is heard at once: the part's preview when stopped, the next beat while the song plays.
   const setStyle = (key: Slot, id: StyleId) => {
@@ -71,7 +71,7 @@ export function Tyyli() {
       <div className="mx-auto min-h-dvh max-w-md pb-20">
         <ScreenHeader title={slot?.title ?? ''} onBack={closeSub} backLabel={T.nav.style} backIcon={ChevronLeft} />
         <div className="px-3">
-          <StyleList styles={stylesFor(meter)} chosen={getStyle(song.styles[picking], meter).id} onPick={(id) => setStyle(picking, id)} />
+          <StyleList styles={stylesFor(time)} chosen={getStyle(song.styles[picking], time).id} onPick={(id) => setStyle(picking, id)} />
         </div>
         <SongNav />
       </div>
@@ -83,18 +83,18 @@ export function Tyyli() {
       <ScreenHeader title={song.name} onBack={() => go('laulut')} />
 
       <section className="px-3">
-        <SegmentedControl<Meter>
+        <SegmentedControl<TimeSig>
           label={T.tyyli.meter}
           className="mt-1"
-          value={meter}
-          onChange={setMeter}
-          options={METERS.map((m) => ({ value: m, label: `${m}/4` }))}
+          value={time}
+          onChange={setTime}
+          options={TIME_SIGS.map((t) => ({ value: t, label: t }))}
         />
-        <p className="mt-0.5 text-sm text-ink-muted">{METER_HINTS[meter]}</p>
+        <p className="mt-0.5 text-sm text-ink-muted">{METER_HINTS[time]}</p>
       </section>
 
       <section className="mt-2 px-3">
-        <StyleList styles={stylesFor(meter)} chosen={same ? getStyle(A, meter).id : null} onPick={setSongStyle} />
+        <StyleList styles={stylesFor(time)} chosen={same ? getStyle(A, time).id : null} onPick={setSongStyle} />
       </section>
 
       <section className="mt-2 px-3">
@@ -106,7 +106,7 @@ export function Tyyli() {
         {showParts && (
           <ul aria-label={T.tyyli.splitParts} className="divide-y divide-ink/10 overflow-hidden rounded-xl bg-surface">
             {STYLE_SLOTS.map((slot) => {
-              const style = getStyle(song.styles[slot.key], meter)
+              const style = getStyle(song.styles[slot.key], time)
               return (
                 <li key={slot.key}>
                   <button

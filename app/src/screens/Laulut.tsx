@@ -5,7 +5,7 @@ import { IconButton } from '../components/ui/IconButton'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { chordSymbol } from '../lib/theory/chords'
-import { chordsOf } from '../lib/song/song'
+import { chordsOf, keyOf } from '../lib/song/song'
 import { useNavStore } from '../stores/navStore'
 import { useSongStore } from '../stores/songStore'
 import { T } from '../lib/texts/fi'
@@ -59,7 +59,7 @@ export function Laulut() {
             >
               <span className="font-display-fun truncate text-lg leading-tight font-bold">{song.name}</span>
               <span className="truncate text-sm leading-tight text-ink-muted">
-                {chordsOf(song.parts.A).slice(0, 8).map(chordSymbol).join(' · ') || T.laulut.noChords}
+                {chordsOf(song.parts.A).slice(0, 8).map((c) => chordSymbol(c, keyOf(song))).join(' · ') || T.laulut.noChords}
               </span>
             </button>
             <IconButton icon={Trash2} label={T.laulut.deleteLabel} onClick={() => setConfirmId(song.id)} className="h-14 bg-surface text-ink-muted" />

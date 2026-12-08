@@ -2,11 +2,17 @@
  * The groove format: what one style plays, as tracks of notes over 1–8 bars.
  * Most grooves are converted from MMA (scripts/mma-groove.mjs → mma-grooves.gen.ts); a few small
  * ones are written by us in the simpler one-bar form (`SimpleBar`) and converted with `fromSimple`.
- * Beats are quarter notes from the bar start (0 ≤ beat < meter); `len` in beats.
+ * Beats are felt beats from the bar start (0 ≤ beat < meter); `len` in beats. A felt beat is a
+ * quarter note in 4/4, 3/4 and 2/4, and a dotted quarter in 6/8 (eighths at 1/3 and 2/3).
  */
 
-/** Beats per bar; the beat is a quarter note. */
+/** Felt beats per bar: one chord slot per beat, one sequencer beat per beat. */
 export type Meter = 2 | 3 | 4
+
+/** The song's time signature. 6/8 has two felt beats of three eighths each (Task 37). */
+export type TimeSig = '4/4' | '3/4' | '2/4' | '6/8'
+
+export const BEATS_PER_BAR: Record<TimeSig, Meter> = { '4/4': 4, '3/4': 3, '2/4': 2, '6/8': 2 }
 
 export type DrumName =
   | 'kick' | 'snare' | 'stick' | 'clap'
@@ -43,12 +49,23 @@ export interface Humanize {
   time: number
 }
 
+/** How an arpeggio walks the chord (MMA Range and Direction). */
+export interface ArpShape {
+  /** Octaves of chord notes, from the root up (MMA Range; 0.9 = a little less than one). */
+  range: number
+  direction: 'up' | 'down' | 'both' | 'random'
+}
+
 export interface GrooveTrack {
   role: Role
   drum?: DrumName
   /** The MMA track it came from. */
   mma?: string
   human: Humanize
+  /** Piano and arp: semitones up or down from the usual register (MMA Octave). */
+  octave?: number
+  /** Arp only: how it walks the chord; none = up one octave. */
+  arp?: ArpShape
   /** One list of notes per bar of the groove. */
   bars: GrooveNote[][]
 }
@@ -80,7 +97,7 @@ export type Variant = keyof Variants
 /** One converted MMA style (mma-grooves.gen.ts). */
 export interface GrooveSet {
   id: string
-  meter: Meter
+  time: TimeSig
   variants: Variants
 }
 

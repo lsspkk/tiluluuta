@@ -10,9 +10,11 @@
  *   Begin <Type> Define … End, Begin <Track> … End, <Track> <Cmd> …, Include, SeqClear, SeqSize,
  *   Time, SwingMode, DefGroove, Groove (also per track), patterns with `;`, `Shift n`, `* n`,
  *   sequences with names, {inline}, `/`, `z`, `*`, `-`.
- * Track settings kept: Sequence, Volume, Articulate, Accent, RVolume, RSkip, RTime, Tone.
+ * Track settings kept: Sequence, Volume, Articulate, Accent, RVolume, RSkip, RTime, Tone; for
+ * arpeggios also Octave, Range and Direction; for a second comping track its Octave (Task 38).
  * Velocity follows MMA/pat.py adjustVolume: vol × (0.6 × track Volume + 0.4 × master 1.0) + accent.
- * Not kept: Octave, Voice, Voicing, Range, Direction, SeqRnd, Chord-Sus / Scale / Solo tracks.
+ * Not kept: Voice, Voicing, SeqRnd, Chord-Sus / Scale / Solo tracks. Each run prints per style
+ * which MMA tracks became which part of our band, and which were left out.
  * Built-ins only.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -24,38 +26,59 @@ const MMA = join(ROOT, 'research/repos/mma')
 const OUT = join(ROOT, 'app/src/lib/styles/mma-grooves.gen.ts')
 
 /**
- * [style id, file in lib/stdlib, [verse, chorus, intro, ending] grooves, meter in the app,
+ * [style id, file in lib/stdlib, [verse, chorus, intro, ending] grooves, time signature in the app,
  *  scale (0.5 = a 4/4 bar becomes one 2/4 bar), preset variables]
+ * The app counts beats as felt beats: a quarter in 4/4, 3/4 and 2/4, a dotted quarter in 6/8 (two
+ * beats a bar, Task 37). MMA writes 6/8 either as Time 2 (a beat = a dotted quarter: scale 1) or
+ * as Time 6 (a beat = an eighth: scale 1/3).
  * verse = the calm base groove (part A), chorus = the file's livelier variation (part B), like
  * Band-in-a-Box's "a" and "b" substyles. intro / ending: the file's own; null = none.
  */
 const PICKS = [
-  ['pop', '8beat', ['8Beat', '8BeatPlus', '8BeatIntro', '8BeatEnd'], 4, 1],
-  ['rock', 'basicrock', ['BasicRock', 'BasicRock4', 'BasicRockIntro', 'BasicRockEnd'], 4, 1],
-  ['balladi', 'popballad', ['PopBallad', 'PopBalladPlus', 'PopBalladIntro', 'PopBalladEnd'], 4, 1],
-  ['swing', 'swing', ['Swing', 'SwingPlus', 'SwingIntro', 'SwingEnd'], 4, 1],
-  ['folk', 'folk', ['Folk', 'FolkWalk', 'FolkIntro', 'FolkEnd'], 4, 1],
-  ['country', 'countryswing', ['CountrySwing', 'CountrySwing1', 'CountrySwingIntro', 'CountrySwingEnd'], 4, 1],
-  ['disko', 'boneym', ['BoneyM', 'BoneyMPlus', 'BoneyMIntro', 'BoneyMEnd'], 4, 1],
-  ['dance', 'trance', ['Trance', 'Trance1', 'TranceIntro', 'TranceEnd'], 4, 1],
-  ['purkkapop', 'bubblerock', ['BubbleRock', 'BubbleRockPlus', 'BubbleRockIntro', 'BubbleRockEnd'], 4, 1],
-  ['bossa', 'bossanova', ['BossaNova', 'BossaNovaPlus', 'BossaNovaIntro', 'BossaNovaEnd'], 4, 1],
-  ['valssi', 'waltz', ['Waltz', 'Waltz1', 'WaltzIntro', 'WaltzEnd'], 3, 1],
+  ['pop', '8beat', ['8Beat', '8BeatPlus', '8BeatIntro', '8BeatEnd'], '4/4', 1],
+  ['rock', 'basicrock', ['BasicRock', 'BasicRock4', 'BasicRockIntro', 'BasicRockEnd'], '4/4', 1],
+  ['balladi', 'popballad', ['PopBallad', 'PopBalladPlus', 'PopBalladIntro', 'PopBalladEnd'], '4/4', 1],
+  ['swing', 'swing', ['Swing', 'SwingPlus', 'SwingIntro', 'SwingEnd'], '4/4', 1],
+  ['folk', 'folk', ['Folk', 'FolkWalk', 'FolkIntro', 'FolkEnd'], '4/4', 1],
+  ['country', 'countryswing', ['CountrySwing', 'CountrySwing1', 'CountrySwingIntro', 'CountrySwingEnd'], '4/4', 1],
+  ['disko', 'boneym', ['BoneyM', 'BoneyMPlus', 'BoneyMIntro', 'BoneyMEnd'], '4/4', 1],
+  ['dance', 'trance', ['Trance', 'Trance1', 'TranceIntro', 'TranceEnd'], '4/4', 1],
+  ['purkkapop', 'bubblerock', ['BubbleRock', 'BubbleRockPlus', 'BubbleRockIntro', 'BubbleRockEnd'], '4/4', 1],
+  ['bossa', 'bossanova', ['BossaNova', 'BossaNovaPlus', 'BossaNovaIntro', 'BossaNovaEnd'], '4/4', 1],
+  ['valssi', 'waltz', ['Waltz', 'Waltz1', 'WaltzIntro', 'WaltzEnd'], '3/4', 1],
   // "Bass" defined = the file's own option to add a bass on beat 1.
-  ['kehtolaulu', 'arpeggiowaltz', ['ArpeggioWaltz', 'ArpeggioWaltz8', 'ArpeggioWaltzIntro', null], 3, 1, { BASS: '1' }],
-  ['kantrivalssi', 'countrywaltz', ['CountryWaltz', 'CountryWaltz1', 'CountryWaltzIntro', 'CountryWaltzEnd'], 3, 1],
-  ['jazzvalssi', 'jazzwaltz', ['JazzWaltz', 'JazzWaltz1', 'JazzWaltzIntro', 'JazzWaltzEnd'], 3, 1],
+  ['kehtolaulu', 'arpeggiowaltz', ['ArpeggioWaltz', 'ArpeggioWaltz8', 'ArpeggioWaltzIntro', null], '3/4', 1, { BASS: '1' }],
+  ['kantrivalssi', 'countrywaltz', ['CountryWaltz', 'CountryWaltz1', 'CountryWaltzIntro', 'CountryWaltzEnd'], '3/4', 1],
+  ['jazzvalssi', 'jazzwaltz', ['JazzWaltz', 'JazzWaltz1', 'JazzWaltzIntro', 'JazzWaltzEnd'], '3/4', 1],
   // MMA writes these 2/4 dances in 4/4 at double tempo: one MMA bar = one 2/4 bar.
-  ['polkka', 'polka', ['Polka', 'Polka1', 'PolkaIntro', 'PolkaEnd'], 2, 0.5],
-  ['marssi', 'march', ['March', 'March1', 'MilIntro4', 'MarchEnd'], 2, 0.5],
-  ['dixie', 'dixiemarch', ['DixieMarch', 'DixieMarchPlus', 'DixieMarchIntro', 'DixieMarchEnd'], 2, 0.5],
+  ['polkka', 'polka', ['Polka', 'Polka1', 'PolkaIntro', 'PolkaEnd'], '2/4', 0.5],
+  ['marssi', 'march', ['March', 'March1', 'MilIntro4', 'MarchEnd'], '2/4', 0.5],
+  ['dixie', 'dixiemarch', ['DixieMarch', 'DixieMarchPlus', 'DixieMarchIntro', 'DixieMarchEnd'], '2/4', 0.5],
+  // 6/8 (Task 37). ballad68 is left out: it writes two 6/8 bars in one MMA bar of Time 4.
+  // "Bass" defined = the file's own option to add a bass, as kehtolaulu.
+  ['tuutu68', 'arpeggio68', ['Arpeggio68', 'Arpeggio68-816', 'Arpeggio68Intro', null], '6/8', 1 / 3, { BASS: '1' }],
+  ['swing68', '68swing', ['68Swing', '68Swing2', '68SwingIntro', '68SwingEnd'], '6/8', 1 / 3],
+  ['blues68', 'blues68', ['Blues68', 'Blues68Walk', 'Blues68Intro', 'Blues68End'], '6/8', 1 / 3],
+  ['marssi68', '68march', ['68March', '68MarchPlus', '68MarchIntro', '68MarchEnd'], '6/8', 1],
 ]
+
+/** Felt beats per bar of each time signature. */
+const BEATS = { '4/4': 4, '3/4': 3, '2/4': 2, '6/8': 2 }
 
 /** A missing intro is the verse with the drums at half volume (−6 dB: velocity × 0.7, smplr squares it). */
 const SOFT_DRUMS = 0.7
 
 /** The track that plays the piano part, first one found wins. Arpeggio is added on top. */
 const PIANO_TRACKS = ['CHORD', 'CHORD-PIANO', 'PLECTRUM', 'CHORD-CLEAN', 'CHORD-GUITAR', 'CHORD-STRAIGHT', 'CHORD-BANJO']
+
+/**
+ * A second comping track (a guitar or banjo strum, a second piano) is merged into the piano role
+ * a little softer, in its own octave, on the beats the first track leaves free (Task 38: with one
+ * chord track only, many styles had the piano "just on the beats"). Distorted guitar, brass and
+ * pads don't suit a piano and stay out.
+ */
+const SECOND_TRACKS = ['CHORD-GUITAR', 'CHORD-PIANO', 'CHORD-BANJO', 'CHORD-CLEAN2', 'PLECTRUM']
+const SECOND_VELOCITY = 0.8
 
 /** GM drum tone → our kit (app/src/lib/audio/band.ts). Unlisted tones are dropped and reported. */
 const TONES = {
@@ -101,7 +124,10 @@ const isTrack = (word) => TRACK_TYPES.includes(typeOf(word.toUpperCase()))
 const clone = (x) => JSON.parse(JSON.stringify(x))
 
 function newTrack(name) {
-  return { name, type: typeOf(name), seq: [], volume: [1], artic: [90], accent: [], rvolume: 0, rskip: 0, rtime: 0, tone: [] }
+  return {
+    name, type: typeOf(name), seq: [], volume: [1], artic: [90], accent: [], rvolume: 0, rskip: 0, rtime: 0, tone: [],
+    octave: 4, range: 1, direction: 'UP',
+  }
 }
 
 function track(name) {
@@ -274,6 +300,18 @@ function trackCommand(t, cmd, args) {
     case 'TONE':
       t.tone = words.map((w) => w.toUpperCase())
       return
+    case 'OCTAVE': {
+      // The first bar's octave; "+1" / "-1" move it.
+      const w = words[0] ?? '4'
+      t.octave = /^[+-]/.test(w) ? t.octave + Number(w) : Number(w)
+      return
+    }
+    case 'RANGE':
+      t.range = Number(words[0]) || 1
+      return
+    case 'DIRECTION':
+      t.direction = (words[0] ?? 'UP').toUpperCase()
+      return
     case 'GROOVE': {
       const g = grooves[words[0].toUpperCase()]
       if (g?.tracks[t.name]) Object.assign(t, clone(g.tracks[t.name]))
@@ -403,6 +441,14 @@ function run(path) {
 
 const round = (x, d = 3) => Math.round(x * 10 ** d) / 10 ** d
 
+const ARP_DIRECTIONS = { UP: 'up', DOWN: 'down', BOTH: 'both', RANDOM: 'random' }
+
+/** MMA octave → semitones from the octave our arpeggios start in (`home`), at most one octave either way. */
+const octaveShift = (octave, home) => Math.max(-12, Math.min(12, (octave - home) * 12))
+
+/** Per groove: the MMA tracks and the ones we kept (printed after the run). */
+let report = []
+
 /** MMA's velocity for one note of a track in bar `bar`. */
 function velocity(t, e, bar) {
   const vol = fit(t.volume, seqSize)[bar]
@@ -433,7 +479,7 @@ const human = (t, scale) => ({ vol: round(t.rvolume, 2), skip: round(t.rskip, 2)
 
 /** One groove snapshot → app data. */
 function grooveData(g, file, meter, scale) {
-  if (g.time * scale !== meter) throw new Error(`${file}: ${g.name} time ${g.time} × ${scale} is not ${meter}`)
+  if (Math.abs(g.time * scale - meter) > 1e-9) throw new Error(`${file}: ${g.name} time ${g.time} × ${scale} is not ${meter}`)
   seqSize = g.seqSize
   const out = { source: `MMA lib/stdlib/${file}.mma, groove ${g.name}`, bars: g.seqSize, tracks: [] }
   const dropped = new Set()
@@ -451,17 +497,36 @@ function grooveData(g, file, meter, scale) {
     } else if (t.type === 'WALK' && t.name === 'WALK') {
       out.tracks.push({ role: 'walk', mma: t.name, human: human(t, scale), bars: notes(t, scale, meter) })
     } else if (t.type === 'ARPEGGIO' && t.name === 'ARPEGGIO') {
-      out.tracks.push({ role: 'arp', mma: t.name, human: human(t, scale), bars: notes(t, scale, meter) })
+      const arp = { range: t.range, direction: ARP_DIRECTIONS[t.direction] ?? 'up' }
+      out.tracks.push({ role: 'arp', mma: t.name, human: human(t, scale), octave: octaveShift(t.octave, 5), arp, bars: notes(t, scale, meter) })
     }
   }
   const piano = PIANO_TRACKS.map((n) => g.tracks[n]).find(Boolean)
-  if (piano) out.tracks.push({ role: 'piano', mma: piano.name, human: human(piano, scale), bars: notes(piano, scale, meter) })
+  if (piano) {
+    const main = notes(piano, scale, meter)
+    out.tracks.push({ role: 'piano', mma: piano.name, human: human(piano, scale), bars: main })
+    const second = SECOND_TRACKS.map((n) => g.tracks[n]).find((t) => t && t !== piano)
+    if (second) {
+      // On the beats the first track leaves free, softer, an octave up if MMA sets it higher.
+      const bars = notes(second, scale, meter).map((list, b) =>
+        list
+          .filter((n) => !main[b].some((m) => Math.abs(m.beat - n.beat) < 0.05))
+          .map((n) => ({ ...n, vel: Math.max(1, Math.round(n.vel * SECOND_VELOCITY)) })),
+      )
+      // Only ever up: a guitar an octave under our piano window would muddy the bass.
+      const octave = second.octave > piano.octave ? 12 : 0
+      out.tracks.push({ role: 'piano', mma: second.name, human: human(second, scale), ...(octave ? { octave } : {}), bars })
+    }
+  }
+  report.push({ name: g.name, tracks: Object.keys(g.tracks), kept: out.tracks.map((t) => t.mma) })
   out.tracks = out.tracks.filter((t) => t.bars.some((b) => b.length))
   if (dropped.size) out.dropped = [...dropped]
   return out
 }
 
-function convert([id, file, names, meter, scale, preset = {}]) {
+function convert([id, file, names, timeSig, scale, preset = {}]) {
+  const meter = BEATS[timeSig]
+  report = []
   vars = { ...preset }
   time = 4
   seqSize = 1
@@ -486,13 +551,20 @@ function convert([id, file, names, meter, scale, preset = {}]) {
   })
   const variants = { verse, chorus, intro: intro ?? softIntro() }
   if (ending) variants.ending = ending
-  return { id, meter, variants }
+  reports.push({ id, report })
+  return { id, time: timeSig, variants }
 }
 
+const reports = []
 const result = PICKS.map(convert)
 for (const s of result) {
   const v = s.variants
-  console.log(`${s.id.padEnd(13)} ${s.meter}/4  verse ${v.verse.bars} · chorus ${v.chorus.bars} · intro ${v.intro.bars} · ending ${v.ending?.bars ?? '-'}`)
+  console.log(`${s.id.padEnd(13)} ${s.time}  verse ${v.verse.bars} · chorus ${v.chorus.bars} · intro ${v.intro.bars} · ending ${v.ending?.bars ?? '-'}`)
+  // What became of each MMA track (verse and chorus): kept ones by our role order, the rest left out.
+  for (const r of reports.find((x) => x.id === s.id).report.slice(0, 2)) {
+    const left = r.tracks.filter((t) => !r.kept.includes(t))
+    console.log(`    ${r.name}: kept ${r.kept.join(' ')}${left.length ? ` · left out ${left.join(' ')}` : ''}`)
+  }
 }
 if (warnings.size) console.log('warnings:', [...warnings].join('; '))
 

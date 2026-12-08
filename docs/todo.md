@@ -15,6 +15,416 @@ Tasks are separated by a line with three dashes, and each starts with `## Task N
 
 ---
 
+## Task 47: Faster sound download — fewer piano layers, one bass take per dynamic
+
+Status: pending (the user, 2026-12-08: "the sound downloading is very slow; the different volume
+versions of piano sounds are just waste of data; one soft and one normal loud sample will do")
+Epic: M2, v1.2 (first: every new instrument of the fun release adds to the same download)
+
+Goal: the band loads in a fraction of today's time on a phone, and sounds the same to the ear.
+
+Today (measured 2026-12-08, app/public/sounds): 245 files, 17 MB (sounds.json `bytes`).
+- piano/ 11 MB, 100 files: Splendid Grand in four or five velocity layers (PP 25, Mp 25, MF 17,
+  Mf 8, FF 25 files), notes every minor third (smplr pitch-shifts between them), MIDI 48–84.
+- bass/ 5.9 MB, 123 files: Smolken pizzicato, two dynamics (m, f) × up to five round-robin takes.
+- drums/ 260 kB, 17 files.
+
+Decisions (locked):
+- Piano: two layers, one soft and one loud (the user). Which two, and the velocity split between
+  them, are decided by ear and by smplr's layer mapping (Mp + FF likely; PP is very quiet).
+- The cut happens in `scripts/fetch-sounds.mjs` / sounds.json (what is copied), not by deleting
+  files by hand, so FILES.md and README.md stay true. The sounds version changes, so the old
+  Cache API store is dropped (sampleCache.ts already does that).
+
+Decide during the task:
+- Bass: one take per dynamic (or two) instead of four or five: round-robin matters little under a
+  band; check by ear on a repeated note.
+- The piano note grid: keep every minor third (pitch-shift at most ±1 semitone).
+- Loading order and concurrency: piano and bass first (a chord tap needs them), drums after;
+  whether smplr loads files in parallel or one by one (read smplr's loader), and whether
+  decoding or the network is the slow part on the phone (log both once).
+
+Watch out: smplr's SplendidGrandPiano chooses layers by its own velocity map: a missing layer
+must fall back to the nearest one, not go silent (test soft and loud chords). The mix is measured
+per instrument (`scripts/measure-samples.mjs`, mix.gen.ts): measure again after the cut.
+`docs/audio/sound-library.md` rows and `app/public/sounds/README.md` say which layers we ship.
+
+Files (likely): scripts/fetch-sounds.mjs, app/src/lib/audio/sounds.json, band.ts, doubleBass.ts,
+app/public/sounds/*, docs/audio/sound-library.md, docs/audio/mix.md.
+
+Done when: the band's download is under 6 MB, the first play on a phone with an empty cache starts
+clearly sooner, and the user hears no difference in a soft and a loud song.
+
+---
+
+## Task 48: Research — what makes a 2020s Euro dance / dance-pop hit sound like one
+
+Status: pending (the user, 2026-12-08: "my kid would really want to play along good sounding euro
+disco modern 2020 year dance hits, the most popular songs; do real research for the fun release")
+Epic: M9 (v1.2, the fun release). Research only: no code in app/.
+
+Goal: a short, sourced description of the music the child wants, precise enough to write grooves
+and choose sounds from: what the band must play for a child to say "that's like the real thing".
+
+Steps:
+1. Which songs: the most popular dance-pop / Euro dance / Eurovision songs of 2020–2025 (charts,
+   Eurovision results and streaming lists; Finnish and international). Pick 8–12 representative
+   ones; name them only as references (no audio, no lyrics, no melodies are copied).
+2. Analyses of that music from good sources (music-production articles, musicology, producers'
+   breakdowns, Eurovision song analyses, "how to make a … beat" guides from reputable sites):
+   - tempo range (BPM) per sub-style: nu-disco, Euro dance, dance-pop, K-pop dance, house-pop;
+   - drum patterns: four-on-the-floor kick, clap or snare on 2 and 4, off-beat open hats, 16th
+     closed hats, fills and risers before a chorus;
+   - bass: octave-jumping disco bass, off-beat house bass, sustained synth bass, side-chain pumping;
+   - chords and rhythm: common progressions (i–VI–III–VII and friends), stabs vs pads vs plucks,
+     arpeggiated synths;
+   - song form and energy: intro, verse, pre-chorus, drop / chorus, breakdown; how energy builds
+     (what instruments enter), and what that means for our parts (Intro, A, B, C, D, Väli, Loppu).
+   - the sounds: which instruments carry the style (synth bass, supersaw lead, pluck, pad, piano
+     house chords, string stabs, 808 / 909 kits, claps) and which one or two matter most.
+3. Save every page relied on (web-research skill), cite each claim.
+
+Out of scope: copying any song's melody, lyrics or recording; choosing sources of patterns or
+samples (Tasks 49, 50).
+
+Files: docs/research/fun-dance-pop.md (new), docs/research/README.md row.
+
+Done when: the doc lists the reference songs, a table of sub-styles (BPM, drums, bass, chords,
+sounds), the energy map onto our parts, and a ranked list "what to build first" for 1–2 styles,
+each point cited. The user reads it and agrees which style comes first.
+
+---
+
+## Task 49: Research — openly licensed dance-pop patterns (drums, bass, chord rhythms)
+
+Status: pending (the user, 2026-12-08: "hunt for good patterns that are open source")
+Epic: M9 (v1.2). Blocked by: Task 48 (it says what the patterns must do). Research only.
+
+Goal: good-sounding grooves for the styles Task 48 picks, from sources we may ship (GPL-3.0-or-
+later app: licence policy in docs/research/README.md), or a decision to write our own.
+
+Where to look (each with its licence checked from the source itself):
+- MMA's stdlib beyond what we use: `trance`, `boneym` are in; check `disco`, `house`-like and
+  `pop` grooves for usable drum and bass parts (GPL-2.0-or-later, already allowed).
+- Open MIDI groove and pattern libraries: drum-pattern collections (e.g. CC0 / CC-BY MIDI packs,
+  the Groove MIDI Dataset (CC-BY 4.0), open "drum patterns" books and repos), open bass-line and
+  chord-progression sets, Hookpad / Hooktheory data (likely not open: check), Band-in-a-Box-like
+  open projects, Impro-Visor styles, open-source trackers' demo songs.
+- Our own writing from the analyses (Task 48): a four-on-the-floor groove is common knowledge, not
+  a copyrighted work; record in sources.md what we wrote and from which description.
+For each candidate: what it has (drums / bass / chords, sections, fills), format and how it fits
+`lib/styles/groove.ts` (roles, bars, variations verse / chorus / intro / ending), licence, and how
+it sounds (render a few in the browser preview once Task 26 has instruments, or listen to the
+source's own audio).
+
+Clones go through `node scripts/repo-study.mjs` (never run anything inside them); pages through
+the web-research skill. Notes per repo in docs/research/repos/<name>.md.
+
+Done when: docs/research/fun-patterns.md names, per chosen style, the verse / chorus / intro /
+ending patterns and their source and licence (or "ours, written from …"), with a recommendation.
+
+---
+
+## Task 50: Research — open sounds for the fun band: electronic kit, synth bass, pads, plucks, lead
+
+Status: pending (the user, 2026-12-08: "and then hunt for sounds")
+Epic: M9 (v1.2). Blocked by: Task 48 (which sounds matter most). Research only, plus small sound
+tests in the browser if a candidate needs hearing.
+
+Goal: for each sound Task 48 ranks as important, a source that sounds modern, is licensed for our
+GPL-3.0-or-later app (no CC-BY-SA, no "free for personal use", no unclear licence), and is small
+enough after Task 47's diet (target: the whole fun band under ~3 MB extra, loaded only when a fun
+style is chosen).
+
+Candidates to compare (from Task 26's groundwork, plus new ones):
+
+  - Electronic kit: smplr `DrumMachine` sets (TR-808, LM-2, Casio-RZ1, MFB-512 and six more) from
+    smpldsnds `drum-machines`, "a collection of public domain samples"
+    ([lic-smpldsnds-drum-machines](web/lic-smpldsnds-drum-machines.txt)). Same engine and host as
+    today, a few hundred kB per kit, and Task 5's `fetch-sounds.mjs` can copy one. The TR-808 is the
+    classic clap / kick of dance pop.
+  - Not usable: smplr `DrumAbuse` (the Synthabuse collection): its smpldsnds repos carry no licence.
+  - Synth sounds, two legal paths:
+    - FluidR3_GM through smplr `Soundfont` (CC-BY 3.0, credit line;
+      [lic-midijs-soundfonts-readme](web/lic-midijs-soundfonts-readme.txt)): Synth Bass 1, Pad 2
+      warm, Lead 2 sawtooth, Synth Strings 1 are 2.4–3.9 MB each as the prerendered ogg .js files
+      (all 88 notes; our own trimmed copy would be smaller). Sound quality: FluidR3 is a 2000s GM
+      bank, its synths are thin next to modern K-pop.
+    - Our own Web Audio synth (oscillators + filter + envelope), wrapped in the same
+      `start({ note, time, duration, velocity })` face smplr's `Sequencer` tracks use: zero download,
+      no licence question, and pads, plucks, supersaw leads and synth bass are exactly what
+      subtractive synthesis makes, so "sounds like the real thing" is reachable. Costs our own code
+      and CPU care on old phones. A plain sine / saw is not enough; it needs detune, filter envelope
+      and a little reverb (smplr has a `Reverb` effect).
+  - Recommendation for the chat: the TR-808 kit plus our own small synth (bass, pad, pluck) for one
+    strong style first (K-pop / Eurovision dance pop, four-on-the-floor), then judge by ear on the
+    phone. Patterns: MMA has `trance`, `boneym` (already used in Task 24) but nothing K-pop; write our
+    own from studied references.
+- New to check: CC0 / public-domain synth one-shots and multisampled synths (freesound CC0 packs,
+  sfzinstruments, open SoundFonts with a clear licence, Surge XT / Vital factory presets rendered
+  as samples (check the preset licence), open 909 kits).
+- Our own Web Audio synth: what a good supersaw, pluck, pad and synth bass need (detune, filter
+  envelope, chorus, reverb, side-chain pumping by a gain envelope on the kick), CPU on an old
+  phone, and whether smplr's Sequencer can drive it (it needs only `start({ note, time, duration,
+  velocity })` and `stop()`).
+
+Done when: docs/audio/fun-sounds.md recommends, per sound, one source with licence, size and a
+short listening note, and the user has heard a 4-bar demo of the recommended kit and synth (a
+throwaway page or the Tyyli preview) and said yes.
+
+---
+
+## Task 26: Fun release — one or two modern dance-pop styles with an electronic band
+
+Status: draft (reworked 2026-12-08 on the user's call: the research comes first, Tasks 48–50)
+Epic: M9 (v1.2). Blocked by: Tasks 47, 48, 49, 50.
+
+Goal: the child picks a dance-pop style (Euro dance / disco / K-pop dance, whichever Task 48 puts
+first) and it sounds like the hits they love: an electronic kit, a synth bass, chords as a pad or
+plucks, maybe an arpeggio or a lead hook, with real energy changes between verse and chorus.
+
+To plan once the research is in (then split into build tasks if it is too big to test at once):
+- The band grows from three roles to five or six (drums, bass, chords, pad, pluck / arp, lead?):
+  `lib/styles/groove.ts` roles, the arranger, band.ts loading per style (a fun style loads its
+  instruments only when chosen), the mixer rows (one per instrument the style uses).
+- Energy per part: Intro thin, A (verse) lighter, B (chorus) full; Väli a breakdown; a fill or
+  riser into B. Our parts map onto that (Task 48 § energy map).
+- Patterns from Task 49, sounds from Task 50, the mix measured (`scripts/measure-samples.mjs`).
+- Side-chain pumping (the "breathing" of dance music) as a gain envelope on the pad and bass.
+
+Watch out: docs/mvp.md (nice sound, simple UI); every sample and pattern gets its row in
+docs/audio/sound-library.md or docs/patterns/sources.md, with a credit line in Tietoa if the
+licence asks; CPU on an older phone (Task 45's crackling).
+
+Done when: the child plays along to a dance-pop style and says it sounds like the real thing.
+
+---
+
+## Task 31: Fancy "where are we" marker on the player, chosen by the child
+
+Status: draft (the user, 2026-12-07: "kids like fancy indicators of where the song is at; perhaps
+the child can choose a style for that indicator"; 2026-12-08: "i want fancy marker", v1.2)
+Epic: M6 (v1.2, the fun release)
+
+Goal: while the band plays, the child sees where the song is in a way they enjoy watching, and can
+pick the look; it stays readable from a music stand while they play an instrument.
+
+Research first (memory: research before styling; no invented effects): how karaoke apps,
+rhythm games, music-learning apps for children (e.g. a bouncing ball over the lyrics, a cursor
+sweeping the bar, beat lights on a groovebox) show the playing position; what animation guidance
+says about motion that follows a beat (Apple HIG motion, NN/g on animation, reduced motion); save
+the pages and write the findings into ux-patterns §4 Soitto before any code.
+
+Ideas to test against the research: a ball hopping from beat to beat over the chord symbols; a
+light sweeping through the bar in time; the beat dots of the bar lighting up; the current bar
+glowing in the part's colour; a small animal or the app's broom (an image of our own, not an
+emoji: memory no-emoji-icons) walking along. Two or three looks, not ten.
+
+Decisions (locked): timing comes from the player's position (beat callbacks), not a free-running
+CSS animation, so the picture is on the beat; the chord symbols stay readable; reduced motion
+gives a still highlight.
+To decide with the user after the research: where the child picks the look (a small button on the
+player that cycles the looks, or the style panel), since docs/mvp.md has no settings screen.
+
+Done when: the child picks a marker look and wants to watch it while playing along.
+
+---
+
+## Task 46: Bug — note names follow the key: sharps in sharp keys, flats in flat keys
+
+Status: review (built 2026-12-08: SHARP_NAMES / FLAT_NAMES, usesFlats(key), rootName(root, key), chordSymbol(chord, key) in chords.ts, every screen passes keyOf(song); chords.test.ts). Was draft (the user's test, 2026-12-08: "if the key has sharps the tones should be with
+sharps; can't use E flat if the key is G major. No need to be perfect: if the key signature has
+flats, use flats in note names; if it has no flats, or sharps, use sharps (default)")
+Epic: M3
+
+Today: one fixed list of names, `ROOT_NAMES` in lib/theory/chords.ts: C C♯ D E♭ E F F♯ G A♭ A B H
+(B = B♭ in Finnish naming, H = B natural), so G major shows E♭ where D♯ belongs.
+The rule (the user's): flat keys use flats, every other key uses sharps.
+- Flat keys: major F, B (= B♭), E♭, A♭, D♭, G♭; minor Dm, Gm, Cm, Fm, B♭m, E♭m.
+- Sharp names: C C♯ D D♯ E F F♯ G G♯ A A♯ H. Flat names: C D♭ D E♭ E F G♭ G A♭ A B H.
+  (Finnish B stays B♭; in sharp keys the black key between A and H is A♯.)
+- A guessed key counts too; with no key yet (an empty song), sharps.
+Where names show: the keypad, the key panel, the chord sheets, the song list's first chords,
+the tuner (keep its own naming). `chordSymbol(chord, key)` / `rootName(root, key)` in chords.ts,
+the screens pass the song's key. A small unit test for the rule.
+Done when: a song in G major shows F♯ and D♯, a song in F major shows B and E♭, on every screen.
+
+---
+
+## Task 37: 6/8 time signature, with real 6/8 styles (asap)
+
+Status: review (built 2026-12-08: TimeSig 4/4 3/4 2/4 6/8 (groove.ts); 6/8 = two felt beats (dotted quarters) a bar, so bars, sheet, count-in (2 bars × 2 clicks) and sequencer use meter 2 and grooves put eighths at 1/3 and 2/3. Song.time + timeOf/withTime (song.ts; moving into 6/8 sets the tempo to 60, out of it to 100). Four MMA 6/8 styles: Tuutulaulu (arpeggio68), Swing (68swing), Blues (blues68), Marssi (68march); ballad68 left out (two 6/8 bars per MMA bar). sources.md rows; arrange.test.ts). Was draft (the user, 2026-12-08: "need it asap, and some patterns for it")
+Epic: M5
+
+Today `Meter` is 2 | 3 | 4 beats of a quarter note (lib/styles/groove.ts), one chord slot per beat.
+6/8 is two dotted-quarter beats of three eighths each, so it is not "6 beats of 4/4".
+To decide in the task: the model. Recommended: a meter is a time signature (`'4/4' | '3/4' |
+'2/4' | '6/8'`) with beats per bar (6/8: 2 felt beats, 6 eighths) and chord slots per bar (6/8:
+2 slots, one per dotted beat, so a chord fills half a bar); the arranger and sequencer count in
+eighths for 6/8 (smplr Sequencer `timeSignature` and PPQ ticks), the count-in clicks the two
+dotted beats (or six eighths when slow), the sheet shows 2 beat columns per bar. Old songs keep
+their meter (migration: number → string).
+Patterns: MMA has 6/8 grooves in lib/stdlib: `68march`, `68swing`, `arpeggio68`, `ballad68`,
+`blues68` (licence GPL-2.0-or-later, as the other MMA grooves: docs/patterns/sources.md rows).
+Add them to `scripts/mma-groove.mjs` PICKS (verse / chorus / intro / ending as the file offers),
+check MMA's `Time 6` handling in the converter. Plus our own Nordic one if easy (a 6/8 "jig"-like
+folk dance is not Nordic; skip unless the user asks).
+Tyyli: the time signature control gets a fourth segment `6/8` with a hint ("keinuva kuusi", the
+user writes the Finnish).
+Done when: the child sets 6/8 on Tyyli, enters a song (e.g. a lullaby in 6/8), picks one of at
+least three 6/8 styles, and it plays and the sheet reads right.
+
+---
+
+## Task 38: Style quality — the piano plays only on beats or plays "funny" notes
+
+Status: review (built 2026-12-08, first round: the converter prints per style which MMA tracks it kept and left out. Arpeggios now follow MMA: the chord in root position from the root up through Range octaves in Direction (up / down / both / random), at the track's Octave (was: our close voicing from its 5th, an octave up: the likely "funny notes"). A second comping track (CHORD-GUITAR, -PIANO, -BANJO, -CLEAN2, PLECTRUM) is merged into the piano on the beats the first leaves free, 0.8 velocity, an octave up only if MMA sets it higher: pop, rock, swing, jazzvalssi, polkka, marssi (chorus), dixie get it. Still not kept: Voicing modes, SeqRnd, pads, brass, distorted guitar). Was draft (the user's test, 2026-12-08: "some of the patterns are too simplistic, the piano
+plays just on beats, or plays funny notes. I thought you chose a great pattern library")
+Epic: M8
+
+Why it happens (found 2026-12-08): the library is good (MMA's stdlib, Bob van der Poel's grooves),
+but our converter (`scripts/mma-groove.mjs`) keeps a small subset of each groove:
+- Only ONE chord track per style becomes the piano (first of CHORD, CHORD-PIANO, PLECTRUM, …);
+  MMA styles layer several (a chord track on the beats plus an arpeggio, a plectrum strum, a
+  sustained pad). With only the on-beat one left, the piano "plays just on beats".
+- Not kept: Voicing, Octave, Range, Direction, Scale and Solo tracks. All piano chords use our
+  one close voicing (G3–F#4, `pianoVoicing`), so inversions jump and nothing changes register;
+  the arpeggio role plays that voicing an octave up, which can sound like odd notes.
+- Our sampled band is piano, double bass and drums: an MMA guitar or organ part played on piano
+  can sound wrong.
+Steps: per style, list the MMA tracks and what we keep (a small report from the converter);
+listen for each style what is missing; then the fixes with the best sound per effort: merge
+more chord tracks into the piano role, honour Octave / Voicing (MMA's voicing modes), keep
+Direction for arpeggios, drop tracks that don't suit a piano. Compare a few styles against MMA's
+own MIDI output (the clone in research/repos is data: read, don't run).
+Done when: the user hears pop, ballad, swing and waltz on the phone and finds the piano musical.
+
+---
+
+## Task 39: Bug — the sounds load again on every play
+
+Status: review (built 2026-12-08: "loading" only while the band is not yet decoded (isBandReady in band.ts); the wake lock is no longer waited for, which made every play flash "loading"). Was draft (the user's test, 2026-12-08: "the sounds are not cached; always when I click play
+they load the sounds")
+Epic: M2
+
+What the code does: samples are fetched through the Cache API (`lib/audio/sampleCache.ts`) and
+decoded once per page load (`getBand()` keeps one band). `play()` always sets the status
+"loading" and waits for `getBand().ready` before the count-in, which is instant once loaded.
+Things to check on the phone, in order:
+- The dev server over the LAN is plain http: the Cache API exists only on https and localhost,
+  so there the files come only from the HTTP cache (sampleCache.ts says so). Test on the deployed
+  https site too.
+- Decoding after every app start is unavoidable (Cache API stores files, not decoded audio), but
+  it must happen once per start, not per play: log how long `ready` takes on the second play.
+- Whether something drops the band: an AudioContext closed or recreated, a page reload (HMR in
+  dev), iOS evicting the page.
+- The play button shows a percentage while "loading": if it flashes "0%" on every play, the UI
+  says "loading" even when nothing loads; then show loading only when `ready` isn't settled.
+Done when: the second play of a session starts with the count-in at once, on the deployed site.
+
+---
+
+## Task 40: Bug — "loading" is shown far from the play button
+
+Status: review (built 2026-12-08: while loading, the tempo button shows the percentage, "Ladataan soittimia" and a thin progress bar; the play button spins a LoaderCircle; the line over the sheet is gone. ux-patterns §4 Soitto). Was draft (the user's test, 2026-12-08: "it has Ladataan ääniä but it's not shown next to the
+play button, so it's impossible to use")
+Epic: M6
+
+Today: the play button shows the percentage inside it, and "Ladataan soittimia…" is a line at
+the top of the sheet, far from the thumb. Fix: the loading state next to the play button (B7:
+progress in the button; for example the tempo button's place shows "Ladataan… 40 %" with a thin
+progress bar while loading), and the line over the sheet goes away. Spec in ux-patterns §4 Soitto.
+Depends on Task 39 (loading should happen only when it really loads).
+Done when: on a first play the child sees right by the play button that the band is loading.
+
+---
+
+## Task 41: Style panel on the player — two or three rows of near-square buttons with light effects
+
+Status: review (built 2026-12-08: the style chips became a pad grid on a dark panel, the Kappale pad family: pads h-14 w-24, 2 rows (3 for 4/4 with its 12 styles), filling columns and scrolling sideways like GarageBand Live Loops cells; the chosen one lit (primary, white ring and glow), the rest unlit. Sources: pad-garageband-live-loops-cells, style-apple-hig-toggles. ux-patterns §4 Soitto). Was draft (the user's test, 2026-12-08: "the rhythm switcher on play mode is just one row;
+make it two or three rows of fancy buttons that look cool but still integrate to the app style;
+almost squares, with light effects")
+Epic: M6. Related: Task 30 (built the panel), Task 28 (the Kappale pads' look).
+
+Research first (memory: research before styling): how pad / preset grids look on phone music
+apps (e.g. groovebox preset pads, launchpad-style grids) and how many fit in the panel's height
+without hiding the sheet (ux-patterns §2 chrome budget). Likely: a grid of near-square tiles
+(3–4 per row, 2–3 rows, scrolling if more), the same pad family as Kappale (rounded, part of the
+dark-panel look or light tiles with the app colours), the chosen style lit, the name in the tile.
+Done when: the child changes the style while playing from a grid that looks good and leaves the
+chords in view.
+
+---
+
+## Task 42: Bug — Soita shows one part, not the whole song
+
+Status: review (built 2026-12-08: the player always arranges the whole song; Kappale "Soita" starts at the block's first bar after a count-in, so the sheet shows the whole form with the playing bar marked). Was draft (the user's test, 2026-12-08: "if I set up the chords and switch to play, the
+playing screen shows one part, not the full structure. Moving to the play tab should always reset
+the song")
+Epic: M6
+
+Soita shows `arrangement` from the player while it plays, else `arrange(song)`. Suspects to
+reproduce: a preview still playing (Tyyli, the style panel), a play started from a Kappale pad
+("Soita" = from that block on, so the sheet shows only the rest), the player's `formStart`
+surviving, or a form where only one part has chords (the others are skipped). Fix: opening the
+Soita tab while nothing plays shows the whole song from the top (scrolled to the start, formStart
+reset); while a play-from-block plays, the sheet still shows the whole song with the playing bar
+marked (arrangement of the whole form, started at that block's bar).
+Done when: after entering chords, the Soita tab always shows the whole structure.
+
+---
+
+## Task 43: A new chord kind — "minor sus4" (what exactly?)
+
+Status: draft, needs the user (2026-12-08: "we need new chord symbol minor sus4")
+Epic: M3
+
+Question for the user: a sus4 chord has no third, so a "minor sus4" sounds the same as sus4 (the
+third is what makes major or minor). Which chord is in the song? Likely candidates: `m7sus4` (=
+7sus4: root, 4th, 5th, minor 7th), `m(add4)` / `madd11` (a minor chord with the 4th added),
+`sus2`. Tell the symbol as written in the song book; then it is a row in `QUALITIES` (chords.ts),
+its intervals, a bass scale, the round-2 grid button.
+Done when: the chord from the user's song can be entered and sounds right.
+
+---
+
+## Task 44: Roots round — choose how far the cursor moves after a note (bar, half bar, beat)
+
+Status: review (built 2026-12-08: a segmented control Tahti · ½ · Isku as the first row of the round-1 panel (½ only in 4/4); ½ and Isku put a note on the cursor's beat, clear the beats it covers and move on by that step, into the next bar. A knob was weighed and not taken (HIG segmented control; GarageBand Time Snap and Logic step rate are short fixed lists). ux-patterns §4 Soinnut). Was draft (the user's test, 2026-12-08: "if I click one tone, it switches to the next bar;
+there should be a switch, or some funny turnable switch, that decides where to stop: once per
+bar, half bar, or all beats")
+Epic: M3. Keeps the two phases (memory: chord-entry-two-phases).
+
+Today: a note fills the whole bar and moves to the next bar; to put two chords in a bar the child
+first taps a beat in the zoom. Proposal: a step control on the roots keypad with three positions
+`Tahti · ½ · Isku` (bar, half bar, beat): a note fills from the cursor to the next step and the
+cursor moves by that step. The user's idea is a turnable knob; research first how step / grid
+size is chosen in phone sequencers and drum machines (memory: research before styling), then
+spec in ux-patterns §4 Soinnut. In 3/4 "half bar" is not even: decide (1 + 2 beats, or hide ½).
+Done when: the child enters a song with two chords per bar in one tap per chord.
+
+---
+
+## Task 45: Bug — the sound starts crackling on the phone after a while
+
+Status: review (built 2026-12-08: voice caps per instrument (smplr maxVoices: piano 32, bass 8, drums 24); resetBand() closes the AudioContext and loads the band afresh, run on return from the background (context not running, or away over 5 min while stopped) and by a quiet "Korjaa ääni" text button under the sheet when stopped. ux-patterns §4 Soitto). Was draft (the user's test, 2026-12-08: "I played tunes on the phone, the audio started
+cracking; there should be a reset engine or something like that. I closed the browser and went
+back to the app, it played normally")
+Epic: M2
+
+Likely causes to check: the AudioContext overloaded (too many voices: long piano decays
+overlapping, every restyle scheduling a new Sequencer while old notes still ring), the context
+left in a bad state after the phone sleeps or switches audio route, or memory pressure. Steps:
+count live voices while playing (smplr), look at `restyle()` and `stop()` releasing everything;
+read smplr's notes on iOS; then (a) cut what causes the load, and (b) a recovery: when the band
+stops or the app comes back from the background, close and recreate the AudioContext and reattach
+the band (samples stay decoded? if not, re-decode from the Cache API), possibly a quiet "Korjaa
+ääni" button in Soita if detection isn't reliable.
+Done when: a long session on the phone (20 minutes, many plays and style changes) stays clean,
+or one tap brings the sound back without closing the browser.
+
+---
+
 ## Task 36: Router — back by swiping, screens as links
 
 Status: review (built 2026-12-08 as option A, the user's pick: no router library. `navStore.go()`
@@ -96,59 +506,6 @@ Epic: M4
   gets the same quick fill as Väli. Colours: C emerald, D violet, Väli 2 stone.
 Done when: the child enters a song whose A repeats with a different ending (A, then C) and a
 second different interlude, and it plays.
-
----
-
-## Task 33: Practice loop — play one part again and again
-
-Status: draft (added by Claude, 2026-12-08, from epics.md § v2 Practice helpers; the user decides
-if and when)
-Epic: M6
-
-Why: the child plays along on the violin and a hard passage needs many rounds; today the band
-plays the whole form and stops. Sketch: on the player, a `Repeat` toggle (Lucide `Repeat`,
-"Toista") next to play; on, the song loops (or, with "Soita tästä" from Kappale, the block it
-started from loops). smplr's Sequencer already has `loop` and `loopEnd` (player.ts passes
-`loop: false`), so the cost is small: the count-in only the first time, the position wrapping.
-Pairs well with the tempo trainer idea (a little faster each round) later.
-Done when: the child loops the B part at a slow tempo and plays along without touching the phone.
-
----
-
-## Task 32: Ready example songs — a known song plays in one tap
-
-Status: draft (added by Claude, 2026-12-08, from epics.md § v2 Keep and share; the user picks the
-songs)
-Epic: M4
-
-Why: a first-time child sees an empty list. Three or four songs every Finnish child knows, ready
-on the song list (for example Ukko Nooa, Jänis istui maassa, Tuiki tuiki tähtönen; traditional, so
-free; chords written by us), show at once what the app does and teach by example: the form, a
-style, the frame parts. Sketch: a short "Esimerkit" row under the song list; a tap copies the
-example into the child's own songs (the original stays), so experiments lose nothing. Data in
-`lib/song/examples.ts`, one row per song in `docs/patterns/sources.md` (traditional, chords ours).
-Open: which songs and keys (the user knows what the child plays), whether examples hide once the
-child has songs of their own.
-Done when: on a fresh phone the child taps an example and hears the band play a song they know.
-
----
-
-## Task 31: Fancy "where are we" indicator on the player, chosen by the child
-
-Status: draft (the user, 2026-12-07: "kids like fancy indicators of where the song is at; perhaps
-the child can choose a style for that indicator")
-Epic: M6
-
-Today the player highlights the current bar and chord and scrolls the sheet (ChordSheet.tsx).
-Ideas to try: a bouncing ball or a little animal hopping beat by beat over the chords (the
-karaoke ball), a glowing beat dot per beat in the bar, the current chord's root colour filling
-the bar as it plays, confetti on the last chord. Each must stay readable while playing an
-instrument from a music stand, keep the chord symbols visible, and respect reduced motion.
-Where the choice lives: `mvp.md` says "no settings screens", so the user decides: a small
-"look" button on the player that cycles the indicators (no settings screen), or the app's first
-settings screen. Timing comes from the player's position (beat), not from CSS animation, so the
-picture stays on the beat.
-Done when: the child picks an indicator and wants to watch it while playing.
 
 ---
 
@@ -329,61 +686,6 @@ Options:
 
 Done when: on the phone, choosing a style for B plays B in the chorus variation, and the child
 can stop or start the band on Tyyli without hunting.
-
----
-
-## Task 26: Eurovision and K-pop styles, with synths and more instruments
-
-Status: draft
-Epic: M9 (the user's request, 2026-12-07). Design in chat with the user first, then split into build tasks.
-
-Problem (not a solution): the child loves Eurovision and K-pop. Our band is piano, double bass
-and an acoustic kit, and that won't make those styles sound right: this music is built on
-synthesizers (pads, plucks, leads, synth bass), electronic drums and claps, and layers of more
-than three parts. We need good-quality patterns for these styles and nice instruments to play
-them, likely a fourth and fifth instrument in a pattern.
-
-To decide in the task, with the user:
-- Which sounds matter most (synth pad, pluck / arp, synth bass, electronic kit, maybe strings or
-  brass stabs) and where they come from: smplr's other instruments, SoundFont banks, our own
-  samples, or Web Audio synthesis. Licence and download size per source (research rules,
-  `docs/research/README.md` § Licence policy).
-- Where good patterns come from: MMA has few of these genres; look for openly licensed
-  pop / EDM / K-pop grooves and chord rhythms, or write our own from studied references.
-- How the groove format (`lib/styles/groove.ts`) and the arranger grow from three roles to five
-  or more, and what the mixer shows (one slider per instrument, or per role).
-- What a 9-year-old hears first: one or two strong styles done well beats many thin ones.
-
-Watch out: the MVP rules in `docs/mvp.md` (nice sound, simple UI); every new sample and pattern
-needs its row in `docs/audio/sound-library.md` or `docs/patterns/sources.md`; the mix is
-measured (`scripts/measure-samples.mjs`), so new instruments go through it.
-
-Done when: the child picks a Eurovision or K-pop style and says it sounds like the real thing.
-
-Found so far (2026-12-07, groundwork for the design chat; nothing built):
-
-- Electronic kit: smplr `DrumMachine` sets (TR-808, LM-2, Casio-RZ1, MFB-512 and six more) from
-  smpldsnds `drum-machines`, "a collection of public domain samples"
-  ([lic-smpldsnds-drum-machines](web/lic-smpldsnds-drum-machines.txt)). Same engine and host as
-  today, a few hundred kB per kit, and Task 5's `fetch-sounds.mjs` can copy one. The TR-808 is the
-  classic clap / kick of dance pop.
-- Not usable: smplr `DrumAbuse` (the Synthabuse collection): its smpldsnds repos carry no licence.
-- Synth sounds, two legal paths:
-  - FluidR3_GM through smplr `Soundfont` (CC-BY 3.0, credit line;
-    [lic-midijs-soundfonts-readme](web/lic-midijs-soundfonts-readme.txt)): Synth Bass 1, Pad 2
-    warm, Lead 2 sawtooth, Synth Strings 1 are 2.4–3.9 MB each as the prerendered ogg .js files
-    (all 88 notes; our own trimmed copy would be smaller). Sound quality: FluidR3 is a 2000s GM
-    bank, its synths are thin next to modern K-pop.
-  - Our own Web Audio synth (oscillators + filter + envelope), wrapped in the same
-    `start({ note, time, duration, velocity })` face smplr's `Sequencer` tracks use: zero download,
-    no licence question, and pads, plucks, supersaw leads and synth bass are exactly what
-    subtractive synthesis makes, so "sounds like the real thing" is reachable. Costs our own code
-    and CPU care on old phones. A plain sine / saw is not enough; it needs detune, filter envelope
-    and a little reverb (smplr has a `Reverb` effect).
-- Recommendation for the chat: the TR-808 kit plus our own small synth (bass, pad, pluck) for one
-  strong style first (K-pop / Eurovision dance pop, four-on-the-floor), then judge by ear on the
-  phone. Patterns: MMA has `trance`, `boneym` (already used in Task 24) but nothing K-pop; write our
-  own from studied references.
 
 ---
 

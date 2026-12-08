@@ -3,7 +3,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react'
 import { Button } from '../ui/Button'
 import { IconButton } from '../ui/IconButton'
 import { SegmentedControl } from '../ui/SegmentedControl'
-import { ROOT_COLORS, ROOT_NAMES } from '../../lib/theory/chords'
+import { ROOT_COLORS, rootName, rootNames } from '../../lib/theory/chords'
 import type { Key, Mode } from '../../lib/theory/key'
 import { fill, T } from '../../lib/texts/fi'
 
@@ -23,7 +23,7 @@ interface KeyPanelProps {
  */
 export function KeyPanel({ songKey, guessed = false, onChange, onTranspose }: KeyPanelProps) {
   const [choosing, setChoosing] = useState(false)
-  const name = fill(songKey.mode === 'minor' ? T.soinnut.keyMinor : T.soinnut.keyMajor, { root: ROOT_NAMES[songKey.tonic] })
+  const name = fill(songKey.mode === 'minor' ? T.soinnut.keyMinor : T.soinnut.keyMajor, { root: rootName(songKey.tonic, songKey) })
 
   return (
     <section className="mx-3 mb-2 rounded-2xl bg-surface p-2">
@@ -38,7 +38,7 @@ export function KeyPanel({ songKey, guessed = false, onChange, onTranspose }: Ke
       {choosing && (
         <div className="mt-3 flex flex-col gap-2">
           <div className="grid grid-cols-6 gap-1.5">
-            {ROOT_NAMES.map((n, tonic) => (
+            {rootNames(songKey).map((n, tonic) => (
               <button
                 key={n}
                 type="button"

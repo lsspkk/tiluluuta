@@ -5,24 +5,25 @@
  * The arranger (lib/audio/arrange.ts) turns style × chords into notes.
  */
 import { T } from '../texts/fi'
-import type { DrumName, GrooveSet, GrooveTrack, Meter, Variants } from './groove'
-import { fromSimple, softIntro } from './groove'
+import type { DrumName, GrooveSet, GrooveTrack, Meter, TimeSig, Variants } from './groove'
+import { BEATS_PER_BAR, fromSimple, softIntro } from './groove'
 import { MMA_GROOVES } from './mma-grooves.gen'
 import { NORDIC } from './nordic'
 
-export type { DrumName, Meter } from './groove'
+export type { DrumName, Meter, TimeSig } from './groove'
 
-export const METERS: Meter[] = [4, 3, 2]
+export const TIME_SIGS: TimeSig[] = ['4/4', '3/4', '2/4', '6/8']
 
 export type StyleId =
   | 'pop' | 'disko' | 'dance' | 'purkkapop' | 'rock' | 'balladi' | 'swing' | 'folk' | 'country' | 'bossa'
   | 'valssi' | 'kehtolaulu' | 'kantrivalssi' | 'jazzvalssi'
   | 'polkka' | 'marssi' | 'dixie'
+  | 'tuutu68' | 'swing68' | 'blues68' | 'marssi68'
   | 'pelimannivalssi' | 'hidasvalssi' | 'polska' | 'sottiisi' | 'jenkka' // lib/styles/nordic.ts
 
 export interface StyleDef {
   id: StyleId
-  meter: Meter
+  time: TimeSig
   name: string
   /** One short line for the child, in Finnish. */
   hint: string
@@ -48,12 +49,16 @@ const MMA_STYLES: { id: StyleId; name: string; hint: string }[] = [
   { id: 'polkka', name: T.styles.polkka, hint: T.styles.polkkaHint },
   { id: 'marssi', name: T.styles.marssi, hint: T.styles.marssiHint },
   { id: 'dixie', name: T.styles.dixie, hint: T.styles.dixieHint },
+  { id: 'tuutu68', name: T.styles.tuutu68, hint: T.styles.tuutu68Hint },
+  { id: 'swing68', name: T.styles.swing68, hint: T.styles.swing68Hint },
+  { id: 'blues68', name: T.styles.blues68, hint: T.styles.blues68Hint },
+  { id: 'marssi68', name: T.styles.marssi68, hint: T.styles.marssi68Hint },
 ]
 
 function fromGroove(style: { id: StyleId; name: string; hint: string }): StyleDef {
   const set = MMA_GROOVES.find((g: GrooveSet) => g.id === style.id)
   if (!set) throw new Error(`no groove for ${style.id}`)
-  return { ...style, meter: set.meter, variants: set.variants }
+  return { ...style, time: set.time, variants: set.variants }
 }
 
 export const STYLES: StyleDef[] = [
@@ -61,24 +66,31 @@ export const STYLES: StyleDef[] = [
   ...NORDIC.map(({ id, name, hint, meter, bar }) => {
     // Our one-bar dances: the same bar for verse and chorus, the soft intro, the held ending.
     const verse = { bars: 1, tracks: fromSimple(bar) }
-    return { id, name, hint, meter, variants: { verse, chorus: verse, intro: softIntro(verse) } }
+    return { id, name, hint, time: `${meter}/4` as TimeSig, variants: { verse, chorus: verse, intro: softIntro(verse) } }
   }),
 ]
 
 /** The styles of one time signature, in display order. */
-export function stylesFor(meter: Meter): StyleDef[] {
-  return STYLES.filter((s) => s.meter === meter)
+export function stylesFor(time: TimeSig): StyleDef[] {
+  return STYLES.filter((s) => s.time === time)
 }
 
-/** The style with this id if it fits the meter, else the meter's first style. */
-export function getStyle(id: StyleId, meter: Meter = 4): StyleDef {
-  return STYLES.find((s) => s.id === id && s.meter === meter) ?? stylesFor(meter)[0]
+/** The style with this id if it fits the time signature, else its first style. */
+export function getStyle(id: StyleId, time: TimeSig = '4/4'): StyleDef {
+  return STYLES.find((s) => s.id === id && s.time === time) ?? stylesFor(time)[0]
 }
 
-/** Starting styles for a song in this meter: one style for the whole song (frame, A and B the same). */
-export function defaultStyles(meter: Meter): { frame: StyleId; A: StyleId; B: StyleId } {
-  const id: StyleId = meter === 3 ? 'valssi' : meter === 2 ? 'polkka' : 'pop'
+const DEFAULT_STYLE: Record<TimeSig, StyleId> = { '4/4': 'pop', '3/4': 'valssi', '2/4': 'polkka', '6/8': 'tuutu68' }
+
+/** Starting styles for a song in this time signature: one style for the whole song. */
+export function defaultStyles(time: TimeSig): { frame: StyleId; A: StyleId; B: StyleId } {
+  const id = DEFAULT_STYLE[time]
   return { frame: id, A: id, B: id }
+}
+
+/** Felt beats per bar of a time signature. */
+export function beatsOf(time: TimeSig): Meter {
+  return BEATS_PER_BAR[time]
 }
 
 /** The held ending: one hit with a crash, everything rings for the whole bar. Ours. */

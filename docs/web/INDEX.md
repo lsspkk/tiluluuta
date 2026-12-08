@@ -119,3 +119,6 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | style-nng-glassmorphism | 2026-12-07 | https://www.nngroup.com/articles/glassmorphism/ | NN/g glassmorphism: what makes glass look glassy, accessibility, restraint |
 | style-apple-hig-materials | 2026-12-07 | https://developer.apple.com/design/human-interface-guidelines/materials.md | Apple HIG materials and Liquid Glass: use sparingly, specular highlights, reduce motion/transparency |
 | style-alistapart-zebra | 2026-12-07 | https://alistapart.com/article/zebrastripingdoesithelp/ | A List Apart: zebra striping study, users prefer it, small or no speed gain; contrast and grouping matter |
+| pad-garageband-live-loops-cells | 2026-12-08 | https://support.apple.com/guide/garageband-iphone/chsd95b06794/ios | GarageBand iPhone Live Loops: grid of cells, start/stop by tap, playing state, time snap |
+| style-apple-hig-toggles | 2026-12-08 | https://developer.apple.com/design/human-interface-guidelines/toggles.md | Apple HIG toggles: button-style toggles, state difference must be obvious |
+| step-logic-ipad-step-sequencer | 2026-12-08 | https://support.apple.com/guide/logicpro-ipad/lpip90ddd7b4/ipados | Logic Pro iPad Step Sequencer: steps of a definable length, step rate and pattern length menus |

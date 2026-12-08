@@ -10,7 +10,7 @@ import { SongNav } from '../components/ui/SongNav'
 import { KeyPanel } from '../components/soinnut/KeyPanel'
 import { previewChord } from '../lib/audio/band'
 import type { Chord, Quality } from '../lib/theory/chords'
-import { chordSymbol, QUALITIES, ROOT_COLORS, ROOT_NAMES } from '../lib/theory/chords'
+import { chordSymbol, QUALITIES, ROOT_COLORS, rootNames } from '../lib/theory/chords'
 import { qualityInKey, tonicChordQuality } from '../lib/theory/key'
 import type { Bar, PartId, Song } from '../lib/song/song'
 import {
@@ -34,6 +34,9 @@ import { T } from '../lib/texts/fi'
 
 type Round = 'roots' | 'chords'
 
+/** How much one note fills and how far the cursor moves in round 1 (Task 44). */
+type Step = 'bar' | 'half' | 'beat'
+
 
 interface QuickFill {
   label: string
@@ -50,6 +53,8 @@ const QUICK_FILLS: Partial<Record<PartId, QuickFill[]>> = {
   vali2: [{ label: T.soinnut.fillVali, make: valiFromEnd }],
   loppu: [{ label: T.soinnut.fillLoppu, make: homeChord }],
 }
+
+const STEP_LABELS: Record<Step, string> = { bar: T.soinnut.stepBar, half: '½', beat: T.soinnut.stepBeat }
 
 /** Until the key is set in round 2, every chord follows the key found from the roots. */
 function withAutoKey(song: Song): Song {
@@ -91,12 +96,16 @@ export function Soinnut() {
   /** Round 2: index into the part's chord positions. */
   const [sel, setSel] = useState(0)
   const [help, setHelp] = useState(false)
+  const [step, setStep] = useState<Step>('bar')
 
   if (!song) return null
   const meter = meterOf(song)
   const bars = song.parts[part]
   const shown = round === 'roots' ? [...bars, emptyBar(meter)] : bars
   const carried = carriedChords(shown)
+  // ½ only where half a bar is whole beats and not the beat itself: 4/4 (ux-patterns §4 Soinnut).
+  const steps: Step[] = meter === 4 ? ['bar', 'half', 'beat'] : ['bar', 'beat']
+  const stepNow: Step = steps.includes(step) ? step : 'bar'
 
   function save(next: Song) {
     updateSong(() => next)
@@ -187,14 +196,17 @@ export function Soinnut() {
     // Once the key is set, a new chord takes its kind from that key right away.
     const chord: Chord = { root, quality: song.key ? qualityInKey(root, song.key) : 'maj' }
     const slot = cursor.slot ?? 0
-    if (cursor.slot === null) nextBars[cursor.bar] = wholeBar(chord, meter)
-    else nextBars[cursor.bar][slot] = chord
+    // Tahti: the whole bar, or the one picked beat. ½ / Isku: from the cursor's beat for that long.
+    const len = stepNow === 'half' ? meter / 2 : stepNow === 'beat' ? 1 : cursor.slot === null ? meter : 1
+    if (len === meter) nextBars[cursor.bar] = wholeBar(chord, meter)
+    else for (let b = slot; b < Math.min(meter, slot + len); b++) nextBars[cursor.bar][b] = b === slot ? chord : null
     const next = withAutoKey(setBars(song, nextBars))
     save(next)
     const placed = next.parts[part][cursor.bar][slot]
     if (placed) previewChord(placed)
-    if (cursor.slot !== null && cursor.slot < meter - 1) setCursor({ bar: cursor.bar, slot: cursor.slot + 1 })
-    else setCursor({ bar: cursor.bar + 1, slot: null })
+    const to = slot + len
+    if (to < meter) setCursor({ bar: cursor.bar, slot: to })
+    else setCursor({ bar: cursor.bar + 1, slot: stepNow === 'bar' ? null : 0 })
   }
 
   function clearSelected() {
@@ -234,7 +246,7 @@ export function Soinnut() {
   const songKey = keyOf(song)
 
   return (
-    <div className={`mx-auto min-h-dvh max-w-md pb-64`}>
+    <div className={`mx-auto min-h-dvh max-w-md ${round === 'roots' ? 'pb-[19rem]' : 'pb-64'}`}>
       <ScreenHeader title={song.name} onBack={() => go('laulut')} />
 
       {/* One compact row: rounds + help */}
@@ -301,6 +313,7 @@ export function Soinnut() {
           selectedBar={round === 'roots' ? cursor.bar : (selPos?.bar ?? null)}
           selectedSlot={round === 'roots' ? cursor.slot : (selPos?.slot ?? null)}
           onTapSlot={tapSlot}
+          songKey={songKey}
         />
       </section>
 
@@ -317,13 +330,19 @@ export function Soinnut() {
       {round === 'roots' && (
         <section className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 border-t border-ink/10 bg-background/95 backdrop-blur">
           <div className="mx-auto flex max-w-md flex-col gap-1 p-2">
-            <BarZoom bar={shown[cursor.bar] ?? emptyBar(meter)} carried={carried[cursor.bar]} slot={cursor.slot} onTapBeat={tapBeat}>
+            <SegmentedControl<Step>
+              label={T.soinnut.step}
+              value={stepNow}
+              onChange={setStep}
+              options={steps.map((st) => ({ value: st, label: STEP_LABELS[st] }))}
+            />
+            <BarZoom bar={shown[cursor.bar] ?? emptyBar(meter)} carried={carried[cursor.bar]} slot={cursor.slot} onTapBeat={tapBeat} songKey={songKey}>
               <IconButton icon={Undo2} label={T.soinnut.undo} disabled={!canUndo} onClick={undo} />
               <IconButton icon={Delete} label={T.soinnut.clear} disabled={cursor.bar >= bars.length} onClick={clearSelected} />
               <IconButton icon={Trash2} label={T.soinnut.removeBar} disabled={cursor.bar >= bars.length} onClick={removeBar} />
             </BarZoom>
             <div className="grid grid-cols-6 gap-1">
-              {ROOT_NAMES.map((name, root) => (
+              {rootNames(songKey).map((name, root) => (
                 <button
                   key={name}
                   type="button"
@@ -343,7 +362,7 @@ export function Soinnut() {
           <div className="mx-auto flex max-w-md flex-col gap-1 p-2">
             <div className="flex items-center gap-1">
               <IconButton icon={ChevronLeft} label={T.soinnut.prevChord} onClick={() => selectChord(sel - 1)} className="w-14" />
-              <div className="font-display-fun flex-1 text-center text-3xl font-extrabold whitespace-nowrap">{chordSymbol(selChord)}</div>
+              <div className="font-display-fun flex-1 text-center text-3xl font-extrabold whitespace-nowrap">{chordSymbol(selChord, songKey)}</div>
               <IconButton icon={ChevronRight} label={T.soinnut.nextChord} onClick={() => selectChord(sel + 1)} className="w-14" />
             </div>
             <div className="grid grid-cols-4 gap-1">

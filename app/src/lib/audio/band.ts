@@ -6,7 +6,7 @@ import { Sampler, SplendidGrandPiano } from 'smplr'
 import type { Chord } from '../theory/chords'
 import { bassRoot, pianoVoicing } from '../theory/chords'
 import type { DrumName } from '../styles/groove'
-import { getAudioContext, unlockAudio } from './context'
+import { closeAudioContext, getAudioContext, unlockAudio } from './context'
 import { DoubleBass } from './doubleBass'
 import type { Mix } from './mix'
 import { sampleStorage } from './sampleCache'
@@ -19,6 +19,13 @@ import { levelOf, volumeFor } from './mix'
  */
 const DRUM_FILES: Record<DrumName, string> = SOUNDS.drums
 
+/**
+ * Caps on voices sounding at once per instrument (smplr's `maxVoices`), so long piano decays and
+ * quick restyles can't pile up voices until a phone's audio thread runs late and crackles (Task 45).
+ * A 4-note chord with its release tail is 8 piano voices; the band never needs more than these.
+ */
+const MAX_VOICES = { piano: 32, bass: 8, drums: 24 }
+
 export interface Band {
   piano: ReturnType<typeof SplendidGrandPiano>
   bass: ReturnType<typeof DoubleBass>
@@ -27,6 +34,8 @@ export interface Band {
 }
 
 let band: Band | null = null
+/** True once every sample is decoded: a play then starts at once, without a "loading" state. */
+let ready = false
 let loaded = 0
 let total = 0
 const progressListeners = new Set<(fraction: number) => void>()
@@ -62,23 +71,44 @@ export function getBand(): Band {
     notesToLoad: { notes: noteRange(SOUNDS.piano), fallback: 'nearest' },
     volume: volumeFor('piano'),
     decayTime: 0.4,
+    maxVoices: MAX_VOICES.piano,
     onLoadProgress: track('piano'),
   })
-  const bass = DoubleBass(context, { storage: sampleStorage, volume: volumeFor('bass'), onLoadProgress: track('bass') })
+  const bass = DoubleBass(context, {
+    storage: sampleStorage,
+    volume: volumeFor('bass'),
+    maxVoices: MAX_VOICES.bass,
+    onLoadProgress: track('bass'),
+  })
   const buffers = Object.fromEntries(Object.entries(DRUM_FILES).map(([name, file]) => [name, soundsUrl('drums') + file]))
   // The drums load after piano and bass, which a chord tap needs first. Counted from the start, so
   // the progress doesn't jump back when they begin.
-  const drums = Sampler(context, { buffers: {}, storage: sampleStorage, volume: volumeFor('drums'), onLoadProgress: track('drums') })
+  const drums = Sampler(context, {
+    buffers: {},
+    storage: sampleStorage,
+    volume: volumeFor('drums'),
+    maxVoices: MAX_VOICES.drums,
+    onLoadProgress: track('drums'),
+  })
   counts.set('drums', { loaded: 0, total: Object.keys(buffers).length })
 
-  const ready = Promise.all([piano.ready, bass.ready, drums.ready])
+  const mine = { piano, bass, drums, ready: Promise.resolve() }
+  mine.ready = Promise.all([piano.ready, bass.ready, drums.ready])
     .then(() => drums.reload(buffers))
     .then(() => {
+      // A reset while loading made a new band: this one no longer counts.
+      if (band !== mine) return
+      ready = true
       loaded = total
       reportProgress()
     })
-  band = { piano, bass, drums, ready }
+  band = mine
   return band
+}
+
+/** True when the band is loaded and decoded (Task 39: only a real load shows "loading"). */
+export function isBandReady(): boolean {
+  return ready
 }
 
 /** Plays a chord at once (piano strum + bass root): the "hear it on every tap" sound. */
@@ -110,4 +140,24 @@ export function silenceBand(): void {
   band.piano.stop()
   band.bass.stop()
   band.drums.stop()
+}
+
+/**
+ * Starts the sound engine afresh: the band is thrown away, the AudioContext closed and a new one
+ * made, and the samples load again (from the device: Cache API or the HTTP cache, so mostly
+ * decoding). What closing the browser did for the user (Task 45: crackling after a long session).
+ */
+export function resetBand(): void {
+  if (band) {
+    band.piano.dispose()
+    band.bass.dispose()
+    band.drums.dispose()
+  }
+  band = null
+  ready = false
+  loaded = 0
+  total = 0
+  reportProgress()
+  closeAudioContext()
+  getBand()
 }

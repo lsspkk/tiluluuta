@@ -9,8 +9,8 @@ import type { PreviewSlot } from '../song/preview'
 import { previewSong } from '../song/preview'
 import { arrange, PPQ } from './arrange'
 import type { Arrangement } from './arrange'
-import { getBand, setMix, silenceBand } from './band'
-import { unlockAudio } from './context'
+import { getBand, isBandReady, resetBand, setMix, silenceBand } from './band'
+import { peekAudioContext, unlockAudio } from './context'
 
 export type PlayStatus = 'stopped' | 'loading' | 'playing'
 
@@ -33,8 +33,8 @@ let seq: Seq | null = null
 let timers: number[] = []
 let session = 0
 let wakeLock: WakeLockSentinelLike | null = null
-/** Where in the form the playing song starts ("Soita tästä" on Kappale); restyle keeps it. */
-let formStart = 0
+/** The song beat the current play started at (a Kappale block); a restyle during the count-in starts there. */
+let startBeat = 0
 let state: Playback = { status: 'stopped', position: null, arrangement: null, preview: false }
 const listeners = new Set<() => void>()
 
@@ -58,11 +58,14 @@ function clearTimers() {
   timers = []
 }
 
-/** Keeps the screen on while the band plays (no-op where unsupported). */
+/** Keeps the screen on while the band plays (no-op where unsupported). Not waited for by play(). */
 async function requestWakeLock(): Promise<void> {
   try {
     const nav = navigator as Navigator & { wakeLock?: { request: (t: 'screen') => Promise<WakeLockSentinelLike> } }
-    wakeLock = (await nav.wakeLock?.request('screen')) ?? null
+    const lock = (await nav.wakeLock?.request('screen')) ?? null
+    // Stopped while the request was on its way: let go at once.
+    if (!seq && state.status !== 'loading') void lock?.release()
+    else wakeLock = lock
   } catch {
     wakeLock = null
   }
@@ -73,27 +76,39 @@ function releaseWakeLock() {
   wakeLock = null
 }
 
-/** Starts the sequencer at a song beat (null = from the count-in). Notes already sounding at that beat are dropped. */
-function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number | null) {
+/**
+ * Starts the sequencer at song beat `fromSongBeat`; notes already sounding at that beat are dropped.
+ * `withCountIn` plays the arrangement's count-in first (also before a later block: Kappale's
+ * "Soita"). The arrangement is always the whole song, so the sheet shows the whole form.
+ */
+function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, withCountIn: boolean) {
   const mySession = ++session
   const context = unlockAudio()
   const band = getBand()
   const { meter } = arrangement
-  const offsetBeats = fromSongBeat === null ? 0 : fromSongBeat + arrangement.countInBars * meter
-  const offset = offsetBeats * PPQ
-  const from = (notes: SequencerNote[]) => notes.filter((n) => Number(n.at) >= offset).map((n) => ({ ...n, at: Number(n.at) - offset }))
+  const countInTicks = arrangement.countInBars * meter * PPQ
+  /** Beats of count-in this start plays before the song beat. */
+  const lead = withCountIn ? arrangement.countInBars * meter : 0
+  const cut = countInTicks + fromSongBeat * PPQ
+  const shift = lead * PPQ - cut
+  const from = (notes: SequencerNote[]) => notes.filter((n) => Number(n.at) >= cut).map((n) => ({ ...n, at: Number(n.at) + shift }))
+  const countInNotes = lead ? arrangement.drums.filter((n) => Number(n.at) < countInTicks) : []
 
-  const s = Sequencer(context, { bpm: song.bpm, ppq: PPQ, timeSignature: meter, loop: false, loopEnd: arrangement.totalTicks - offset })
-  s.addTrack(band.drums, from(arrangement.drums), { id: 'drums' })
+  const s = Sequencer(context, { bpm: song.bpm, ppq: PPQ, timeSignature: meter, loop: false, loopEnd: arrangement.totalTicks + shift })
+  s.addTrack(band.drums, [...countInNotes, ...from(arrangement.drums)], { id: 'drums' })
   s.addTrack(band.bass, from(arrangement.bass), { id: 'bass' })
   s.addTrack(band.piano, from(arrangement.piano), { id: 'piano' })
   s.on('beat', (beatNumber: number, time: number) => {
     const delay = Math.max(0, (time - context.currentTime) * 1000)
-    const index = beatNumber - 1 + offsetBeats
-    const bar = Math.floor(index / meter) - arrangement.countInBars
+    const seqBeat = beatNumber - 1
+    // Count-in beats are negative bars; then song bars of the whole arrangement.
+    const position =
+      seqBeat < lead
+        ? { bar: Math.floor(seqBeat / meter) - arrangement.countInBars, beat: seqBeat % meter }
+        : { bar: Math.floor((fromSongBeat + seqBeat - lead) / meter), beat: (fromSongBeat + seqBeat - lead) % meter }
     timers.push(
       window.setTimeout(() => {
-        if (mySession === session) setState({ status: 'playing', position: { bar, beat: index % meter } })
+        if (mySession === session) setState({ status: 'playing', position })
       }, delay),
     )
   })
@@ -108,9 +123,10 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number | nu
   s.start()
 }
 
-/** The song from form block `formStart` on. */
-function fromStart(song: Song): Song {
-  return formStart > 0 ? { ...song, form: song.form.slice(formStart) } : song
+/** The song beat where form block `formIndex` starts (its first bar), or 0. */
+function blockStartBeat(arrangement: Arrangement, formIndex: number): number {
+  const bar = arrangement.bars.findIndex((b) => b.formIndex >= formIndex)
+  return bar > 0 ? bar * arrangement.meter : 0
 }
 
 /**
@@ -120,14 +136,18 @@ function fromStart(song: Song): Song {
 export async function play(song: Song, fromForm = 0): Promise<void> {
   stop()
   const mySession = session
-  formStart = Math.max(0, Math.min(fromForm, song.form.length - 1))
-  const arrangement = arrange(fromStart(song))
-  setState({ status: 'loading', position: null, arrangement, preview: false })
-  await requestWakeLock()
-  await getBand().ready
-  if (mySession !== session) return
+  const arrangement = arrange(song)
+  // The wake lock is not waited for, and a loaded band starts at once: "loading" shows only while
+  // the samples really load (Task 39).
+  void requestWakeLock()
+  if (!isBandReady()) {
+    setState({ status: 'loading', position: null, arrangement, preview: false })
+    await getBand().ready
+    if (mySession !== session) return
+  } else setState({ arrangement, preview: false })
   setMix(song.mix)
-  startAt(song, arrangement, null)
+  startBeat = blockStartBeat(arrangement, fromForm)
+  startAt(song, arrangement, startBeat, true)
 }
 
 /**
@@ -141,11 +161,13 @@ export async function preview(song: Song, slot: PreviewSlot = 'A'): Promise<void
   const mySession = session
   const short = previewSong(song, slot)
   const arrangement = arrange(short, { countIn: false })
-  setState({ status: 'loading', position: null, arrangement, preview: true })
-  await getBand().ready
-  if (mySession !== session) return
+  if (!isBandReady()) {
+    setState({ status: 'loading', position: null, arrangement, preview: true })
+    await getBand().ready
+    if (mySession !== session) return
+  } else setState({ arrangement, preview: true })
   setMix(song.mix)
-  startAt(short, arrangement, null)
+  startAt(short, arrangement, 0, false)
 }
 
 export function stop(): void {
@@ -167,23 +189,50 @@ export function stop(): void {
  */
 export function restyle(song: Song): void {
   if (state.status !== 'playing' || !state.arrangement || state.preview) return
-  const arrangement = arrange(fromStart(song))
-  if (arrangement.meter !== state.arrangement.meter || arrangement.bars.length !== state.arrangement.bars.length) {
+  const arrangement = arrange(song)
+  if (arrangement.time !== state.arrangement.time || arrangement.bars.length !== state.arrangement.bars.length) {
     stop()
     return
   }
   const { position } = state
-  const next = position && position.bar >= 0 ? position.bar * arrangement.meter + position.beat + 1 : 0
+  const next = position && position.bar >= 0 ? position.bar * arrangement.meter + position.beat + 1 : startBeat
   if (next >= arrangement.beatChords.length) return
   session++
   clearTimers()
   seq?.stop()
   silenceBand()
   setState({ arrangement })
-  startAt(song, arrangement, next)
+  startAt(song, arrangement, next, false)
 }
 
 /** Changes the tempo, also while playing. */
 export function setBpm(bpm: number): void {
   if (seq) seq.bpm = bpm
 }
+
+/** Stops and starts the sound engine afresh ("Korjaa ääni" on Soita; Task 45). */
+export function resetSound(): void {
+  stop()
+  resetBand()
+}
+
+/** Away this long (ms) while stopped, and the engine starts afresh on return. */
+const STALE_AFTER_MS = 5 * 60 * 1000
+let hiddenAt = 0
+
+/**
+ * Back from the background: a phone may leave the AudioContext interrupted or in a bad state (a
+ * changed audio route, a long sleep). While nothing plays, start the engine afresh then.
+ */
+function onVisibility() {
+  if (document.hidden) {
+    hiddenAt = Date.now()
+    return
+  }
+  const context = peekAudioContext()
+  if (!context || state.status !== 'stopped') return
+  const broken = context.state !== 'running' && context.state !== 'suspended'
+  if (broken || Date.now() - hiddenAt > STALE_AFTER_MS) resetBand()
+}
+
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisibility)

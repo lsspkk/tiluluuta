@@ -31,8 +31,21 @@ Loppu made from it in a tap, saved with a silly Finnish name, three styles, play
   Progress (2026-12-08): steps 1–4 built, in review, plus Task 34 (parts C, D, Väli 2, so
   different endings are their own parts). 2nd endings (Task 12) and changes to chord entry
   (Task 29) are on hold by the user's call: the two-phase entry stays.
-- v1.2: the fun release: Task 26 (pop sound: 808 kit, own synth, one K-pop / Eurovision style)
-  and Task 31 (the "where are we" indicator).
+- Next, from the user's phone test (2026-12-08), before v1.2: Task 37 (6/8 with real 6/8 styles,
+  asap), the bugs Tasks 39 (sounds reload on play), 40 (loading far from play), 42 (Soita shows one
+  part), 45 (crackling sound), 46 (sharps or flats by key), then Task 38 (piano patterns too simple), 41 (style panel as a
+  pad grid), 44 (how far a note moves the cursor), 43 (the "minor sus4" chord, the user to say
+  which one).
+- v1.2: the fun release (reworked with the user, 2026-12-08): the child wants to play along to
+  good-sounding modern (2020s) Euro dance / dance-pop hits. In this order:
+  1. Task 47: a faster sound download (two piano layers, fewer bass takes), before anything adds
+     instruments.
+  2. Task 48: research what makes those hits sound the way they do (tempo, drums, bass, chords,
+     sounds, energy across the song), from good analyses.
+  3. Tasks 49 and 50: hunt for openly licensed patterns, then sounds, for the styles Task 48 picks.
+  4. Task 26: build one or two dance-pop styles with an electronic band.
+  5. Task 31: the fancy "where are we" marker, researched first, the child picks its look.
+  Not wanted (the user, 2026-12-08): the practice loop and ready example songs (were Tasks 33, 32).
 
 ## Priorities (the user, 2026-12-07)
 
@@ -241,7 +254,7 @@ anything cut from the MVP.
 
 ## v2 Keep and share
 
-- Ready example songs. Copy a song.
+- Copy a song. (Ready example songs: not wanted, the user 2026-12-08.)
 - Export MIDI or audio. (Song files and links moved to epic M7.)
 
 ## v2 Practice helpers
@@ -249,7 +262,7 @@ anything cut from the MVP.
 Reuses scales' pitch detection and downtempo's tap tempo ([dev/reuse.md](dev/reuse.md)).
 
 - Tempo trainer (start slow, speed up each round). (Tap tempo and the tuner shipped in Task 4.)
-- Loop a part or the whole song while practising.
+- (Loop a part while practising: not wanted, the user 2026-12-08.)
 - Play a note, get a chord; record a bass line or melody by playing it; follow the player.
 - Big music-stand view while playing.
 - Melody line tapped by the kid; record yourself over the track.

@@ -1,4 +1,5 @@
 import type { Chord } from '../../lib/theory/chords'
+import type { Key } from '../../lib/theory/key'
 import { ChordSymbol } from '../ui/ChordSymbol'
 import { BAR_HEIGHT, BAR_LINE, BAR_LINE_END, BEAT_COLS, BEAT_HIT, rowBand } from '../ui/sheetLook'
 import type { Bar } from '../../lib/song/song'
@@ -12,6 +13,8 @@ interface EditSheetProps {
   /** Beat marked inside the selected bar; null = the bar as a whole. */
   selectedSlot: number | null
   onTapSlot: (bar: number, slot: number) => void
+  /** The song's key: sharps or flats in the names. */
+  songKey: Key | null
 }
 
 /**
@@ -19,7 +22,7 @@ interface EditSheetProps {
  * short bar lines, ChordSymbol on the beat it starts), every beat a tap target. Like iReal Pro's editor:
  * tap a measure, then the keypad.
  */
-export function EditSheet({ bars, carried, label, selectedBar, selectedSlot, onTapSlot }: EditSheetProps) {
+export function EditSheet({ bars, carried, label, selectedBar, selectedSlot, onTapSlot, songKey }: EditSheetProps) {
   const rows: number[][] = []
   bars.forEach((_, i) => (i % 4 === 0 ? rows.push([i]) : rows[rows.length - 1].push(i)))
 
@@ -48,7 +51,7 @@ export function EditSheet({ bars, carried, label, selectedBar, selectedSlot, onT
                       className={`flex items-center overflow-visible pl-1.5 ${BEAT_HIT} ${mark}`}
                     >
                       {chord ? (
-                        <ChordSymbol chord={chord} withKind={label === 'symbol'} />
+                        <ChordSymbol chord={chord} withKind={label === 'symbol'} songKey={songKey} />
                       ) : placeholder ? (
                         <span className="font-display-fun text-lg text-ink-muted/40">·</span>
                       ) : null}

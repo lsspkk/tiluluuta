@@ -25,3 +25,15 @@ export function unlockAudio(): AudioContext {
   if (ac.state !== 'running') void ac.resume()
   return ac
 }
+
+/** The context if one exists, without creating it. */
+export function peekAudioContext(): AudioContext | null {
+  return ctx
+}
+
+/** Closes the context; the next getAudioContext() makes a fresh one (Task 45: crackling recovery). */
+export function closeAudioContext(): void {
+  const old = ctx
+  ctx = null
+  void old?.close().catch(() => undefined)
+}

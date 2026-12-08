@@ -142,6 +142,7 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 | Kappale: play from a block | `Play` | Soita |
 | Open / close the key choice | `ChevronDown` / `ChevronUp` | (icon only, aria-label Vaihda) |
 | Microphone on / off | `Mic` / `MicOff` | the action |
+| Soita: reset the sound engine | `Bot` (the user's call) | Resetoi äänimoottori |
 
 ## 4. Screens
 
@@ -176,6 +177,21 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 - Action panel, round 1: zoom row with Undo · Clear · Delete bar as icon buttons at its end, then
   the note keypad. A bar tap selects it and opens the zoom; a beat tap in the zoom picks that
   beat. A note fills the whole bar (and moves on) or only the picked beat.
+- Step control (Task 44, 2026-12-08): the first row of the round-1 action panel is a segmented
+  control (B6) `Tahti · ½ · Isku`: how much one note fills and how far the cursor then moves (a
+  bar, half a bar, a beat). The user asked for a choice of where the cursor stops, perhaps a
+  turnable knob; a knob was weighed and not taken: three exclusive choices are what a segmented
+  control is for ([apple-hig-segmented](../web/apple-hig-segmented.txt)), and music apps set
+  their snap or step length from a short fixed list (GarageBand's Time Snap of beats or bars,
+  [pad-garageband-live-loops-cells](../web/pad-garageband-live-loops-cells.txt); Logic's step
+  rate, [step-logic-ipad-step-sequencer](../web/step-logic-ipad-step-sequencer.txt)). `½` shows
+  only in 4/4: in 3/4 half a bar is not whole beats, and in 2/4 and 6/8 it is the beat itself.
+  - Tahti (the default): as before, a note fills the bar and moves to the next bar; with a beat
+    picked in the zoom it fills that beat and moves one beat.
+  - ½ and Isku: a note goes on the cursor's beat (beat 1 when the whole bar is selected), clears
+    the beats it covers, and the cursor moves to the next half bar or beat, on into the next bar.
+    So two chords a bar are two taps.
+  - The row is `h-11` (the control's h-9 track); the panel grows by 48 px.
 - Both rounds stay enabled; a part with no chords in round 2 says so, with a button to round 1.
 - Action panel, round 2: previous / next chord, then the quality grid (duuri, molli, 7, maj7, m7,
   dim, sus4).
@@ -198,6 +214,15 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
     the tempo panel (`aria-expanded`). The number is always on screen (principle 6).
   - Play/stop: a round 56 px filled button with a filled `Play` / `Square` icon only, the screen's
     one main action; a universal media symbol, so it needs no word (nng-icon-usability).
+  - Loading (Task 40, 2026-12-08): only on a play before the band has loaded (Task 39: a loaded
+    band starts at once). The loading state sits where the thumb is, not over the sheet (B7:
+    progress in the button): the tempo button shows "Ladataan soittimia" and the percentage in place
+    of the number, with a thin progress bar (`h-1`, primary) along its bottom edge; the play button
+    shows a spinning `LoaderCircle` and still stops. No line over the sheet.
+- Sound repair (Task 45, 2026-12-08): under the sheet's last row, only while stopped, a quiet text
+  button `Bot` "Resetoi äänimoottori" (Button text md; a robot for the machine, the user's call 2026-12-08). It starts the sound engine afresh (what
+  closing the browser did when the sound began to crackle). Out of the way at the end of the song,
+  so it is not tapped by accident; the band loads again on the next play (the loading state above).
 - Tempo panel: opens in place above the transport row and pushes the sheet up; not a modal and no
   scrim, so the band keeps playing and every change is heard at once (a nonmodal bottom sheet for
   a short task, closed by the same button that opened it: [nng-bottom-sheet](../web/nng-bottom-sheet.txt)).
@@ -223,12 +248,23 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
   - The chosen style's hint, centred, in the handwriting font (`text-lg`, primary), as the tempo
     word: what this style is like, in words (ux-principles 6). When the parts have different
     styles: "Osilla eri tyylit".
-  - The time signature's styles as one row of chips (`h-11`, `text-base`, bold), scrolled sideways;
-    the song's style filled (bg-primary, white) and scrolled into view when the panel opens, the
-    rest tonal. A horizontal row and not a list, so the panel stays as low as the tempo panel
-    (a list of 13 styles would cover the sheet); the cut-off chip at the right edge shows there
-    are more. A tap sets one style for the whole song, as the main list on Tyyli does: while
-    playing it takes over on the next beat; when stopped it plays the 4-bar preview (principle 1).
+  - The time signature's styles as a pad grid (Task 41, 2026-12-08, the user's call: "two or three
+    rows of fancy buttons, almost squares, with light effects"), the same pad family as Kappale's
+    form grid: a dark panel (`bg-slate-900 rounded-2xl p-2`) with pads `h-14 w-24`, `rounded-lg`,
+    the style name bold and centred (two lines at most). Two rows when the time signature has up
+    to 8 styles, three rows above that (4/4); columns fill top to bottom and the grid scrolls
+    sideways, the cut-off column at the right edge shows there are more, as in GarageBand's Live
+    Loops grid of cells ([pad-garageband-live-loops-cells](../web/pad-garageband-live-loops-cells.txt)).
+    Unchosen pads are unlit (`bg-white/10`, light text); the song's style is lit: bg-primary, white
+    text, with Kappale's white ring and soft white glow (PAD_SELECTED in `sheetLook.ts`). The state differs by fill, light and ring, not by colour alone
+    ([style-apple-hig-toggles](../web/style-apple-hig-toggles.txt): "make sure the visual
+    differences in a toggle's state are obvious … avoid relying solely on different colors").
+    No animation. The lit pad scrolls into view when the panel opens. A tap sets one style for
+    the whole song, as the main list on Tyyli does: while playing it takes over on the next beat;
+    when stopped it plays the 4-bar preview (principle 1).
+  - Height: hint 24 + two rows 56 + 56 + gaps + padding ≈ 160 px, three rows ≈ 220 px. While
+    playing (header and tabs hidden) that is 64 + 220 = 284 px (44 % of 640) with three rows: over
+    the 40 % budget only while the child is changing the style, the user's call for bigger pads.
   - Time signature, per-part styles and the mixer stay on Tyyli; the panel is the quick change.
 - Chrome when stopped, panel closed: 48 + 64 + 56 = 168 px (26 % of 640). Panel open: + 124 =
   292 px (46 %), over the 40 % budget only while the child is changing the tempo when stopped; while
@@ -237,7 +273,8 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
   them. The band keeps playing across the song tabs; a new style takes effect on the next beat.
 
 ### Tyyli (time signature, styles, mixer)
-- Settings list, the page scrolls. Time signature as a segmented control (4/4 · 3/4 · 2/4) with
+- Settings list, the page scrolls. Time signature as a segmented control (4/4 · 3/4 · 2/4 · 6/8;
+  6/8 added by Task 37: two felt beats a bar, so its sheet has two beat columns like 2/4) with
   its hint under it. No section titles on the time signature, the styles or the mixer: the controls say what
   they are (the user's call 2026-12-07); the titles stay as screen reader labels.
 - Styles (Task 23): the list of the time signature's styles is on the screen, rows `min-h-14`
