@@ -39,9 +39,6 @@ export interface SoundStatus {
   bytesStored: number
   /** The file downloading now (its path), if any. */
   current: string | null
-  /** The device's storage for this site: used and allowed (bytes), from navigator.storage.estimate(). */
-  usage: number | null
-  quota: number | null
   /** Whether the browser keeps the store (persisted), null where it can't tell. */
   persisted: boolean | null
   /** How long the band took to decode its samples last time (ms), null before the first load. */
@@ -52,7 +49,7 @@ const supported = typeof window !== 'undefined' && window.isSecureContext && 'ca
 
 let status: SoundStatus = {
   phase: supported ? 'idle' : 'unsupported',
-  total: 0, stored: 0, bytesTotal: 0, bytesStored: 0, current: null, usage: null, quota: null, persisted: null, decodeMs: null,
+  total: 0, stored: 0, bytesTotal: 0, bytesStored: 0, current: null, persisted: null, decodeMs: null,
 }
 const listeners = new Set<() => void>()
 
@@ -159,9 +156,8 @@ let syncing: Promise<void> | null = null
 
 async function refreshStorageInfo() {
   try {
-    const estimate = await navigator.storage?.estimate?.()
     const persisted = (await navigator.storage?.persisted?.()) ?? null
-    setStatus({ usage: estimate?.usage ?? null, quota: estimate?.quota ?? null, persisted })
+    setStatus({ persisted })
   } catch {
     /* not available */
   }

@@ -46,6 +46,14 @@ Loppu made from it in a tap, saved with a silly Finnish name, three styles, play
   4. Task 26: build one or two dance-pop styles with an electronic band.
   5. Task 31: the fancy "where are we" marker, researched first, the child picks its look.
   Not wanted (the user, 2026-12-08): the practice loop and ready example songs (were Tasks 33, 32).
+- v1.3: the theory release (the user, 2026-12-09): an MVP of a machine-readable music theory
+  database (chord tones, approach and passing notes, voicings, variations per part) that makes
+  the band's patterns vary and fit the next chord, used in a new screen for about 5 styles.
+  Which styles and what the screen is: open, the user decides. Builds on Task 55 (the pattern library)
+  and the idea in `research/backing-programs/comparison.md` § agent-created, chord-aware variants.
+  Then the style worlds (M11) use it. Epic M14, in this order: Task 59 (study of good
+  accompaniment in the 5 styles, and the theory), Task 55 (the pattern and theory library), Task
+  60 (the variation generator), Task 61 (the variation screen: where each fits, play in a loop).
 
 ## Priorities (the user, 2026-12-07)
 
@@ -204,8 +212,11 @@ good enough."
 
 - Worlds (names in English, written as one word, as the user gave them):
   - DanceLaboratory: Disko-pop, Euroviisu, the K-pop club grooves (the demo families).
-  - EtnoJourney: folk where the fiddle leads: bluegrass, polska and the Nordic dances, Irish
-    (M12, `docs/research/folk-patterns.md`).
+  - EtnoJourney: folk where the fiddle leads: Scandinavian (Swedish and Norwegian polska, Finnish
+    pelimanni), Irish (reels, jigs, polkas), bluegrass and old-time. The band backs a fiddle (or
+    the child playing one): guitar, bass, banjo or mandolin chop, piano or accordion, bodhrán and
+    light percussion. New metres come with it (6/8 and 9/8 jigs, the 3/4 polska; Task 37).
+    Research: Task 57, `docs/research/folk-patterns.md` (was epic M12, merged 2026-12-09).
   - IndieTrip: indie folk and indie pop (the stomp-clap build, acoustic strumming).
   - HitStudio: today's pop, ballad, rock.
   - VintageWorld: swing, dixie, waltzes, marches, bossa (the MMA styles the app has now).
@@ -216,22 +227,54 @@ good enough."
   previous / next, tempo, maybe the voicing or the energy). Info texts sit behind info buttons.
   Stars and settings are remembered on the device.
 - The song's style choice (Tyyli) shows the starred styles first, and links to the worlds.
-- Each world can look different (colour, type, motion), within `docs/design/`: research and
-  `ux-patterns.md` first, as always.
+- Choosing a style is fun (the user, 2026-12-09). Each world looks like its own record label or
+  producer's studio: its own colour scheme and feel, and the child can customise things in it.
+  What can be customised is open. Within `docs/design/`: research and `ux-patterns.md` first, as
+  always.
 - Under the hood: the pattern library (Task 55) is the data every world reads.
 - Sound size: quality sounds make the bank grow. Machine music forgives some edge (short samples,
   few velocity layers, lower bitrate, sparser note maps), so each world gets a size budget and the
   page shows what it costs to download. Acoustic worlds (EtnoJourney, IndieTrip) need more care.
 - Tasks so far: Task 55 (the pattern library), Task 56 (the first world page, DanceLaboratory).
 
-## M12 — Folk styles with a fiddle (the user's request, 2026-12-09)
+## M12 — merged into M11 (the user, 2026-12-09)
 
-Styles where the violin is the melody instrument: Scandinavian (Swedish and Norwegian polska,
-Finnish pelimanni), Irish (reels, jigs, polkas), American bluegrass and old-time, and modern / indie
-folk. The band backs a fiddle (or the child playing one): guitar, bass, banjo or mandolin chop,
-piano or accordion, bodhrán and light percussion. Research first, as with the dance-pop patterns:
-Task 57 (`docs/research/folk-patterns.md`). New metres come with it (6/8 and 9/8 jigs, the 3/4
-polska), so it pulls in Task 37 (6/8).
+The fiddle-led folk styles are the EtnoJourney world of M11. Task 57's research
+(`docs/research/folk-patterns.md`) is its source; its tasks carry Epic: M11.
+
+## M14 — Theory and variations (v1.3, the user, 2026-12-09)
+
+A simplified, machine-readable music theory and style database; a generator that makes several
+variations per part for about 5 styles, each tagged with the chord change and chord length it
+fits; a screen that shows where each variation fits and plays it in a loop. Tasks 59, 55, 60, 61.
+The style worlds (M11) build on it.
+
+## M13 — Engine bench: how the app plays sound on a phone (the user, 2026-12-09; later, not yet)
+
+smplr was picked by ear from demos (Task 3, closed 2026-12-07); the full comparison never
+happened. It matters more now: the worlds (M11) bring many instruments, and the phone tests hit
+engine trouble (crackling, Task 45; slow loading on Firefox, Task 54). Not broken into tasks:
+the user says when.
+
+The plan (the user liked it, 2026-12-09): measure, don't pick from docs again.
+
+- One bench page plays the same 16 bars of one style through each engine:
+  - smplr (today: samples on Web Audio, scheduled from the main thread).
+  - Our own thin player: the same idea, about 200 lines we own (voices, releases, recovery).
+  - Render ahead: each part rendered with `OfflineAudioContext` into one buffer and played
+    back; almost no CPU while playing, effects for free; a style or tempo change re-renders a
+    part or a few bars ahead.
+  - SpessaSynth (Apache-2.0, SF2/SF3 in an AudioWorklet, GeneralUser GS), if its download fits.
+  - Tone.js and WASM synths (FluidSynth, Csound, Elementary) only on paper: main thread, size
+    or licence rule them out unless something changes.
+- On the user's phones (Firefox Android at least, an iPhone if one is around) the page measures
+  load time, memory, crackling over a 10-minute loop, and how fast a style change is heard.
+- The user and the child listen and pick; the result goes to `docs/audio/engine-decision.md`.
+- The arranger already makes nearly engine-neutral note events, so an engine is a small module
+  behind one interface. Claude's bet: render ahead, maybe beside a live player for instant
+  previews.
+- Starting points: the licence table in the archived Task 3 (`completed-tasks.md`), the saved
+  pages `docs/web/lic-*` and `demo-*`.
 
 ---
 
@@ -279,10 +322,7 @@ anything cut from the MVP.
 - Mixer: per-instrument volume, reverb.
 - Better or more banks; own curated sample sets for the main roles.
 - Reverb on the band (smplr `Reverb`), a guitar for the chords role (FluidR3 CC-BY).
-- Engine study (never done properly): smplr was picked by ear from demos for speed (Task 3,
-  closed 2026-12-07). Do a thorough comparison of all the alternatives — smplr, SpessaSynth,
-  Tone.js, others found — for sound, phone support, size and licence. The licence table in the
-  archived Task 3 (`completed-tasks.md`) is the starting point.
+- Engine study: now epic M13 (the engine bench).
 - Several engines side by side: the arranger already makes nearly engine-neutral note events (`arrange.ts`
   only borrows smplr's `SequencerNote` type), so
   an engine is a small playback module behind one interface, and a soundbank (or the user)

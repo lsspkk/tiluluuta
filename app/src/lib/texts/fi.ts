@@ -172,11 +172,9 @@ export const T = {
     offline: 'Ei verkkoa: soitetaan laitteelle tallennetuilla äänillä', // new · EN: No network: playing the sounds stored on the device
     unsupported: 'Tämä yhteys ei tallenna ääniä', // new · EN: This connection doesn't store sounds
     error: 'Osa äänistä ei latautunut, yritetään uudelleen ensi kerralla', // new · EN: Some sounds didn't download; trying again next time
-    count: 'Ääniä laitteella', // new · EN: Sounds on the device
-    size: 'Koko', // new · EN: Size
-    usage: 'Sovellus käyttää tilaa', // new · EN: The app uses storage
-    decode: 'Soittimet valmiina', // new · EN: Instruments ready in (the band's last load and decode time)
-    kept: 'Äänet pysyvät laitteella', // new · EN: The sounds stay on the device (persistent storage granted)
+    count: 'Äänitiedostoja', // new · EN: Sound files (n / total on the device)
+    size: 'Käytetty levytila', // new · EN: Disk space used (sound files stored / total, MB)
+    decode: 'Latauksen kesto', // new · EN: Load time (the band's last load and decode time)
     where: 'Äänet tallennetaan selaimen levytilaan, joka sillä on varattuna tätä verkkosivua varten.', // new · EN: The sounds are saved in the browser's disk space reserved for this website (the user's wording)
     keep: 'Pidä äänet laitteella', // new · EN: Keep the sounds on the device (asks the browser for persistent storage)
   },

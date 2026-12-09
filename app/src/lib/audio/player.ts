@@ -21,10 +21,15 @@ const loadSound = (a: Arrangement) => Promise.all([getBand().ready, loadFun(funN
 
 export type PlayStatus = 'stopped' | 'loading' | 'playing'
 
-/** What the screens show. `bar` is negative during the count-in, then an index into `arrangement.bars`. */
+/** The beat being heard. `bar` is negative during the count-in, then an index into `arrangement.bars`. */
+export interface Position {
+  bar: number
+  beat: number
+}
+
+/** What the screens show. Changes on play, stop and a new style, never per beat (see Position). */
 export interface Playback {
   status: PlayStatus
-  position: { bar: number; beat: number } | null
   arrangement: Arrangement | null
   /** True while a style preview plays (Tyyli, the style panel): not the song, so the sheet ignores it. */
   preview: boolean
@@ -42,8 +47,14 @@ let session = 0
 let wakeLock: WakeLockSentinelLike | null = null
 /** The song beat the current play started at (a Kappale block); a restyle during the count-in starts there. */
 let startBeat = 0
-let state: Playback = { status: 'stopped', position: null, arrangement: null, preview: false }
+let state: Playback = { status: 'stopped', arrangement: null, preview: false }
 const listeners = new Set<() => void>()
+/**
+ * The beat being heard: a transient value with its own listeners, so no screen re-renders per
+ * beat; the sheet's cursor moves itself (docs/dev/player-performance.md).
+ */
+let position: Position | null = null
+const positionListeners = new Set<(p: Position | null) => void>()
 
 /** The player outlives the screens: playing goes on while you move between the song tabs. */
 export function subscribe(listener: () => void): () => void {
@@ -58,6 +69,22 @@ export function getPlayback(): Playback {
 function setState(next: Partial<Playback>) {
   state = { ...state, ...next }
   listeners.forEach((l) => l())
+}
+
+/** The beat being heard: called on every beat, outside React. Returns the unsubscribe. */
+export function subscribePosition(listener: (p: Position | null) => void): () => void {
+  positionListeners.add(listener)
+  return () => positionListeners.delete(listener)
+}
+
+export function getPosition(): Position | null {
+  return position
+}
+
+function setPosition(next: Position | null) {
+  if (next === position) return
+  position = next
+  positionListeners.forEach((l) => l(next))
 }
 
 function clearTimers() {
@@ -101,7 +128,17 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, wit
   const from = (notes: SequencerNote[]) => notes.filter((n) => Number(n.at) >= cut).map((n) => ({ ...n, at: Number(n.at) + shift }))
   const countInNotes = lead ? arrangement.drums.filter((n) => Number(n.at) < countInTicks) : []
 
-  const s = Sequencer(context, { bpm: song.bpm, ppq: PPQ, timeSignature: meter, loop: false, loopEnd: arrangement.totalTicks + shift })
+  // A long lookahead: notes reach the audio thread 0.5 s early, so a busy main thread doesn't
+  // make them late (docs/dev/player-performance.md). A tempo change is heard that much later.
+  const s = Sequencer(context, {
+    bpm: song.bpm,
+    ppq: PPQ,
+    timeSignature: meter,
+    loop: false,
+    loopEnd: arrangement.totalTicks + shift,
+    lookaheadMs: 500,
+    intervalMs: 25,
+  })
   s.addTrack(band.drums, [...countInNotes, ...from(arrangement.drums)], { id: 'drums' })
   s.addTrack(band.bass, from(arrangement.bass), { id: 'bass' })
   s.addTrack(band.piano, from(arrangement.piano), { id: 'piano' })
@@ -110,13 +147,15 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, wit
     const delay = Math.max(0, (time - context.currentTime) * 1000)
     const seqBeat = beatNumber - 1
     // Count-in beats are negative bars; then song bars of the whole arrangement.
-    const position =
+    const beatPosition =
       seqBeat < lead
         ? { bar: Math.floor(seqBeat / meter) - arrangement.countInBars, beat: seqBeat % meter }
         : { bar: Math.floor((fromSongBeat + seqBeat - lead) / meter), beat: (fromSongBeat + seqBeat - lead) % meter }
     timers.push(
       window.setTimeout(() => {
-        if (mySession === session) setState({ status: 'playing', position })
+        if (mySession !== session) return
+        if (state.status !== 'playing') setState({ status: 'playing' })
+        setPosition(beatPosition)
       }, delay),
     )
   })
@@ -124,7 +163,8 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, wit
     if (mySession === session) {
       seq = null
       releaseWakeLock()
-      setState({ status: 'stopped', position: null })
+      setPosition(null)
+      setState({ status: 'stopped' })
     }
   })
   seq = s
@@ -149,7 +189,8 @@ export async function play(song: Song, fromForm = 0): Promise<void> {
   // the samples really load (Task 39).
   void requestWakeLock()
   if (!soundReady(arrangement)) {
-    setState({ status: 'loading', position: null, arrangement, preview: false })
+    setPosition(null)
+    setState({ status: 'loading', arrangement, preview: false })
     await loadSound(arrangement)
     if (mySession !== session) return
   } else setState({ arrangement, preview: false })
@@ -170,7 +211,8 @@ export async function preview(song: Song, slot: PreviewSlot = 'A'): Promise<void
   const short = previewSong(song, slot)
   const arrangement = arrange(short, { countIn: false })
   if (!soundReady(arrangement)) {
-    setState({ status: 'loading', position: null, arrangement, preview: true })
+    setPosition(null)
+    setState({ status: 'loading', arrangement, preview: true })
     await loadSound(arrangement)
     if (mySession !== session) return
   } else setState({ arrangement, preview: true })
@@ -187,7 +229,8 @@ export function stop(): void {
   }
   silenceBand()
   releaseWakeLock()
-  if (state.status !== 'stopped') setState({ status: 'stopped', position: null })
+  setPosition(null)
+  if (state.status !== 'stopped') setState({ status: 'stopped' })
 }
 
 /**
@@ -202,7 +245,6 @@ export function restyle(song: Song): void {
     stop()
     return
   }
-  const { position } = state
   const next = position && position.bar >= 0 ? position.bar * arrangement.meter + position.beat + 1 : startBeat
   if (next >= arrangement.beatChords.length) return
   session++

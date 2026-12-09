@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { AudioLines, Check, HardDriveDownload } from 'lucide-react'
+import { AudioLines, HardDriveDownload } from 'lucide-react'
 import type { SoundStatus as Status } from '../../lib/audio/sampleCache'
 import { getSoundStatus, requestPersist, subscribeSoundStatus } from '../../lib/audio/sampleCache'
 import { Button } from './Button'
@@ -57,7 +57,6 @@ export function SoundStatus() {
   const rows: [string, string][] = [
     [T.sounds.count, `${s.stored} / ${s.total}`],
     [T.sounds.size, `${mb(s.bytesStored)} / ${mb(s.bytesTotal)} Mt`],
-    ...(s.usage != null ? [[T.sounds.usage, `${mb(s.usage)} Mt`] as [string, string]] : []),
     ...(s.decodeMs != null ? [[T.sounds.decode, `${(s.decodeMs / 1000).toLocaleString('fi-FI', { maximumFractionDigits: 1 })} s`] as [string, string]] : []),
   ]
 
@@ -95,7 +94,7 @@ export function SoundStatus() {
         <div role="dialog" aria-label={T.sounds.title} className="absolute inset-x-0 top-full z-20 mx-auto max-w-md rounded-b-2xl bg-surface p-3 shadow-lg">
           <div className="flex items-baseline justify-between">
             <span className="font-display-fun text-2xl font-extrabold text-primary">{percent} %</span>
-            <span className="text-sm font-semibold text-ink-muted">{T.sounds.title}</span>
+            {s.phase !== 'ready' && <span className="text-sm font-semibold text-ink-muted">{T.sounds.title}</span>}
           </div>
           <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink/10">
             <div className={`h-full rounded-full bg-primary transition-[width] ${PERCENT_WIDTH[Math.round(percent / 5)]}`} />
@@ -110,17 +109,11 @@ export function SoundStatus() {
               </div>
             ))}
           </dl>
-          <div className="mt-2">
-            {s.persisted ? (
-              <p className="flex items-center gap-1.5 text-sm font-semibold text-primary">
-                <Check size={18} aria-hidden /> {T.sounds.kept}
-              </p>
-            ) : s.phase !== 'unsupported' ? (
-              <Button variant="tonal" icon={HardDriveDownload} onClick={() => void requestPersist()} className="w-full">
-                {T.sounds.keep}
-              </Button>
-            ) : null}
-          </div>
+          {!s.persisted && s.phase !== 'unsupported' && (
+            <Button variant="tonal" icon={HardDriveDownload} onClick={() => void requestPersist()} className="mt-2 w-full">
+              {T.sounds.keep}
+            </Button>
+          )}
         </div>
       )}
     </div>

@@ -15,6 +15,28 @@ Tasks are separated by a line with three dashes, and each starts with `## Task N
 
 ---
 
+## Task 62: Soitto plays without clicks — a light player view, a 12-row sheet window
+
+Status: review (built 2026-12-09: player.ts position as a transient value (subscribePosition), lookahead 500 ms / 25 ms; SheetRow static and memoized; PlayCursor: one tint, one SVG ball (WAAPI hop), one light, moved by transform; ChordSheet window of ≤ 12 rows via a CSS-variable transform; CountIn its own component; old ball keyframes removed.) Was: pending (the user, 2026-12-09: "when playing, the engine or page view is not optimised …
+the sound clicks and breaks"; "3 verses, like 20 rows visible at once, that's just too much
+information. There should be 12 rows max … 6 new rows visible below the cursor"; "do web research
+and find a simple optimized efficient way … perhaps the cursor could be simply some svg. Really
+need to save cpu for audio")
+Epic: M6
+
+*Decisions (locked):* the rules in `docs/dev/player-performance.md` (research 2026-12-09):
+Sequencer lookahead 500 ms, interval 25 ms; the beat position is a transient value outside React
+(the player's own subscribe for position, no screen re-render per beat); the sheet renders only
+when the song or style changes; one cursor over the sheet (bar tint, SVG ball, beat light) moved
+with transform and the Web Animations API; the window glides with a transform, not
+scrollIntoView. The window: `ux-patterns.md` § Soitto.
+
+*Done when:* on the phone, a whole song with three verses plays with no clicks, also with the
+ball; the sheet shows at most 12 rows, 6 ahead of the playing row; the three marker looks still
+work.
+
+---
+
 ## Task 54: Sounds stay on the device — per-file updates, a storage permission, download at app start (top priority)
 
 Status: review (built 2026-12-09: lib/audio/sampleCache.ts rewritten as a per-file store,
@@ -98,7 +120,12 @@ asked on a tap and granted; the note icon shows the progress and its dropdown th
 
 ## Task 58: The app works offline and installs to the home screen (vite-plugin-pwa)
 
-Status: pending (the user, 2026-12-09: "i wonder if the app can work fully offline?", then "vite
+Status: review (built 2026-12-09: VitePWA in vite.config.ts, autoUpdate, script-defer register,
+off in dev; precache js/css/html/svg/png/woff2, sounds/ ignored and denied for navigation;
+manifest with start_url and scope = the base path; icons in app/public/icons/ rendered from
+favicon.svg and maskable.svg with ImageMagick; apple-touch-icon and apple-mobile-web-app-title in
+index.html. No "toimii ilman verkkoa" text in the sound panel. The human runs `npm install`.)
+Was: pending (the user, 2026-12-09: "i wonder if the app can work fully offline?", then "vite
 plugin pwa sounds great")
 Epic: M2 (sound engine and the app on the device). Builds on Task 54 (the sounds already stay).
 
@@ -142,7 +169,7 @@ after a new deploy, the second start runs the new version.
 ## Task 57: Research — folk patterns where the fiddle leads (Scandinavian, Irish, bluegrass, indie folk)
 
 Status: review
-Epic: M12
+Epic: M11 (EtnoJourney; was M12, merged 2026-12-09)
 
 *Goal:* the same depth as the dance-pop research: how the band backs a fiddle in each tradition
 (drums or none, bass, guitar / piano / banjo / mandolin rhythm, the metre and its lilt), from music
@@ -175,19 +202,79 @@ menu), which controls a row has. Research and `ux-patterns.md` first.
 
 ---
 
-## Task 55: The pattern library — rhythms and voicings stored as data
+## Task 59: Research — what makes good accompaniment in 5 styles, and the theory it needs
 
 Status: draft
-Epic: M11
-Blocked by: Task 51
+Epic: M14 (v1.3, the theory release)
 
-*Goal:* move the demo's families (`app/demo/families/*.ts`) into the app as a data library the
-arranger reads: lanes of bar strings (12, 16, 24 or 32 steps), velocity letters, per-style tempo,
-swing, pump and voicing kind; the voice leading and onset compensation from `app/demo/engine.ts`
-in the arranger and player. A style is a pick of lanes. Unit tests for voicing and bar parsing.
+*Goal:* a study of good style accompaniment for about 5 styles (proposed spread: Disko-pop, K-pop
+club, bluegrass, polska, a pop ballad; the user picks): how drums, bass and chords play each part,
+how a band varies a repeated part, and how bass and chords react to the chord change ahead
+(approach notes, walk-ups, anticipations, fills) and to how long a chord lasts (a full bar, half a
+bar, two bars). Plus the simplified theory the generator needs: chord tones, scale and approach
+notes, voicings and ranges per instrument, smooth voice movement. Rules of thumb kept apart from
+hard rules, every claim cited. Output: `docs/research/theory-variations.md`.
 
-*Watch out:* the size budget per family (M11): note maps and layers chosen per family, the bench
-shows the download size.
+*Starting points:* `research/backing-programs/comparison.md` § agent-created, chord-aware
+variants (Band-in-a-Box masks and weights, Impro-Visor, JJazzLab), `research/fun-dance-pop.md`,
+`research/folk-patterns.md`. Saved with the web-research skill.
+
+*Done when:* each style has its parts, variation ideas and chord-change moves written down,
+cited; the theory rules are listed in a form the database (Task 55) can hold.
+
+---
+
+## Task 55: The pattern and theory library — rhythms, voicings and theory stored as data
+
+Status: draft (widened 2026-12-09 for v1.3: the theory database joins the pattern library)
+Epic: M14 (v1.3). Was M11; the worlds read the same library.
+Blocked by: Task 59 (research), Task 51 (the fun band)
+
+*Goal:* one simplified, machine-readable library the arranger reads. (a) Patterns: move the
+demo's families (`app/demo/families/*.ts`) into the app as data: lanes of bar strings (12, 16, 24
+or 32 steps), velocity letters, per-style tempo, swing, pump and voicing kind; the voice leading
+and onset compensation from `app/demo/engine.ts` in the arranger and player. A style is a pick of
+lanes. (b) Theory: chord tones, approach and passing notes, voicings, instrument ranges, from
+Task 59. (c) Variations: several per part, each tagged with where it fits: the chord change it
+suits (root motion such as up a fourth, I → IV, V → I, to minor), how long the chord lasts (a
+bar, half, two), the part (intro, verse, chorus, ending). Notes chord-relative, so a variation
+works in any key. Unit tests for voicing, bar parsing and fit tags.
+
+*Watch out:* the size budget per family (M11): note maps and layers chosen per family.
+
+---
+
+## Task 60: The variation generator — candidates per style, scored by fit
+
+Status: draft
+Epic: M14 (v1.3)
+Blocked by: Task 55
+
+*Goal:* make the variations for the 5 styles from the theory and the style study: Claude writes
+them with a small generator (a script, or a lib module with tests) that builds candidates per part
+and chord change, scores them against the theory and the style rules (the band's parts checked
+together, not one by one), and keeps the best few. Starting counts (the user's idea): about 5 for
+verse, 5 for chorus, 2 for intro, 2 for ending. Scores filter, the ear decides.
+
+*Decide during the task:* precomputed data or a small runtime step; how much weighted randomness
+when a song repeats a part.
+
+---
+
+## Task 61: The variation screen — see where each variation fits, play it in a loop
+
+Status: draft
+Epic: M14 (v1.3)
+Blocked by: Task 60
+
+*Goal:* a new screen to explore the 5 styles: pick a style, see its variations per part, and for
+each one where it fits (which chord change, e.g. C → F as I → IV, and how long each chord lasts).
+One tap plays a variation in a loop over a chord change that fits it; the next tap moves to the
+next variation. Easy UX for a 9-year-old: `ux-principles.md` and `ux-patterns.md` first, the
+pattern written down before the code.
+
+*Decide during the task:* how the screen is reached (it may become part of a style world, M11);
+whether the child can mark favourites that the song then uses.
 
 ---
 

@@ -284,3 +284,13 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | store-mdn-cache | 2026-12-09 | https://developer.mozilla.org/en-US/docs/Web/API/Cache | MDN Cache API: put, match, keys, delete; secure contexts only |
 | ui-apple-hig-popovers | 2026-12-09 | https://developer.apple.com/design/human-interface-guidelines/popovers.md | Apple HIG popovers: avoid in compact views (iPhone), use a sheet; easy to dismiss |
 | ui-m2-progress-indicators | 2026-12-09 | https://m2.material.io/components/progress-indicators | Material progress indicators: determinate when the amount is known, circular and linear |
+| perf-webdev-animations-guide | 2026-12-09 | https://web.dev/articles/animations-guide | web.dev: high-performance CSS animations, transform and opacity only |
+| perf-webdev-compositor-only | 2026-12-09 | https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count | web.dev: compositor-only properties, layer count, will-change |
+| perf-webdev-animations-and-performance | 2026-12-09 | https://web.dev/articles/animations-and-performance | web.dev: animations and performance, compositor thread keeps running when main is busy |
+| perf-webdev-simplify-paint | 2026-12-09 | https://web.dev/articles/simplify-paint-complexity-and-reduce-paint-areas | web.dev: paint cost, blur and shadows expensive, avoid paint in animations |
+| perf-ahlin-box-shadow | 2026-12-09 | https://tobiasahlin.com/blog/how-to-animate-box-shadow/ | Tobias Ahlin: animate a pseudo-element opacity instead of box-shadow |
+| perf-mdn-will-change | 2026-12-09 | https://developer.mozilla.org/en-US/docs/Web/CSS/will-change | MDN will-change: last resort, not on many elements |
+| audio-webdev-two-clocks | 2026-12-09 | https://web.dev/articles/audio-scheduling | web.dev A tale of two clocks: lookahead scheduling, timer period vs lookahead |
+| audio-mdn-output-timestamp | 2026-12-09 | https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp | MDN getOutputTimestamp: map audio time to performance.now in rAF |
+| audio-gatech-no-clocks | 2026-12-09 | https://repository.gatech.edu/entities/publication/ac112129-16e6-44b3-872b-ed063a32a5df | GA Tech thesis abstract: alternatives to lookahead scheduling, pre-render with OfflineAudioContext |
+| lib-zustand-readme | 2026-12-09 | https://raw.githubusercontent.com/pmndrs/zustand/main/README.md | zustand README: transient updates via subscribe without re-render |

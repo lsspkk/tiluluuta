@@ -1,7 +1,8 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { ChevronDown, ChevronUp, Drum, LoaderCircle, Music, Bot, Play, Sparkles, Square } from 'lucide-react'
 import { Button, VARIANT_CLASSES } from '../components/ui/Button'
 import { ChordSheet } from '../components/ui/ChordSheet'
+import { CountIn } from '../components/soitto/CountIn'
 import { StylePanel } from '../components/soitto/StylePanel'
 import { TempoPanel } from '../components/soitto/TempoPanel'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
@@ -26,7 +27,8 @@ export function Soitto() {
   const go = useNavStore((s) => s.go)
   const playback = useSyncExternalStore(subscribe, getPlayback)
   // A style preview is not the song: the sheet stays the whole song, stopped, while it plays.
-  const { status, position, arrangement } = playback.preview ? { status: 'stopped' as const, position: null, arrangement: null } : playback
+  // The playback changes on play, stop and a new style only; the beat never renders this screen.
+  const { status, arrangement } = playback.preview ? { status: 'stopped' as const, arrangement: null } : playback
   const [progress, setProgress] = useState(0)
   /** The one open panel above the transport row, if any (ux-patterns §4 Soitto). */
   const [panel, setPanel] = useState<'tempo' | 'style' | null>(null)
@@ -43,8 +45,11 @@ export function Soitto() {
     if (status === 'stopped') setRevealed(false)
   }, [status])
 
-  if (!song) return null
-  const arr = status !== 'stopped' && arrangement ? arrangement : arrange(song)
+  const songArrangement = useMemo(() => (song ? arrange(song) : null), [song])
+  const songKey = useMemo(() => (song ? keyOf(song) : null), [song])
+
+  if (!song || !songArrangement) return null
+  const arr = status !== 'stopped' && arrangement ? arrangement : songArrangement
   const bars = arr.bars
 
   function changeBpm(bpm: number) {
@@ -67,9 +72,6 @@ export function Soitto() {
     else void play(song)
   }
 
-  const bar = position?.bar
-  const beatIndex = bar != null && bar >= 0 && position ? bar * arr.meter + position.beat : -1
-  const countIn = bar != null && bar < 0
   const focus = status !== 'stopped' && !revealed
 
   if (bars.length === 0) {
@@ -92,10 +94,10 @@ export function Soitto() {
 
       {/* The sheet gets all the room; the count-in shows big on top of it */}
       <section
-        className="relative min-h-0 flex-1 overflow-y-auto px-2"
+        className={`relative min-h-0 flex-1 px-2 ${status === 'stopped' ? 'overflow-y-auto' : 'overflow-hidden'}`}
         onClick={() => status !== 'stopped' && setRevealed((r) => !r)}
       >
-        <ChordSheet arrangement={arr} beatIndex={beatIndex} songKey={keyOf(song)} marker={marker} beatSeconds={60 / song.bpm} />
+        <ChordSheet arrangement={arr} songKey={songKey} marker={marker} beatSeconds={60 / song.bpm} playing={status === 'playing'} />
         {status === 'stopped' && (
           // Out of the way at the song's end: starts the sound engine afresh (Task 45)
           <div className="flex justify-center py-3">
@@ -104,11 +106,7 @@ export function Soitto() {
             </Button>
           </div>
         )}
-        {countIn && (
-          <div className="font-display-fun pointer-events-none absolute inset-0 flex items-center justify-center text-8xl font-extrabold text-primary/70">
-            {(position?.beat ?? 0) + 1}
-          </div>
-        )}
+        {status === 'playing' && <CountIn />}
       </section>
 
       {tempoOpen && <TempoPanel bpm={song.bpm} onChange={changeBpm} />}
