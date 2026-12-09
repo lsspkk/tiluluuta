@@ -1,13 +1,157 @@
 {
-  "comment": "What the band loads, read by the app (lib/audio/band.ts, doubleBass.ts) and by scripts/fetch-sounds.mjs, which copies exactly these files into app/public/sounds/. MIDI note ranges; m4a (AAC) only, it plays on every browser.",
+  "comment": "What the band loads, read by the app (lib/audio/band.ts, piano.ts, doubleBass.ts) and by scripts/fetch-sounds.mjs, which copies exactly these files into app/public/sounds/ and writes piano.samples, version and bytes. MIDI note ranges; m4a (AAC) only, it plays on every browser. Piano: two of the Splendid Grand's five velocity layers (MP soft, MF loud; the softest notes through smplr's own 1 kHz low-pass), notes thinned so no note is shifted more than maxShift semitones. Bass: the first `takes` round-robin takes of each dynamic (Task 47).",
   "piano": {
     "low": 48,
-    "high": 84
+    "high": 84,
+    "maxShift": 1,
+    "groups": [
+      {
+        "layer": "MP",
+        "vel": [
+          1,
+          40
+        ],
+        "cutoff": 1000
+      },
+      {
+        "layer": "MP",
+        "vel": [
+          41,
+          84
+        ]
+      },
+      {
+        "layer": "MF",
+        "vel": [
+          85,
+          127
+        ]
+      }
+    ],
+    "samples": {
+      "MP": [
+        [
+          48,
+          "Mp C2"
+        ],
+        [
+          50,
+          "Mp D2"
+        ],
+        [
+          53,
+          "Mp F2"
+        ],
+        [
+          56,
+          "Mp G#2"
+        ],
+        [
+          59,
+          "Mp B2"
+        ],
+        [
+          62,
+          "Mp D3"
+        ],
+        [
+          65,
+          "Mp F3"
+        ],
+        [
+          67,
+          "Mp G3"
+        ],
+        [
+          69,
+          "Mp A3"
+        ],
+        [
+          72,
+          "Mp C4"
+        ],
+        [
+          74,
+          "Mp D4"
+        ],
+        [
+          77,
+          "Mp F4"
+        ],
+        [
+          80,
+          "Mp G#4"
+        ],
+        [
+          83,
+          "Mp B4"
+        ]
+      ],
+      "MF": [
+        [
+          48,
+          "MF C2"
+        ],
+        [
+          50,
+          "MF D2"
+        ],
+        [
+          53,
+          "MF F2"
+        ],
+        [
+          56,
+          "MF G#2"
+        ],
+        [
+          59,
+          "MF B2"
+        ],
+        [
+          62,
+          "MF D3"
+        ],
+        [
+          65,
+          "MF F3"
+        ],
+        [
+          67,
+          "MF G3"
+        ],
+        [
+          69,
+          "MF A3"
+        ],
+        [
+          72,
+          "MF C4"
+        ],
+        [
+          74,
+          "Mf D4"
+        ],
+        [
+          77,
+          "Mf F4"
+        ],
+        [
+          80,
+          "Mf G#4"
+        ],
+        [
+          83,
+          "Mf B4"
+        ]
+      ]
+    }
   },
   "bass": {
     "low": 24,
     "high": 67,
-    "sfz": "d_smolken_rubner_bass_pizz.sfz"
+    "sfz": "d_smolken_rubner_bass_pizz.sfz",
+    "takes": 1
   },
   "drums": {
     "kick": "h2ogmbd/Kick-Med.m4a",
@@ -28,6 +172,6 @@
     "clave": "h2o808/808_Clave.m4a",
     "conga": "h2o808/808_Conga.m4a"
   },
-  "version": "15fe6650",
-  "bytes": 16939657
+  "version": "2bfd8c05",
+  "bytes": 5082566
 }

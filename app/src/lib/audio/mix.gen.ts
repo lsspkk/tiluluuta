@@ -85,12 +85,8 @@ export const MEASURED = {
  },
  "piano": {
   "PPP": {
-   "momentary": -8.5,
-   "peak": -0.2
-  },
-  "PP": {
-   "momentary": -8.5,
-   "peak": -0.2
+   "momentary": -9,
+   "peak": 0.1
   },
   "MP": {
    "momentary": -9,
@@ -98,10 +94,6 @@ export const MEASURED = {
   },
   "MF": {
    "momentary": -8.8,
-   "peak": 0.1
-  },
-  "FF": {
-   "momentary": -9.2,
    "peak": 0.1
   }
  },

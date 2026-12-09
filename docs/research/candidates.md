@@ -1,5 +1,8 @@
 # Research candidates
 
+A study note, part of a market and literature review written by AI agents for Tiluluuta (see
+[what this folder is](README.md#what-this-folder-is)): we looked at how others do it, then chose our own path.
+
 **Status: plan, unverified** (2026-12-06). Written from memory at project start. **Every
 licence, URL and claim below must be checked from the project's own files** (`repo-study.mjs`,
 `webfetch.mjs`) before we rely on it; update the *Checked* column when you do.
@@ -39,7 +42,7 @@ licence, URL and claim below must be checked from the project's own files** (`re
 
 | Name | What | Licence (to verify) | Checked |
 | ---- | ---- | ------------------- | ------- |
-| Groove MIDI Dataset (Magenta) | Hours of real drummers' MIDI, labelled by style and tempo | CC-BY 4.0 | — |
+| Groove MIDI Dataset (Magenta) | Hours of real drummers' MIDI, labelled by style and tempo | CC-BY 4.0 | studied 2026-12-09 (Task 49): disco takes measured, [repos/groove-midi](repos/groove-midi.md) |
 | Lakh MIDI Dataset | 170k MIDI files from the web | mixed / unknown per file — study only, never ship | — |
 
 ## UX references (ideas only, public pages)

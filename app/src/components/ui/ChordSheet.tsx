@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { Arrangement } from '../../lib/audio/arrange'
 import { chordSymbol } from '../../lib/theory/chords'
 import type { Key } from '../../lib/theory/key'
+import type { MarkerLook } from '../../stores/markerStore'
 import { ChordSymbol } from './ChordSymbol'
 import { PartBadge } from './PartBadge'
 import { BAR_HEIGHT, BAR_LINE, BAR_LINE_END, BEAT_COLS, rowBand } from './sheetLook'
@@ -12,6 +13,10 @@ interface ChordSheetProps {
   beatIndex: number
   /** The song's key: sharps or flats in the names. */
   songKey: Key | null
+  /** How the playing beat shows (Task 31): a bouncing ball, beat lights, or the tint only. */
+  marker?: MarkerLook
+  /** One beat in seconds, for the ball's hop. */
+  beatSeconds?: number
 }
 
 interface Row {
@@ -39,7 +44,7 @@ function layoutRows(arrangement: Arrangement): Row[] {
  * part's rehearsal mark in the gutter of its first row (ux-patterns §3).
  * The bar and chord playing now are highlighted and the sheet scrolls along.
  */
-export function ChordSheet({ arrangement, beatIndex, songKey }: ChordSheetProps) {
+export function ChordSheet({ arrangement, beatIndex, songKey, marker = 'tint', beatSeconds = 0.5 }: ChordSheetProps) {
   const { meter, beatChords, bars } = arrangement
   const rows = layoutRows(arrangement)
   const currentBar = beatIndex >= 0 ? Math.floor(beatIndex / meter) : -1
@@ -75,8 +80,26 @@ export function ChordSheet({ arrangement, beatIndex, songKey }: ChordSheetProps)
                     const changes = chord && (g === 0 || !beatChords[g - 1] || chordSymbol(beatChords[g - 1]!) !== chordSymbol(chord))
                     const show = chord && (changes || (beat === 0 && k === 0))
                     const now = g === beatIndex
+                    const playingBar = barIndex === currentBar
                     return (
-                      <span key={beat} className="flex items-center overflow-visible pl-1.5">
+                      <span key={beat} className="relative flex items-center overflow-visible pl-1.5">
+                        {now && marker === 'ball' && (
+                          // Lands on this beat, travels to the next beat's place in one beat (ux-patterns §4 Soitto).
+                          <span
+                            key={beatIndex}
+                            className="pointer-events-none absolute inset-x-0 -top-2.5 animate-ball-travel [animation-duration:var(--beat)] motion-reduce:animate-none"
+                            style={{ '--beat': `${beatSeconds}s` } as React.CSSProperties}
+                          >
+                            <span className="ml-2 block h-2.5 w-2.5 animate-ball-hop rounded-full bg-highlight shadow-[0_0_6px_rgba(232,93,144,0.8)] [animation-duration:var(--beat)] motion-reduce:animate-none" />
+                          </span>
+                        )}
+                        {playingBar && marker === 'lights' && (
+                          <span
+                            className={`pointer-events-none absolute bottom-0.5 left-2 h-1.5 w-1.5 rounded-full ${
+                              now ? 'bg-highlight shadow-[0_0_6px_rgba(232,93,144,0.9)]' : 'bg-ink/20'
+                            }`}
+                          />
+                        )}
                         {show ? (
                           <ChordSymbol chord={chord} now={now} songKey={songKey} />
                         ) : now ? (

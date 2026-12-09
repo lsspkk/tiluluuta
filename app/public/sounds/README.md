@@ -1,15 +1,17 @@
 # Sounds: what is copied here, who made it, and why we may copy it
 
 Every audio file in this folder was made by someone else and copied here unchanged by
-`scripts/fetch-sounds.mjs` (2026-12-07). The exact list, each file with the URL it came from, is
+`scripts/fetch-sounds.mjs` (2026-12-07; slimmed 2026-12-08, Task 47). The exact list, each file with the URL it came from, is
 [FILES.md](FILES.md). Each set's licence allows copying and redistributing it, as shown below.
 
 All files were taken from the GitHub Pages of the **smpldsnds** organisation
 (https://github.com/smpldsnds), the sample host of the smplr library. smpldsnds took each set
 from its original author's release and converted the audio to m4a (AAC) without other changes.
-We copied only the notes the app plays and only the m4a format.
+We copied only the notes the app plays and only the m4a format: of the piano, two of its
+velocity layers (Mp and MF/Mf) and about every third semitone; of the bass, the first of the
+round-robin takes of each note and dynamic.
 
-## piano/ — Splendid Grand Piano (100 files)
+## piano/ — Splendid Grand Piano (28 files)
 
 - Made by: Akai (sampled Steinway grand, four velocity layers); SFZ mapping by kinwie
   (sfzinstruments). Original: https://sfzinstruments.github.io/pianos/splendid_grand_piano
@@ -19,7 +21,7 @@ We copied only the notes the app plays and only the m4a format.
 - Why we may copy: public-domain works carry no copyright restrictions; no notice is required.
   (The same README asks that a derived sfz instrument mention where it came from: done here.)
 
-## bass/ — 1958 Otto Rubner double bass, pizzicato (123 samples + the .sfz mapping file)
+## bass/ — 1958 Otto Rubner double bass, pizzicato (31 samples + the .sfz mapping file)
 
 - Made by: D. Smolken, 2013 ("1958 Otto Rubner double bass played and mapped by D. Smolken").
   Original: https://github.com/sfzinstruments/dsmolken.double-bass

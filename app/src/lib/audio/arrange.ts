@@ -7,12 +7,18 @@
  * ending grooves are aligned to the end of the part instead. A chord can change on any
  * beat, so a held bass or piano note is cut where the chord changes and goes on with the new chord.
  * Humanising (MMA's RVolume / RSkip / RTime) uses a fixed seed: a song sounds the same every time.
+ *
+ * Dance band tracks (a groove track with `fun`, lib/styles/fun.ts) go to `fun`, one note list per
+ * instrument: chords voiced by the style (lib/theory/voicing.ts) with voice leading, pushes into
+ * the next chord, and a `pump` lane (a note on every kick, velocity = how deep the chords duck).
+ * The last bar of a part before a chorus plays the style's build bar when it has one (Task 53).
  */
 import type { SequencerNote } from 'smplr'
 import type { Chord } from '../theory/chords'
 import { arpeggioNotes, bassRoot, chordSymbol, pianoVoicing, scaleOf } from '../theory/chords'
 import type { PartId, Song } from '../song/song'
-import { meterOf, styleSlotOf, timeOf } from '../song/song'
+import { keyOf, meterOf, styleSlotOf, timeOf } from '../song/song'
+import { voiceChord } from '../theory/voicing'
 import type { Groove, GrooveNote, GrooveTrack, Meter, TimeSig, Variant } from '../styles/groove'
 import { countIn, countInBars, ending, getStyle } from '../styles/styles'
 
@@ -39,8 +45,18 @@ export interface Arrangement {
   drums: SequencerNote[]
   bass: SequencerNote[]
   piano: SequencerNote[]
+  /**
+   * The dance band, per instrument (`drums` the dance kit, `pump` the ducking lane). Held chords
+   * have an id starting with "h": they keep the sample's soft attack.
+   */
+  fun: Record<string, SequencerNote[]>
   totalTicks: number
 }
+
+/** The pump lane's name in `Arrangement.fun`. */
+export const PUMP = 'pump'
+/** The dance kit's lane name in `Arrangement.fun`. */
+export const FUN_DRUMS = 'drums'
 
 const sameChord = (a?: Chord, b?: Chord) => (a && b ? chordSymbol(a) === chordSymbol(b) : a === b)
 
@@ -57,8 +73,9 @@ function random(seed: number): () => number {
 }
 
 /** MMA bass degree ("1", "5", "3", "1+", "7b", "A") → MIDI note for this chord. */
-function bassNote(deg: string, chord: Chord, next: Chord | undefined): number {
-  const root = bassRoot(chord.root)
+function bassNote(deg: string, chord: Chord, next: Chord | undefined, root = bassRoot(chord.root)): number {
+  // Dance band: the minor 7th under the octave.
+  if (deg === 'm7') return root + 10
   if (deg === 'A') {
     if (!next || next.root === chord.root) return root + scaleOf(chord)[4]
     const target = bassRoot(next.root)
@@ -99,7 +116,9 @@ export function arrange(song: Song, { countIn: withCountIn = true } = {}): Arran
   const meter = meterOf(song)
   const time = timeOf(song)
   const lead = withCountIn ? countInBars(meter) : 0
-  const out: Arrangement = { meter, time, countInBars: lead, bars: [], beatChords: [], drums: [], bass: [], piano: [], totalTicks: 0 }
+  const out: Arrangement = { meter, time, countInBars: lead, bars: [], beatChords: [], drums: [], bass: [], piano: [], fun: {}, totalTicks: 0 }
+  const key = keyOf(song)
+  const funLane = (name: string) => (out.fun[name] ??= [])
 
   // Lay the form out bar by bar and resolve the chord on every beat.
   let sounding: Chord | undefined
@@ -155,7 +174,59 @@ export function arrange(song: Song, { countIn: withCountIn = true } = {}): Arran
   let arpStep = 0
   let arpChord: Chord | undefined
 
-  const addTrack = (track: GrooveTrack, notes: GrooveNote[], barIndex: number, rnd: () => number) => {
+  // Dance band: the last voicing per track (voice leading), the arpeggio step per track, held ids.
+  const lastVoicing = new Map<GrooveTrack, number[]>()
+  let heldId = 0
+
+  /** A dance band track: kit hits plus the pump, bass in C2..B2, chords voiced by the style. */
+  const addFunTrack = (track: GrooveTrack, notes: GrooveNote[], barIndex: number, pump: number) => {
+    const barStart = barIndex * meter
+    const name = track.fun!
+    let arp = 0
+    for (const n of notes) {
+      const start = barStart + n.beat
+      if (track.role === 'drums') {
+        funLane(FUN_DRUMS).push({ note: name, at: toTicks(start), velocity: n.vel })
+        if (track.drum === 'kick' && pump > 0) funLane(PUMP).push({ note: 0, at: toTicks(start), velocity: Math.round(pump * 127) })
+        continue
+      }
+      if (track.role === 'bass') {
+        const chord = chordAt(start)
+        if (!chord) continue
+        const next = nextChordAfter(start)
+        const low = (c: Chord) => 36 + ((c.root - 36 + 120) % 12)
+        if (n.deg === 'p' || n.len < 1) {
+          // p: the next chord's root, pushed in early (it belongs to the next chord).
+          const note = n.deg === 'p' ? low(next ?? chord) : bassNote(n.deg ?? '1', chord, next, low(chord))
+          funLane(name).push({ note, at: toTicks(start), duration: Math.max(1, Math.round(n.len * PPQ)), velocity: n.vel })
+        } else addHeld(funLane(name), start, n.len, n.vel, (c, isFirst) => [bassNote(isFirst ? (n.deg ?? '1') : '1', c, nextChordAfter(start), low(c))])
+        continue
+      }
+      // Chords.
+      const chord = n.next ? (nextChordAfter(start) ?? chordAt(start)) : chordAt(start)
+      if (!chord) continue
+      const voiced = (c: Chord) => {
+        const v = voiceChord(c, track.voicing ?? 'triad', key, lastVoicing.get(track) ?? null)
+        lastVoicing.set(track, v)
+        return v.map((m) => m + (track.octave ?? 0))
+      }
+      const duration = Math.max(1, Math.round(n.len * PPQ))
+      if (n.arp) {
+        const v = voiced(chord)
+        funLane(name).push({ note: v[arp++ % v.length], at: toTicks(start), duration, velocity: n.vel })
+      } else if (n.held) {
+        const target: SequencerNote[] = []
+        addHeld(target, start, n.len, n.vel, (c) => voiced(c))
+        target.forEach((t) => funLane(name).push({ ...t, id: `h${heldId++}` }))
+      } else {
+        const v = voiced(chord)
+        for (const note of n.top ? v.slice(-n.top) : v) funLane(name).push({ note, at: toTicks(start), duration, velocity: n.vel })
+      }
+    }
+  }
+
+  const addTrack = (track: GrooveTrack, notes: GrooveNote[], barIndex: number, rnd: () => number, pump = 0) => {
+    if (track.fun) return addFunTrack(track, notes, barIndex, pump)
     const barStart = barIndex * meter
     const { human } = track
     notes.forEach((n, i) => {
@@ -217,7 +288,8 @@ export function arrange(song: Song, { countIn: withCountIn = true } = {}): Arran
   out.bars.forEach((info, i) => {
     const isLast = i === out.bars.length - 1
     const partLen = song.parts[info.part].length
-    const play = (groove: Groove, bar: number) => groove.tracks.forEach((track, t) => addTrack(track, track.bars[bar] ?? [], i, random(i * 97 + t)))
+    const play = (groove: Groove, bar: number) =>
+      groove.tracks.forEach((track, t) => addTrack(track, track.bars[bar] ?? [], i, random(i * 97 + t), groove.pump ?? 0))
     const held = () => ending(meter).forEach((track, t) => addTrack(track, track.bars[0], i, random(i * 97 + t)))
 
     if (info.part === 'loppu' || isLast) {
@@ -231,6 +303,12 @@ export function arrange(song: Song, { countIn: withCountIn = true } = {}): Arran
     }
     const style = getStyle(styleIdFor(song, info.part), time)
     const slot = styleSlotOf(info.part)
+    // The last bar before a chorus builds up into it (Task 53), from any part but a chorus.
+    const nextBar = out.bars[i + 1]
+    const build = style.variants.build
+    if (build && slot !== 'B' && info.partBar === partLen - 1 && nextBar && nextBar.part !== 'loppu' && styleSlotOf(nextBar.part) === 'B') {
+      return play(build, 0)
+    }
     const variant: Variant = slot === 'A' ? 'verse' : slot === 'B' ? 'chorus' : 'intro'
     const groove = style.variants[variant] ?? style.variants.verse
     play(groove, grooveBar(groove, info.partBar, partLen, variant === 'intro'))

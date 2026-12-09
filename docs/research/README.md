@@ -1,4 +1,27 @@
-# docs/research — studying other projects
+# Research notes — how others make backing tracks, and what we chose
+
+## What this folder is
+
+Tiluluuta is a hobby project by a single developer, and we want to be open about how it is made.
+Before building a feature, AI agents working for the developer looked at how others solve
+the same problem: music apps, open-source accompaniment projects, soundbanks, and musicians' and
+teachers' writing on how a band plays a style. Think of it as a market and literature review. Each
+note says what was looked at, links the source, and records what we learned.
+
+We did study these, and we credit them. Then we chose Tiluluuta's own path: the screens, the sounds
+and most of the patterns are made for this app and for a child on a phone.
+
+We follow every licence and use only what is allowed. Reading how something is done is fine;
+copying a pattern, a sample or code into the app happens only when its licence permits it, with
+the credit it asks for (the rules: § Licence policy below). Everything the app uses from others,
+for example many acoustic styles from MMA (GPL), is listed in `docs/patterns/sources.md` and
+`docs/audio/sound-library.md`. If you think we got a licence wrong, please open an issue and we
+will fix it.
+
+The notes were written by AI agents and read by the developer. They can contain mistakes, and they
+decide nothing by themselves.
+
+## How the folder works
 
 **Status: built (tools), plan (study rounds).** How agents study existing open-source
 accompaniment projects and soundbanks, and turn what they learn into our own patterns and code.
@@ -8,6 +31,12 @@ or `docs/dev/`, and those win.
 | File | Contents |
 | ---- | -------- |
 | [`candidates.md`](candidates.md) | Projects, libraries, soundbanks and datasets worth studying, with what we hope to learn from each and their licence status |
+| [`full-band-patterns.md`](full-band-patterns.md) | Preliminary comparison of complete chord-following styles, MIDI datasets and commercial approaches |
+| [`backing-library-plan.md`](backing-library-plan.md) | Draft plan to study musician documentation and find better full-band styles |
+| [`backing-programs/`](backing-programs/README.md) | Program-by-program musician/developer research and comparison for better full-band backing |
+| [`fun-dance-pop.md`](fun-dance-pop.md) | Task 48: what makes 2020s disco-pop and Euro dance hits sound like them; step grids, energy per part, what to build first |
+| [`fun-patterns.md`](fun-patterns.md) | Task 49: open pattern sources checked (none fit), real disco drummers measured (GMD), our own Disko-pop and Euroviisu grids per part, the build bar; § 6 grooves from named hits; § 7 ten K-pop club grooves, voicing kinds and voice leading |
+| [`folk-patterns.md`](folk-patterns.md) | Task 57: backing under a fiddle in bluegrass and old-time, Swedish polska kinds, Irish reel and jig, stomp-clap folk; sources and their licences; what the engine needs |
 | `repos/<name>.md` | One notes file per studied repo (template below) |
 
 ## The tools

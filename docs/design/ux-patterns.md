@@ -111,6 +111,7 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 | Sheet bar | `ChordSheet.tsx`, `EditSheet.tsx`, shared look in `sheetLook.ts` | 4 bars per row, rows `h-8` with a `gap-2.5` light gap between them. The bars of each row sit on a faint grey band (`bg-ink/[0.018]`), every other band a little darker (`bg-ink/[0.065]`), so the light gaps separate the rows and the eye stays on its row (zebra striping, preferred by most readers, only with low contrast: [style-alistapart-zebra](../web/style-alistapart-zebra.txt)); the part gutter has no band. Bar lines thin and light (`w-0.5`, `ink/50`), exactly the band's height, one more at the row's end (the user's calls 2026-12-08: lines not longer than the row, bands with light gaps between). On Soinnut each beat's tap area reaches 6 px into the gaps: 44 px (B5). The playing / selected bar: a tint. |
 | Chord symbol | `ChordSymbol.tsx` | Root and kind on one line, one size: `font-display-fun text-lg font-extrabold` ("Am", "G7"). No raised kinds and no root colours on the sheet (the user's call 2026-12-08: the raised "m" was hard to read, the colour lines too much). |
 | Part badge | `PartBadge.tsx` | A rehearsal mark, as charts box their section letters ([ireal-editor-buttons](../web/ireal-editor-buttons.txt): "rehearsal letters"): a small flat pad in PART_COLORS, `h-7 min-w-7 px-1`, bold, `text-base` for one letter, 11 px for Intro / Väli / Loppu; no shadows, crisp edges (`rounded`, 4 px; no light border: it made the edge look soft, the user's call 2026-12-08). Slightly glassy and still: a gentle gradient on the top half (`from-white/20`), as glass reads on a plain background ([style-nng-glassmorphism](../web/style-nng-glassmorphism.txt): gradients, used sparingly). No animation: glass effects go sparingly on custom controls and their shine follows movement, not a timer ([style-apple-hig-materials](../web/style-apple-hig-materials.txt)); a breathing glow and a timed shine sweep were tried and turned down by the user (2026-12-08). In a `w-11` gutter left of the row where a part starts. |
+| Sound status | `SoundStatus.tsx` | Task 54, 2026-12-09 (the user: "note icon in the top navbar that can be clicked and would open a dropdown telling the percent and what's happening, statistics, how many sounds"). In every header, left of the back button: a `h-11 w-11` text-variant icon button, Lucide `AudioLines`, aria-label "Äänet". While files download, a determinate progress ring around the icon (SVG, 2 px, primary; determinate because the amount is known: [ui-m2-progress-indicators](../web/ui-m2-progress-indicators.txt)); when all sounds are on the device the plain icon; no storage on this connection: the icon at half opacity. A tap opens the status panel, again closes it. The panel drops under the header, full width (Apple's HIG avoids popovers in compact views and uses a sheet: [ui-apple-hig-popovers](../web/ui-apple-hig-popovers.txt)), nonmodal, no scrim; a tap outside or Escape closes it. Inside (`rounded-b-2xl bg-surface shadow-lg p-3`): the percentage big (`font-display-fun text-2xl`) with a `h-1.5` linear bar under it; one line saying what is happening (downloading which file, up to date, offline, no storage on http); under it, small and muted, one plain sentence on where the sounds are kept (the browser's own storage for this site, seen in the browser's settings under site data; the user's call 2026-12-09: "super simple explanation where they are stored"); then rows of numbers (`text-sm`, label left, value right): sounds on the device n / total, size stored / total MB, storage used by the app, the band's last load time; last, whether the sounds are kept: "Pysyvät laitteella" with a `Check`, or a tonal md button `HardDriveDownload` "Pidä äänet laitteella" that asks the browser (a tap is needed for Firefox's prompt: [store-webdev-persistent-storage](../web/store-webdev-persistent-storage.txt)). Header height unchanged. |
 | Confirm dialog | `ConfirmDialog.tsx` | D1. Box `max-w-xs`, two `h-12` buttons half width each. |
 
 ### Icon table (Lucide)
@@ -134,6 +135,7 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 | Tempo panel: tap tempo | `Hand` | Napauta |
 | Tempo panel: steps | (no icon) | −10, −1, +1, +10 |
 | Player: open / close the style panel | `Drum` | Tyyli |
+| Player: where-are-we marker look | `Sparkles` | Pallo / Valot / Väri |
 | Play / stop | `Play` / `Square`, filled | (icon only, aria-label Soita / Lopeta) |
 | New random name | `Dices` | (icon only, aria-label) |
 | Quick fill | `Wand2` | the fill's name |
@@ -143,6 +145,8 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 | Open / close the key choice | `ChevronDown` / `ChevronUp` | (icon only, aria-label Vaihda) |
 | Microphone on / off | `Mic` / `MicOff` | the action |
 | Soita: reset the sound engine | `Bot` (the user's call) | Resetoi äänimoottori |
+| Header: sound status | `AudioLines` | (icon only, aria-label Äänet) |
+| Sound status: keep the sounds | `HardDriveDownload` | Pidä äänet laitteella |
 
 ## 4. Screens
 
@@ -219,6 +223,27 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
     progress in the button): the tempo button shows "Ladataan soittimia" and the percentage in place
     of the number, with a thin progress bar (`h-1`, primary) along its bottom edge; the play button
     shows a spinning `LoaderCircle` and still stops. No line over the sheet.
+- Where-are-we marker (Task 31, 2026-12-09, the user's wish: "kids like fancy indicators of where
+  the song is"): three looks, the child picks one, remembered on the device:
+  - Pallo (the default): a ball in the highlight colour hops from beat to beat over the chord
+    row, landing on each beat. The film sing-along's bouncing ball over the words, "to visually
+    indicate the rhythm of a song, helping audiences to sing along"
+    ([marker-wiki-bouncing-ball](../web/marker-wiki-bouncing-ball.txt)). It lands on the beat
+    the player reports (the beat callback, delayed to the moment the beat is heard), then arcs to
+    the next beat's place in exactly one beat, so it is never ahead of or behind the band.
+  - Valot: a row of beat lights under the playing bar, the current beat lit (a groovebox's step
+    lights): no movement, only a change of light.
+  - Väri: the bar tint and the chord in the highlight colour, as before.
+  Every look keeps the bar tint and the coloured chord, so the chord symbols stay readable.
+  Motion has a purpose here (it shows the beat) and is optional: with the phone's Reduce Motion
+  on, the ball sits still over the current beat (Apple HIG: "make motion optional", "add motion
+  purposefully", [marker-apple-hig-motion](../web/marker-apple-hig-motion.txt);
+  [anim-webdev-reduced-motion](../web/anim-webdev-reduced-motion.txt)). The ball is small and sits
+  in the reading line, not at the screen's edge (the HIG: avoid motion in peripheral vision).
+  Picking: a third square button in the transport row, left of the tempo (`h-14 w-14` tonal,
+  `Sparkles` icon over the look's name, `text-xs`); a tap cycles Pallo → Valot → Väri and the
+  sheet shows the new look at once (state on screen, principle 6). The tempo button shrinks; at
+  360 px it is still ≈ 170 px wide.
 - Sound repair (Task 45, 2026-12-08): under the sheet's last row, only while stopped, a quiet text
   button `Bot` "Resetoi äänimoottori" (Button text md; a robot for the machine, the user's call 2026-12-08). It starts the sound engine afresh (what
   closing the browser did when the sound began to crackle). Out of the way at the end of the song,
@@ -259,7 +284,9 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
     text, with Kappale's white ring and soft white glow (PAD_SELECTED in `sheetLook.ts`). The state differs by fill, light and ring, not by colour alone
     ([style-apple-hig-toggles](../web/style-apple-hig-toggles.txt): "make sure the visual
     differences in a toggle's state are obvious … avoid relying solely on different colors").
-    No animation. The lit pad scrolls into view when the panel opens. A tap sets one style for
+    No animation. The lit pad scrolls into view when the panel opens. The Dancepop styles are
+    the first pads (the same order as Tyyli's list); no heading in the grid, the hint row names the
+    chosen style. A tap sets one style for
     the whole song, as the main list on Tyyli does: while playing it takes over on the next beat;
     when stopped it plays the 4-bar preview (principle 1).
   - Height: hint 24 + two rows 56 + 56 + gaps + padding ≈ 160 px, three rows ≈ 220 px. While
@@ -281,6 +308,12 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
   with name and hint, a `Check` on the song's style. One tap sets the style for the whole song
   and plays it (ux-principles 1): A plays its verse, B its chorus, the frame its intro and ending,
   as Band-in-a-Box's substyles do ([style-biab-substyles](../web/style-biab-substyles.txt)).
+- Style groups (Tasks 52–53, 2026-12-09, the user's call: "add a Dancepop group"): the dance
+  band's styles come first in the 4/4 list under a small group heading "Dancepop", then the other
+  styles under "Muut tyylit". The heading is a plain label above its rows (`text-sm font-semibold
+  text-ink-muted`, `px-1 pt-2 pb-1`), the list's own row look unchanged: a grouped list:
+  related rows together under a short label ([apple-hig-lists-tables](../web/apple-hig-lists-tables.txt)). Only time signatures with a group
+  show headings.
 - Under the list a text button "Osat erikseen" (`ChevronRight`) opens three rows (A-osa, B-osa,
   Intro/väli/loppu) with the style of each; a row opens the same list for that part (Task 15).
   The rows stay open while the parts have different styles, and the main list then has no check.

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Tiluluuta: fun band bench</title>
+    <!--
+      Dev server only: open http://<dev-host>:5173/demo/fun.html on the phone. Not in the app build
+      (Vite builds app/index.html only). Engine: engine.ts; styles: families/*.ts.
+    -->
+    <style>
+      :root { --bg: #14121c; --card: #201d2b; --ink: #f3f0fa; --muted: #a59fb8; --on: #3f7fe0; --off: #2a2636; --gold: #f2c14e; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+      main { max-width: 560px; margin: 0 auto; padding: 0 12px 40px; }
+      button { border: 0; border-radius: 12px; background: var(--card); color: var(--ink); font: 600 15px system-ui, sans-serif;
+               min-height: 44px; padding: 6px 10px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+      button.on { background: var(--on); }
+      button.off { background: var(--off); color: var(--muted); }
+      button.icon { min-width: 44px; padding: 0; background: transparent; color: var(--muted); }
+      button.icon.on { color: var(--ink); }
+      small { font-weight: 400; opacity: .75; }
+
+      header { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 10px 0 8px; display: flex; gap: 8px; align-items: center; }
+      #play { min-width: 64px; min-height: 56px; background: var(--on); border-radius: 16px; }
+      #np { flex: 1; min-width: 0; }
+      #now { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #where { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; min-height: 18px; }
+      .tempo { display: flex; align-items: center; }
+      .tempo button { min-width: 40px; background: var(--card); }
+      #bpm { width: 38px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+
+      .scroll { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0; scrollbar-width: none; }
+      .chip { flex: none; }
+      .info, #family-info, #page-help { color: var(--muted); font-size: 14px; margin: 4px 0 8px; }
+
+      ul { list-style: none; margin: 6px 0; padding: 0; }
+      li { display: flex; flex-wrap: wrap; align-items: center; border-radius: 12px; }
+      li.on { background: var(--card); }
+      li .pick { flex: 1; justify-content: flex-start; background: transparent; }
+      li.on .pick { color: #8fb6ff; }
+      li .info { flex-basis: 100%; padding: 0 12px; }
+      .keep.kept { color: var(--gold); }
+
+      .seg { display: flex; gap: 4px; margin: 6px 0; }
+      .seg button { flex: 1; font-size: 14px; }
+      .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin-top: 10px; }
+      footer { color: var(--muted); font-size: 13px; margin-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <button id="play" aria-label="Play"></button>
+        <div id="np"><div id="now"></div><div id="where"></div></div>
+        <div class="tempo"><button id="slower" aria-label="Slower"></button><span id="bpm"></span><button id="faster" aria-label="Faster"></button></div>
+        <button id="page-info" class="icon" aria-label="About this page"></button>
+      </header>
+      <div id="page-help" hidden>
+        Every sound is a finished sample with its effects baked in (scripts/render-fun-sounds.py).
+        Pick a family, tap a groove to hear it, open (i) for where it comes from, star the ones to keep.
+        Song: intro 2, verse 3, build, chorus 4, ending. Stars stay in this browser.
+      </div>
+
+      <div class="scroll" id="families"></div>
+      <div id="family-info" hidden></div>
+      <ul id="variants"></ul>
+
+      <div class="label">Play</div>
+      <div class="seg" id="forms"></div>
+      <div class="label">Chords</div>
+      <div class="seg" id="progs"></div>
+      <div class="label">Mix</div>
+      <div class="seg" id="toggles"></div>
+
+      <footer>Kept: <span id="kept"></span></footer>
+    </main>
+    <script type="module" src="./fun.ts"></script>
+  </body>
+</html>

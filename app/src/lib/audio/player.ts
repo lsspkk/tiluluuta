@@ -11,6 +11,13 @@ import { arrange, PPQ } from './arrange'
 import type { Arrangement } from './arrange'
 import { getBand, isBandReady, resetBand, setMix, silenceBand } from './band'
 import { peekAudioContext, unlockAudio } from './context'
+import { funInstrument, isFunReady, loadFun } from './funBand'
+
+/** The dance band's lanes an arrangement uses (Task 51). */
+const funNeeds = (a: Arrangement) => Object.keys(a.fun)
+const soundReady = (a: Arrangement) => isBandReady() && isFunReady(funNeeds(a))
+/** Waits for the acoustic band and the dance band instruments this arrangement uses. */
+const loadSound = (a: Arrangement) => Promise.all([getBand().ready, loadFun(funNeeds(a))])
 
 export type PlayStatus = 'stopped' | 'loading' | 'playing'
 
@@ -98,6 +105,7 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, wit
   s.addTrack(band.drums, [...countInNotes, ...from(arrangement.drums)], { id: 'drums' })
   s.addTrack(band.bass, from(arrangement.bass), { id: 'bass' })
   s.addTrack(band.piano, from(arrangement.piano), { id: 'piano' })
+  for (const [name, notes] of Object.entries(arrangement.fun)) s.addTrack(funInstrument(name), from(notes), { id: `fun-${name}` })
   s.on('beat', (beatNumber: number, time: number) => {
     const delay = Math.max(0, (time - context.currentTime) * 1000)
     const seqBeat = beatNumber - 1
@@ -140,9 +148,9 @@ export async function play(song: Song, fromForm = 0): Promise<void> {
   // The wake lock is not waited for, and a loaded band starts at once: "loading" shows only while
   // the samples really load (Task 39).
   void requestWakeLock()
-  if (!isBandReady()) {
+  if (!soundReady(arrangement)) {
     setState({ status: 'loading', position: null, arrangement, preview: false })
-    await getBand().ready
+    await loadSound(arrangement)
     if (mySession !== session) return
   } else setState({ arrangement, preview: false })
   setMix(song.mix)
@@ -161,9 +169,9 @@ export async function preview(song: Song, slot: PreviewSlot = 'A'): Promise<void
   const mySession = session
   const short = previewSong(song, slot)
   const arrangement = arrange(short, { countIn: false })
-  if (!isBandReady()) {
+  if (!soundReady(arrangement)) {
     setState({ status: 'loading', position: null, arrangement, preview: true })
-    await getBand().ready
+    await loadSound(arrangement)
     if (mySession !== session) return
   } else setState({ arrangement, preview: true })
   setMix(song.mix)
@@ -201,6 +209,8 @@ export function restyle(song: Song): void {
   clearTimers()
   seq?.stop()
   silenceBand()
+  // A new dance style while playing: its instruments come in as soon as they are loaded.
+  void loadFun(funNeeds(arrangement))
   setState({ arrangement })
   startAt(song, arrangement, next, false)
 }

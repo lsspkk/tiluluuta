@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { House } from 'lucide-react'
 import { IconButton } from './IconButton'
+import { SoundStatus } from './SoundStatus'
 import { T } from '../../lib/texts/fi'
 
 interface ScreenHeaderProps {
@@ -20,7 +21,7 @@ interface ScreenHeaderProps {
   large?: boolean
 }
 
-/** Top bar (ux-patterns §3): title on the left, an icon back button on the right. */
+/** Top bar (ux-patterns §3): title on the left, the sound status and an icon back button on the right. */
 export function ScreenHeader({ title, subtitle, onBack, backLabel = T.common.back, backIcon = House, action = null, large = false }: ScreenHeaderProps) {
   return (
     <header className="sticky top-0 z-10 flex min-h-12 items-center gap-2 bg-background/95 py-1 pr-1 pl-3 backdrop-blur">
@@ -28,6 +29,7 @@ export function ScreenHeader({ title, subtitle, onBack, backLabel = T.common.bac
         <h1 className={`font-display-fun truncate leading-tight font-extrabold text-primary ${large ? 'text-3xl' : 'text-xl'}`}>{title}</h1>
         {subtitle && <p className="truncate text-sm leading-tight text-ink-muted">{subtitle}</p>}
       </div>
+      <SoundStatus />
       {onBack && (
         <IconButton icon={backIcon} label={backLabel} onClick={onBack} className="text-primary" />
       )}

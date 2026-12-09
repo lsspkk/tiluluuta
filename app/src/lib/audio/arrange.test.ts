@@ -22,3 +22,44 @@ describe('6/8 (Task 37)', () => {
     expect(offBeats.some((t) => Math.abs(t - (2 * PPQ) / 3) <= 10)).toBe(true)
   })
 })
+
+describe('the dance band (Tasks 51–53)', () => {
+  const am = { root: 9, quality: 'min' as const }
+  const f = { root: 5, quality: 'maj' as const }
+  const bars = (n: number) => Array.from({ length: n }, (_, i) => wholeBar(i % 2 ? f : am, 4))
+  const song = {
+    ...newSong(),
+    form: ['A', 'B', 'A'] as ('A' | 'B')[],
+    parts: { ...emptyParts(), A: bars(2), B: bars(2) },
+    styles: { frame: 'diskopop' as const, A: 'diskopop' as const, B: 'diskopop' as const },
+  }
+  const a = arrange(song, { countIn: false })
+  const barTicks = 4 * PPQ
+  const inBar = (notes: { at: string | number }[], bar: number) => notes.filter((n) => Number(n.at) >= bar * barTicks && Number(n.at) < (bar + 1) * barTicks)
+
+  it('plays on its own lanes, not the acoustic band', () => {
+    expect(a.drums).toHaveLength(0)
+    expect(a.bass).toHaveLength(0)
+    expect(Object.keys(a.fun).sort()).toEqual(['bass', 'brass', 'drums', 'epiano', 'guitar', 'pump', 'strings'])
+  })
+
+  it('pumps on the kicks (not in the held ending)', () => {
+    const kicks = new Set(a.fun.drums.filter((n) => n.note === 'kick').map((n) => Number(n.at)))
+    expect(a.fun.pump.length).toBeGreaterThan(8)
+    expect(a.fun.pump.every((n) => kicks.has(Number(n.at)))).toBe(true)
+  })
+
+  it('builds up in the last bar before the chorus, not before a verse or at the end', () => {
+    // Bar 1: A's last bar, next is B → the build (a snare roll, no kick). Bar 3: B's last bar → a chorus bar.
+    expect(inBar(a.fun.drums, 1).filter((n) => n.note === 'kick')).toHaveLength(0)
+    expect(inBar(a.fun.drums, 1).filter((n) => n.note === 'snare').length).toBeGreaterThanOrEqual(8)
+    expect(inBar(a.fun.drums, 3).filter((n) => n.note === 'kick')).toHaveLength(4)
+  })
+
+  it('pushes the next chord in a 16th early', () => {
+    // The e-piano's last hit in bar 0 plays F (A C E F → contains F = 5), a 16th before bar 1.
+    const push = a.fun.epiano.filter((n) => Number(n.at) === barTicks - PPQ / 4)
+    expect(push.length).toBeGreaterThan(0)
+    expect(push.some((n) => Number(n.note) % 12 === 5)).toBe(true)
+  })
+})

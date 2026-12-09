@@ -1,51 +1,244 @@
 /**
- * Keeps the band's samples on the device (Cache API).
- * Used as smplr's `storage` option and for the bass sfz.
+ * Keeps the sound files on the device, one entry per file, labelled by its path under sounds/
+ * ("piano/Mp C4.m4a", "fun/drums/kick.m4a"), in one Cache API store (Task 54).
  *
- * A small advantage only, on GitHub Pages as it is: the browser's own HTTP cache already keeps the
- * files, and Pages lets it reuse them for 10 minutes and then re-check each one (a short request
- * per file, the bytes are not downloaded again). What this adds: no re-check requests (about 240,
- * so the band starts sooner on a slow line), and the files survive the HTTP cache filling up.
- * Safari may still clear it after about a week without visits, unless the app is on the home screen.
- *
- * Like smplr's own `CacheStorage`, but only a good response (200) is saved: a failed download is
- * tried again next time instead of being kept. The cache name carries the sounds version that
- * scripts/fetch-sounds.mjs writes into sounds.json: a new set of sounds gets a new cache and the
- * old one is deleted.
- * The Cache API exists only on https and localhost; elsewhere (the dev server over the LAN) this
- * falls back to plain fetch, and the browser's own HTTP cache.
+ * - `sounds/files.json` (scripts/sound-files.mjs) lists every file with its sha1. On app start
+ *   `startSoundSync()` compares it with the store: downloads only new or changed files (each kept
+ *   with its sha1), then deletes files the list no longer names, so an update downloads just what
+ *   changed and the store never holds two copies.
+ * - `sampleStorage` is smplr's `storage` (and the dance band's loader): it answers from the store
+ *   when the stored copy is the listed one, else downloads and stores. Only a good response (200)
+ *   is kept: a failed download is tried again next time.
+ * - Keeping the store: `requestPersist()` asks the browser not to evict it. Firefox shows its
+ *   prompt only on a user gesture, so it is called from a tap (the sound status panel), never on
+ *   load (docs/web/store-webdev-persistent-storage.txt).
+ * - The Cache API exists only in a secure context (https, localhost): on the dev server over the
+ *   LAN this falls back to plain fetch and the browser's HTTP cache, and the status says so.
  */
-import { SOUNDS } from './sounds'
 
-const CACHE_NAME = `tiluluuta-sounds-${SOUNDS.version}`
+const CACHE = 'tiluluuta-sounds'
+const BASE = `${import.meta.env.BASE_URL}sounds/`
+const SHA = 'x-tiluluuta-sha1'
+const PARALLEL = 4
 
-const supported = typeof window !== 'undefined' && 'caches' in window
+export interface SoundFile {
+  path: string
+  bytes: number
+  sha1: string
+}
 
-let cache: Promise<Cache | null> | null = null
+export type SyncPhase = 'idle' | 'checking' | 'downloading' | 'ready' | 'offline' | 'unsupported' | 'error'
 
-function openCache(): Promise<Cache | null> {
-  if (cache) return cache
-  if (!supported) return (cache = Promise.resolve(null))
-  cache = (async () => {
-    // Old versions of the sound files go away; ask the browser not to evict the new ones.
+/** What the sound status panel shows. */
+export interface SoundStatus {
+  phase: SyncPhase
+  /** Files in the set, and how many of them are on the device as listed. */
+  total: number
+  stored: number
+  bytesTotal: number
+  bytesStored: number
+  /** The file downloading now (its path), if any. */
+  current: string | null
+  /** The device's storage for this site: used and allowed (bytes), from navigator.storage.estimate(). */
+  usage: number | null
+  quota: number | null
+  /** Whether the browser keeps the store (persisted), null where it can't tell. */
+  persisted: boolean | null
+  /** How long the band took to decode its samples last time (ms), null before the first load. */
+  decodeMs: number | null
+}
+
+const supported = typeof window !== 'undefined' && window.isSecureContext && 'caches' in window
+
+let status: SoundStatus = {
+  phase: supported ? 'idle' : 'unsupported',
+  total: 0, stored: 0, bytesTotal: 0, bytesStored: 0, current: null, usage: null, quota: null, persisted: null, decodeMs: null,
+}
+const listeners = new Set<() => void>()
+
+export function subscribeSoundStatus(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+export function getSoundStatus(): SoundStatus {
+  return status
+}
+
+function setStatus(next: Partial<SoundStatus>) {
+  status = { ...status, ...next }
+  listeners.forEach((l) => l())
+}
+
+/** The band reports how long decoding took (shown in the panel, for the Firefox measurement). */
+export function reportDecode(ms: number): void {
+  setStatus({ decodeMs: Math.round(ms) })
+}
+
+// ---------- paths and the store ----------
+
+/** A URL (as smplr or the app builds it) → its path under sounds/, or null if it isn't a sound. */
+export function pathOf(url: string): string | null {
+  const pathname = decodeURIComponent(new URL(url, 'http://x' + BASE).pathname)
+  return pathname.startsWith(BASE) ? pathname.slice(BASE.length) : null
+}
+
+/** The store's key for a path: the file's own URL on this site. */
+function keyOf(path: string): string {
+  return new URL(BASE + path.split('/').map(encodeURIComponent).join('/'), location.href).href
+}
+
+let opened: Promise<Cache | null> | null = null
+
+function openStore(): Promise<Cache | null> {
+  if (opened) return opened
+  if (!supported) return (opened = Promise.resolve(null))
+  opened = (async () => {
+    // The old whole-set stores (tiluluuta-sounds-<version>) go away: their files are downloaded
+    // into the per-file store as needed.
     const names = await caches.keys()
-    await Promise.all(names.filter((n) => n.startsWith('tiluluuta-sounds-') && n !== CACHE_NAME).map((n) => caches.delete(n)))
-    void navigator.storage?.persist?.().catch(() => false)
-    return caches.open(CACHE_NAME)
+    await Promise.all(names.filter((n) => n.startsWith(`${CACHE}-`)).map((n) => caches.delete(n)))
+    return caches.open(CACHE)
   })().catch(() => null)
-  return cache
+  return opened
 }
 
-/** fetch() that answers from the device when it can and saves what it downloads. */
+/** sha1 per path from files.json, once it has been read. */
+const listed = new Map<string, SoundFile>()
+/** Downloads in flight per path, so the sync and a band load never fetch a file twice. */
+const inFlight = new Map<string, Promise<Response>>()
+
+async function download(path: string, store: Cache | null): Promise<Response> {
+  const running = inFlight.get(path)
+  if (running) return (await running).clone()
+  const job = (async () => {
+    // no-cache: the HTTP cache may still hold the old bytes of a changed file.
+    const response = await fetch(keyOf(path), { cache: store ? 'no-cache' : 'default' })
+    if (!store || !response.ok) return response
+    const body = await response.blob()
+    const kept = new Response(body, {
+      headers: { 'content-type': response.headers.get('content-type') ?? 'application/octet-stream', [SHA]: listed.get(path)?.sha1 ?? '' },
+    })
+    await store.put(keyOf(path), kept.clone()).catch(() => undefined)
+    return kept
+  })()
+  inFlight.set(path, job)
+  try {
+    return (await job).clone()
+  } finally {
+    inFlight.delete(path)
+  }
+}
+
+/** fetch() that answers from the device when the stored copy is the listed one. */
 async function cachedFetch(url: string): Promise<Response> {
-  const store = await openCache()
-  const hit = await store?.match(url).catch(() => undefined)
-  if (hit) return hit
-  const response = await fetch(url)
-  if (store && response.ok) await store.put(url, response.clone()).catch(() => undefined)
-  return response
+  const path = pathOf(url)
+  if (!path) return fetch(url)
+  const store = await openStore()
+  const hit = await store?.match(keyOf(path)).catch(() => undefined)
+  const want = listed.get(path)?.sha1
+  if (hit && (!want || hit.headers.get(SHA) === want)) return hit
+  return download(path, store)
 }
 
-/** smplr's storage interface. */
+/** smplr's storage interface; the dance band and the bass sfz use it too. */
 export const sampleStorage = { fetch: cachedFetch }
 
+// ---------- the sync on app start ----------
+
+/**
+ * What a sync must do: download the listed files the store lacks or holds with another sha1,
+ * delete the stored paths the list no longer names. Pure, for the test.
+ */
+export function planSync(files: SoundFile[], held: Map<string, string>): { download: SoundFile[]; remove: string[] } {
+  const names = new Set(files.map((f) => f.path))
+  return { download: files.filter((f) => held.get(f.path) !== f.sha1), remove: [...held.keys()].filter((p) => !names.has(p)) }
+}
+
+let syncing: Promise<void> | null = null
+
+async function refreshStorageInfo() {
+  try {
+    const estimate = await navigator.storage?.estimate?.()
+    const persisted = (await navigator.storage?.persisted?.()) ?? null
+    setStatus({ usage: estimate?.usage ?? null, quota: estimate?.quota ?? null, persisted })
+  } catch {
+    /* not available */
+  }
+}
+
+/**
+ * Brings the device's sounds up to date with files.json: downloads what is new or changed, in the
+ * list's order (piano, bass and drums first), then deletes what is no longer listed. Started once
+ * when the app opens; later calls return the same run.
+ */
+export function startSoundSync(): Promise<void> {
+  syncing ??= runSync().catch(() => setStatus({ phase: 'error', current: null }))
+  return syncing
+}
+
+async function runSync(): Promise<void> {
+  if (status.phase !== 'unsupported') setStatus({ phase: 'checking' })
+  let files: SoundFile[]
+  try {
+    const response = await fetch(BASE + 'files.json', { cache: 'no-cache' })
+    files = ((await response.json()) as { files: SoundFile[] }).files
+  } catch {
+    // Offline: what the device has is what plays.
+    const store = await openStore()
+    const keys = (await store?.keys()) ?? []
+    setStatus({ phase: store ? 'offline' : 'unsupported', stored: keys.length })
+    await refreshStorageInfo()
+    return
+  }
+  files.forEach((f) => listed.set(f.path, f))
+  const bytesTotal = files.reduce((sum, f) => sum + f.bytes, 0)
+  const store = await openStore()
+  if (!store) {
+    setStatus({ phase: 'unsupported', total: files.length, bytesTotal })
+    return
+  }
+
+  // What the store holds, and with which sha1.
+  const held = new Map<string, string>()
+  for (const request of await store.keys()) {
+    const path = pathOf(request.url)
+    const response = path ? await store.match(request) : undefined
+    if (path && response) held.set(path, response.headers.get(SHA) ?? '')
+  }
+  const { download: todo, remove } = planSync(files, held)
+  let stored = files.length - todo.length
+  let bytesStored = bytesTotal - todo.reduce((sum, f) => sum + f.bytes, 0)
+  setStatus({ phase: todo.length ? 'downloading' : 'ready', total: files.length, stored, bytesTotal, bytesStored })
+
+  // A few at a time, in the list's order.
+  let next = 0
+  const worker = async () => {
+    while (next < todo.length) {
+      const file = todo[next++]
+      setStatus({ current: file.path })
+      const response = await download(file.path, store).catch(() => null)
+      if (response?.ok) {
+        stored++
+        bytesStored += file.bytes
+        setStatus({ stored, bytesStored })
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: PARALLEL }, worker))
+
+  // Only now, with the new files in: drop what the list no longer names.
+  for (const path of remove) await store.delete(keyOf(path))
+  setStatus({ phase: stored === files.length ? 'ready' : 'error', current: null })
+  await refreshStorageInfo()
+}
+
+/**
+ * Asks the browser to keep the sounds (persistent storage). Call it from a tap: Firefox shows its
+ * prompt only then; Chrome and Safari decide by themselves.
+ */
+export async function requestPersist(): Promise<boolean> {
+  const granted = (await navigator.storage?.persist?.().catch(() => false)) ?? false
+  await refreshStorageInfo()
+  return granted
+}

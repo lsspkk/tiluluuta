@@ -9,6 +9,7 @@ import type { DrumName, GrooveSet, GrooveTrack, Meter, TimeSig, Variants } from 
 import { BEATS_PER_BAR, fromSimple, softIntro } from './groove'
 import { MMA_GROOVES } from './mma-grooves.gen'
 import { NORDIC } from './nordic'
+import { FUN_STYLES, funVariants } from './fun'
 
 export type { DrumName, Meter, TimeSig } from './groove'
 
@@ -20,6 +21,7 @@ export type StyleId =
   | 'polkka' | 'marssi' | 'dixie'
   | 'tuutu68' | 'swing68' | 'blues68' | 'marssi68'
   | 'pelimannivalssi' | 'hidasvalssi' | 'polska' | 'sottiisi' | 'jenkka' // lib/styles/nordic.ts
+  | 'diskopop' | 'euroviisu' | 'synthpop' | 'futurebass' // lib/styles/fun.ts, the dance band
 
 export interface StyleDef {
   id: StyleId
@@ -28,6 +30,8 @@ export interface StyleDef {
   /** One short line for the child, in Finnish. */
   hint: string
   variants: Variants
+  /** A group of its own in the lists (the dance band's styles: "Dancepop"). */
+  group?: 'dancepop'
 }
 
 /** Display order per meter, with the texts. Grooves are looked up by id. */
@@ -68,11 +72,20 @@ export const STYLES: StyleDef[] = [
     const verse = { bars: 1, tracks: fromSimple(bar) }
     return { id, name, hint, time: `${meter}/4` as TimeSig, variants: { verse, chorus: verse, intro: softIntro(verse) } }
   }),
+  ...FUN_STYLES.map((style) => ({
+    id: style.id,
+    name: T.styles[style.id],
+    hint: T.styles[`${style.id}Hint`],
+    time: '4/4' as TimeSig,
+    variants: funVariants(style),
+    group: 'dancepop' as const,
+  })),
 ]
 
-/** The styles of one time signature, in display order. */
+/** The styles of one time signature, in display order: the Dancepop group first (ux-patterns §4 Tyyli). */
 export function stylesFor(time: TimeSig): StyleDef[] {
-  return STYLES.filter((s) => s.time === time)
+  const all = STYLES.filter((s) => s.time === time)
+  return [...all.filter((s) => s.group), ...all.filter((s) => !s.group)]
 }
 
 /** The style with this id if it fits the time signature, else its first style. */

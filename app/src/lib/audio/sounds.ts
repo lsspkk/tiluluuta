@@ -8,7 +8,7 @@ import config from './sounds.json'
 export const SOUNDS = config
 
 /** URL of a folder under public/sounds/, with a trailing slash; works under the GitHub Pages subpath. */
-export function soundsUrl(folder: 'piano' | 'bass' | 'drums'): string {
+export function soundsUrl(folder: 'piano' | 'bass' | 'drums' | 'fun'): string {
   return `${import.meta.env.BASE_URL}sounds/${folder}/`
 }
 

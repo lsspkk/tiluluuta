@@ -14,5 +14,21 @@
       "code": 94
     },
     "notes": "docs/research/repos/mma.md"
+  },
+  "free-midi-chords": {
+    "url": "https://github.com/ldrolez/free-midi-chords",
+    "commit": "95533fae2c1a2aae032211b9abed0441ac8ba298",
+    "cloned": "2026-12-09",
+    "licence": "MIT License",
+    "licenceFile": "LICENSE",
+    "counts": {
+      "midi": 0,
+      "style": 0,
+      "soundbank": 0,
+      "sample": 0,
+      "chart": 0,
+      "code": 11
+    },
+    "notes": "docs/research/repos/free-midi-chords.md"
   }
 }

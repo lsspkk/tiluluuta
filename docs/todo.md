@@ -15,9 +15,193 @@ Tasks are separated by a line with three dashes, and each starts with `## Task N
 
 ---
 
+## Task 54: Sounds stay on the device — per-file updates, a storage permission, download at app start (top priority)
+
+Status: review (built 2026-12-09: lib/audio/sampleCache.ts rewritten as a per-file store,
+`tiluluuta-sounds`, keyed by path, each copy with its sha1; app/public/sounds/files.json from
+scripts/sound-files.mjs (187 files, 7.0 MB, run by both sound scripts); the sync starts 300 ms
+after the app opens on any screen, piano / bass / drums first, four at a time, deletes unlisted
+files last; the band decodes at app start too, the open song's dance instruments when it opens.
+Header: SoundStatus (AudioLines, a progress ring, the panel with %, activity, counts, MB, the
+band's load time, and "Pidä äänet laitteella" calling persist() from the tap). Decided: Cache API
+(not OPFS); the dev server stays http, so the store is tested on GitHub Pages (the panel says
+"vain https" on the LAN); the player's own loading text (Task 40) stays until the user decides.
+planSync and pathOf have tests.) Was: pending (the user, 2026-12-09: "super important, next": on Firefox mobile "the sound cache
+is not working, it's terribly slow to always load the samples when you click play"; "the app
+should ask a permission and save the sounds into browser hard drive that can be reserved for one
+application"; "label them, path/path/filename is ok"; "update that sound bank so that next load
+will only load those samples that are new"; "when the app starts and it has new sounds, start
+downloading them right away, do not wait until play is clicked")
+Epic: M2 (sound engine), before every M9 task (the fun band adds files to the same store).
+
+Goal: after the first visit, pressing play never waits for the network; a new sound set downloads
+only the files that changed, in the background, from the moment the app opens.
+
+Today (read 2026-12-09, `lib/audio/sampleCache.ts`): one Cache API store named after the whole
+set's version (`tiluluuta-sounds-<version>`), so any change to any file throws every file away
+and the whole band downloads again. `navigator.storage.persist()` is called without a user gesture,
+so Firefox never shows its prompt and the store stays "best effort" (evictable). The Cache API
+exists only in a secure context: on the dev server over the LAN (`http://192.168…`) there is no
+cache at all, only the HTTP cache, which may be why the phone test is always slow. Loading starts
+only when a song screen opens (App.tsx), not on the song list.
+
+Decisions (locked):
+- Files are stored by their path under `sounds/` ("piano/C4v8.m4a", "fun/drums/kick.m4a"): one
+  entry per file, the key the path, never the set version (the user's naming).
+- A manifest with one row per file: path, size and a content hash (sha1 of the bytes), written
+  by `scripts/fetch-sounds.mjs` (and the fun render script) into sounds.json. On start the app
+  compares it with what the store holds: fetches only new or changed files, deletes files the
+  manifest no longer names. A changed file has a new hash, so a stale copy is never kept.
+- Downloading starts when the app opens (any screen), in the background after the first paint,
+  piano and bass first; decoding still happens when a band is first needed.
+- A sound-status button in the top bar (the user, 2026-12-09: "note icon or similar in top navbar
+  that can be clicked and would open dropdown dialog telling the percent and what's happening,
+  statistics, how many sounds"): a Lucide note icon (e.g. `Music` / `AudioLines`) that shows
+  progress while files download (a ring or a small percentage), and opens a dropdown with: the
+  percentage and what is happening now ("downloading piano 12 / 28", "up to date"), the number of
+  sounds stored / in the set, MB used (`navigator.storage.estimate()`), whether the storage is
+  kept (persisted), and the button that asks `navigator.storage.persist()` from that tap
+  (Firefox shows its prompt only on a user gesture; Chrome decides by itself). It replaces the
+  player's own loading text of Task 40 only if the user agrees at review (decide during the task).
+
+Decide during the task:
+- Cache API (keyed by URL path) or OPFS (real files under a folder per path). Cache API is
+  enough for "path/path/filename" and already works with smplr's `storage`; OPFS only if Firefox
+  Android shows a real gap. Research both (MDN, web.dev storage pages, saved with web-research).
+- How the dev server gets a secure context on the phone (vite `server.https` with
+  @vitejs/plugin-basic-ssl, or test the cache on the GitHub Pages build only); say which in the
+  handoff, since the user tests there.
+- The dropdown's look and behaviour: research first (Apple HIG popovers / pull-down menus, Material
+  menus and progress indicators, saved with web-research), write it into ux-patterns.md, then code.
+- Whether "loading" on play also comes from decoding (78 files every app start): measure on
+  Firefox Android once (time to fetch from the store vs decodeAudioData), report the numbers.
+
+Watch out: Safari / iOS evicts after 7 days without use unless installed; a failed download must
+never be stored (keep today's 200-only rule); a half-finished background download resumes on the
+next start; the store must not double in size during an update (delete stale files after the new
+ones are in). Firefox private mode has no persistent storage.
+
+Out of scope: offline app shell (service worker for the code), the fun band's files (they join
+the same manifest when Task 51 ships them).
+
+Files (likely): app/src/lib/audio/sampleCache.ts (rewrite: manifest diff), sounds.ts, sounds.json,
+band.ts, App.tsx, scripts/fetch-sounds.mjs, the Tietoa screen, lib/texts/fi.ts,
+docs/design/ux-patterns.md, docs/audio/sound-library.md (storage paragraph), a vitest for the
+manifest diff (new / changed / removed paths).
+
+Done when: on Firefox Android (https), the second app start plays at once with the network off;
+changing one sample and redeploying downloads that one file only (seen in the network panel);
+the app opens and the download progresses before play is pressed; the persist permission was
+asked on a tap and granted; the note icon shows the progress and its dropdown the numbers.
+
+---
+
+## Task 58: The app works offline and installs to the home screen (vite-plugin-pwa)
+
+Status: pending (the user, 2026-12-09: "i wonder if the app can work fully offline?", then "vite
+plugin pwa sounds great")
+Epic: M2 (sound engine and the app on the device). Builds on Task 54 (the sounds already stay).
+
+Goal: once opened on https, the app opens and plays with no network at all, like an installed
+app, and can be added to the home screen with its own icon and name.
+
+Decisions (locked):
+- vite-plugin-pwa (Workbox under the hood) as a dev dependency, configured in vite.config.ts; no
+  hand-written service worker.
+- The service worker precaches the app shell only (index.html, the JS and CSS chunks, fonts,
+  favicon / icons). It never touches `sounds/`: those stay in Task 54's per-file store
+  (`tiluluuta-sounds`), so there are not two copies and the sound panel's numbers stay true.
+- Updates: `registerType: 'autoUpdate'`, the new version takes over on the next app start (no
+  prompt for the child).
+- A web app manifest: name and short name "Tiluluuta", the theme colours from index.css, icons
+  made from favicon.svg (192 and 512 px PNG, plus a maskable one), `display: standalone`,
+  `start_url` and `scope` under the GitHub Pages base path. Hash routes (`#/…`, Task 36) need no
+  extra fallback.
+
+Decide during the task: whether the sound panel also shows "Sovellus toimii ilman verkkoa" once
+the service worker is active (a new text, the user checks the Finnish); the icon artwork (made
+from favicon.svg, no emoji).
+
+Watch out: the dev server keeps the service worker off (devOptions disabled), so it is tested on
+GitHub Pages only, like the sound store; the base path `/tiluluuta/` in the manifest and the
+worker's scope; iOS Safari reads the apple-touch-icon and needs the home-screen install for
+lasting storage.
+
+Out of scope: push notifications, background sync, sharing files to the app (M7).
+
+Files (likely): app/package.json (dev dependency, the human runs `npm install`), app/vite.config.ts,
+app/index.html (theme-color, apple-touch-icon), app/public/ icons, docs/dev/deployment.md (an
+offline paragraph), docs/audio/sound-library.md (the shell vs the sounds).
+
+Done when: on GitHub Pages, after one visit, the phone in flight mode opens the app, opens a song
+and plays it; "Add to home screen" shows the Tiluluuta icon and opens without the browser bar;
+after a new deploy, the second start runs the new version.
+
+---
+
+## Task 57: Research — folk patterns where the fiddle leads (Scandinavian, Irish, bluegrass, indie folk)
+
+Status: review
+Epic: M12
+
+*Goal:* the same depth as the dance-pop research: how the band backs a fiddle in each tradition
+(drums or none, bass, guitar / piano / banjo / mandolin rhythm, the metre and its lilt), from music
+theory writing, open-source apps and pattern sources, with licences. Output:
+`docs/research/folk-patterns.md`.
+
+*Done when:* each tradition has backing grids we could put in the demo engine, cited; the
+open-source sources are listed with what we may take; the engine features they need are named.
+
+*Status (built):* `docs/research/folk-patterns.md`, 17 pages saved (`docs/web/folk-*`). Bluegrass
+and polska are well sourced; stomp-clap folk has form and sounds but no grid source; Irish is weak
+(only paid courses give grids). The Session data has no licence: research only. Recommendation:
+bluegrass and stomp-clap folk first as demo families. Test: read § 2–5, say which traditions to
+hear first.
+
+---
+
+## Task 56: DanceLaboratory — the first style world page
+
+Status: draft
+Epic: M11
+Blocked by: Task 55
+
+*Goal:* the first world page (`#/dancelab`): the dance styles as a list, each row with play, a
+star and a few controls (variant previous / next, tempo); stars and settings remembered on the
+device; Tyyli shows starred styles first and links here. The demo bench is what to listen from.
+
+*Decide during the task:* the page's own look, how a world is reached (Tyyli, the song list, the
+menu), which controls a row has. Research and `ux-patterns.md` first.
+
+---
+
+## Task 55: The pattern library — rhythms and voicings stored as data
+
+Status: draft
+Epic: M11
+Blocked by: Task 51
+
+*Goal:* move the demo's families (`app/demo/families/*.ts`) into the app as a data library the
+arranger reads: lanes of bar strings (12, 16, 24 or 32 steps), velocity letters, per-style tempo,
+swing, pump and voicing kind; the voice leading and onset compensation from `app/demo/engine.ts`
+in the arranger and player. A style is a pick of lanes. Unit tests for voicing and bar parsing.
+
+*Watch out:* the size budget per family (M11): note maps and layers chosen per family, the bench
+shows the download size.
+
+---
+
 ## Task 47: Faster sound download — fewer piano layers, one bass take per dynamic
 
-Status: pending (the user, 2026-12-08: "the sound downloading is very slow; the different volume
+Status: review (built 2026-12-08: 17 MB / 245 files → 5.1 MB / 78 files. Piano: our own
+`lib/audio/piano.ts` (smplr Instrument, preset from sounds.json) replaces smplr's
+SplendidGrandPiano: layers Mp (vel 1–84, 1–40 through smplr's 1 kHz PPP low-pass) and MF/Mf
+(85–127); the note grid thinned to 14 notes per layer, no note shifted more than 1 semitone
+(the grid was every 1–2 semitones, not minor thirds). Bass: take 1 of each dynamic p / m / f
+(doubleBass.ts drops seq_position > takes). fetch-sounds.mjs writes piano.samples and deletes
+sample files the set no longer names; measure-samples.mjs fixed for the variants groove format
+and re-run: volumes unchanged (85 / 101 / 41), the Splendid layers are normalised to the same
+loudness. sounds.test.ts checks every file and the ±1 shift. Was pending (the user, 2026-12-08: "the sound downloading is very slow; the different volume
 versions of piano sounds are just waste of data; one soft and one normal loud sample will do")
 Epic: M2, v1.2 (first: every new instrument of the fun release adds to the same download)
 
@@ -59,7 +243,11 @@ clearly sooner, and the user hears no difference in a soft and a loud song.
 
 ## Task 48: Research — what makes a 2020s Euro dance / dance-pop hit sound like one
 
-Status: pending (the user, 2026-12-08: "my kid would really want to play along good sounding euro
+Status: review (written 2026-12-08: docs/research/fun-dance-pop.md, 9 reference songs, two families
+(disco-pop 110–125, Euro dance 126–155) on one band, step grids, sound ranking, energy map,
+recommendation: shared fun band + "Disko-pop" first, "Euroviisu" next. Reworked mid-way on the
+user's note to favour producers' pattern analysis over culture texts; note-level transcriptions
+of hits are paid / image-only, so the grids are genre rules written as our own). Was pending (the user, 2026-12-08: "my kid would really want to play along good sounding euro
 disco modern 2020 year dance hits, the most popular songs; do real research for the fun release")
 Epic: M9 (v1.2, the fun release). Research only: no code in app/.
 
@@ -97,7 +285,7 @@ each point cited. The user reads it and agrees which style comes first.
 
 ## Task 49: Research — openly licensed dance-pop patterns (drums, bass, chord rhythms)
 
-Status: pending (the user, 2026-12-08: "hunt for good patterns that are open source")
+Status: review, round 2 (2026-12-09: § 6 replaces the § 3 grids after the user's test: syncopated lines taken from how named hits move: Chic / Dynamite / Around the World for Disko-pop, Tattoo for Euroviisu, Jersey club (Super Shy) for a new K-pop club style). Round 1: written 2026-12-09: docs/research/fun-patterns.md. No open library fits (MMA has only boneym / trance, already shipped; datasets are NC or drums only), so both fun styles are ours, written as 2-bar grids per verse / chorus / intro / ending plus a build bar; velocities and ghost notes measured from the Groove MIDI Dataset disco takes (CC BY 4.0, scripts/gmd-grid.mjs). Notes: repos/groove-midi.md, repos/free-midi-chords.md). Was pending (the user, 2026-12-08: "hunt for good patterns that are open source")
 Epic: M9 (v1.2). Blocked by: Task 48 (it says what the patterns must do). Research only.
 
 Goal: good-sounding grooves for the styles Task 48 picks, from sources we may ship (GPL-3.0-or-
@@ -127,7 +315,7 @@ ending patterns and their source and licence (or "ours, written from …"), with
 
 ## Task 50: Research — open sounds for the fun band: electronic kit, synth bass, pads, plucks, lead
 
-Status: pending (the user, 2026-12-08: "and then hunt for sounds")
+Status: review, round 2 (2026-12-09, on the user's test: "Disko-pop verse sounds like a toy", "use the samples", "run the samples through effects with python tools and save them to this project", "far from 2020 Eurovision / K-pop"): scripts/render-fun-sounds.py renders app/public/sounds/fun/ (1.96 MB): GeneralUser GS bass, e-piano, muted guitar, strings, brass; our offline 7-voice supersaw, pluck, synth bass, 808 bass; the processed 808 kit; effects baked in. Demo /demo/fun.html plays three styles with grooves from named songs (fun-patterns.md § 6): Disko-pop 116, Euroviisu 150, K-pop club 140. Round 1: review (written 2026-12-09: docs/audio/fun-sounds.md. Kit: Hydrogen h2o808 (GPL-2.0, already credited, ~70 kB); the drum-machines TR-808 is "absolutely free" with no licence, so not taken. Bass, pad, stab, reverb and the pump: our own Web Audio synth, 0 kB. Demo, dev server only: /demo/fun.html (app/demo/, not in the build): both styles, verse / chorus / whole song with a build bar, mute per instrument, pump on/off, short/long kick). Was pending (the user, 2026-12-08: "and then hunt for sounds")
 Epic: M9 (v1.2). Blocked by: Task 48 (which sounds matter most). Research only, plus small sound
 tests in the browser if a candidate needs hearing.
 
@@ -174,35 +362,181 @@ throwaway page or the Tyyli preview) and said yes.
 
 ---
 
+## Task 51: The fun band — the rendered fun samples, three new roles, and the pump
+
+Status: review (built 2026-12-09: lib/audio/funBand.ts, our own small sampler on smplr's
+instrument face, the bench's sound path: nearest sample pitched, minimum length and a straight
+fade, rhythmic notes skip the sample's slow attack (held chords, note id "h…", keep it), open-hat
+choke, 48-voice cap, a limiter; the pump is the `pump` lane of Arrangement.fun. Loads only the
+instruments a song uses (play / preview wait for them; a restyle loads them in the background).
+Mixer rows drive both bands (levelGain). app/demo/ kept: the user uses the bench (M11).) Was: pending (planned 2026-12-09 from Task 50; the user says yes to the demo first)
+Epic: M9 (v1.2). Blocked by: Task 50 (the user's yes on /demo/fun.html, round 2), Task 54 (the
+fun files join the per-file sound store).
+
+Goal: a style can play on a second band, the fun one, built from the rendered samples in
+app/public/sounds/fun/ (docs/audio/fun-sounds.md), ducked by the kick.
+
+Decisions (locked):
+- Sounds as docs/audio/fun-sounds.md § 1: the files `scripts/render-fun-sounds.py` writes into
+  app/public/sounds/fun/ (manifest.json), each folder one smplr `Sampler` (named by MIDI note),
+  the fun drums one Sampler. No live synth (round 1 sounded like a toy).
+- A new module `lib/audio/funBand.ts` (loading per folder, the pump), with smplr's instrument face
+  so the Sequencer drives it like the piano.
+- `StyleDef.band: 'acoustic' | 'fun'` (default acoustic) and per style the instruments it uses
+  (e.g. Disko-pop: bass, guitar, epiano, strings, brass). The arranger writes a fun style's notes
+  to its own tracks (per instrument, plus `pump`); a song may mix both bands across its parts,
+  so both can be loaded at once; a style loads only its own folders.
+- The pump is a Sequencer track too: a pseudo-instrument whose `start({ time, velocity })` dips the
+  gain of the synth bus (depth = velocity / 127), notes on the fun kick's ticks. So it follows live
+  tempo changes, which a precomputed automation would not.
+- Groove tracks name their instrument (`inst?: string`, a fun folder); chord tracks may push to
+  the next chord (`next: true` on a note) and hold for the bar; bass degrees gain `7` and dead
+  notes (fun-patterns.md § 6, "What changes"). A groove gives the pump depth per variant
+  (`Groove.pump?: number`, 0..1).
+- The mixer keeps its three rows (docs/mvp.md: simple UI): drums = both kits, bass = every bass,
+  piano ("soinnut") = every chord instrument.
+- The fun band loads only when a song uses a fun style (band.ts: loading per band); its samples are
+  in the same sounds.json version and Cache API store.
+- No style is switched yet: Task 52 brings the first fun style, so this task is heard through a
+  test in arrange.test.ts and a fun groove fixture, then by ear in Task 52.
+
+Decide during the task: levels against the kick (start from the demo's LEVEL table, then
+measure-samples.mjs on the fun folder); where the pump sits in smplr's graph (a GainNode between
+the fun Samplers' outputs and the destination).
+
+Watch out: Task 45's crackling: maxVoices per Sampler; resetBand() must rebuild the fun band.
+sound-library.md rows (GeneralUser GS, ours, Hydrogen processed); Tietoa credit "GeneralUser GS by
+S. Christian Collins".
+
+Out of scope: new styles (Tasks 52, 53), the build bar, any new mixer row or UI.
+
+Files (likely): app/src/lib/audio/funBand.ts (new), band.ts, player.ts, arrange.ts, mix.ts,
+lib/styles/groove.ts, styles.ts, sounds.ts, docs/audio/sound-library.md, docs/audio/fun-sounds.md
+(status built), the Tietoa credits, delete app/demo/.
+
+Done when: a test song with a fun groove arranges onto the fun tracks, the band loads only the
+folders it needs, the mixer's three levels and the pump work, an acoustic style in the same song
+still plays the acoustic band, and the phone doesn't crackle after ten minutes.
+
+---
+
+## Task 52: Disko-pop style — the round-2 grooves on the fun band
+
+Status: review (built 2026-12-09: lib/styles/fun.ts writes the bench's lanes as strings and
+converts them to grooves; Diskopop as the user picked it, the guitar push included; voicings and
+voice leading in lib/theory/voicing.ts (tests); styles grouped under "Dancepop" first on Tyyli and
+the style panel, ux-patterns §4 Tyyli.) Was: pending (planned 2026-12-09 from Tasks 48 and 49)
+Epic: M9 (v1.2). Blocked by: Task 51.
+
+Goal: a "Disko-pop" style (116 BPM in the demo) that sounds like 2020s disco pop (Dua Lipa,
+Dynamite): the syncopated Chic-school bass, muted-guitar 16ths, chords pushed a 16th early,
+strings and horn stabs in the chorus.
+
+Decisions (locked):
+- Patterns exactly as the demo's DISKO (app/demo/fun.ts; fun-patterns.md § 6), as the user heard them,
+  2-bar grooves written in the full groove form in a new `lib/styles/fun.ts` (like nordic.ts,
+  but `Groove` objects, not `SimpleBar`). Origin "ours"; velocities from the GMD disco statistics.
+- 4/4 only. Default tempo when the style is picked stays the song's (styles don't set tempo today).
+- Credit: docs/patterns/sources.md row "ours, written from Task 48's sources; velocities measured
+  from the Groove MIDI Dataset (Google, CC BY 4.0)", and that dataset on Tietoa's style credits.
+- Name and hint in fi.ts, marked new (the user checks the Finnish).
+
+Decide during the task: where Disko-pop sits in the style grid (next to Disko and Dance).
+
+Watch out: the bass notes are short (len 0.22, dead notes 0.06): the arranger must not stretch
+them (addHeld cuts at changes, it must not lengthen). The pushed `p` / `n` notes belong to the
+next chord even though they start in this bar.
+
+Out of scope: the build bar and Euroviisu (Task 53).
+
+Files (likely): app/src/lib/styles/fun.ts (new), styles.ts, lib/texts/fi.ts, docs/patterns/sources.md,
+Tietoa screen credits, arrange.test.ts (a fun groove arranges to the fun tracks).
+
+Done when: the child picks Disko-pop on Tyyli, the verse and chorus sound clearly different, and
+it sounds like the demo (or better).
+
+---
+
+## Task 53: The build bar before a chorus, and the Euroviisu and K-pop club styles
+
+Status: review (built 2026-12-09: Variants.build, played on the last bar of a part when the
+next part is B (also from a Väli), never from B or into Loppu; Euroviisu, Synthpop, Future bass
+from the bench; arrange.test.ts covers lanes, pump, build and the push.) Was: pending (planned 2026-12-09 from Tasks 48 and 49)
+Epic: M9 (v1.2). Blocked by: Task 52.
+
+Goal: the last bar before a chorus-type part builds up (snare roll, kick and bass out), and two
+more fun styles: "Euroviisu" (150 BPM, Tattoo's half-time verse into a pumping four-on-the-floor
+chorus) and "K-pop club" (140 BPM, the Jersey-club 5-kick figure with an 808 bass).
+
+Decisions (locked):
+- `Variants.build?: Groove` (one bar). The arranger plays it on the last bar of a part when the
+  next part in the form plays the chorus variant (B, and C / D if they use the B slot), only for
+  styles that have one. The song's last part and Loppu never get it.
+- The build groove as fun-patterns.md § 3 "Build bar": snare quarters → 8ths → 16ths rising
+  60 → 110, claps on the last four 16ths, kick, bass and hats out, pad holds, pump 0.
+- Euroviisu and K-pop club patterns exactly as the demo's EURO and KPOP (fun-patterns.md § 6), in
+  fun.ts. Names and hints in fi.ts (the user checks the Finnish).
+- Both fun styles get the build bar; MMA styles don't (their own fills stay as they are).
+
+Decide during the task: whether a 1-bar part before B (a short Väli) plays the build instead of
+its intro bar (likely yes: the build is the more useful lead-in).
+
+Watch out: the player marks the playing bar; a build bar is an ordinary bar of its part, so the
+sheet needs nothing new. ux-patterns has nothing to change (no UI).
+
+Out of scope: risers and filter sweeps (a later idea, ideas.md), K-pop beat switches.
+
+Files (likely): lib/styles/groove.ts, fun.ts, lib/audio/arrange.ts, arrange.test.ts (a build bar
+lands before B and not before A or the end), styles.ts, fi.ts, docs/patterns/sources.md.
+
+Done when: in a song A → B, A's last bar rolls into B with a crash; Euroviisu and K-pop club
+sound as they did in the demo.
+
+
+*The user's pick (2026-12-09):* four styles go into the app's style list now, in a new group
+"Dancepop": Disko-pop (the Chic bass variant, `app/demo/families/disko.ts`), Euroviisu (half-time
+to four, `euro.ts`), Synth-pop four and Future bass stabs (`kpop.ts`). Built as in the demo:
+the voicing kinds, voice leading, onset skip and soft chop ends from `app/demo/engine.ts`. The
+other K-pop grooves wait for the style worlds (M11).
+
+---
+
 ## Task 26: Fun release — one or two modern dance-pop styles with an electronic band
 
-Status: draft (reworked 2026-12-08 on the user's call: the research comes first, Tasks 48–50)
-Epic: M9 (v1.2). Blocked by: Tasks 47, 48, 49, 50.
+Status: draft, split (2026-12-09: planned from Tasks 48–50 into Tasks 51, 52, 53; this entry stays
+as the umbrella and is marked done when the three are)
+Epic: M9 (v1.2). Blocked by: Tasks 51, 52, 53.
 
-Goal: the child picks a dance-pop style (Euro dance / disco / K-pop dance, whichever Task 48 puts
-first) and it sounds like the hits they love: an electronic kit, a synth bass, chords as a pad or
-plucks, maybe an arpeggio or a lead hook, with real energy changes between verse and chorus.
+Goal: the child picks a dance-pop style and it sounds like the hits they love: an electronic kit,
+a synth bass, chord stabs and a pad, the "pump", and real energy changes between verse and chorus.
 
-To plan once the research is in (then split into build tasks if it is too big to test at once):
-- The band grows from three roles to five or six (drums, bass, chords, pad, pluck / arp, lead?):
-  `lib/styles/groove.ts` roles, the arranger, band.ts loading per style (a fun style loads its
-  instruments only when chosen), the mixer rows (one per instrument the style uses).
-- Energy per part: Intro thin, A (verse) lighter, B (chorus) full; Väli a breakdown; a fill or
-  riser into B. Our parts map onto that (Task 48 § energy map).
-- Patterns from Task 49, sounds from Task 50, the mix measured (`scripts/measure-samples.mjs`).
-- Side-chain pumping (the "breathing" of dance music) as a gain envelope on the pad and bass.
-
-Watch out: docs/mvp.md (nice sound, simple UI); every sample and pattern gets its row in
-docs/audio/sound-library.md or docs/patterns/sources.md, with a credit line in Tietoa if the
-licence asks; CPU on an older phone (Task 45's crackling).
+The plan, from the research (docs/research/fun-dance-pop.md, docs/research/fun-patterns.md,
+docs/audio/fun-sounds.md):
+0. Task 54 first: the per-file sound store the fun files join.
+1. Task 51, the fun band: the rendered samples (sounds/fun/), the pump; a style says which band
+   and instruments it uses.
+2. Task 52, the Disko-pop style: the round-2 grooves (fun-patterns.md § 6).
+3. Task 53, the build bar, Euroviisu and K-pop club.
 
 Done when: the child plays along to a dance-pop style and says it sounds like the real thing.
+
+
+*The user's pick (2026-12-09):* four styles go into the app's style list now, in a new group
+"Dancepop": Disko-pop (the Chic bass variant, `app/demo/families/disko.ts`), Euroviisu (half-time
+to four, `euro.ts`), Synth-pop four and Future bass stabs (`kpop.ts`). Built as in the demo:
+the voicing kinds, voice leading, onset skip and soft chop ends from `app/demo/engine.ts`. The
+other K-pop grooves wait for the style worlds (M11).
 
 ---
 
 ## Task 31: Fancy "where are we" marker on the player, chosen by the child
 
-Status: draft (the user, 2026-12-07: "kids like fancy indicators of where the song is at; perhaps
+Status: review (built 2026-12-09 after research, ux-patterns §4 Soitto "Where-are-we marker":
+three looks, Pallo (a ball lands on each beat and arcs to the next in one beat, driven by the
+player's beat callbacks; still with Reduce Motion), Valot (beat lights under the playing bar), Väri
+(the tint only); a Sparkles button in the transport row cycles them, remembered on the device
+(stores/markerStore.ts). The user's open question (where to pick the look) taken by the
+recommendation: a button on the player.) Was: draft (the user, 2026-12-07: "kids like fancy indicators of where the song is at; perhaps
 the child can choose a style for that indicator"; 2026-12-08: "i want fancy marker", v1.2)
 Epic: M6 (v1.2, the fun release)
 
@@ -376,7 +710,7 @@ Done when: after entering chords, the Soita tab always shows the whole structure
 
 ## Task 43: A new chord kind — "minor sus4" (what exactly?)
 
-Status: draft, needs the user (2026-12-08: "we need new chord symbol minor sus4")
+Status: done (2026-12-09: the user, "sus4 is fine"; sus4 is already one of the seven chord kinds in chords.ts, behind "Lisää", so nothing to build)
 Epic: M3
 
 Question for the user: a sus4 chord has no third, so a "minor sus4" sounds the same as sus4 (the
@@ -534,10 +868,49 @@ of the chords.
 
 ## Task 29: Chord entry usability — roots, chord kinds, major / minor
 
-Status: draft, on hold (the user, 2026-12-08: the two phases stay on purpose, since major / minor
-come from the key and phase 2 needs few taps; "apply to all same chords" and a 7 suggestion would
-add confusion; a repeat-bar % key maybe, not decided). Options (a) and (b) below are rejected.
-The user, 2026-12-07: chord entry is one of the app's weak points.
+Status: draft, new direction (the user, 2026-12-09: "allow somehow choose area and copy, with
+standard ux buttons to do it. especially id like to copy some areas with tones and chords
+entered, choose area copy, then click somewhere paste"). The study below (a, b, c) is set aside;
+the two phases stay.
+
+The new direction: select a run of bars, copy, paste somewhere else.
+- Select: tap a bar, then extend to a range (e.g. a second tap on the end bar, or drag handles);
+  the selected bars are marked in the sheet.
+- Copy: copies both what round 1 entered (the roots) and round 2 (the chord kinds), bar by bar,
+  including several chords in a bar.
+- Paste: tap a bar (in the same part or another part), paste: the copied bars overwrite from
+  there on, adding bars at the part's end if needed. Undo one step after a paste.
+- Buttons: the platform's standard ones and icons (Lucide `Copy`, `ClipboardPaste`, maybe
+  `Scissors` / `Trash2`), shown in a small action row only while bars are selected.
+The keypad (the user, 2026-12-09: "its really difficult to enter chord tones ... colours are so
+random, and also the order"; then "okay yea piano is ok. Figurenotes are optional"):
+- A piano-style keypad, fixed at the bottom, starting from A: seven big keys in one row
+  `A H C D E F G`, the five in-between keys `B C♯ D♯ F♯ G♯` smaller and dark above the gaps, as on
+  a piano. Fixed place and order, so it goes to muscle memory (a keypad that moves next to the
+  tapped bar was weighed and not taken: it breaks spatial memory). Replaces the 6 × 2 grid and the
+  semitone rainbow (`ROOT_COLORS`).
+- Colours: by default only light main keys and dark in-between keys; Figurenotes colours on the
+  seven main keys as an option (verify the colours from a source first).
+- A guide line above the keypad saying what comes next (next bar / another chord in this bar /
+  change the chord kind if the guess is wrong), and the guessed chord shown in the bar at once.
+
+Screen selectors (the user, 2026-12-09: "in the bottom of that page or somewhere you can add few
+simple selectors that user can click to adjust the screen"): a small row of simple selectors at
+the bottom of Soinnut, remembered:
+- Keypad colours: plain / Figurenotes.
+- Entry order: roots first, then kinds (today's two rounds, the default) / note then its chord
+  kind at once, then on to the next (an option the user asked for; memory chord-entry-two-phases).
+- Step after an entry: bar / half bar / beat (Task 44's Tahti · ½ · Isku control moves here from
+  the top of the round-1 panel).
+
+Before building: a short UX study (web-research skill) of how mobile apps select a range and
+copy / paste: iOS edit menu and text selection, Material's contextual action bar, chord-chart and
+DAW apps (iReal Pro's editor, GarageBand, Hookpad); also piano-style note pickers in phone music
+apps, Figurenotes colours (Resonaari), Fitts / Hick and the thumb zone for the keypad, and where
+apps put small view settings; write the pattern into ux-patterns §4
+Soinnut, show the user, then build. Open: does the copy live only inside the app (simplest), or
+also on the system clipboard as text ("| C | Am | F | G7 |") so it pastes into another song or a
+message?
 Epic: M3. v1.1, step 5 (epics.md § Versions). Builds on Tasks 7, 10 and 21 (v1.0).
 
 The user's call (2026-12-07): base the change on one more research round from the best sources,
@@ -692,6 +1065,12 @@ can stop or start the band on Tyyli without hunting.
 ## Task 25: Redesign the player (Soitto) controls
 
 **Status:** done (v1.0, the user's test 2026-12-07) (built 2026-12-07: transport row Tyyli · tempo · play, all h-14; the tempo button opens a tempo panel with a tempo slider 40–200 (ticks every 25, the current Italian tempo word big in handwriting above it; replaced Hidas / Keski / Nopea on the user's call) and −10 −1 [Napauta] +1 +10; ux-patterns §4 Soitto. Options weighed: tempo as its own row always shown (more chrome), a modal sheet (hides the sheet while playing), the panel (picked: nonmodal, shown only when wanted).)
+
+*Round 3 (2026-12-09):* the demo is now a bench (`app/demo/fun.html`: engine.ts plus one file per
+family in `families/`, info behind (i) buttons, stars and the last selection kept in localStorage).
+K-pop club has ten grooves to pick two from (`fun-patterns.md` § 7), voicing kinds and voice
+leading, softer chop ends. Disko-pop: rhythmic hits skip each sample's slow attack (strings 95 ms,
+brass 25 ms), the guitar pushes into the next chord with the e-piano and brass.
 Epic: M6 (the user's request, 2026-12-07)
 
 Problem (not a solution): the transport row does too much in one line: tempo −10 / −1, the tempo
@@ -1006,7 +1385,7 @@ not visible at all. Fixed with Task 14a's player layout (transport row replaces 
 
 ## Task 12: Repeats — a simple way to repeat bars or a part
 
-Status: draft, on hold (the user, 2026-12-08: wait; different endings are entered as C and D
+Status: draft, on hold (the user, 2026-12-08: wait; different endings are entered as C and D (confirmed again 2026-12-09: "task 12 can indeed wait")
 parts or Väli 2 for now, Task 34)
 **Epic:** M4 (the user's test, 2026-12-06)
 

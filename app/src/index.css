@@ -28,6 +28,33 @@
       opacity: 0.85;
     }
   }
+
+  /* Soitto's bouncing ball (ux-patterns §4 Soitto, marker): it travels one beat's width in one
+     beat (the wrapper) while it arcs up and lands (the ball). The duration is set per tempo with
+     the --beat variable; Reduce Motion stops both (motion-reduce:animate-none). */
+  --animate-ball-travel: ball-travel 0.5s linear both;
+  --animate-ball-hop: ball-hop 0.5s both;
+  @keyframes ball-travel {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes ball-hop {
+    0% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    50% {
+      transform: translateY(-10px);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
 }
 
 /* No text inflation: the layout is made for phones (docs/web/mdn-text-size-adjust.txt). */

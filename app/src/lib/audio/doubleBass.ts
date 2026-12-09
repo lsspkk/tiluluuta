@@ -7,7 +7,9 @@
  *     sfz defaults are lovel=0, hivel=127.
  *   - `seq_length` (the round-robin) is read only on `<group>`; this file puts it on each
  *     `<region>`, so all four takes of a note sound together instead of taking turns.
- * Same samples and sound otherwise, served from our own site (sounds.ts). Sources: docs/audio/sound-library.md.
+ * Same samples and sound otherwise, served from our own site (sounds.ts), but only the first take
+ * of each note and dynamic (Task 47: round-robin is hardly heard under a band, and it was 3/4 of
+ * the bass download). Sources: docs/audio/sound-library.md.
  */
 import { Instrument } from 'smplr'
 import type { Curve, SmplrGroup, SmplrPreset, SmplrRegion } from 'smplr'
@@ -16,6 +18,8 @@ import { SOUNDS, noteRange, soundsUrl } from './sounds'
 
 const BASE_URL = soundsUrl('bass')
 const SFZ_URL = `${BASE_URL}${SOUNDS.bass.sfz}`
+/** Round-robin takes per note and dynamic that we ship (sounds.json; the sfz has four or five). */
+const TAKES = SOUNDS.bass.takes
 
 type Props = Record<string, string>
 
@@ -70,13 +74,16 @@ export function bassPreset(sfz: string): SmplrPreset {
       const merged = { ...groupProps, ...props }
       const lokey = num(merged, 'lokey') ?? 0
       const hikey = num(merged, 'hikey') ?? 127
+      // Only the first `takes` round-robin takes are on our site (Task 47).
+      const seqPosition = num(merged, 'seq_position') ?? 1
+      if (seqPosition > TAKES) continue
       const seqLength = num(merged, 'seq_length')
-      if (seqLength !== undefined) group.seqLength = seqLength
+      if (seqLength !== undefined) group.seqLength = Math.min(seqLength, TAKES)
       const region: SmplrRegion = {
         sample: props.sample.replace(/\\/g, '/').replace(/\.wav$/i, ''),
         keyRange: [lokey, hikey],
         pitch: num(merged, 'pitch_keycenter') ?? lokey,
-        seqPosition: num(merged, 'seq_position') ?? 1,
+        seqPosition,
       }
       const curve = velCurve(merged)
       if (curve) region.ampVelCurve = curve

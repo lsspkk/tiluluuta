@@ -49,13 +49,14 @@ const DRUMS = {
   clave: 'h2o808/808_Clave.m4a',
   conga: 'h2o808/808_Conga.m4a',
 }
-/** Piano layers (smplr SplendidGrandPiano), one sample at middle C (their "C3" = MIDI 60). */
+/**
+ * Piano layers as the app plays them (lib/audio/piano.ts, sounds.json piano.groups, Task 47), one
+ * sample at middle C (their "C3" = MIDI 60).
+ */
 const PIANO_LAYERS = [
-  { name: 'PPP', vel: [1, 40], file: 'PP C3' }, // PP samples through a 1 kHz low-pass in smplr
-  { name: 'PP', vel: [41, 67], file: 'PP C3' },
-  { name: 'MP', vel: [68, 84], file: 'Mp C3' },
-  { name: 'MF', vel: [85, 100], file: 'MF C3' },
-  { name: 'FF', vel: [101, 127], file: 'FF C3' },
+  { name: 'PPP', vel: [1, 40], file: 'Mp C3' }, // MP samples through a 1 kHz low-pass
+  { name: 'MP', vel: [41, 84], file: 'Mp C3' },
+  { name: 'MF', vel: [85, 127], file: 'MF C3' },
 ]
 /** Bass layers (Smolken pizz sfz), one note G1 (MIDI 31); curve = the layer's amp_velcurve. */
 const BASS_LAYERS = [
@@ -104,7 +105,7 @@ const median = (xs) => {
   return s[Math.floor(s.length / 2)]
 }
 const vels = (roles, drum) =>
-  grooves.flatMap((g) => g.tracks.filter((t) => roles.includes(t.role) && (!drum || drum.includes(t.drum))).flatMap((t) => t.bars.flat().map((n) => n.vel)))
+  grooves.flatMap((g) => Object.values(g.variants).flatMap((v) => v.tracks)).filter((t) => roles.includes(t.role) && (!drum || drum.includes(t.drum))).flatMap((t) => t.bars.flat().map((n) => n.vel))
 const typical = {
   drums: median(vels(['drums'], ['kick', 'snare', 'hat'])),
   bass: median(vels(['bass', 'walk'])),

@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { ChevronDown, ChevronUp, Drum, LoaderCircle, Music, Bot, Play, Square } from 'lucide-react'
+import { ChevronDown, ChevronUp, Drum, LoaderCircle, Music, Bot, Play, Sparkles, Square } from 'lucide-react'
 import { Button, VARIANT_CLASSES } from '../components/ui/Button'
 import { ChordSheet } from '../components/ui/ChordSheet'
 import { StylePanel } from '../components/soitto/StylePanel'
@@ -11,9 +11,13 @@ import { onBandProgress } from '../lib/audio/band'
 import { getPlayback, play, preview, resetSound, setBpm, stop, subscribe } from '../lib/audio/player'
 import { keyOf, MAX_BPM, MIN_BPM } from '../lib/song/song'
 import type { StyleId } from '../lib/styles/styles'
+import type { MarkerLook } from '../stores/markerStore'
+import { useMarkerStore } from '../stores/markerStore'
 import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
 import { T } from '../lib/texts/fi'
+
+const MARKER_NAMES: Record<MarkerLook, string> = { ball: T.soitto.markerBall, lights: T.soitto.markerLights, tint: T.soitto.markerTint }
 
 /** Play: one big button, the current chord big, the tempo one control. The band keeps playing when you leave this tab. */
 export function Soitto() {
@@ -29,6 +33,8 @@ export function Soitto() {
   const toggle = (p: 'tempo' | 'style') => setPanel((open) => (open === p ? null : p))
   const tempoOpen = panel === 'tempo'
   const styleOpen = panel === 'style'
+  const marker = useMarkerStore((s) => s.look)
+  const cycleMarker = useMarkerStore((s) => s.cycle)
   /** While playing the header and tabs hide; a tap on the sheet shows them again. */
   const [revealed, setRevealed] = useState(false)
 
@@ -89,7 +95,7 @@ export function Soitto() {
         className="relative min-h-0 flex-1 overflow-y-auto px-2"
         onClick={() => status !== 'stopped' && setRevealed((r) => !r)}
       >
-        <ChordSheet arrangement={arr} beatIndex={beatIndex} songKey={keyOf(song)} />
+        <ChordSheet arrangement={arr} beatIndex={beatIndex} songKey={keyOf(song)} marker={marker} beatSeconds={60 / song.bpm} />
         {status === 'stopped' && (
           // Out of the way at the song's end: starts the sound engine afresh (Task 45)
           <div className="flex justify-center py-3">
@@ -120,6 +126,15 @@ export function Soitto() {
         >
           <Drum size={22} aria-hidden />
           <span className="text-xs leading-none font-semibold">{T.nav.style}</span>
+        </button>
+        <button
+          type="button"
+          onClick={cycleMarker}
+          aria-label={T.soitto.marker}
+          className={`inline-flex h-14 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl active:translate-y-px ${VARIANT_CLASSES.tonal}`}
+        >
+          <Sparkles size={22} aria-hidden />
+          <span className="text-xs leading-none font-semibold">{MARKER_NAMES[marker]}</span>
         </button>
         <button
           type="button"

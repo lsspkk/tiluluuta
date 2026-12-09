@@ -1,0 +1,242 @@
+/**
+ * The dance band (Task 51): the rendered samples in public/sounds/fun/ (scripts/render-fun-sounds.py,
+ * docs/audio/fun-sounds.md), played by our own small sampler with smplr's instrument face, so the
+ * Sequencer drives it like the piano. It is the sound path the user approved on the listening
+ * bench (app/demo/engine.ts):
+ * - a note plays the nearest sample, pitched; short notes last at least a little and end with a
+ *   straight fade (no clicks, no choked chops);
+ * - rhythmic notes skip the sample's slow attack (strings swell in for ~95 ms), so they land on
+ *   the beat with the drums; held chords (note id "h…") keep it;
+ * - the pump: a lane whose notes dip the bass and chords on each kick (depth = velocity / 127).
+ * Loaded only when a song uses a dance style, only the instruments it uses.
+ */
+import { getAudioContext } from './context'
+import type { Mix, MixRole } from './mix'
+import { levelGain, levelOf } from './mix'
+import { sampleStorage } from './sampleCache'
+import { soundsUrl } from './sounds'
+
+interface Manifest {
+  instruments: Record<string, number[]>
+  drums: Record<string, string>
+}
+
+/** Seconds a note fades out after its end, and the shortest a note may sound (by ear on the bench). */
+const RELEASE: Record<string, number> = { strings: 0.35, supersaw: 0.3, epiano: 0.2, pluck: 0.15, guitar: 0.08, brass: 0.12, bass808: 0.1 }
+const MIN_LEN: Record<string, number> = { epiano: 0.22, pluck: 0.12, strings: 0.3, supersaw: 0.2, brass: 0.12 }
+/** Level per instrument against the kick (by ear on the bench). */
+const LEVEL: Record<string, number> = {
+  bass: 0.95, epiano: 0.5, guitar: 0.45, strings: 0.38, brass: 0.42, supersaw: 0.3, pluck: 0.36, synthbass: 0.8, bass808: 0.9,
+}
+const DRUM_LEVEL: Record<string, number> = { kick: 1, kickLong: 1, clap: 0.7, snare: 0.6, hat: 0.55, hatOpen: 0.5, shaker: 0.6, crash: 0.5 }
+const BASSES = new Set(['bass', 'synthbass', 'bass808'])
+/** Voices at once before the oldest is cut (Task 45: a phone's audio thread must not fall behind). */
+const MAX_VOICES = 48
+
+interface Graph {
+  ctx: AudioContext
+  roles: Record<MixRole, GainNode>
+  pump: GainNode
+}
+
+let manifest: Promise<Manifest> | null = null
+const samples = new Map<string, Map<number, AudioBuffer>>()
+const kit = new Map<string, AudioBuffer>()
+const onsets = new WeakMap<AudioBuffer, number>()
+const loading = new Map<string, Promise<void>>()
+let graph: Graph | null = null
+const live: AudioBufferSourceNode[] = []
+let openHat: AudioBufferSourceNode | null = null
+let mixNow: Partial<Mix> | undefined
+
+/** The bus graph on the current AudioContext (made again after a sound reset closed the old one). */
+function getGraph(): Graph {
+  const ctx = getAudioContext()
+  if (graph?.ctx === ctx) return graph
+  const limiter = ctx.createDynamicsCompressor()
+  limiter.threshold.value = -6
+  limiter.ratio.value = 8
+  limiter.attack.value = 0.002
+  limiter.release.value = 0.12
+  limiter.connect(ctx.destination)
+  const master = ctx.createGain()
+  master.gain.value = 0.8
+  master.connect(limiter)
+  const pump = ctx.createGain()
+  pump.connect(master)
+  const drums = ctx.createGain()
+  drums.connect(master)
+  const bass = ctx.createGain()
+  bass.connect(pump)
+  const piano = ctx.createGain()
+  piano.connect(pump)
+  graph = { ctx, roles: { drums, bass, piano }, pump }
+  setFunMix(mixNow)
+  return graph
+}
+
+/**
+ * How late a sample speaks: the time its level first reaches half its peak (5 ms windows), less
+ * 8 ms so a soft edge stays.
+ */
+function measureOnset(buf: AudioBuffer): number {
+  const d = buf.getChannelData(0)
+  const win = Math.round(buf.sampleRate * 0.005)
+  const end = Math.min(d.length, buf.sampleRate * 0.5)
+  let peak = 0
+  const rms: number[] = []
+  for (let i = 0; i + win <= end; i += win) {
+    let sum = 0
+    for (let j = i; j < i + win; j++) sum += d[j] * d[j]
+    const r = Math.sqrt(sum / win)
+    rms.push(r)
+    peak = Math.max(peak, r)
+  }
+  const k = rms.findIndex((r) => r >= peak * 0.5)
+  return Math.max(0, k * 0.005 - 0.008)
+}
+
+function getManifest(): Promise<Manifest> {
+  manifest ??= sampleStorage.fetch(soundsUrl('fun') + 'manifest.json').then((r) => r.json() as Promise<Manifest>)
+  manifest.catch(() => (manifest = null))
+  return manifest
+}
+
+async function decode(path: string): Promise<AudioBuffer> {
+  const response = await sampleStorage.fetch(soundsUrl('fun') + path)
+  return getAudioContext().decodeAudioData(await response.arrayBuffer())
+}
+
+function loadOne(name: string): Promise<void> {
+  const known = loading.get(name)
+  if (known) return known
+  const job = (async () => {
+    const m = await getManifest()
+    if (name === 'drums') {
+      await Promise.all(Object.entries(m.drums).map(async ([hit, path]) => void kit.set(hit, await decode(path))))
+      return
+    }
+    const notes = m.instruments[name] ?? []
+    const map = new Map<number, AudioBuffer>()
+    await Promise.all(
+      notes.map(async (n) => {
+        const buf = await decode(`${name}/${n}.m4a`)
+        onsets.set(buf, measureOnset(buf))
+        map.set(n, buf)
+      }),
+    )
+    samples.set(name, map)
+  })()
+  loading.set(name, job)
+  job.catch(() => loading.delete(name))
+  return job
+}
+
+/** Loads the instruments a song needs (names of `Arrangement.fun`'s lanes; the pump needs none). */
+export function loadFun(names: string[]): Promise<void> {
+  return Promise.all(names.filter((n) => n !== 'pump').map(loadOne)).then(() => undefined)
+}
+
+/** True when these instruments are loaded and decoded. */
+export function isFunReady(names: string[]): boolean {
+  return names.every((n) => n === 'pump' || (n === 'drums' ? kit.size > 0 : samples.has(n)))
+}
+
+function keep(src: AudioBufferSourceNode) {
+  live.push(src)
+  src.addEventListener('ended', () => {
+    const i = live.indexOf(src)
+    if (i >= 0) live.splice(i, 1)
+  })
+  if (live.length > MAX_VOICES) {
+    try { live.shift()?.stop() } catch { /* already done */ }
+  }
+}
+
+interface StartEvent { note: string | number; time?: number; duration?: number; velocity?: number; noteId?: string | number }
+
+function playNote(name: string, e: StartEvent) {
+  const map = samples.get(name)
+  if (!map?.size) return
+  const g = getGraph()
+  const midi = Number(e.note)
+  let best = 0
+  for (const n of map.keys()) if (!best || Math.abs(n - midi) < Math.abs(best - midi)) best = n
+  const buffer = map.get(best)!
+  const time = Math.max(e.time ?? g.ctx.currentTime, g.ctx.currentTime)
+  const len = Math.max(e.duration ?? 0.3, MIN_LEN[name] ?? 0)
+  const rel = RELEASE[name] ?? 0.06
+  const vel = (e.velocity ?? 100) / 127
+  const v = vel ** 1.5 * (LEVEL[name] ?? 0.5)
+  const src = g.ctx.createBufferSource()
+  src.buffer = buffer
+  src.playbackRate.value = 2 ** ((midi - best) / 12)
+  const amp = g.ctx.createGain()
+  amp.gain.setValueAtTime(v, time)
+  amp.gain.setValueAtTime(v, time + len)
+  amp.gain.linearRampToValueAtTime(0, time + len + rel)
+  src.connect(amp).connect(g.roles[BASSES.has(name) ? 'bass' : 'piano'])
+  const held = String(e.noteId ?? '').startsWith('h')
+  src.start(time, held ? 0 : (onsets.get(buffer) ?? 0))
+  src.stop(time + len + rel + 0.02)
+  keep(src)
+}
+
+function playHit(e: StartEvent) {
+  const name = String(e.note)
+  const buffer = kit.get(name)
+  if (!buffer) return
+  const g = getGraph()
+  const time = Math.max(e.time ?? g.ctx.currentTime, g.ctx.currentTime)
+  // A closed or open hat chokes the open one, as on a real hi-hat.
+  if ((name === 'hat' || name === 'hatOpen') && openHat) {
+    try { openHat.stop(time) } catch { /* already done */ }
+    openHat = null
+  }
+  const src = g.ctx.createBufferSource()
+  src.buffer = buffer
+  const amp = g.ctx.createGain()
+  amp.gain.value = ((e.velocity ?? 100) / 127) ** 1.6 * (DRUM_LEVEL[name] ?? 0.6)
+  src.connect(amp).connect(g.roles.drums)
+  src.start(time)
+  keep(src)
+  if (name === 'hatOpen') openHat = src
+}
+
+function duck(e: StartEvent) {
+  const g = getGraph()
+  const depth = Math.min(0.9, (e.velocity ?? 0) / 127)
+  if (depth <= 0) return
+  const time = Math.max(e.time ?? g.ctx.currentTime, g.ctx.currentTime)
+  const gain = g.pump.gain
+  gain.setValueAtTime(1, time)
+  gain.linearRampToValueAtTime(1 - depth, time + 0.006)
+  gain.setTargetAtTime(1, time + 0.03, 0.09)
+}
+
+/** One lane of the dance band as a Sequencer instrument: an instrument, the kit, or the pump. */
+export function funInstrument(name: string): { start: (e: StartEvent) => void } {
+  if (name === 'pump') return { start: duck }
+  if (name === 'drums') return { start: playHit }
+  return { start: (e) => playNote(name, e) }
+}
+
+/** The child's levels (the mixer's three rows: drums, bass, chords). Works while playing. */
+export function setFunMix(mix?: Partial<Mix>): void {
+  mixNow = mix
+  if (!graph) return
+  for (const role of ['drums', 'bass', 'piano'] as MixRole[]) graph.roles[role].gain.value = levelGain(levelOf(mix, role))
+}
+
+/** Stops everything the dance band plays or has scheduled. */
+export function silenceFun(): void {
+  const now = graph?.ctx.currentTime ?? 0
+  for (const src of live.splice(0)) {
+    try { src.stop(now) } catch { /* not started */ }
+  }
+  openHat = null
+  if (graph) {
+    graph.pump.gain.cancelScheduledValues(now)
+    graph.pump.gain.setValueAtTime(1, now)
+  }
+}

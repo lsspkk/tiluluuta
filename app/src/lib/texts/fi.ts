@@ -94,6 +94,8 @@ export const T = {
     meter2: 'polkka, marssi', // EN: (under 2/4) polka, march
     meter68: 'Keinurock', // EN: (under 6/8) a rocking six: two swaying beats of three (the user writes the Finnish)
     styles: 'Tyylit', // new · EN: Styles (section title)
+    groupDancepop: 'Dancepop', // new · EN: Dance pop (heading of the dance band's styles in the style list)
+    groupOther: 'Muut tyylit', // new · EN: Other styles (heading of the rest of the style list)
     slotA: 'A- ja C-osa', // EN: Parts A and C (row label in the style list)
     slotB: 'B- ja D-osa', // EN: Parts B and D
     slotFrame: 'Intro, väli, loppu', // new · EN: Intro, interlude, ending (row label)
@@ -107,6 +109,14 @@ export const T = {
     diskoHint: 'Eurovision dance-meininkiä', // EN: Eurovision dance fun
     dance: 'Dance', // new · EN: Dance (club beat with claps, like K-pop dance tracks)
     danceHint: 'K-pop Club Beat', // EN: K-pop club beat
+    diskopop: 'Diskopop', // new · EN: Disco pop (2020s disco pop: syncopated bass, muted guitar, strings, horns)
+    diskopopHint: 'Funkkibasso ja jouset', // new · EN: Funky bass and strings
+    euroviisu: 'Euroviisu', // new · EN: Eurovision (quiet half-time verse, the chorus breaks into a pumping dance beat)
+    euroviisuHint: 'Hiljainen alku, kertsissä räjähtää', // new · EN: Starts quiet, explodes in the chorus
+    synthpop: 'Synthpop', // new · EN: Synth-pop (four on the floor, bright synth chords on the off-beats)
+    synthpopHint: 'Kirkkaat syntikat tanssirytmissä', // new · EN: Bright synths on a dance beat
+    futurebass: 'Future bass', // new · EN: Future bass (half-time, big wide synth chords that pump)
+    futurebassHint: 'Suurta sykettä', // new · EN: Big pumping chords
     purkkapop: 'Purkkapop', // new · EN: Bubblegum pop
     purkkapopHint: 'Pirteä ja rytmikäs', // EN: Bright and rhythmic
     rock: 'Rock', // EN: Rock
@@ -154,6 +164,22 @@ export const T = {
     jenkka: 'Jenkka', // EN: Jenkka, Finnish schottische, faster (4/4)
     jenkkaHint: 'Nopea ja hyppivä', // EN: Fast and hopping
   },
+  sounds: {
+    title: 'Äänet', // new · EN: Sounds (the sound status button's label and the panel's title)
+    checking: 'Tarkistetaan ääniä…', // new · EN: Checking the sounds…
+    downloading: 'Ladataan', // new · EN: Downloading (followed by the file's path)
+    ready: 'Kaikki äänet ovat laitteella', // new · EN: All sounds are on the device
+    offline: 'Ei verkkoa: soitetaan laitteelle tallennetuilla äänillä', // new · EN: No network: playing the sounds stored on the device
+    unsupported: 'Tämä yhteys ei tallenna ääniä', // new · EN: This connection doesn't store sounds
+    error: 'Osa äänistä ei latautunut, yritetään uudelleen ensi kerralla', // new · EN: Some sounds didn't download; trying again next time
+    count: 'Ääniä laitteella', // new · EN: Sounds on the device
+    size: 'Koko', // new · EN: Size
+    usage: 'Sovellus käyttää tilaa', // new · EN: The app uses storage
+    decode: 'Soittimet valmiina', // new · EN: Instruments ready in (the band's last load and decode time)
+    kept: 'Äänet pysyvät laitteella', // new · EN: The sounds stay on the device (persistent storage granted)
+    where: 'Äänet tallennetaan selaimen levytilaan, joka sillä on varattuna tätä verkkosivua varten.', // new · EN: The sounds are saved in the browser's disk space reserved for this website (the user's wording)
+    keep: 'Pidä äänet laitteella', // new · EN: Keep the sounds on the device (asks the browser for persistent storage)
+  },
   mixer: {
     title: 'Soittimet', // new · EN: Instruments (section title of the mixer)
     drums: 'Rummut', // new · EN: Drums
@@ -161,6 +187,10 @@ export const T = {
     piano: 'Piano', // new · EN: Piano (plays the chords)
   },
   soitto: {
+    marker: 'Vaihda soittokohdan merkki', // new · EN: Change the where-are-we marker (aria-label of the look button)
+    markerBall: 'Pallo', // new · EN: Ball (a ball hops from beat to beat)
+    markerLights: 'Valot', // new · EN: Lights (beat lights under the playing bar)
+    markerTint: 'Väri', // new · EN: Colour (only the bar tint and the coloured chord)
     firstChord: 'Lisää ensimmäinen sointu', // EN: Add the first chord (a Music icon is shown before it)
     bar: '{part} · tahti {n}', // EN: {part} · bar {n}
     ready: 'Valmiina?', // EN: Ready?
@@ -222,10 +252,10 @@ export const T = {
     privacyHead: 'Yksityisyys', // new · EN: Privacy
     privacy: 'Ei evästeitä, ei mainoksia eikä seurantaa. Kappaleet tallennetaan laitteeseen, jolla käytät selainta.', // EN: No cookies, no ads, no tracking. Songs are saved on the device whose browser you use.
     soundsHead: 'Äänet', // new · EN: Sounds
-    sounds: 'Splendid Grand Piano (Public Domain) · Smolken double bass (CC0) · Hydrogen drum samples (GPL-2.0)', // new · EN: sound credits (licences as each set's repository states them)
+    sounds: 'Splendid Grand Piano (Public Domain) · Smolken double bass (CC0) · Hydrogen drum samples (GPL-2.0) · GeneralUser GS by S. Christian Collins (GeneralUser GS License) · Dancepop-syntikat: omat', // new · EN: sound credits (licences as each set's repository states them); the dance band: GeneralUser GS instruments, our own synths
     soundsLink: 'Äänten lähteet ja lisenssit', // new · EN: Sound sources and licences (link)
     stylesHead: 'Tyylit', // new · EN: Styles (heading of the style credits)
-    styles: 'Useimmat tyylit ovat Bob van der Poelin MMA-ohjelmasta (Musical MIDI Accompaniment, GPL-2.0-or-later).', // new · EN: Most styles come from Bob van der Poel's MMA program (Musical MIDI Accompaniment, GPL-2.0-or-later).
+    styles: 'Useimmat tyylit ovat Bob van der Poelin MMA-ohjelmasta (Musical MIDI Accompaniment, GPL-2.0-or-later). Dancepop-tyylit ovat omia; diskorummutuksen voimakkuudet on mitattu Googlen Groove MIDI Datasetista (CC BY 4.0).', // new · EN: Most styles come from MMA. The Dancepop styles are our own; the disco drum velocities were measured from Google's Groove MIDI Dataset (CC BY 4.0).
     stylesLink: 'Tyylien lähteet', // new · EN: Style sources (link)
   },
 } as const

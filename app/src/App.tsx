@@ -18,17 +18,36 @@ const Viritin = lazy(() => import('./screens/Viritin').then((m) => ({ default: m
 /** App root: picks the screen from the nav store. Song screens fall back to the list without a song. */
 export function App() {
   const screen = useNavStore((s) => s.screen)
-  const hasSong = useCurrentSong() != null
+  const song = useCurrentSong()
+  const hasSong = song != null
   const songScreen = screen === 'soinnut' || screen === 'kappale' || screen === 'tyyli' || screen === 'soitto'
   const shown = songScreen && !hasSong ? 'laulut' : screen
+
+  // When the app opens, on any screen (Task 54): the sounds on the device are brought up to date
+  // (only new or changed files download), and the band decodes its samples in the background,
+  // piano and bass first, so a chord tap or play doesn't wait.
+  useEffect(() => {
+    const begin = () => {
+      void import('./lib/audio/sampleCache').then((m) => m.startSoundSync())
+      void import('./lib/audio/band').then((m) => m.getBand())
+    }
+    // After the first paint, so the screen comes first.
+    const id = window.setTimeout(begin, 300)
+    return () => window.clearTimeout(id)
+  }, [])
 
   // The band plays across the song tabs; leaving the song (list, tuner, about) stops it.
   useEffect(() => {
     if (!songScreen || !hasSong) void import('./lib/audio/player').then((m) => m.stop())
-    // Inside a song the instruments load at once (piano and bass first), so a chord tap or play
-    // doesn't wait; the first call starts the download, later calls do nothing.
-    else void import('./lib/audio/band').then((m) => m.getBand())
   }, [songScreen, hasSong])
+
+  // Inside a song that uses the dance band, its instruments decode at once, so play doesn't wait.
+  const styles = song ? `${song.styles.A} ${song.styles.B} ${song.styles.frame}` : ''
+  useEffect(() => {
+    if (!songScreen || !song) return
+    void Promise.all([import('./lib/audio/arrange'), import('./lib/audio/funBand')]).then(([a, f]) => f.loadFun(Object.keys(a.arrange(song).fun)))
+    // Only a style change matters here, not every chord edit.
+  }, [songScreen, styles])
 
   return (
     <Suspense fallback={<LoadingSpinner />}>

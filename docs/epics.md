@@ -190,6 +190,51 @@ only if real links are ever needed).
 
 ---
 
+## M11 — Style worlds: DanceLaboratory, EtnoJourney, IndieTrip, HitStudio, VintageWorld (the user's request, 2026-12-09)
+
+The fun band bench (`app/demo/fun.html`) is no longer "fun"; it is a DanceLaboratory. The styles
+are grouped into worlds, each a page of its own with its own look and feel. The child visits a
+world, listens, stars the styles they like, and tunes each with a few controls; the starred
+styles are what the song's style choice offers. Not built: an epic, broken into tasks when the
+user picks it.
+
+The user's words: "these would contain a group of styles, that they can star, and that have
+memory ... not really [a customizable rhythm section], a list, and then few controls for each is
+good enough."
+
+- Worlds (names in English, written as one word, as the user gave them):
+  - DanceLaboratory: Disko-pop, Euroviisu, the K-pop club grooves (the demo families).
+  - EtnoJourney: folk where the fiddle leads: bluegrass, polska and the Nordic dances, Irish
+    (M12, `docs/research/folk-patterns.md`).
+  - IndieTrip: indie folk and indie pop (the stomp-clap build, acoustic strumming).
+  - HitStudio: today's pop, ballad, rock.
+  - VintageWorld: swing, dixie, waltzes, marches, bossa (the MMA styles the app has now).
+  The worlds and which style belongs where are a decision for the user.
+- Each world is a page with its own address (`#/dancelab`, `#/etnojourney` …), added to the
+  existing hash history in `stores/navStore.ts` (Task 36), so back and reload work on GitHub Pages.
+- A world page is a list of its styles. Each row has play, a star, and a few controls (variant
+  previous / next, tempo, maybe the voicing or the energy). Info texts sit behind info buttons.
+  Stars and settings are remembered on the device.
+- The song's style choice (Tyyli) shows the starred styles first, and links to the worlds.
+- Each world can look different (colour, type, motion), within `docs/design/`: research and
+  `ux-patterns.md` first, as always.
+- Under the hood: the pattern library (Task 55) is the data every world reads.
+- Sound size: quality sounds make the bank grow. Machine music forgives some edge (short samples,
+  few velocity layers, lower bitrate, sparser note maps), so each world gets a size budget and the
+  page shows what it costs to download. Acoustic worlds (EtnoJourney, IndieTrip) need more care.
+- Tasks so far: Task 55 (the pattern library), Task 56 (the first world page, DanceLaboratory).
+
+## M12 — Folk styles with a fiddle (the user's request, 2026-12-09)
+
+Styles where the violin is the melody instrument: Scandinavian (Swedish and Norwegian polska,
+Finnish pelimanni), Irish (reels, jigs, polkas), American bluegrass and old-time, and modern / indie
+folk. The band backs a fiddle (or the child playing one): guitar, bass, banjo or mandolin chop,
+piano or accordion, bodhrán and light percussion. Research first, as with the dance-pop patterns:
+Task 57 (`docs/research/folk-patterns.md`). New metres come with it (6/8 and 9/8 jigs, the 3/4
+polska), so it pulls in Task 37 (6/8).
+
+---
+
 # v2
 
 Topics, not ordered. Each becomes one or more epics when the MVP is done. Add one line here for
@@ -202,6 +247,7 @@ anything cut from the MVP.
 
 ## v2 Research
 
+- **Epic candidate: agent-created full-band backing library** — research the web and accompaniment programs; produce initial machine-readable theory and genre rules and variations for a few styles; audition and select candidates on a test page for the app; expand the research, rules and listening rounds until each style has several voicing/pattern variations for Intro, A and B ([research and idea](research/backing-programs/comparison.md#idea-agent-created-chord-aware-variants)).
 - Research toolkit: try `repo-study.mjs` on a first repo, add cross-clone search and style-file
   summaries.
 - Study the band-in-a-box family ([research/candidates.md](research/candidates.md)): MMA,

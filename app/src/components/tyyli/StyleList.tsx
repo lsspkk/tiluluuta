@@ -9,11 +9,15 @@ interface StyleListProps {
   onPick: (id: StyleId) => void
 }
 
-/** One list of styles, name and hint per row, a check on the chosen one (ux-patterns §4 Tyyli). */
+/**
+ * One list of styles, name and hint per row, a check on the chosen one (ux-patterns §4 Tyyli).
+ * When some styles belong to a group (Dancepop), the list is grouped under small headings.
+ */
 export function StyleList({ styles, chosen, onPick }: StyleListProps) {
-  return (
+  const grouped = styles.filter((s) => s.group)
+  const rows = (list: StyleDef[]) => (
     <ul aria-label={T.tyyli.styles} className="divide-y divide-ink/10 overflow-hidden rounded-xl bg-surface">
-      {styles.map((style) => (
+      {list.map((style) => (
         <li key={style.id}>
           <button
             type="button"
@@ -31,4 +35,14 @@ export function StyleList({ styles, chosen, onPick }: StyleListProps) {
       ))}
     </ul>
   )
+  if (!grouped.length) return rows(styles)
+  return (
+    <div>
+      <h3 className="px-1 pt-2 pb-1 text-sm font-semibold text-ink-muted">{T.tyyli.groupDancepop}</h3>
+      {rows(grouped)}
+      <h3 className="px-1 pt-3 pb-1 text-sm font-semibold text-ink-muted">{T.tyyli.groupOther}</h3>
+      {rows(styles.filter((s) => !s.group))}
+    </div>
+  )
 }
+

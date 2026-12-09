@@ -2,15 +2,17 @@
  * The band: piano (chords), double bass and an acoustic drum kit, loaded once through smplr.
  * Sources and licences: docs/audio/sound-library.md.
  */
-import { Sampler, SplendidGrandPiano } from 'smplr'
+import { Sampler } from 'smplr'
 import type { Chord } from '../theory/chords'
 import { bassRoot, pianoVoicing } from '../theory/chords'
 import type { DrumName } from '../styles/groove'
 import { closeAudioContext, getAudioContext, unlockAudio } from './context'
 import { DoubleBass } from './doubleBass'
+import { setFunMix, silenceFun } from './funBand'
+import { Piano } from './piano'
 import type { Mix } from './mix'
-import { sampleStorage } from './sampleCache'
-import { SOUNDS, noteRange, soundsUrl } from './sounds'
+import { reportDecode, sampleStorage } from './sampleCache'
+import { SOUNDS, soundsUrl } from './sounds'
 import { levelOf, volumeFor } from './mix'
 
 /**
@@ -27,7 +29,7 @@ const DRUM_FILES: Record<DrumName, string> = SOUNDS.drums
 const MAX_VOICES = { piano: 32, bass: 8, drums: 24 }
 
 export interface Band {
-  piano: ReturnType<typeof SplendidGrandPiano>
+  piano: ReturnType<typeof Piano>
   bass: ReturnType<typeof DoubleBass>
   drums: ReturnType<typeof Sampler>
   ready: Promise<void>
@@ -55,6 +57,7 @@ export function onBandProgress(fn: (fraction: number) => void): () => void {
 /** Loads the band on first call, then returns the same instance. */
 export function getBand(): Band {
   if (band) return band
+  const started = performance.now()
   const context = getAudioContext()
   const counts = new Map<string, { loaded: number; total: number }>()
   const track = (key: string) => (p: { loaded: number; total: number }) => {
@@ -64,11 +67,8 @@ export function getBand(): Band {
     reportProgress()
   }
 
-  const piano = SplendidGrandPiano(context, {
-    baseUrl: soundsUrl('piano'),
+  const piano = Piano(context, {
     storage: sampleStorage,
-    formats: ['m4a'],
-    notesToLoad: { notes: noteRange(SOUNDS.piano), fallback: 'nearest' },
     volume: volumeFor('piano'),
     decayTime: 0.4,
     maxVoices: MAX_VOICES.piano,
@@ -101,6 +101,7 @@ export function getBand(): Band {
       ready = true
       loaded = total
       reportProgress()
+      reportDecode(performance.now() - started)
     })
   band = mine
   return band
@@ -132,10 +133,12 @@ export function setMix(mix?: Partial<Mix>): void {
   piano.output.volume = volumeFor('piano', levelOf(mix, 'piano'))
   bass.output.volume = volumeFor('bass', levelOf(mix, 'bass'))
   drums.output.volume = volumeFor('drums', levelOf(mix, 'drums'))
+  setFunMix(mix)
 }
 
-/** Stops everything that sounds or is scheduled. */
+/** Stops everything that sounds or is scheduled, the dance band too. */
 export function silenceBand(): void {
+  silenceFun()
   if (!band) return
   band.piano.stop()
   band.bass.stop()

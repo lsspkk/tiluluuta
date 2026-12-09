@@ -30,6 +30,12 @@ function levelDb(level: number): number {
   return level <= MIX_NORMAL ? (level - MIX_NORMAL) * 3 : (level - MIX_NORMAL) * 0.8
 }
 
+/** Gain (0..) for a level, the same steps in dB as the smplr instruments (the dance band, Task 51). */
+export function levelGain(level: number): number {
+  const db = levelDb(level)
+  return db === -Infinity ? 0 : 10 ** (db / 20)
+}
+
 /** A saved level, or normal when missing or not a number (older saves). */
 export function levelOf(mix: Partial<Mix> | undefined, role: MixRole): number {
   const v = mix?.[role]

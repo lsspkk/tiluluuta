@@ -9,7 +9,8 @@ Task 3); the arranger is `app/src/lib/audio/arrange.ts`, the band `band.ts`, the
 | `architecture.md` | The built engine: clock and scheduling, voices, mixing, storage of banks |
 | `mix.md` | How loud each instrument plays: measured sample loudness, the mixing rules from research, the child's levels |
 | `sound-library.md` | Every soundbank and sample we ship or download: source, licence, credit line, size |
-| `storage.md` | How banks are downloaded, kept (Cache API / OPFS), counted against quota, and freed |
+| `sound-library.md` § on the device | How the sound files are downloaded and kept: one Cache API entry per path, `files.json` with sha1, updates download only what changed (Task 54) |
+| `fun-sounds.md` | Task 50 (plan): the fun band's sounds, rendered and processed offline by `scripts/render-fun-sounds.py` into `app/public/sounds/fun/` (GeneralUser GS, our synths, the 808 kit); demo at `app/demo/fun.html` |
 
 ## The idea in one screen
 

@@ -6,6 +6,8 @@
  * quarter note in 4/4, 3/4 and 2/4, and a dotted quarter in 6/8 (eighths at 1/3 and 2/3).
  */
 
+import type { VoicingKind } from '../theory/voicing'
+
 /** Felt beats per bar: one chord slot per beat, one sequencer beat per beat. */
 export type Meter = 2 | 3 | 4
 
@@ -38,6 +40,12 @@ export interface GrooveNote {
   deg?: string
   /** Piano only: play just the top notes of the voicing (a lighter touch). */
   top?: number
+  /** Dance band chords: the next chord, pushed in early (a 16th before the bar). */
+  next?: boolean
+  /** Dance band chords: one note of the voicing, cycling up through it (reset every bar). */
+  arp?: boolean
+  /** Dance band chords: held through the bar, so the sample keeps its soft attack. */
+  held?: boolean
 }
 
 export interface Humanize {
@@ -68,6 +76,14 @@ export interface GrooveTrack {
   arp?: ArpShape
   /** One list of notes per bar of the groove. */
   bars: GrooveNote[][]
+  /**
+   * Plays on the dance band (lib/audio/funBand.ts), not the acoustic one: for drums the kit
+   * sample (kick, kickLong, clap …), for bass and piano the instrument (bass, synthbass, bass808,
+   * epiano, guitar, strings, brass, supersaw, pluck).
+   */
+  fun?: string
+  /** Dance band chords: how the style colours and stacks the chord (lib/theory/voicing.ts). */
+  voicing?: VoicingKind
 }
 
 export interface Groove {
@@ -78,6 +94,8 @@ export interface Groove {
   tracks: GrooveTrack[]
   /** MMA drum tones that our kit lacks (left out). */
   dropped?: string[]
+  /** Dance band: how deep the chords duck on each kick (the pump), 0..1. */
+  pump?: number
 }
 
 /**
@@ -90,9 +108,14 @@ export interface Variants {
   chorus: Groove
   intro: Groove
   ending?: Groove
+  /**
+   * One bar that builds up into a chorus (snare roll, kick and bass out): the last bar of a part
+   * when the next part plays the chorus (Task 53). Only the dance styles have one.
+   */
+  build?: Groove
 }
 
-export type Variant = keyof Variants
+export type Variant = Exclude<keyof Variants, 'build'>
 
 /** One converted MMA style (mma-grooves.gen.ts). */
 export interface GrooveSet {
