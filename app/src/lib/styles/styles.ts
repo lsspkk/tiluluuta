@@ -88,6 +88,16 @@ export function stylesFor(time: TimeSig): StyleDef[] {
   return [...all.filter((s) => s.group), ...all.filter((s) => !s.group)]
 }
 
+/** Which band family a style belongs to, for the colour of its pad (ux-patterns §4 Soitto). */
+export type StyleFamily = 'dancepop' | 'nordic' | 'band'
+
+const NORDIC_IDS = new Set<StyleId>(NORDIC.map((n) => n.id))
+
+export function familyOf(style: StyleDef): StyleFamily {
+  if (style.group === 'dancepop') return 'dancepop'
+  return NORDIC_IDS.has(style.id) ? 'nordic' : 'band'
+}
+
 /** The style with this id if it fits the time signature, else its first style. */
 export function getStyle(id: StyleId, time: TimeSig = '4/4'): StyleDef {
   return STYLES.find((s) => s.id === id && s.time === time) ?? stylesFor(time)[0]

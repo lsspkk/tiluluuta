@@ -202,7 +202,6 @@ export const T = {
     tapAlong: 'Napauta', // new · EN: Tap (tap tempo: tap along with the beat, 4 taps)
     slider: 'Tempo', // new · EN: Tempo (screen reader label of the tempo slider)
     repairSound: 'Resetoi äänimoottori', // EN: Fix the sound (quiet button under the sheet when stopped: restarts the sound engine if the sound crackles)
-    mixedStyles: 'Käytä eri tyylejä', // EN: The parts have different styles (line over the style chips on the player when A, B and the intro differ)
   },
   /** Italian tempo words: the current one in handwriting over the tempo slider (musical terms, kept in Italian). */
   tempoTerms: {

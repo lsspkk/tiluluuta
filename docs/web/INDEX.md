@@ -294,3 +294,7 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | audio-mdn-output-timestamp | 2026-12-09 | https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp | MDN getOutputTimestamp: map audio time to performance.now in rAF |
 | audio-gatech-no-clocks | 2026-12-09 | https://repository.gatech.edu/entities/publication/ac112129-16e6-44b3-872b-ed063a32a5df | GA Tech thesis abstract: alternatives to lookahead scheduling, pre-render with OfflineAudioContext |
 | lib-zustand-readme | 2026-12-09 | https://raw.githubusercontent.com/pmndrs/zustand/main/README.md | zustand README: transient updates via subscribe without re-render |
+| audio-firefox-decode-suspended | 2026-12-10 | https://bugzilla.mozilla.org/show_bug.cgi?id=1656847 | Firefox bug 1656847: decodeAudioData on a suspended AudioContext never resolves; resume first is the reporter's workaround |
+| style-nng-glanceable-fonts | 2026-12-10 | https://www.nngroup.com/articles/glanceable-fonts/ | NN/g glanceable fonts: all caps helps glancing at a short label, hurts longer text |
+| style-stanford-all-caps | 2026-12-10 | https://uit.stanford.edu/accessibility/learn-about/typography/all-caps | Stanford accessibility: all caps reduces readability; set caps with CSS text-transform, not typed |
+| pad-ableton-push2-colors | 2026-12-10 | https://www.ableton.com/en/manual/using-push-2 | Ableton Push 2 manual: pads take the track colour, subtle shades show state |

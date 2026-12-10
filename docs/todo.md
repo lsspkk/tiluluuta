@@ -15,6 +15,142 @@ Tasks are separated by a line with three dashes, and each starts with `## Task N
 
 ---
 
+## Task 67: Folk backing sounds — steel guitar, mandolin chop, a mellow wooden flute
+
+Status: draft (planned 2026-12-10 from the user's words: "i don't like fiddle on backing track.
+nor banjo. mandolin or guitar will have to do. could also have wood irish flute, some mellow
+flute sound arpeggios or something")
+Epic: M14 (for Task 68); also M11 EtnoJourney. Narrows Task 13 for this style (accordion and
+harmonium stay in Task 13).
+
+*Goal:* three rendered instruments for the folk style, made the way the dance band's were
+(`scripts/render-fun-sounds.py`, GeneralUser GS through TinySoundFont, effects baked in with
+pedalboard): a steel-string guitar for boom-chuck strums (strum = notes spread a few ms, down and
+up), a mandolin for short muted chops, a wooden flute for soft arpeggios (dark, breathy, short
+room). An A/B page like `/demo/band.html` to pick by ear.
+
+*Decide during the task:* which GeneralUser presets (steel guitar 25; mandolin, if GeneralUser
+has one in its GS variation banks, else a bright steel guitar high up; flute 73, recorder 74 or
+pan flute 75 made darker for the wooden flute); the size budget (M11); whether the strum is
+rendered as whole chords or played from single notes.
+
+*Out of scope:* fiddle and banjo (the user), the patterns (Task 68).
+
+*Done when:* the user keeps one sound per role on the phone; files in `app/public/sounds/`
+with `files.json`, rows in `docs/audio/sound-library.md`.
+
+---
+
+## Task 68: The folk style — guitar boom-chuck, mandolin chop, bass, flute arpeggios, with variations
+
+Status: draft (planned 2026-12-10)
+Epic: M14 (v1.3); joins the EtnoJourney world later (M11)
+Blocked by: Task 60, Task 67
+
+*Goal:* the fourth M14 style, in the bluegrass and old-time spirit without fiddle or banjo
+(the fiddle is the child's melody): `research/folk-patterns.md` § 2 for the guitar and mandolin
+grids, bass on 1 and 3 with walk-ups into the next chord, the flute's arpeggios as a soft
+counter-line; variations per part made with Task 60's generator and kept in the workbench.
+
+*Decide during the task:* tempo range; whether the flute plays only in the chorus; 4/4 only or a
+2/4 version.
+
+*Done when:* the user keeps the style on the phone, played with a fiddle tune over it.
+
+---
+
+## Task 66: Bug — on Firefox mobile the sounds start downloading only when play is tapped
+
+Status: review (built 2026-12-10: cause found in Firefox bug 1656847, docs/web/audio-firefox-decode-suspended.txt: decodeAudioData on a suspended AudioContext stays pending until the context runs, and the app opens with it suspended (no tap yet). context.ts now sends every decode (smplr and the dance band) to an OfflineAudioContext of the same sample rate; the first tap anywhere also resumes the context (unlockOnFirstTap, App.tsx).) Was pending (the user, 2026-12-10: "i again opened the web page on mobile firefox. and it
+started downloading the samples only when i clicked on the play song round button. Thats too
+late. When i open the page, samples should be downloaded.")
+Epic: M2
+
+*Goal:* opening the app on any screen starts the sound download and the band's decoding at
+once; a play after that starts without "Ladataan soittimia", unless the files really are still
+on their way.
+
+*Today (Task 54):* App.tsx starts `startSoundSync()` and `getBand()` 300 ms after the first
+paint; a song with dance styles decodes its instruments when it opens. So something on the phone
+stops it. Find out what before fixing: does the sync run at all on Firefox Android (a thrown
+error, the Cache API, the service worker of Task 58 serving an old app version)? Is what the
+child sees on play the download or the decoding (`loadFun` of the dance instruments, the band's
+own decode)? Does Firefox hold back work in a tab until the first tap (the AudioContext can't
+start before a tap: decoding needs a context; check whether `getBand()` waits for one)?
+
+*Done when:* on Firefox Android, open the app, wait on the song list until the sound icon's
+ring is full, open a song, play: it starts at once.
+
+---
+
+## Task 65: The old band sounds better — processed samples and a master compressor, with an A/B page
+
+Status: review (built 2026-12-10: scripts/render-band-sounds.py processes the 76 files from sample-crate/band-raw/ (the originals, kept on the first run), each loudness-matched to its original; A/B set in app/demo/band-sounds/ (git-ignored), page /demo/band.html with A/B, master on/off and solo switches live; `--apply` writes over app/public/sounds and updates files.json. lib/audio/masterBus.ts: one compressor / limiter, now used by band.ts and funBand.ts.) Was pending (the user, 2026-12-10, picked suggestions 1 and 2: "the patterns we created sound
+lot better than the old patterns … the sound quality is just not there. my guess is that the
+effects or some mastering, slight reverb or such makes difference")
+Epic: M2
+
+*Goal:* the piano, the double bass and the acoustic kit (Hydrogen GMRockKit) go through the same
+kind of offline processing as the dance band (`docs/audio/fun-sounds.md`), and the old band
+plays through a master bus like the dance band's.
+
+*Decisions (locked):*
+- Effects are baked into the files offline (Python, pedalboard, as `scripts/render-fun-sounds.py`),
+  no live effects but one: the phone's CPU stays for the sound (`docs/dev/player-performance.md`).
+- Drums: light saturation, compression, a short room. Bass: compression, a lift around 800 Hz
+  for a phone speaker. Piano: high-pass the mud, light compression, a little room (short: a long
+  tail on every note smears quick chord changes).
+- Live: one master compressor / limiter for the old band, as funBand.ts has (cheap).
+- An A/B page (like `app/demo/fun.html`) plays the same bars raw and processed, so the user picks
+  by ear on the phone before the processed files replace the old ones.
+
+*Watch out:* the Task 54 store updates only the changed files (sha1 in files.json), so the new
+files download once; the measured mix (`docs/audio/mix.md`, measure-samples.mjs) is redone for
+the processed files; the download size stays near today's.
+
+*Out of scope:* velocity layers, humanize, new patterns (later: epics.md § v2 Sound, M14).
+
+---
+
+## Task 64: Soitto keeps its header and bottom bar while playing
+
+Status: review (built 2026-12-10: revealed / focus removed from Soitto.tsx; ux-patterns §4 Soitto and N4.) Was pending (the user, 2026-12-10: "the nav change, hiding main nav or bottom nav also is not
+worth it")
+Epic: M6
+
+*Goal:* the header and the song tabs stay on screen while the band plays; no tap-to-reveal. The
+sheet window (Task 62) measures what is left.
+
+*Files (likely):* `app/src/screens/Soitto.tsx` (`revealed`, `focus`), ux-patterns §4 Soitto
+first.
+
+---
+
+## Task 63: The style panel on Soitto fits the screen — small square pads, no scroll, no hint line
+
+Status: review (built 2026-12-10: StylePanel.tsx a 4-column grid of h-12 pads, small capitals, tinted by family (familyOf in styles.ts: dancepop pink, nordic green, band blue), the chosen one full colour with the white ring; no hint line, no scroll; ux-patterns §4 Soitto rewritten first, sources saved: style-nng-glanceable-fonts, style-stanford-all-caps, pad-ableton-push2-colors.) Was pending (the user, 2026-12-10: "the style switcher while playing is kinda horrible … it
+wastes lot of space and can not fit to the screen. also the selected rhythm special font
+description is just useless confusing extra. i suggest slight colouring to make difference in
+the buttons, small text in capital and almost square buttons, no scroll, more rows")
+Epic: M6. Replaces Task 41's pad grid on Soitto.
+
+*Goal:* every style of the time signature fits in the panel at once, no sideways scroll: almost
+square pads, the style name in small capitals, more rows as needed; a slight colour per pad (or
+per group: dance band, other) so they are told apart; the chosen one clearly marked. The hint
+line in the handwriting font goes.
+
+*Decisions (locked):* the user's list above. ux-patterns §4 Soitto (Style panel) is rewritten
+first; research the pattern for a dense pad grid before styling (memory: research before
+styling).
+
+*Decide during the task:* the colours (from the theme, low contrast between unchosen pads), how
+the chosen pad shows (fill, ring), how many columns fit a phone.
+
+*Done when:* on the phone, opening Tyyli on Soitto shows every style at once with the sheet still
+partly in view; a tap changes the style on the next beat as before.
+
+---
+
 ## Task 62: Soitto plays without clicks — a light player view, a 12-row sheet window
 
 Status: review (built 2026-12-09: player.ts position as a transient value (subscribePosition), lookahead 500 ms / 25 ms; SheetRow static and memoized; PlayCursor: one tint, one SVG ball (WAAPI hop), one light, moved by transform; ChordSheet window of ≤ 12 rows via a CSS-variable transform; CountIn its own component; old ball keyframes removed.) Was: pending (the user, 2026-12-09: "when playing, the engine or page view is not optimised …
@@ -202,79 +338,153 @@ menu), which controls a row has. Research and `ux-patterns.md` first.
 
 ---
 
-## Task 59: Research — what makes good accompaniment in 5 styles, and the theory it needs
+## Task 59: Research — how a band varies three styles, and the theory the arranger needs
 
-Status: draft
+Status: pending (refined 2026-12-10 with the user: three styles first, Disko-pop, pop ballad,
+swing)
 Epic: M14 (v1.3, the theory release)
 
-*Goal:* a study of good style accompaniment for about 5 styles (proposed spread: Disko-pop, K-pop
-club, bluegrass, polska, a pop ballad; the user picks): how drums, bass and chords play each part,
-how a band varies a repeated part, and how bass and chords react to the chord change ahead
-(approach notes, walk-ups, anticipations, fills) and to how long a chord lasts (a full bar, half a
-bar, two bars). Plus the simplified theory the generator needs: chord tones, scale and approach
-notes, voicings and ranges per instrument, smooth voice movement. Rules of thumb kept apart from
-hard rules, every claim cited. Output: `docs/research/theory-variations.md`.
+*Goal:* the musical content for Tasks 55 and 60, written as data-ready rules and grids, cited.
+For each of Disko-pop, pop ballad and swing: how drums, bass and chords play the verse, chorus,
+intro and ending; how a band varies a part that repeats (which instrument changes, how much, how
+often); what bass and chords do over a chord that lasts 1, 2, 4 or 8 beats; how they move into
+the next chord (approach notes, walk-ups, anticipations, pushes) by the interval to it (up a
+fourth, up a fifth, a step, to minor, the last chord); fills and the bar after a fill. Plus the
+shared theory, simplified: chord tones, scale and chromatic approach notes and when each is safe
+(strong beat or weak), voicings per kind (triad, seventh, shell, wide), ranges per instrument,
+smooth voice movement, what clashes between bass and chords.
 
-*Starting points:* `research/backing-programs/comparison.md` § agent-created, chord-aware
-variants (Band-in-a-Box masks and weights, Impro-Visor, JJazzLab), `research/fun-dance-pop.md`,
-`research/folk-patterns.md`. Saved with the web-research skill.
+*Decisions (locked):*
+- Output `docs/research/theory-variations.md`: § 1 the selection model as others do it (Band-in-a-Box
+  masks and weights, JJazzLab alternate phrases, Impro-Visor; saved pages exist, see epics.md
+  M14), § 2–4 one per style, § 5 the theory as tables (a rule, where it applies, hard or rule of
+  thumb, source), § 6 what Task 55 must hold (the list of masks and fields).
+- Each style written as lane grids in the `fun.ts` string notation (one character per 16th,
+  bass degrees, chord letters), so Task 60 can type them in; new letters proposed where the
+  notation lacks one (e.g. a chromatic approach from below / above).
+- Memory "music-research-depth": producers' and teachers' pattern-level analysis (step grids,
+  bass notes against the chords, voicings), not culture texts or song statistics. A few
+  reference songs per style at most. Pages saved with the web-research skill.
+- Start from what we have: `research/fun-patterns.md` § 6 (Disko-pop), MMA's `swing` and
+  `balladi` grooves (`research/repos/mma.md`), `research/backing-programs/comparison.md`
+  § agent-created, chord-aware variants.
+- Licence per source (research README § Licence policy): rules and ideas are free to use,
+  copied phrases are not.
 
-*Done when:* each style has its parts, variation ideas and chord-change moves written down,
-cited; the theory rules are listed in a form the database (Task 55) can hold.
+*Decide during the task:* how many variations a style needs per part to stop sounding mechanical
+(start from the user's idea: about 5 verse, 5 chorus, 2 intro, 2 ending, per instrument or per
+band); which rules are hard (never break) and which are preferences (score).
+
+*Out of scope:* the folk style (Task 68), the fifth style, code.
+
+*Done when:* the three styles each have parts, variation ideas, chord-length and next-chord
+moves, fills, as grids with sources; § 5 and § 6 are tables Task 55 can turn into types.
 
 ---
 
-## Task 55: The pattern and theory library — rhythms, voicings and theory stored as data
+## Task 55: The pattern library and the arranger's pick — patterns per chord length, masks, weights
 
-Status: draft (widened 2026-12-09 for v1.3: the theory database joins the pattern library)
-Epic: M14 (v1.3). Was M11; the worlds read the same library.
-Blocked by: Task 59 (research), Task 51 (the fun band)
+Status: pending (refined 2026-12-10; was "the pattern and theory library")
+Epic: M14 (v1.3). The style worlds (M11) read the same library.
+Blocked by: Task 59
 
-*Goal:* one simplified, machine-readable library the arranger reads. (a) Patterns: move the
-demo's families (`app/demo/families/*.ts`) into the app as data: lanes of bar strings (12, 16, 24
-or 32 steps), velocity letters, per-style tempo, swing, pump and voicing kind; the voice leading
-and onset compensation from `app/demo/engine.ts` in the arranger and player. A style is a pick of
-lanes. (b) Theory: chord tones, approach and passing notes, voicings, instrument ranges, from
-Task 59. (c) Variations: several per part, each tagged with where it fits: the chord change it
-suits (root motion such as up a fourth, I → IV, V → I, to minor), how long the chord lasts (a
-bar, half, two), the part (intro, verse, chorus, ending). Notes chord-relative, so a variation
-works in any key. Unit tests for voicing, bar parsing and fit tags.
+*Goal:* a style can hold several patterns per part and instrument, each with masks and a weight,
+and the arranger picks one per chord (bass, chords) or per bar (drums) from the song. Every
+style the app has keeps sounding as today until it gets more patterns.
 
-*Watch out:* the size budget per family (M11): note maps and layers chosen per family.
+*Decisions (locked):*
+- The model of epics.md M14 (Band-in-a-Box's, see theory-variations.md § 1): bass and chord
+  patterns per chord length 1, 2, 4, 8 beats, drums per bar; masks for part, chord kind,
+  interval to the next chord, place in the phrase (first bar, last bar of 4 / 8, after a fill);
+  weight 1–9 (9 = always when it fits); a seeded weighted pick, never the same pattern twice in
+  a row when another fits. Fill bars and the bar after a fill are patterns.
+- One format for both bands: the lane strings of `fun.ts` extended with what Task 59 § 6 lists.
+  Today's grooves (MMA, nordic, fun) load as one unmasked pattern per part and instrument, so
+  nothing changes by ear until Task 60 adds patterns. `arrange.test.ts` stays green.
+- Shape: the pick is its own module (`lib/styles/pick.ts` or similar, plain functions: the
+  context of a chord span or bar in, a pattern out); the chord-length split and the phrase count
+  in a small module of their own; `arrange.ts` (319 lines) calls them and does not grow.
+  Theory helpers in `lib/theory/` (chord tones, approach notes, ranges) as plain functions.
+- Unit tests: lane parsing, mask matching, the pick (deterministic by seed, no repeats, weight 9),
+  chord-length splitting (a 4/4 bar with two chords is two 2-beat spans).
+
+*Decide during the task:* the data's home (TypeScript files per style, or JSON the workbench can
+export straight into); what happens when no pattern fits a span (the 4-beat one cut, or the
+1-beat one repeated); phrase length (4 bars, or the part's own length).
+
+*Watch out:* the sequencer's lookahead and the player's per-beat cost
+(`docs/dev/player-performance.md`): the pick happens in `arrange()`, once per play, never per
+beat. A style change while playing re-arranges as today.
+
+*Out of scope:* new patterns (Task 60), the workbench (Task 61), new sounds.
+
+*Done when:* the tests pass, every style sounds as before on the phone, and a test style with two
+masked bass patterns plays the right one before a chord a fourth up.
 
 ---
 
-## Task 60: The variation generator — candidates per style, scored by fit
+## Task 61: The pattern workbench — see, loop, edit and export a style's patterns
 
-Status: draft
+Status: pending (refined 2026-12-10 with the user: "not demo, tool to adjust and work the
+patterns")
 Epic: M14 (v1.3)
 Blocked by: Task 55
 
-*Goal:* make the variations for the 5 styles from the theory and the style study: Claude writes
-them with a small generator (a script, or a lib module with tests) that builds candidates per part
-and chord change, scores them against the theory and the style rules (the band's parts checked
-together, not one by one), and keeps the best few. Starting counts (the user's idea): about 5 for
-verse, 5 for chorus, 2 for intro, 2 for ending. Scores filter, the ear decides.
+*Goal:* a tool in the app for the user (not the child, not a demo page) to work the patterns:
+pick a style, a part and an instrument; see its patterns with their masks and weights; tap one
+to hear it loop with the band over a chord change it fits (the tool chooses the chords from the
+masks: "up a fourth, 2 beats" plays e.g. C → F, two beats each); edit the steps on a grid
+(16ths per bar, velocity letters), the masks and the weight; mute and solo the instruments;
+keep the edits on the device; export them as the library's data so they go into the repo.
 
-*Decide during the task:* precomputed data or a small runtime step; how much weighted randomness
-when a song repeats a part.
+*Decisions (locked):*
+- A real screen with its own address (`#/…`, navStore as Task 36), lazy-loaded, reached from a
+  quiet link (Tietoa, or a hidden gesture): not in the bottom navigation.
+- It plays through the app's own arranger and bands, so what is heard is what a song plays.
+- Export: copy to the clipboard or download a file in the exact format Task 55 reads; no server.
+- `ux-patterns.md` gets a short section for it first. It may be denser than a child's screen
+  (the user is the reader), but keeps the app's components and touch sizes; it works on the
+  phone, where the sound is judged.
+
+*Decide during the task:* the entry point; how the step grid looks on a phone (one instrument at
+a time, a bar per row); whether the tool can also play a whole test song with the pick (to hear
+the variation choice, not only one pattern); the language of its labels (texts still go through
+`fi.ts`).
+
+*Out of scope:* new patterns (Task 60); a child's view (later, M11); undo history beyond "reset
+this pattern".
+
+*Done when:* on the phone, the user opens Disko-pop's verse bass, hears its pattern loop over a
+fitting change, edits a step and a mask, hears the change at once, and exports a file that,
+put into the repo, makes the app play the edit.
 
 ---
 
-## Task 61: The variation screen — see where each variation fits, play it in a loop
+## Task 60: The variations for Disko-pop, pop ballad and swing — generated, scored, picked by ear
 
-Status: draft
+Status: draft (planned 2026-12-10; pending when 55 and 61 are in review)
 Epic: M14 (v1.3)
-Blocked by: Task 60
+Blocked by: Task 55, Task 61
 
-*Goal:* a new screen to explore the 5 styles: pick a style, see its variations per part, and for
-each one where it fits (which chord change, e.g. C → F as I → IV, and how long each chord lasts).
-One tap plays a variation in a loop over a chord change that fits it; the next tap moves to the
-next variation. Easy UX for a 9-year-old: `ux-principles.md` and `ux-patterns.md` first, the
-pattern written down before the code.
+*Goal:* each of the three styles gets its patterns: about 5 verse, 5 chorus, 2 intro, 2 ending
+(Task 59 may change the counts), plus fills, with masks for chord length and next chord. Claude
+writes them with a small generator that makes candidates from Task 59's grids and rules (changed
+rhythms, anticipations, approach notes, register, density), scores each against the theory and
+the style with the band's parts checked together (bass against kick, bass against chords,
+voice movement, density per part's energy), and keeps the best few. The user listens in the
+workbench and keeps or drops each.
 
-*Decide during the task:* how the screen is reached (it may become part of a style world, M11);
-whether the child can mark favourites that the song then uses.
+*Decisions (locked):* the generator runs offline (a Node script in `scripts/`, or `lib/` code
+with tests) and writes the library's data; the app only picks at play time (Task 55). Scores
+filter, the ear decides (comparison.md § agent-created variants). Pop ballad and swing are new
+versions beside MMA's `balladi` and `swing` until the user prefers them; then they replace them.
+Rows in `docs/patterns/sources.md`.
+
+*Decide during the task:* how much the generator mutates versus writes from the grids; the score
+weights; how the report shows each candidate's score and why.
+
+*Done when:* the three styles play their variations in songs; in the workbench the user has kept
+at least the minimum per part; a song with repeated verses sounds varied but still like one band.
 
 ---
 

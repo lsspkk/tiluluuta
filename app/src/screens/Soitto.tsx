@@ -37,13 +37,8 @@ export function Soitto() {
   const styleOpen = panel === 'style'
   const marker = useMarkerStore((s) => s.look)
   const cycleMarker = useMarkerStore((s) => s.cycle)
-  /** While playing the header and tabs hide; a tap on the sheet shows them again. */
-  const [revealed, setRevealed] = useState(false)
 
   useEffect(() => onBandProgress(setProgress), [])
-  useEffect(() => {
-    if (status === 'stopped') setRevealed(false)
-  }, [status])
 
   const songArrangement = useMemo(() => (song ? arrange(song) : null), [song])
   const songKey = useMemo(() => (song ? keyOf(song) : null), [song])
@@ -72,8 +67,6 @@ export function Soitto() {
     else void play(song)
   }
 
-  const focus = status !== 'stopped' && !revealed
-
   if (bars.length === 0) {
     return (
       <div className="mx-auto min-h-dvh max-w-md pb-28">
@@ -89,14 +82,12 @@ export function Soitto() {
   }
 
   return (
-    <div className={`mx-auto flex h-dvh max-w-md flex-col ${focus ? 'pb-[env(safe-area-inset-bottom)]' : 'pb-[calc(3.5rem+env(safe-area-inset-bottom))]'}`}>
-      {!focus && <ScreenHeader title={song.name} onBack={() => go('laulut')} />}
+    // Header and tabs stay while playing (Task 64); the sheet window measures what is left.
+    <div className="mx-auto flex h-dvh max-w-md flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))]">
+      <ScreenHeader title={song.name} onBack={() => go('laulut')} />
 
       {/* The sheet gets all the room; the count-in shows big on top of it */}
-      <section
-        className={`relative min-h-0 flex-1 px-2 ${status === 'stopped' ? 'overflow-y-auto' : 'overflow-hidden'}`}
-        onClick={() => status !== 'stopped' && setRevealed((r) => !r)}
-      >
+      <section className={`relative min-h-0 flex-1 px-2 ${status === 'stopped' ? 'overflow-y-auto' : 'overflow-hidden'}`}>
         <ChordSheet arrangement={arr} songKey={songKey} marker={marker} beatSeconds={60 / song.bpm} playing={status === 'playing'} />
         {status === 'stopped' && (
           // Out of the way at the song's end: starts the sound engine afresh (Task 45)
@@ -177,7 +168,7 @@ export function Soitto() {
         </button>
       </div>
 
-      {!focus && <SongNav />}
+      <SongNav />
     </div>
   )
 }

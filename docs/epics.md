@@ -49,11 +49,12 @@ Loppu made from it in a tap, saved with a silly Finnish name, three styles, play
 - v1.3: the theory release (the user, 2026-12-09): an MVP of a machine-readable music theory
   database (chord tones, approach and passing notes, voicings, variations per part) that makes
   the band's patterns vary and fit the next chord, used in a new screen for about 5 styles.
-  Which styles and what the screen is: open, the user decides. Builds on Task 55 (the pattern library)
+  Styles and screen decided 2026-12-10 (M14). Builds on Task 55 (the pattern library)
   and the idea in `research/backing-programs/comparison.md` § agent-created, chord-aware variants.
-  Then the style worlds (M11) use it. Epic M14, in this order: Task 59 (study of good
-  accompaniment in the 5 styles, and the theory), Task 55 (the pattern and theory library), Task
-  60 (the variation generator), Task 61 (the variation screen: where each fits, play in a loop).
+  Then the style worlds (M11) use it. Epic M14 (refined 2026-12-10), in this order: Task 59
+  (research: three styles and the theory), Task 55 (the library and the arranger's pick), Task 61
+  (the pattern workbench), Task 60 (the variations for the three styles), then Task 67 (folk
+  sounds: guitar, mandolin, wooden flute) and Task 68 (the folk style).
 
 ## Priorities (the user, 2026-12-07)
 
@@ -242,12 +243,55 @@ good enough."
 The fiddle-led folk styles are the EtnoJourney world of M11. Task 57's research
 (`docs/research/folk-patterns.md`) is its source; its tasks carry Epic: M11.
 
-## M14 — Theory and variations (v1.3, the user, 2026-12-09)
+## M14 — Theory and variations (v1.3, the user, 2026-12-09; refined 2026-12-10)
 
-A simplified, machine-readable music theory and style database; a generator that makes several
-variations per part for about 5 styles, each tagged with the chord change and chord length it
-fits; a screen that shows where each variation fits and plays it in a loop. Tasks 59, 55, 60, 61.
-The style worlds (M11) build on it.
+Status: plan. Tasks in this order: 59 → 55 → 61 → 60, then 67 → 68. Task 67 (sounds) may run
+any time before 68.
+
+Purpose (checked 2026-12-10): the band sounds mechanical because each part repeats one groove,
+bar after bar, whatever the chords do. A real band varies a repeated part, plays differently
+over a chord that lasts half a bar than over one that lasts two bars, leads into the next chord,
+and fills at the end of a phrase. M14 gives a style several patterns per part and per
+instrument, each tagged with where it fits, and lets the arranger pick one per bar or per chord
+from the song itself. The theory is only what that choice and the generator need; it is not a
+theory course.
+
+What already exists, so it is not built again: chord-relative patterns (MMA degrees, the dance
+lanes as strings in `lib/styles/fun.ts`; the demo families moved into the app in Tasks 52–53),
+the bass's approach note (`A`) and the pushed next root (`p`), the walking bass, voice leading
+for the dance band's chords (`voiceChord`), the build bar before a chorus, humanize. Task 55's
+old step (a), "move the demo families into the app", is done.
+
+The concept, from the programs that do this (Band-in-a-Box StyleMaker,
+[style-biab-substyles](../web/style-biab-substyles.txt); JJazzLab's alternate phrases,
+[pat-jjazz-extended-guide](../web/pat-jjazz-extended-guide.txt)):
+- A style holds, per part and instrument, a list of patterns with a weight. Bass and chord
+  patterns come per chord length (1, 2, 4, 8 beats): the arranger looks at how long the chord
+  lasts and takes a pattern made for that length. Drums go a bar at a time.
+- Masks say when a pattern may play: the part, the chord's kind, the interval to the next chord
+  (up a fourth, down a step, the last chord), the bar's place in the phrase (first, last of 4 or
+  8, the bar after a fill). A pattern without masks may play anywhere.
+- Among the patterns that fit, a weighted, seeded random pick (the same song plays the same way),
+  never the same variation twice in a row when there is another. A fill bar and the bar after it
+  (a crash) are patterns of their own.
+- Notes stay chord-relative, so a pattern works in every key.
+- Scores filter, the ear decides: the generator (Task 60) checks candidates against the theory
+  and the style (the instruments together), and the user keeps or drops each one in the pattern
+  workbench (Task 61).
+
+Styles: first Disko-pop, pop ballad and swing (the user, 2026-12-10), on the bands the app has.
+Then a folk style in the bluegrass spirit without fiddle or banjo (the user: "we have fiddle in
+the melody. i don't like fiddle on backing track. nor banjo. mandolin or guitar will have to do.
+could also have wood irish flute, some mellow flute sound arpeggios"): guitar boom-chuck, mandolin
+chop, double bass, a mellow wooden flute playing arpeggios (Tasks 67, 68;
+`research/folk-patterns.md` § 2). The fifth style is open: polska or the K-pop club.
+
+The pattern workbench (Task 61) is a tool for the user, in the app, not a demo page (the user,
+2026-12-10: "tool to adjust and work the patterns"): see the variations per part with their tags,
+loop one over a chord change it fits, edit its steps, tags and weight, export the result into the
+library. A child's view of variations comes later, inside a style world (M11).
+
+The style worlds (M11) read the same library.
 
 ## M13 — Engine bench: how the app plays sound on a phone (the user, 2026-12-09; later, not yet)
 
@@ -323,6 +367,10 @@ anything cut from the MVP.
 - Better or more banks; own curated sample sets for the main roles.
 - Reverb on the band (smplr `Reverb`), a guitar for the chords role (FluidR3 CC-BY).
 - Engine study: now epic M13 (the engine bench).
+- Livelier old band (the user, 2026-12-10: later, after Task 65): the acoustic kit's soft / medium
+  / hard Hydrogen layers instead of the medium one, smplr Sequencer `humanize` (timing and
+  velocity), the accents and ghost notes the MMA converter flattened. Better old patterns
+  themselves come with M14 (the pattern library, the variations).
 - Several engines side by side: the arranger already makes nearly engine-neutral note events (`arrange.ts`
   only borrows smplr's `SequencerNote` type), so
   an engine is a small playback module behind one interface, and a soundbank (or the user)

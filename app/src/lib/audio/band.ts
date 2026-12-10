@@ -8,6 +8,7 @@ import { bassRoot, pianoVoicing } from '../theory/chords'
 import type { DrumName } from '../styles/groove'
 import { closeAudioContext, getAudioContext, unlockAudio } from './context'
 import { DoubleBass } from './doubleBass'
+import { masterBus } from './masterBus'
 import { setFunMix, silenceFun } from './funBand'
 import { Piano } from './piano'
 import type { Mix } from './mix'
@@ -67,7 +68,10 @@ export function getBand(): Band {
     reportProgress()
   }
 
+  // One master compressor / limiter for the band, as the dance band has (Task 65).
+  const bus = masterBus(context)
   const piano = Piano(context, {
+    destination: bus,
     storage: sampleStorage,
     volume: volumeFor('piano'),
     decayTime: 0.4,
@@ -75,6 +79,7 @@ export function getBand(): Band {
     onLoadProgress: track('piano'),
   })
   const bass = DoubleBass(context, {
+    destination: bus,
     storage: sampleStorage,
     volume: volumeFor('bass'),
     maxVoices: MAX_VOICES.bass,
@@ -85,6 +90,7 @@ export function getBand(): Band {
   // the progress doesn't jump back when they begin.
   const drums = Sampler(context, {
     buffers: {},
+    destination: bus,
     storage: sampleStorage,
     volume: volumeFor('drums'),
     maxVoices: MAX_VOICES.drums,

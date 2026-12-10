@@ -11,6 +11,7 @@
  * Loaded only when a song uses a dance style, only the instruments it uses.
  */
 import { getAudioContext } from './context'
+import { masterBus } from './masterBus'
 import type { Mix, MixRole } from './mix'
 import { levelGain, levelOf } from './mix'
 import { sampleStorage } from './sampleCache'
@@ -53,15 +54,7 @@ let mixNow: Partial<Mix> | undefined
 function getGraph(): Graph {
   const ctx = getAudioContext()
   if (graph?.ctx === ctx) return graph
-  const limiter = ctx.createDynamicsCompressor()
-  limiter.threshold.value = -6
-  limiter.ratio.value = 8
-  limiter.attack.value = 0.002
-  limiter.release.value = 0.12
-  limiter.connect(ctx.destination)
-  const master = ctx.createGain()
-  master.gain.value = 0.8
-  master.connect(limiter)
+  const master = masterBus(ctx, 0.8)
   const pump = ctx.createGain()
   pump.connect(master)
   const drums = ctx.createGain()
