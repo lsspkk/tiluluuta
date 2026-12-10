@@ -9,7 +9,11 @@ import type { DrumName, GrooveSet, GrooveTrack, Meter, TimeSig, Variants } from 
 import { BEATS_PER_BAR, fromSimple, softIntro } from './groove'
 import { MMA_GROOVES } from './mma-grooves.gen'
 import { NORDIC } from './nordic'
+import type { FunStyle } from './fun'
 import { FUN_STYLES, funVariants } from './fun'
+import type { FunEdits } from './funEdits'
+import { mergeEdits, withEdits } from './funEdits'
+import REPO_EDITS from './fun-edits.json'
 
 export type { DrumName, Meter, TimeSig } from './groove'
 
@@ -22,6 +26,7 @@ export type StyleId =
   | 'tuutu68' | 'swing68' | 'blues68' | 'marssi68'
   | 'pelimannivalssi' | 'hidasvalssi' | 'polska' | 'sottiisi' | 'jenkka' // lib/styles/nordic.ts
   | 'diskopop' | 'euroviisu' | 'synthpop' | 'futurebass' // lib/styles/fun.ts, the dance band
+  | 'popballad' | 'swingband' | 'folkband' | 'chillhop' // lib/styles/acoustic.ts, the M14 bands
 
 export interface StyleDef {
   id: StyleId
@@ -72,15 +77,38 @@ export const STYLES: StyleDef[] = [
     const verse = { bars: 1, tracks: fromSimple(bar) }
     return { id, name, hint, time: `${meter}/4` as TimeSig, variants: { verse, chorus: verse, intro: softIntro(verse) } }
   }),
-  ...FUN_STYLES.map((style) => ({
+  ...FUN_STYLES.map((style) => funStyleDef(withEdits(style, (REPO_EDITS as FunEdits)[style.id]))),
+]
+
+/** A dance style (lib/styles/fun.ts) as a style of the lists and the arranger. */
+export function funStyleDef(style: FunStyle): StyleDef {
+  return {
     id: style.id,
     name: T.styles[style.id],
     hint: T.styles[`${style.id}Hint`],
-    time: '4/4' as TimeSig,
+    time: '4/4',
     variants: funVariants(style),
-    group: 'dancepop' as const,
-  })),
-]
+    ...(style.dancepop ? { group: 'dancepop' as const } : {}),
+  }
+}
+
+/** A dance style with the repo's edits (fun-edits.json) and then `device`'s (the workbench, Task 61). */
+export function editedFunStyle(style: FunStyle, device: FunEdits = {}): FunStyle {
+  return withEdits(withEdits(style, (REPO_EDITS as FunEdits)[style.id]), device[style.id])
+}
+
+/** The repo's edits with `device`'s on top, as the text of fun-edits.json (the workbench's export). */
+export function exportFunEdits(device: FunEdits): string {
+  return `${JSON.stringify(mergeEdits(REPO_EDITS as FunEdits, device), null, 2)}\n`
+}
+
+/** Puts this device's workbench edits into the dance styles every song plays. */
+export function setFunEdits(device: FunEdits): void {
+  for (const style of FUN_STYLES) {
+    const i = STYLES.findIndex((s) => s.id === style.id)
+    if (i >= 0) STYLES[i] = funStyleDef(editedFunStyle(style, device))
+  }
+}
 
 /** The styles of one time signature, in display order: the Dancepop group first (ux-patterns §4 Tyyli). */
 export function stylesFor(time: TimeSig): StyleDef[] {

@@ -117,6 +117,14 @@ export const T = {
     synthpopHint: 'Kirkkaat syntikat tanssirytmissä', // new · EN: Bright synths on a dance beat
     futurebass: 'Future bass', // new · EN: Future bass (half-time, big wide synth chords that pump)
     futurebassHint: 'Suurta sykettä', // new · EN: Big pumping chords
+    popballad: 'Popballadi', // new · EN: Pop ballad (M14: piano, soft drums, strings in the chorus; new beside Balladi)
+    popballadHint: 'Piano ja pehmeät rummut', // new · EN: Piano and soft drums
+    swingband: 'Swingtrio', // new · EN: Swing trio (M14: ride cymbal, walking double bass, piano comping; new beside Swing)
+    swingbandHint: 'Kävelevä basso ja ride', // new · EN: Walking bass and ride cymbal
+    folkband: 'Akustinen folk', // new · EN: Acoustic folk (M14: guitar boom-chuck, mandolin chop, double bass, flute arpeggios)
+    folkbandHint: 'Kitara, mandoliini ja huilu', // new · EN: Guitar, mandolin and flute
+    chillhop: 'Chillhop', // new · EN: Chillhop (calm, lazy beat, warm electric piano, round bass, acoustic guitar)
+    chillhopHint: 'Rauhallinen ja lämmin', // new · EN: Calm and warm
     purkkapop: 'Purkkapop', // new · EN: Bubblegum pop
     purkkapopHint: 'Pirteä ja rytmikäs', // EN: Bright and rhythmic
     rock: 'Rock', // EN: Rock
@@ -254,6 +262,109 @@ export const T = {
     stylesHead: 'Tyylit', // new · EN: Styles (heading of the style credits)
     styles: 'Useimmat tyylit ovat Bob van der Poelin MMA-ohjelmasta (Musical MIDI Accompaniment, GPL-2.0-or-later). Dancepop-tyylit ovat omia; diskorummutuksen voimakkuudet on mitattu Googlen Groove MIDI Datasetista (CC BY 4.0).', // new · EN: Most styles come from MMA. The Dancepop styles are our own; the disco drum velocities were measured from Google's Groove MIDI Dataset (CC BY 4.0).
     stylesLink: 'Tyylien lähteet', // new · EN: Style sources (link)
+    workbench: 'Kuviopaja', // new · EN: Pattern workbench (a quiet link at the bottom of About, to the tool for the adult who works the styles)
+  },
+  worlds: {
+    dancelab: 'DanceLaboratory', // new · EN: DanceLaboratory (the dance styles' world; a brand-like name, the user's)
+    hitstudio: 'HitStudio', // new · EN: HitStudio (the pop ballad's world)
+    vintage: 'VintageWorld', // new · EN: VintageWorld (swing's world)
+    etno: 'EtnoJourney', // new · EN: EtnoJourney (the folk styles' world)
+    indie: 'IndieTrip', // new · EN: IndieTrip (chillhop's world)
+    basic: 'Perus', // new · EN: Basic (the style's own pattern)
+    moves: 'Vaihdot', // new · EN: Changes (the group of ways the bass moves into the next chord)
+    playStyle: 'Soittotyyli', // new · EN: Playing style (tab: each instrument's patterns)
+    common: 'Yleiset vaihdot', // new · EN: Common changes (tab: the usual chord changes I → IV, V → I, vi → IV …)
+    rare: 'Harvinaiset vaihdot', // new · EN: Rare changes (tab: less usual chord changes iii → vi, ♭VII → I …)
+    tabLabel: 'Näytä', // new · EN: Show (screen reader label of the Soittotyyli / Yleiset vaihdot / Harvinaiset vaihdot tabs)
+    share: '{n} % kerroista', // new · EN: {n} % of the times (screen reader text of the share percentage)
+    endings: {
+      1: 'Perussävel', // new · EN: Root (the bass's last note before the change is this chord's root)
+      5: 'Kvintti', // new · EN: Fifth (… this chord's fifth)
+      8: 'Oktaavi', // new · EN: Octave (… this chord's root an octave up)
+      p: 'Seuraava etuajassa', // new · EN: Next one early (the next chord's root played a 16th early)
+      A: 'Lähestyminen', // new · EN: Approach (a half step into the next root, the nearer one)
+      '<': 'Puoliaskel alta', // new · EN: Half step from below (into the next root)
+      '>': 'Puoliaskel yltä', // new · EN: Half step from above
+      v: 'Askel alta', // new · EN: Scale step from below
+      '^': 'Askel yltä', // new · EN: Scale step from above
+      D: 'Kvintti yltä', // new · EN: Fifth from above (the next chord's fifth, falling into its root)
+      n: 'Etuajassa', // new · EN: Early (the chords push into the next chord before the beat)
+      x: 'Ajallaan', // new · EN: On time (the last chord hit stays on this chord)
+    } as Record<string, string>,
+  },
+  paja: {
+    title: 'Kuviopaja', // new · EN: Pattern workbench (screen title)
+    styleLabel: 'Tyyli', // new · EN: Style (screen reader label of the style choice)
+    partLabel: 'Osa', // new · EN: Part (screen reader label of the part choice)
+    laneLabel: 'Soitin', // new · EN: Instrument (screen reader label of the instrument row)
+    verse: 'Säkeistö', // new · EN: Verse (the style's calm part)
+    chorus: 'Kertosäe', // new · EN: Chorus (the style's lively part)
+    ownBar: 'Tahti {n}', // new · EN: Bar {n} (one of the lane's own bars)
+    alt: 'Vaihtoehto {n}', // new · EN: Alternative {n} (an extra pattern the band may pick)
+    beats: '{n} iskua', // new · EN: {n} beats (a pattern's length)
+    weight: 'Paino', // new · EN: Weight (how often the pattern is picked, 0 = never, 9 = always where it fits)
+    less: 'Vähemmän', // new · EN: Less (screen reader label of the weight minus button)
+    more: 'Enemmän', // new · EN: More (screen reader label of the weight plus button)
+    play: 'Kuuntele', // new · EN: Listen (screen reader label: loop this pattern)
+    stop: 'Lopeta', // new · EN: Stop (screen reader label)
+    next: 'Seuraava sointu', // new · EN: Next chord (mask group: the move to the next chord)
+    kind: 'Sointu', // new · EN: Chord (mask group: this chord's kind)
+    place: 'Kohta', // new · EN: Place (mask group: where in the part)
+    first: 'eka', // new · EN: first (the part's first chord or bar)
+    middle: 'keski', // new · EN: middle
+    last: 'viimeinen', // new · EN: last (the part's last chord or bar)
+    same: 'sama', // new · EN: same (the next chord has the same root)
+    tritone: 'tritonus', // EN: tritone (the next root six semitones away)
+    end: 'loppu', // new · EN: end (no chord follows)
+    length: 'Pituus', // new · EN: Length (screen reader label of the pattern length choice)
+    ownNoMask: 'Omilla tahdeilla ei ole ehtoja. Tee vaihtoehto, niin voit valita, missä se soi.', // new · EN: The lane's own bars have no conditions. Make an alternative to choose where it plays.
+    listenAll: 'Kaikki', // new · EN: All (hear every instrument)
+    listenSolo: 'Soolo', // new · EN: Solo (hear only this instrument)
+    listenMute: 'Ilman', // new · EN: Without (hear everything but this instrument)
+    listenLabel: 'Kuuntele', // new · EN: Listen (screen reader label of the all / solo / without choice)
+    newPattern: 'Uusi kuvio', // new · EN: New pattern (a copy of the selected one, as an alternative)
+    reset: 'Palauta', // new · EN: Reset (undo every edit of this instrument)
+    export: 'Vie', // new · EN: Export (download the edits as a file and copy them)
+    exported: 'Viety', // new · EN: Exported (shown for a moment after the export)
+    drums: {
+      kick: 'Bassorumpu', // new · EN: Kick drum
+      clap: 'Taputus', // new · EN: Clap
+      snare: 'Virveli', // new · EN: Snare
+      hat: 'Hi-hat', // new · EN: Hi-hat
+      hatOpen: 'Avoin hi-hat', // new · EN: Open hi-hat
+      shaker: 'Shaker', // new · EN: Shaker
+      crash: 'Symbaali', // new · EN: Crash cymbal
+      akick: 'Bassorumpu', // new · EN: Kick drum (acoustic kit)
+      asnare: 'Virveli', // new · EN: Snare (acoustic kit)
+      ahat: 'Hi-hat', // new · EN: Hi-hat (acoustic kit)
+      ahatOpen: 'Avoin hi-hat', // new · EN: Open hi-hat (acoustic kit)
+      hatPedal: 'Polkuhi-hat', // new · EN: Pedal hi-hat
+      ride: 'Ride', // new · EN: Ride cymbal
+      rim: 'Kehälyönti', // new · EN: Rim click (side stick)
+      brush: 'Harja', // new · EN: Brush (snare played with brushes)
+      kickSoft: 'Pehmeä bassorumpu', // new · EN: Soft kick drum
+      acrash: 'Symbaali', // new · EN: Crash cymbal (acoustic kit)
+      lkick: 'Bassorumpu', // new · EN: Kick drum (lo-fi)
+      lsnare: 'Virveli', // new · EN: Snare (lo-fi)
+      lhat: 'Hi-hat', // new · EN: Hi-hat (lo-fi)
+    },
+    instruments: {
+      bass: 'Basso', // new · EN: Bass
+      synthbass: 'Syntikkabasso', // new · EN: Synth bass
+      bass808: '808-basso', // new · EN: 808 bass
+      epiano: 'Sähköpiano', // new · EN: Electric piano
+      guitar: 'Kitara', // new · EN: Guitar
+      strings: 'Jouset', // new · EN: Strings
+      brass: 'Puhaltimet', // new · EN: Brass
+      supersaw: 'Supersaw', // new · EN: Supersaw (a synth pad)
+      pluck: 'Pluck', // new · EN: Pluck (a short synth)
+      piano: 'Piano', // new · EN: Piano
+      upright: 'Kontrabasso', // new · EN: Double bass
+      steelgtr: 'Akustinen kitara', // new · EN: Acoustic guitar
+      mandolin: 'Mandoliini', // new · EN: Mandolin
+      flute: 'Huilu', // new · EN: Flute
+      epwarm: 'Lämmin sähköpiano', // new · EN: Warm electric piano
+    },
   },
 } as const
 

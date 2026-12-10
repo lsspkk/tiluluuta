@@ -21,8 +21,8 @@ interface ChordSheetProps {
 /** Rows in the playing window at most, and rows kept in view below the playing row. */
 const WINDOW_ROWS = 12
 const AHEAD_ROWS = 6
-/** A row's height and the gap under it (h-8 + gap-2.5), the least a window row gets (px). */
-const MIN_SLOT = 42
+/** A row's height and the gap under it (h-8 + gap-2.5): every window row gets this, as when stopped (px). */
+const SLOT = 42
 
 /** Lays the bars out like a fake book: 4 bars per row, every part starts a new row. */
 function layoutRows(arrangement: Arrangement): Row[] {
@@ -78,8 +78,9 @@ export function ChordSheet({ arrangement, songKey, marker = 'tint', beatSeconds 
 
   if (!playing) return <div className="flex flex-col gap-2.5">{rowList('')}</div>
 
-  const visible = Math.max(1, Math.min(WINDOW_ROWS, Math.floor(height / MIN_SLOT)))
-  const slot = height ? height / visible : MIN_SLOT
+  // The stopped spacing, not stretched: on a tall screen the height left over stays empty below.
+  const visible = Math.max(1, Math.min(WINDOW_ROWS, Math.floor(height / SLOT)))
+  const slot = SLOT
   const top = windowTop(currentRow, visible, rows.length)
   return (
     // pt-6: room for the ball's hop over the first row (it rises 24 px over its bar); the

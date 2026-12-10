@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, FlaskConical } from 'lucide-react'
+import { WorldPage } from '../components/worlds/WorldPage'
+import { shownWorlds, WORLDS } from '../lib/styles/worlds'
 import { StyleList } from '../components/tyyli/StyleList'
 import { Button } from '../components/ui/Button'
 import { Mixer } from '../components/tyyli/Mixer'
@@ -65,6 +67,8 @@ export function Tyyli() {
   const same = A === B && B === frame
   const showParts = split || !same
 
+  const world = WORLDS.find((w) => w.id === sub)
+  if (world) return <WorldPage world={world} onBack={closeSub} />
   if (picking) {
     const slot = STYLE_SLOTS.find((s) => s.key === picking)
     return (
@@ -95,6 +99,16 @@ export function Tyyli() {
 
       <section className="mt-2 px-3">
         <StyleList styles={stylesFor(time)} chosen={same ? getStyle(A, time).id : null} onPick={setSongStyle} />
+        {/* The style worlds: hear a style's options and choose how often they play (Task 56). */}
+        {time === '4/4' && (
+          <div className="mt-2 flex flex-wrap gap-2">
+            {shownWorlds().map((w) => (
+              <Button key={w.id} icon={FlaskConical} onClick={() => openSub(w.id)}>
+                {w.name}
+              </Button>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="mt-2 px-3">

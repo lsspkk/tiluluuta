@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { useNavStore } from './stores/navStore'
 import { useCurrentSong } from './stores/songStore'
+// This device's pattern workbench edits go into the dance styles before anything plays (Task 61).
+import './stores/workbenchStore'
 
 /** Shown while a lazy screen chunk loads. */
 function LoadingSpinner() {
@@ -14,6 +16,7 @@ const Tyyli = lazy(() => import('./screens/Tyyli').then((m) => ({ default: m.Tyy
 const Soitto = lazy(() => import('./screens/Soitto').then((m) => ({ default: m.Soitto })))
 const Tietoa = lazy(() => import('./screens/Tietoa').then((m) => ({ default: m.Tietoa })))
 const Viritin = lazy(() => import('./screens/Viritin').then((m) => ({ default: m.Viritin })))
+const Paja = lazy(() => import('./screens/Paja').then((m) => ({ default: m.Paja })))
 
 /** App root: picks the screen from the nav store. Song screens fall back to the list without a song. */
 export function App() {
@@ -60,6 +63,7 @@ export function App() {
       {shown === 'soitto' && <Soitto />}
       {shown === 'viritin' && <Viritin />}
       {shown === 'tietoa' && <Tietoa />}
+      {shown === 'paja' && <Paja />}
     </Suspense>
   )
 }

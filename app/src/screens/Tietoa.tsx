@@ -53,6 +53,10 @@ export function Tietoa() {
             {T.tietoa.stylesLink}
           </a>
         </InfoBlock>
+        {/* The workbench is for the adult who works the styles: a quiet link (ux-patterns §4 Kuviopaja). */}
+        <button type="button" onClick={() => go('paja')} className="mt-2 h-11 self-start px-3 text-sm text-ink-muted underline">
+          {T.tietoa.workbench}
+        </button>
       </div>
     </div>
   )

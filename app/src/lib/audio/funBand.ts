@@ -23,14 +23,25 @@ interface Manifest {
 }
 
 /** Seconds a note fades out after its end, and the shortest a note may sound (by ear on the bench). */
-const RELEASE: Record<string, number> = { strings: 0.35, supersaw: 0.3, epiano: 0.2, pluck: 0.15, guitar: 0.08, brass: 0.12, bass808: 0.1 }
-const MIN_LEN: Record<string, number> = { epiano: 0.22, pluck: 0.12, strings: 0.3, supersaw: 0.2, brass: 0.12 }
+const RELEASE: Record<string, number> = {
+  strings: 0.35, supersaw: 0.3, epiano: 0.2, pluck: 0.15, guitar: 0.08, brass: 0.12, bass808: 0.1,
+  piano: 0.3, upright: 0.1, steelgtr: 0.25, mandolin: 0.06, flute: 0.15, epwarm: 0.3,
+}
+const MIN_LEN: Record<string, number> = { epiano: 0.22, pluck: 0.12, strings: 0.3, supersaw: 0.2, brass: 0.12, flute: 0.2, steelgtr: 0.2 }
 /** Level per instrument against the kick (by ear on the bench). */
 const LEVEL: Record<string, number> = {
   bass: 0.95, epiano: 0.5, guitar: 0.45, strings: 0.38, brass: 0.42, supersaw: 0.3, pluck: 0.36, synthbass: 0.8, bass808: 0.9,
+  // The acoustic bands (M14): a first balance, not yet by ear on the phone.
+  piano: 0.5, upright: 0.9, steelgtr: 0.45, mandolin: 0.35, flute: 0.38, epwarm: 0.5,
 }
-const DRUM_LEVEL: Record<string, number> = { kick: 1, kickLong: 1, clap: 0.7, snare: 0.6, hat: 0.55, hatOpen: 0.5, shaker: 0.6, crash: 0.5 }
-const BASSES = new Set(['bass', 'synthbass', 'bass808'])
+const DRUM_LEVEL: Record<string, number> = {
+  kick: 1, kickLong: 1, clap: 0.7, snare: 0.6, hat: 0.55, hatOpen: 0.5, shaker: 0.6, crash: 0.5,
+  akick: 0.9, asnare: 0.6, ahat: 0.45, ahatOpen: 0.4, hatPedal: 0.45, ride: 0.4, rim: 0.55, brush: 0.6, kickSoft: 0.85,
+  acrash: 0.4, lkick: 0.95, lsnare: 0.65, lhat: 0.45,
+}
+const BASSES = new Set(['bass', 'synthbass', 'bass808', 'upright'])
+/** Hi-hat samples: each chokes the open hat of its kit, as on a real hi-hat. */
+const CHOKES: Record<string, string> = { hat: 'hatOpen', hatOpen: 'hatOpen', ahat: 'ahatOpen', ahatOpen: 'ahatOpen', hatPedal: 'ahatOpen' }
 /** Voices at once before the oldest is cut (Task 45: a phone's audio thread must not fall behind). */
 const MAX_VOICES = 48
 
@@ -47,7 +58,7 @@ const onsets = new WeakMap<AudioBuffer, number>()
 const loading = new Map<string, Promise<void>>()
 let graph: Graph | null = null
 const live: AudioBufferSourceNode[] = []
-let openHat: AudioBufferSourceNode | null = null
+const openHats = new Map<string, AudioBufferSourceNode>()
 let mixNow: Partial<Mix> | undefined
 
 /** The bus graph on the current AudioContext (made again after a sound reset closed the old one). */
@@ -182,9 +193,10 @@ function playHit(e: StartEvent) {
   const g = getGraph()
   const time = Math.max(e.time ?? g.ctx.currentTime, g.ctx.currentTime)
   // A closed or open hat chokes the open one, as on a real hi-hat.
-  if ((name === 'hat' || name === 'hatOpen') && openHat) {
-    try { openHat.stop(time) } catch { /* already done */ }
-    openHat = null
+  const open = CHOKES[name] ? openHats.get(CHOKES[name]) : undefined
+  if (open) {
+    try { open.stop(time) } catch { /* already done */ }
+    openHats.delete(CHOKES[name])
   }
   const src = g.ctx.createBufferSource()
   src.buffer = buffer
@@ -193,7 +205,7 @@ function playHit(e: StartEvent) {
   src.connect(amp).connect(g.roles.drums)
   src.start(time)
   keep(src)
-  if (name === 'hatOpen') openHat = src
+  if (name === 'hatOpen' || name === 'ahatOpen') openHats.set(name, src)
 }
 
 function duck(e: StartEvent) {
@@ -227,7 +239,7 @@ export function silenceFun(): void {
   for (const src of live.splice(0)) {
     try { src.stop(now) } catch { /* not started */ }
   }
-  openHat = null
+  openHats.clear()
   if (graph) {
     graph.pump.gain.cancelScheduledValues(now)
     graph.pump.gain.setValueAtTime(1, now)

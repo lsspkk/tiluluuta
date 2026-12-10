@@ -7,6 +7,7 @@
  */
 
 import type { VoicingKind } from '../theory/voicing'
+import type { Pattern } from './pick'
 
 /** Felt beats per bar: one chord slot per beat, one sequencer beat per beat. */
 export type Meter = 2 | 3 | 4
@@ -35,7 +36,8 @@ export interface GrooveNote {
   vel: number
   /**
    * Bass only, MMA notation: chord degree 1–7, `#`/`b` for a semitone, each `+`/`-` an octave.
-   * `A` = a step into the next chord's root.
+   * `A` = a step into the next chord's root, the nearer half step; `A<` `A>` a half step below /
+   * above it, `Av` `A^` the scale step below / above it, `AD` its fifth above (lib/theory/approach.ts).
    */
   deg?: string
   /** Piano only: play just the top notes of the voicing (a lighter touch). */
@@ -84,6 +86,16 @@ export interface GrooveTrack {
   fun?: string
   /** Dance band chords: how the style colours and stacks the chord (lib/theory/voicing.ts). */
   voicing?: VoicingKind
+  /**
+   * Dance band chords: a strum, beats between one string and the next; down from the low note on
+   * the beat, up from the top note off the beat.
+   */
+  strum?: number
+  /**
+   * Alternatives to `bars` (Task 55, lib/styles/pick.ts): the arranger picks one per chord span
+   * (per bar for drums) by length, mask and weight. Without them the track plays `bars`.
+   */
+  patterns?: Pattern[]
 }
 
 export interface Groove {
@@ -113,9 +125,12 @@ export interface Variants {
    * when the next part plays the chorus (Task 53). Only the dance styles have one.
    */
   build?: Groove
+  /** Song parts C and D's own variations (the lane styles); without them C plays the verse, D the chorus. */
+  partC?: Groove
+  partD?: Groove
 }
 
-export type Variant = Exclude<keyof Variants, 'build'>
+export type Variant = Exclude<keyof Variants, 'build' | 'partC' | 'partD'>
 
 /** One converted MMA style (mma-grooves.gen.ts). */
 export interface GrooveSet {

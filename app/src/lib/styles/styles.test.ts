@@ -8,7 +8,7 @@ describe('familyOf', () => {
     expect(familyOf(getStyle('pop'))).toBe('band')
   })
 
-  it('fits every time signature into at most four rows of four pads', () => {
-    for (const time of TIME_SIGS) expect(stylesFor(time).length).toBeLessThanOrEqual(16)
+  it('fits every time signature into at most five rows of four pads', () => {
+    for (const time of TIME_SIGS) expect(stylesFor(time).length).toBeLessThanOrEqual(20)
   })
 })

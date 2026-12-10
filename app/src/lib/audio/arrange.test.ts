@@ -57,8 +57,9 @@ describe('the dance band (Tasks 51–53)', () => {
   })
 
   it('pushes the next chord in a 16th early', () => {
-    // The e-piano's last hit in bar 0 plays F (A C E F → contains F = 5), a 16th before bar 1.
-    const push = a.fun.epiano.filter((n) => Number(n.at) === barTicks - PPQ / 4)
+    // The e-piano's last hit before an F bar plays F (A C E F → contains F = 5), a 16th early; per
+    // change it may also stay on Am (the move endings, lib/styles/moves.ts), so look at every Am bar.
+    const push = a.fun.epiano.filter((n) => [1, 3, 5, 7, 9].some((bar) => Number(n.at) === bar * barTicks - PPQ / 4))
     expect(push.length).toBeGreaterThan(0)
     expect(push.some((n) => Number(n.note) % 12 === 5)).toBe(true)
   })

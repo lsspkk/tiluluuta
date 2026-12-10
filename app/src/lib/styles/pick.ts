@@ -1,0 +1,217 @@
+/**
+ * The arranger's pick (Task 55): a style track may hold several patterns, and one is chosen per
+ * chord span (bass, chords) or per bar (drums). The model is the open programs' (docs/research/
+ * accompaniment-generators.md, theory-variations.md § 1): patterns as long as the chord lasts
+ * (Impro-Visor, Band-in-a-Box), masks for the chord kind, the move to the next chord and the place
+ * in the part (Band-in-a-Box), a random pick by weight (Impro-Visor), no pattern twice in a row
+ * when another fits (JJazzLab's tilers). Seeded: a song sounds the same on every play. Pure.
+ */
+import type { Chord, Quality } from '../theory/chords'
+import type { Key } from '../theory/key'
+import type { GrooveNote } from './groove'
+
+/** The bass's move to the next chord's root, as an interval class; `end` when none follows. */
+export type Move = 'same' | 'up2' | 'down2' | 'up3' | 'down3' | 'up4' | 'up5' | 'tritone' | 'end'
+
+/** Where a span or bar sits in its part. */
+export type Phrase = 'first' | 'last' | 'middle'
+
+/**
+ * A chord change by degrees in the song's key, as Roman numerals counted from the major tonic
+ * (a minor key from its relative major, so Am → F in A minor is vi-IV): `V-I`, `ii-V`, `vi-IV`.
+ */
+export type Step = string
+
+const NUMERALS = ['I', '♭II', 'ii', '♭III', 'iii', 'IV', '♯IV', 'V', '♭VI', 'vi', '♭VII', 'vii']
+
+/** A chord root's degree name in the key (lower case for the minor degrees ii, iii, vi). */
+export function degreeOf(root: number, key: Key): string {
+  const tonic = key.mode === 'major' ? key.tonic : key.tonic + 3
+  return NUMERALS[(((root - tonic) % 12) + 12) % 12]
+}
+
+/** A degree name → semitones above the major tonic (I = 0, V = 7, vi = 9). */
+export function degreeSemis(name: string): number {
+  const i = NUMERALS.indexOf(name)
+  if (i < 0) throw new Error(`no degree ${name}`)
+  return i
+}
+
+/** A pattern fits only where every field it sets matches; an empty mask fits everywhere. */
+export interface Mask {
+  next?: Move[]
+  /** The change by degrees (Step), for moves made for one change such as V-I. */
+  steps?: Step[]
+  kinds?: Quality[]
+  phrase?: Phrase[]
+}
+
+export interface Pattern {
+  id: string
+  /** Length in beats: a chord span's length (bass, chords) or a bar's (drums). */
+  beats: number
+  /** 0 = off, 9 = always where it fits, else relative odds (Band-in-a-Box's 0–9). */
+  weight: number
+  mask?: Mask
+  /** Notes from the pattern's start, in beats. */
+  notes: GrooveNote[]
+}
+
+/** A stretch of one chord inside one part, at most `MAX_SPAN` beats. Beats are song beats. */
+export interface Span {
+  start: number
+  beats: number
+  chord: Chord
+  move: Move
+  phrase: Phrase
+  /** The change to the next chord by degrees; none without a key or a next chord. */
+  step?: Step
+}
+
+/** The longest pattern span: Band-in-a-Box's longest row (8 beats); a longer chord is split. */
+export const MAX_SPAN = 8
+
+const MOVES: Move[] = ['same', 'up2', 'up2', 'up3', 'up3', 'up4', 'tritone', 'up5', 'down3', 'down3', 'down2', 'down2']
+
+/** The move from one chord's root to the next (up a fourth = C → F; up a fifth = C → G). */
+export function moveTo(from: Chord, to: Chord | undefined): Move {
+  return to ? MOVES[(to.root - from.root + 12) % 12] : 'end'
+}
+
+const same = (a?: Chord, b?: Chord) => a?.root === b?.root && a?.quality === b?.quality
+
+/**
+ * The chord spans of one part: `chords` holds the chord on every beat of the song, the part
+ * covers beats [from, to). A span ends where the chord changes, at the part's end, or after
+ * MAX_SPAN beats. `move` looks past the part to the song's next chord.
+ */
+export function chordSpans(chords: (Chord | undefined)[], from: number, to: number, key: Key | null = null): Span[] {
+  const spans: Span[] = []
+  let b = from
+  while (b < to) {
+    const chord = chords[b]
+    let end = b + 1
+    while (end < to && end - b < MAX_SPAN && same(chords[end], chord)) end++
+    if (chord) {
+      let next = end
+      while (next < chords.length && same(chords[next], chord)) next++
+      const after = chords[next]
+      const step = key && after && after.root !== chord.root ? `${degreeOf(chord.root, key)}-${degreeOf(after.root, key)}` : undefined
+      spans.push({ start: b, beats: end - b, chord, move: moveTo(chord, after), phrase: 'middle', ...(step ? { step } : {}) })
+    }
+    b = end
+  }
+  // A one-span part is its own last span (where a fill would go).
+  if (spans.length > 1) spans[0].phrase = 'first'
+  if (spans.length) spans[spans.length - 1].phrase = 'last'
+  return spans
+}
+
+function fits(mask: Mask | undefined, span: Pick<Span, 'chord' | 'move' | 'phrase' | 'step'>): boolean {
+  if (!mask) return true
+  if (mask.next && !mask.next.includes(span.move)) return false
+  if (mask.steps && !(span.step && mask.steps.includes(span.step))) return false
+  if (mask.kinds && !mask.kinds.includes(span.chord.quality)) return false
+  if (mask.phrase && !mask.phrase.includes(span.phrase)) return false
+  return true
+}
+
+/**
+ * One pattern for a span: those that fit its mask and have its length (else the shortest longer
+ * one, cut; else the longest shorter one, repeated); weight 9 wins; never `prevId` when another
+ * fits; then a draw by weight with `rnd` (0..1).
+ */
+export function pickPattern(
+  patterns: Pattern[],
+  span: Pick<Span, 'beats' | 'chord' | 'move' | 'phrase' | 'step'>,
+  rnd: () => number,
+  prevId?: string,
+): Pattern | undefined {
+  const fitting = patterns.filter((p) => p.weight > 0 && fits(p.mask, span))
+  if (!fitting.length) return undefined
+  const longer = fitting.filter((p) => p.beats > span.beats).map((p) => p.beats)
+  const shorter = fitting.filter((p) => p.beats < span.beats).map((p) => p.beats)
+  const length = fitting.some((p) => p.beats === span.beats)
+    ? span.beats
+    : longer.length ? Math.min(...longer) : Math.max(...shorter)
+  let candidates = fitting.filter((p) => p.beats === length)
+  const always = candidates.filter((p) => p.weight >= 9)
+  if (always.length) candidates = always
+  if (candidates.length > 1 && prevId) candidates = candidates.filter((p) => p.id !== prevId)
+  const total = candidates.reduce((sum, p) => sum + p.weight, 0)
+  let draw = rnd() * total
+  for (const p of candidates) {
+    draw -= p.weight
+    if (draw < 0) return p
+  }
+  return candidates[candidates.length - 1]
+}
+
+/** A pattern laid over a span: repeated to fill it, cut at its end; beats are song beats. */
+export function placePattern(pattern: Pattern, span: Pick<Span, 'start' | 'beats'>): GrooveNote[] {
+  const out: GrooveNote[] = []
+  const end = span.start + span.beats
+  for (let offset = 0; offset < span.beats; offset += pattern.beats) {
+    for (const n of pattern.notes) {
+      const beat = span.start + offset + n.beat
+      if (beat >= end - 1e-6) continue
+      out.push({ ...n, beat, len: Math.min(n.len, end - beat) })
+    }
+  }
+  return out
+}
+
+/** What the arranger keeps between bars: the pattern chosen per track and span, the last pick per track. */
+export interface PickState {
+  chosen: WeakMap<object, Map<number, Pattern | undefined>>
+  prev: WeakMap<object, string>
+}
+
+export function newPickState(): PickState {
+  return { chosen: new WeakMap(), prev: new WeakMap() }
+}
+
+export interface BarContext {
+  /** The bar's first song beat. */
+  start: number
+  meter: number
+  /** The chord spans of the bar's part (chordSpans). */
+  spans: Span[]
+  /** The bar's place in its part. */
+  phrase: Phrase
+  rnd: () => number
+}
+
+/**
+ * One bar of a track that has patterns, as bar-relative notes: drums pick a bar pattern; other
+ * roles pick one pattern per chord span (once per span, also when it crosses the bar line) and
+ * keep the notes that fall in this bar.
+ */
+export function patternBar(track: { role: string; patterns: Pattern[] }, bar: BarContext, state: PickState): GrooveNote[] {
+  const end = bar.start + bar.meter
+  let chosen = state.chosen.get(track)
+  if (!chosen) state.chosen.set(track, (chosen = new Map()))
+  const choose = (span: Span) => {
+    if (!chosen.has(span.start)) {
+      const p = pickPattern(track.patterns, span, bar.rnd, state.prev.get(track))
+      if (p) state.prev.set(track, p.id)
+      chosen.set(span.start, p)
+    }
+    return chosen.get(span.start)
+  }
+  let spans: Span[]
+  if (track.role === 'drums') {
+    const here = bar.spans.filter((s) => s.start < end && s.start + s.beats > bar.start)
+    const chord = here[0]?.chord
+    if (!chord) return []
+    const last = here[here.length - 1]
+    spans = [{ start: bar.start, beats: bar.meter, chord, move: last.move, phrase: bar.phrase, ...(last.step ? { step: last.step } : {}) }]
+  } else spans = bar.spans.filter((s) => s.start < end && s.start + s.beats > bar.start)
+  const out: GrooveNote[] = []
+  for (const span of spans) {
+    const p = choose(span)
+    if (!p) continue
+    for (const n of placePattern(p, span)) if (n.beat >= bar.start - 1e-6 && n.beat < end - 1e-6) out.push({ ...n, beat: n.beat - bar.start })
+  }
+  return out
+}

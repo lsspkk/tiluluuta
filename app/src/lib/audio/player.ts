@@ -8,7 +8,7 @@ import type { Song } from '../song/song'
 import type { PreviewSlot } from '../song/preview'
 import { previewSong } from '../song/preview'
 import { arrange, PPQ } from './arrange'
-import type { Arrangement } from './arrange'
+import type { Arrangement, ArrangeOptions } from './arrange'
 import { getBand, isBandReady, resetBand, setMix, silenceBand } from './band'
 import { peekAudioContext, unlockAudio } from './context'
 import { funInstrument, isFunReady, loadFun } from './funBand'
@@ -115,7 +115,7 @@ function releaseWakeLock() {
  * `withCountIn` plays the arrangement's count-in first (also before a later block: Kappale's
  * "Soita"). The arrangement is always the whole song, so the sheet shows the whole form.
  */
-function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, withCountIn: boolean) {
+function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, withCountIn: boolean, loop = false) {
   const mySession = ++session
   const context = unlockAudio()
   const band = getBand()
@@ -134,7 +134,7 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, wit
     bpm: song.bpm,
     ppq: PPQ,
     timeSignature: meter,
-    loop: false,
+    loop,
     loopEnd: arrangement.totalTicks + shift,
     lookaheadMs: 500,
     intervalMs: 25,
@@ -150,7 +150,7 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, wit
     const beatPosition =
       seqBeat < lead
         ? { bar: Math.floor(seqBeat / meter) - arrangement.countInBars, beat: seqBeat % meter }
-        : { bar: Math.floor((fromSongBeat + seqBeat - lead) / meter), beat: (fromSongBeat + seqBeat - lead) % meter }
+        : { bar: Math.floor((fromSongBeat + seqBeat - lead) / meter) % (loop ? arrangement.bars.length : Infinity), beat: (fromSongBeat + seqBeat - lead) % meter }
     timers.push(
       window.setTimeout(() => {
         if (mySession !== session) return
@@ -218,6 +218,24 @@ export async function preview(song: Song, slot: PreviewSlot = 'A'): Promise<void
   } else setState({ arrangement, preview: true })
   setMix(song.mix)
   startAt(short, arrangement, 0, false)
+}
+
+/**
+ * Plays a short song round and round until stop() (the pattern workbench, Task 61): no count-in,
+ * no ending, styles from `styleOf`; `filter` may take lanes out (solo, mute).
+ */
+export async function loop(song: Song, styleOf: ArrangeOptions['styleOf'], filter: (a: Arrangement) => Arrangement = (a) => a): Promise<void> {
+  stop()
+  const mySession = session
+  const arrangement = filter(arrange(song, { countIn: false, ending: false, styleOf }))
+  if (!soundReady(arrangement)) {
+    setPosition(null)
+    setState({ status: 'loading', arrangement, preview: true })
+    await loadSound(arrangement)
+    if (mySession !== session) return
+  } else setState({ arrangement, preview: true })
+  setMix(song.mix)
+  startAt(song, arrangement, 0, false, true)
 }
 
 export function stop(): void {
@@ -288,3 +306,11 @@ function onVisibility() {
 }
 
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisibility)
+
+// Dev only: a hot reload of this file would leave the old sequencer playing with no way to stop it.
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => {
+    stop()
+    document.removeEventListener('visibilitychange', onVisibility)
+  })
+}
