@@ -53,8 +53,9 @@ Loppu made from it in a tap, saved with a silly Finnish name, three styles, play
   and the idea in `research/backing-programs/comparison.md` § agent-created, chord-aware variants.
   Then the style worlds (M11) use it. Epic M14 (refined 2026-12-10), in this order: Task 59
   (research: three styles and the theory), Task 55 (the library and the arranger's pick), Task 61
-  (the pattern workbench), Task 60 (the variations for the three styles), then Task 67 (folk
-  sounds: guitar, mandolin, wooden flute) and Task 68 (the folk style).
+  (the pattern workbench), Task 56 (the style world page: listen and choose), Task 60 (the
+  variations for the three styles), then Task 67 (folk sounds: guitar, mandolin, wooden flute),
+  Task 68 (the folk style) and Task 69 (chillhop).
 
 ## Priorities (the user, 2026-12-07)
 
@@ -218,7 +219,8 @@ good enough."
     the child playing one): guitar, bass, banjo or mandolin chop, piano or accordion, bodhrán and
     light percussion. New metres come with it (6/8 and 9/8 jigs, the 3/4 polska; Task 37).
     Research: Task 57, `docs/research/folk-patterns.md` (was epic M12, merged 2026-12-09).
-  - IndieTrip: indie folk and indie pop (the stomp-clap build, acoustic strumming).
+  - IndieTrip: now chillhop (the user, 2026-12-10: not stomp-clap indie folk; "acoustic guitar,
+    warm epiano, round bass, soft drums, calm and easy"). The world's name may change with it.
   - HitStudio: today's pop, ballad, rock.
   - VintageWorld: swing, dixie, waltzes, marches, bossa (the MMA styles the app has now).
   The worlds and which style belongs where are a decision for the user.
@@ -245,8 +247,9 @@ The fiddle-led folk styles are the EtnoJourney world of M11. Task 57's research
 
 ## M14 — Theory and variations (v1.3, the user, 2026-12-09; refined 2026-12-10)
 
-Status: plan. Tasks in this order: 59 → 55 → 61 → 60, then 67 → 68. Task 67 (sounds) may run
-any time before 68.
+Status: plan. Tasks in this order: 59 → 55 → 61 → 56 → 60, then 67 → 68 → 69. Task 67 (sounds)
+may run any time before 68 and 69. The style worlds of M11 come with it: one world page (Task 56),
+each world opened with its first M14 style.
 
 Purpose (checked 2026-12-10): the band sounds mechanical because each part repeats one groove,
 bar after bar, whatever the chords do. A real band varies a repeated part, plays differently
@@ -284,12 +287,32 @@ Then a folk style in the bluegrass spirit without fiddle or banjo (the user: "we
 the melody. i don't like fiddle on backing track. nor banjo. mandolin or guitar will have to do.
 could also have wood irish flute, some mellow flute sound arpeggios"): guitar boom-chuck, mandolin
 chop, double bass, a mellow wooden flute playing arpeggios (Tasks 67, 68;
-`research/folk-patterns.md` § 2). The fifth style is open: polska or the K-pop club.
+`research/folk-patterns.md` § 2). The fifth: chillhop (the user, 2026-12-10: "acoustic guitar,
+warm epiano, round bass, soft drums, calm and easy"; Task 69). Not wanted: stomp-clap indie folk,
+fiddle or banjo on the backing track.
+
+One style per world, so every world opens with M14:
+
+| World (M11) | Its first style |
+| ----------- | --------------- |
+| DanceLaboratory | Disko-pop |
+| HitStudio | pop ballad |
+| VintageWorld | swing |
+| EtnoJourney | the folk style (Task 68) |
+| IndieTrip (name open) | chillhop (Task 69) |
+
+The world page is where the choices are made (the user, 2026-12-10: "choose some alternatives for
+the chord changes, listening few options and selecting those that are used by default, and
+perhaps offered as variations"): for each part and for the chord-change moves, listen to the
+options and mark each one default, variation or off. That is the pattern's weight, kept on the
+device (default = high, variation = low, off = 0), so the arranger's pick (Task 55) follows the
+choice. One page with a theme per world (name, colours, look), not five designs.
 
 The pattern workbench (Task 61) is a tool for the user, in the app, not a demo page (the user,
 2026-12-10: "tool to adjust and work the patterns"): see the variations per part with their tags,
 loop one over a chord change it fits, edit its steps, tags and weight, export the result into the
-library. A child's view of variations comes later, inside a style world (M11).
+library. Making and editing is the workbench's job; choosing (default, variation, off) is the
+world page's (Task 56), for the child and the user alike.
 
 The style worlds (M11) read the same library.
 

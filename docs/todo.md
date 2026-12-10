@@ -15,6 +15,28 @@ Tasks are separated by a line with three dashes, and each starts with `## Task N
 
 ---
 
+## Task 69: Chillhop — acoustic guitar, warm e-piano, round bass, soft drums
+
+Status: draft (planned 2026-12-10 from the user's words: "chillhop. it should have acoustic
+guitar warm epiano i think, round bass, yea soft drums calm and easy")
+Epic: M14 (v1.3), the fifth style; opens the IndieTrip world (name open)
+Blocked by: Task 60; Task 67 for the guitar
+
+*Goal:* a calm chillhop style with variations like the other four: a slow, lazily swung beat
+(soft kick, brushed or rim-shot snare, quiet hats), warm e-piano chords (sevenths and ninths), a
+round, soft bass, an acoustic guitar picking or strumming lightly. Research its grooves the way
+Task 59 does (memory: music-research-depth), make the variations with Task 60's generator, keep
+them in the workbench.
+
+*Decide during the task:* the sounds: the dance band's e-piano as it is or a warmer render; the
+round bass (a softer render of the finger bass, or the double bass); soft drums (the processed
+acoustic kit of Task 65 played softly, or a lo-fi render with tape-like filtering); the guitar from
+Task 67; the tempo range and how much swing.
+
+*Done when:* the user keeps the style on the phone, calm and easy to play along to.
+
+---
+
 ## Task 67: Folk backing sounds — steel guitar, mandolin chop, a mellow wooden flute
 
 Status: draft (planned 2026-12-10 from the user's words: "i don't like fiddle on backing track.
@@ -323,18 +345,33 @@ hear first.
 
 ---
 
-## Task 56: DanceLaboratory — the first style world page
+## Task 56: The style world page — listen to the options and choose default, variation or off
 
-Status: draft
-Epic: M11
-Blocked by: Task 55
+Status: draft (reworked 2026-12-10 with the user; was "DanceLaboratory — the first style world
+page"; pending when Task 61 is in review)
+Epic: M14 (v1.3), the first part of M11
+Blocked by: Task 55, Task 61
 
-*Goal:* the first world page (`#/dancelab`): the dance styles as a list, each row with play, a
-star and a few controls (variant previous / next, tempo); stars and settings remembered on the
-device; Tyyli shows starred styles first and links here. The demo bench is what to listen from.
+*Goal:* one world page that every style world uses, with a theme per world (name, colours, look):
+DanceLaboratory, HitStudio, VintageWorld, EtnoJourney and IndieTrip (table in epics.md M14). A
+world lists its styles; a style opens to its parts (intro, verse, chorus, ending) and its
+chord-change moves (into the next chord, by chord length). Each option plays at a tap, looped over
+chords it fits; the child or the user marks it default, variation or off (the user, 2026-12-10:
+"listening few options and selecting those that are used by default, and perhaps offered as
+variations"). The choice is the pattern's weight on this device, so songs play it at once. Stars
+on styles; Tyyli shows starred styles first and links to the worlds.
 
-*Decide during the task:* the page's own look, how a world is reached (Tyyli, the song list, the
-menu), which controls a row has. Research and `ux-patterns.md` first.
+*Decisions (locked):* choosing only, no editing (that is the workbench, Task 61); one page
+component, themes as data; each world appears when its first style has variations (DanceLaboratory
+first, with Disko-pop); its own address (`#/…`, navStore). `ux-patterns.md` first, research before
+styling (memory), Finnish texts through `fi.ts`.
+
+*Decide during the task:* how a world is reached (Tyyli, the song list); how a chord-change move
+is shown to a child without theory words (two chord pads and an arrow, coloured by root); how the
+three states look; the worlds' themes.
+
+*Done when:* on the phone, the child opens DanceLaboratory, hears Disko-pop's verse options and two
+moves into the next chord, marks one default and one off, and a song then plays the choice.
 
 ---
 
