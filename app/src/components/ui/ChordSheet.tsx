@@ -82,7 +82,9 @@ export function ChordSheet({ arrangement, songKey, marker = 'tint', beatSeconds 
   const slot = height ? height / visible : MIN_SLOT
   const top = windowTop(currentRow, visible, rows.length)
   return (
-    <div ref={viewport} className="h-full overflow-hidden">
+    // pt-6: room for the ball's hop over the first row (it rises 24 px over its bar); the
+    // measured height leaves the padding out, so the 12 rows still fit.
+    <div ref={viewport} className="h-full overflow-hidden pt-6">
       <div
         ref={list}
         className="relative -translate-y-[calc(var(--top)*var(--slot))] transition-transform duration-500 ease-out will-change-transform motion-reduce:transition-none"
