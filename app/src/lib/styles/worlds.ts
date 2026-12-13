@@ -21,7 +21,7 @@ export const WORLDS: World[] = [
   { id: 'hitstudio', name: T.worlds.hitstudio, styles: ['popballad'] },
   { id: 'vintage', name: T.worlds.vintage, styles: ['swingband'] },
   { id: 'etno', name: T.worlds.etno, styles: ['folkband'] },
-  { id: 'indie', name: T.worlds.indie, styles: ['chillhop', 'porokyyti', 'jouluyo', 'sylvia', 'maakaunis'] },
+  { id: 'indie', name: T.worlds.indie, styles: ['chillhop', 'porokyyti', 'jouluyo', 'sylvia', 'maakaunis', 'varpunen', 'taivassyli'] },
 ]
 
 /** A dance style with options: some lane of its verse or chorus has alternatives. */

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, Delete, Info, Trash2, Undo2, Wand2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Delete, Info, Keyboard, Trash2, Undo2, Wand2 } from 'lucide-react'
 import { Button } from '../components/ui/Button'
 import { IconButton } from '../components/ui/IconButton'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
@@ -8,6 +8,7 @@ import { EditSheet } from '../components/soinnut/EditSheet'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SongNav } from '../components/ui/SongNav'
 import { KeyPanel } from '../components/soinnut/KeyPanel'
+import { KeyboardGrid } from '../components/soinnut/KeyboardGrid'
 import { previewChord } from '../lib/audio/band'
 import type { Chord, Quality } from '../lib/theory/chords'
 import { chordSymbol, QUALITIES, ROOT_COLORS, rootNames } from '../lib/theory/chords'
@@ -89,6 +90,8 @@ export function Soinnut() {
   const undo = useSongStore((s) => s.undo)
   const canUndo = useSongStore((s) => s.past.length > 0)
   const go = useNavStore((s) => s.go)
+  const sub = useNavStore((s) => s.sub)
+  const openSub = useNavStore((s) => s.openSub)
   const [round, setRound] = useState<Round>('roots')
   const [part, setPart] = useState<PartId>('A')
   /** Selected bar; slot null = the whole bar. */
@@ -98,6 +101,8 @@ export function Soinnut() {
   const [help, setHelp] = useState(false)
   const [step, setStep] = useState<Step>('bar')
 
+  // The keyboard grid (Task 95): a mode of Soinnut with its own address, for laptops.
+  if (sub === 'nappaimisto') return <KeyboardGrid />
   if (!song) return null
   const meter = meterOf(song)
   const bars = song.parts[part]
@@ -262,6 +267,10 @@ export function Soinnut() {
           ]}
         />
         <IconButton icon={Info} label={T.nav.help} pressed={help} onClick={() => setHelp(!help)} />
+        {/* Wide screens only: the phone keeps the tap flow (ux-patterns § the keyboard grid). */}
+        <div className="hidden md:block">
+          <IconButton icon={Keyboard} label={T.nappaimisto.open} onClick={() => openSub('nappaimisto')} />
+        </div>
       </div>
 
       <div className="flex gap-1 overflow-x-auto px-3 py-1">

@@ -56,6 +56,9 @@ export const T = {
     fromScore: 'Soinnut nuoteista: {hosts}', // new · EN: Chords read from sheet music: {hosts} (web site names)
     fromCharts: 'Soinnut sointulapuista: {hosts}', // new · EN: Chords from chord charts: {hosts} (web site names)
     fromEar: 'Soinnut korvakuulolta.', // new · EN: Chords written down by ear.
+    licenceCommon: 'Yleinen sointukulku, vapaa soittaa.', // new · EN: A common chord progression, free to play. (a progression chart, not a song)
+    fromTheory: 'Kulku musiikkiteorian sivuilta: {hosts}', // new · EN: The progression from music theory pages: {hosts} (web site names)
+    examples: 'Esimerkkejä: {songs}', // new · EN: Examples: {songs} (songs that use this progression, title and artist)
     simpler: 'Bändi soittaa yksinkertaisemmin: {chords}', // new · EN: The band plays these chords simpler: {chords}
     fitted: 'Joidenkin tahtien pituutta on muutettu.', // new · EN: Some bars were changed to the song's bar length.
   },
@@ -88,6 +91,20 @@ export const T = {
     emptyPart: 'Osassa ei ole sointuja, valitse nuotit vaiheessa 1.', // EN: This part has no chords yet. Enter the notes in step 1.
     toRoots: 'Vaiheeseen 1', // EN: To step 1 (button that goes to round 1)
     nextChord: 'Seuraava sointu', // EN: Next chord (screen reader label of ›)
+  },
+  nappaimisto: {
+    open: 'Kirjoita näppäimistöllä', // new · EN: Type with the keyboard (Soinnut's button, wide screens only: opens the keyboard grid)
+    back: 'Takaisin sointuihin', // new · EN: Back to the chords (screen reader label of the grid's back button)
+    keys: 'Kirjoita sointu ja paina välilyöntiä. Sarkain näyttää vaihtoehdot, | vie seuraavaan tahtiin, piste jatkaa edellistä sointua. B on B♭, H on H.', // new · EN: Type a chord and press Space. Tab shows the choices, | goes to the next bar, a dot continues the chord before. B is B-flat, H is B. (the help line over the grid)
+    keys2: 'Nuolet liikuttavat, askelpalautin tyhjentää, Ctrl+Z peruu, Ctrl+askelpalautin poistaa tahdin. Liittämällä saa monta tahtia: C | G7 | Am F | C', // new · EN: The arrows move, Backspace clears, Ctrl+Z undoes, Ctrl+Backspace removes the bar. Pasting gives many bars: C | G7 | Am F | C (second help line)
+    grid: 'Kappaleen soinnut tahdeittain', // new · EN: The song's chords bar by bar (screen reader name of the grid)
+    cell: '{part}, tahti {bar}, isku {beat}: {chord}', // new · EN: {part}, bar {bar}, beat {beat}: {chord} (screen reader label of one cell)
+    empty: 'tyhjä', // new · EN: empty (a cell with no chord yet)
+    held: 'edellinen sointu jatkuu', // new · EN: the chord before continues (a held beat)
+    unknown: 'En tunne sointua "{text}".', // new · EN: I don't know the chord "{text}". (the status line under the grid)
+    simpler: 'Bändi soittaa sen näin: {chord}', // new · EN: The band plays it like this: {chord} (after a chord the app plays simpler, e.g. Hm7b5 → Hdim)
+    suggest: 'Sointuvaihtoehdot', // new · EN: Chord choices (screen reader name of the Tab list)
+    pasted: '{n} tahtia liitetty', // new · EN: {n} bars pasted (the status line after a paste)
   },
   kappale: {
     title: 'Kappale', // EN: Song
@@ -156,6 +173,10 @@ export const T = {
     sylviaHint: 'Keinuva ja kaihoisa', // new · EN: Swaying and wistful
     maakaunis: 'Kaunismaa', // new · EN: The earth is so beautiful (the hymn: quarter chords, held pad, celesta)
     maakaunisHint: 'Juhlava ja lempeä', // new · EN: Solemn and gentle
+    varpunen: 'Varpunen', // new · EN: The sparrow (3/4 in minor after Varpunen jouluaamuna: harp-like piano, strings, a glockenspiel chirp)
+    varpunenHint: 'Haikea ja lämmin', // new · EN: Wistful and warm
+    taivassyli: 'Taivassyli', // new · EN: Heaven in my arms (a rocking 6/8 lullaby after Taivas sylissäni: broken piano chords, warm pad, bells)
+    taivassyliHint: 'Keinuva tuutulaulu', // new · EN: A rocking lullaby
     purkkapop: 'Purkkapop', // EN: Bubblegum pop
     purkkapopHint: 'Pirteä ja rytmikäs', // EN: Bright and rhythmic
     rock: 'Rock', // EN: Rock

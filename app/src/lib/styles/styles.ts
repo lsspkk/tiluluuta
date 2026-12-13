@@ -27,7 +27,7 @@ export type StyleId =
   | 'pelimannivalssi' | 'hidasvalssi' | 'polska' | 'sottiisi' | 'jenkka' // lib/styles/nordic.ts
   | 'diskopop' | 'euroviisu' | 'synthpop' | 'futurebass' // lib/styles/fun.ts, the dance band
   | 'popballad' | 'swingband' | 'folkband' | 'chillhop' // lib/styles/acoustic.ts, the M14 bands
-  | 'jouluyo' | 'porokyyti' | 'sylvia' | 'maakaunis' // lib/styles/christmas.ts, IndieTrip's Christmas styles
+  | 'jouluyo' | 'porokyyti' | 'sylvia' | 'maakaunis' | 'varpunen' | 'taivassyli' // lib/styles/christmas.ts, IndieTrip's Christmas styles
 
 export interface StyleDef {
   id: StyleId

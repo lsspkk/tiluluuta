@@ -1,7 +1,9 @@
 /**
- * IndieTrip's Christmas styles (2026-12-13): mellow chords, soft drums, a little peculiar. Four
- * ways to accompany, after four songs: "Silent Night" (Jouluyö, 3/4), "Rudolph the Red-Nosed
- * Reindeer" (Porokyyti, 4/4), "Sylvian joululaulu" (12/8) and "Maa on niin kaunis" (4/4). Written by us (GPL-3.0-or-later) in the lane format of
+ * IndieTrip's Christmas styles (2026-12-13): mellow chords, soft drums, a little peculiar. Six
+ * ways to accompany, after six songs: "Silent Night" (Jouluyö, 3/4), "Rudolph the Red-Nosed
+ * Reindeer" (Porokyyti, 4/4), "Sylvian joululaulu" (12/8), "Maa on niin kaunis" (4/4),
+ * "Varpunen jouluaamuna" (Varpunen, 3/4) and "Taivas sylissäni" (Taivassyli, 6/8 written as 3/4,
+ * Task 102). Written by us (GPL-3.0-or-later) in the lane format of
  * lib/styles/fun.ts; the theory behind each lane and its sources: docs/research/christmas-indie.md.
  * First takes, to be kept or dropped by ear in the style studio.
  */
@@ -325,4 +327,153 @@ const MAAKAUNIS: FunStyle = {
   },
 }
 
-export const CHRISTMAS_STYLES: FunStyle[] = [JOULUYO, POROKYYTI, SYLVIA, MAAKAUNIS]
+// ---------- Varpunen (Varpunen jouluaamuna), 3/4 in a minor key ----------
+// After the two printed settings of Kotilainen's song (1913): Ilkka Kuusisto's for voice, harp and
+// strings (Fennica Gehrman, parts hp-str) and Panu Pärssinen's trio (2020, 3/4, "Moderato con
+// calore", its preview page): the low voice holds a dotted half on each bar, the middle voice
+// walks a counter-line in quarters. So: the harp's rolled chord as piano 8ths rising, strings held,
+// the bass a dotted half (the fifth on beat 3 as the alternative), the flute's counter-line in
+// quarters in the chorus. The peculiar touch: the glockenspiel chirps two off-beat 8ths, the sparrow.
+// Drums at a whisper (kick on 1), brushes only in the chorus.
+
+const VARPU_HARP: Lane = withAlts(lane({ a: 50 }, 'a.a.a.a.a.a.'), [
+  { id: 'rollUp', steps: 'a.a.a.......', weight: 2 },
+  { id: 'quarters', steps: 'a...a...a...', weight: 2 },
+  ...leadAlts('a.a.a.a.a.a.', LEADS),
+])
+const VARPU_BASS: Lane = withAlts(lane({ 1: 86, 5: 74 }, '1...........'), [
+  { id: 'oneFive', steps: '1.......5...', weight: 3 },
+  ...moveAlts('1.......?...', { 5: 2, T: 1 }),
+  ...lineAlts('1.......#.?.', ['3', '5'], { P: 2, H: 1 }),
+])
+const VARPU_FLUTE: Lane = withAlts(lane({ a: 44 }, '....a...a...'), [
+  { id: 'three', steps: 'a...a...a...', weight: 2 },
+  { id: 'long', steps: '....a.......', weight: 2 },
+  { id: 'rest', steps: '............', weight: 1 },
+], 3)
+const VARPU_CHIRP: Lane = withAlts(lane({ t: 40 }, '.........t.t'), [
+  { id: 'early', steps: '.....t.t....', weight: 2 },
+  { id: 'none', steps: '............', weight: 3 },
+], 2)
+
+const VARPUNEN: FunStyle = {
+  id: 'varpunen',
+  time: '3/4',
+  bpm: 96,
+  voicing: 'triad',
+  parts: {
+    intro: {
+      drums: {},
+      bass: { inst: 'upright', lane: lane({ 1: 78 }, '1...........'), len: 2.6 },
+      chords: [
+        { inst: 'piano', lane: lane({ a: 46 }, 'a.a.a.a.a.a.'), len: 0.9 },
+        { inst: 'strings', lane: lane({ h: 34 }, 'h'), len: 3 },
+      ],
+      pump: 0,
+    },
+    verse: {
+      drums: { kickSoft: lane({ x: 50 }, 'x...........') },
+      bass: { inst: 'upright', lane: VARPU_BASS, len: 2.6 },
+      chords: [
+        { inst: 'piano', lane: VARPU_HARP, len: 0.9 },
+        { inst: 'strings', lane: lane({ h: 36 }, 'h'), len: 3 },
+        { inst: 'glock', lane: VARPU_CHIRP, len: 0.4, octave: 12 },
+      ],
+      pump: 0,
+    },
+    chorus: {
+      drums: { kickSoft: lane({ x: 56 }, 'x...........'), brush: lane({ x: 30, g: 18 }, '....x.g.x...') },
+      bass: { inst: 'upright', lane: VARPU_BASS, len: 2.6 },
+      chords: [
+        { inst: 'piano', lane: VARPU_HARP, len: 0.9 },
+        { inst: 'strings', lane: lane({ h: 42 }, 'h'), len: 3 },
+        { inst: 'flute', lane: VARPU_FLUTE, len: 0.95, octave: 12 },
+      ],
+      pump: 0,
+    },
+    ending: {
+      drums: { kickSoft: lane({ x: 60 }, 'x') },
+      bass: { inst: 'upright', lane: lane({ 1: 84 }, '1'), len: 3 },
+      chords: [
+        { inst: 'strings', lane: lane({ h: 46 }, 'h'), len: 4 },
+        { inst: 'piano', lane: lane({ a: 48 }, 'a.a.a.a.....'), len: 1.5 },
+      ],
+      pump: 0,
+    },
+  },
+}
+
+// ---------- Taivassyli (Taivas sylissäni), 6/8 written as 3/4: a bar is six 8ths in two groups ----------
+// Carola Häggkvist's ballad "Himlen i min famn" (1999) is a mother's lullaby; it rocks in two groups
+// of three 8ths (the user, 2026-12-13: "6/8 or 3/4, rocking"), and its intro rocks between Am and
+// G over an A pedal (the chord chart, docs/web/xmas-chords-taivas-ug.txt). So: the piano's broken
+// chord in six 8ths (Pianote: six 8ths up and back down fill a bar of 6/8, the lullaby left hand),
+// the bass a dotted quarter on each group (root, then root or fifth), a warm ninth pad; the
+// heaven of the title as a bell chord in a big hall on the bar's first beat in the chorus, where
+// the strings join. Drums: a soft kick on 1 and a brush on the second group, nothing more.
+
+const SYLI_PIANO = (v: number): Lane =>
+  withAlts(lane({ a: v }, 'a.a.a.a.a.a.'), [
+    { id: 'rock', steps: 'a.a.a.a.....', weight: 2 },
+    { id: 'groups', steps: 'a.....a.....', weight: 2 },
+    ...leadAlts('a.a.a.a.a.a.', LEADS),
+  ])
+const SYLI_BASS: Lane = withAlts(lane({ 1: 84, 5: 72 }, '1.....5.....'), [
+  { id: 'root', steps: '1.....1.....', weight: 2 },
+  { id: 'held', steps: '1...........', weight: 2 },
+  ...moveAlts('1.....?.....', { 5: 2, T: 1 }),
+])
+const SYLI_DRUMS = (v: number): PartLanes['drums'] => ({
+  kickSoft: lane({ x: v }, 'x...........'),
+  brush: lane({ x: v - 26 }, '......x.....'),
+})
+
+const TAIVASSYLI: FunStyle = {
+  id: 'taivassyli',
+  time: '3/4',
+  bpm: 78,
+  voicing: 'wide',
+  parts: {
+    intro: {
+      drums: {},
+      bass: { inst: 'upright', lane: lane({ 1: 76 }, '1...........'), len: 2.6 },
+      chords: [
+        { inst: 'piano', lane: lane({ a: 46 }, 'a.a.a.a.a.a.'), len: 0.9 },
+        { inst: 'warmpad', lane: lane({ h: 36 }, 'h'), len: 3, voicing: 'ninth' },
+      ],
+      pump: 0,
+    },
+    verse: {
+      drums: SYLI_DRUMS(52),
+      bass: { inst: 'upright', lane: SYLI_BASS, len: 1.4 },
+      chords: [
+        { inst: 'piano', lane: SYLI_PIANO(50), len: 0.9, voicing: 'triad' },
+        { inst: 'warmpad', lane: lane({ h: 38 }, 'h'), len: 3, voicing: 'ninth' },
+      ],
+      pump: 0,
+    },
+    chorus: {
+      drums: SYLI_DRUMS(58),
+      bass: { inst: 'upright', lane: SYLI_BASS, len: 1.4 },
+      chords: [
+        { inst: 'piano', lane: SYLI_PIANO(56), len: 0.9, voicing: 'triad' },
+        { inst: 'strings', lane: lane({ h: 40 }, 'h'), len: 3 },
+        { inst: 'glockhall', lane: withAlts(lane({ x: 36 }, 'x...........'), [
+          { id: 'rest', steps: '............', weight: 2 },
+        ], 3), len: 2.4, octave: 12 },
+      ],
+      pump: 0,
+    },
+    ending: {
+      drums: { kickSoft: lane({ x: 60 }, 'x') },
+      bass: { inst: 'upright', lane: lane({ 1: 82 }, '1'), len: 3 },
+      chords: [
+        { inst: 'warmpad', lane: lane({ h: 48 }, 'h'), len: 4, voicing: 'ninth' },
+        { inst: 'glockhall', lane: lane({ x: 42 }, 'x'), len: 3, octave: 12 },
+      ],
+      pump: 0,
+    },
+  },
+}
+
+export const CHRISTMAS_STYLES: FunStyle[] = [JOULUYO, POROKYYTI, SYLVIA, MAAKAUNIS, VARPUNEN, TAIVASSYLI]

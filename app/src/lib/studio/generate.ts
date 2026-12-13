@@ -42,12 +42,12 @@ export interface Slot {
 /** The book's style tags our styles answer to (bass.yaml and rhythm.yaml `style:`). */
 const FAMILY: Record<FunStyleId, string> = {
   diskopop: 'disco', euroviisu: 'pop', synthpop: 'pop', futurebass: 'pop',
-  popballad: 'ballad', swingband: 'swing', folkband: 'folk', chillhop: 'chillhop', jouluyo: 'ballad', porokyyti: 'ballad', sylvia: 'ballad', maakaunis: 'ballad',
+  popballad: 'ballad', swingband: 'swing', folkband: 'folk', chillhop: 'chillhop', jouluyo: 'ballad', porokyyti: 'ballad', sylvia: 'ballad', maakaunis: 'ballad', varpunen: 'ballad', taivassyli: 'ballad',
 }
 /** Our styles → the drum families of drums.yaml (measured from the Groove MIDI Dataset). */
 const DRUM_FAMILY: Record<FunStyleId, string> = {
   diskopop: 'dance', euroviisu: 'dance', synthpop: 'dance', futurebass: 'dance',
-  popballad: 'ballad', swingband: 'swing', folkband: 'folk', chillhop: 'hiphop', jouluyo: 'ballad', porokyyti: 'ballad', sylvia: 'ballad', maakaunis: 'ballad',
+  popballad: 'ballad', swingband: 'swing', folkband: 'folk', chillhop: 'hiphop', jouluyo: 'ballad', porokyyti: 'ballad', sylvia: 'ballad', maakaunis: 'ballad', varpunen: 'ballad', taivassyli: 'ballad',
 }
 /** Our lane drums → the drum measured in the dataset. */
 const DRUM_OF: Record<string, string> = {

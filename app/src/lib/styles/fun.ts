@@ -82,7 +82,7 @@ const DRUM_OF: Partial<Record<FunDrum, DrumName>> = {
 
 export type FunStyleId =
   | 'diskopop' | 'euroviisu' | 'synthpop' | 'futurebass' | 'popballad' | 'swingband' | 'folkband' | 'chillhop'
-  | 'jouluyo' | 'porokyyti' | 'sylvia' | 'maakaunis' // lib/styles/christmas.ts, IndieTrip's Christmas styles
+  | 'jouluyo' | 'porokyyti' | 'sylvia' | 'maakaunis' | 'varpunen' | 'taivassyli' // lib/styles/christmas.ts, IndieTrip's Christmas styles
 
 export interface FunStyle {
   id: FunStyleId

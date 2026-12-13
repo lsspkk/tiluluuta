@@ -8,9 +8,10 @@
     {
       "id": "axis",
       "title": "Axis-kulku I–V–vi–IV",
-      "otherTitles": [
-        "Axis progression",
-        "Four Chords"
+      "examples": [
+        "One of Us (Joan Osborne)",
+        "Someone Like You (Adele)",
+        "Africa (Toto)"
       ],
       "time": "4/4",
       "key": "C",
@@ -37,21 +38,22 @@
       ],
       "source": {
         "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
-          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression"
+          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression",
+          "https://www.hooktheory.com/blog/i-analyzed-the-chords-of-1300-popular-songs-for-patterns-this-is-what-i-found/",
+          "https://github.com/music-x-lab/POP909-Dataset"
         ],
-        "method": "charts",
+        "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "Examples named on the theory page: One of Us (Joan Osborne), American Idiot (Green Day); Umbrella (Rihanna) starts it from IV. The Axis of Awesome's Four Chords medley shows how common it is."
+      "notes": "The four-chord loop of pop: tonic, dominant, relative minor, subdominant. In POP909 (909 pop songs, scripts/pop909-loops.mjs) its rotations loop in 1.8 % of the songs; Hooktheory's 1300-song study finds IV and V as common as I."
     },
     {
       "id": "herkka",
       "title": "Herkkä kulku vi–IV–I–V",
-      "otherTitles": [
-        "Sensitive female chord progression",
-        "pop-punk progression"
+      "examples": [
+        "Zombie (The Cranberries)"
       ],
       "time": "4/4",
       "key": "C",
@@ -78,23 +80,23 @@
       ],
       "source": {
         "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
-          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression"
+          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression",
+          "https://mixedinkey.com/captain-plugins/wiki/the-10-biggest-chord-progressions-of-2020/"
         ],
-        "method": "charts",
+        "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "The same four chords as the Axis progression, started from vi: it sounds more wistful (the theory page calls it the pessimistic order)."
+      "notes": "The Axis chords started from vi (the theory page calls it the pessimistic order): the loop feels minor. Mixed In Key lists it in A minor as i–VI–III–VII."
     },
     {
       "id": "viiskyt",
       "title": "50-luvun kulku I–vi–IV–V",
-      "otherTitles": [
-        "'50s progression",
-        "doo-wop progression",
-        "Heart and Soul chords",
-        "Stand by Me changes"
+      "examples": [
+        "Stand by Me (Ben E. King)",
+        "Heart and Soul (Hoagy Carmichael)",
+        "Blue Moon (Rodgers ja Hart)"
       ],
       "time": "4/4",
       "key": "C",
@@ -121,32 +123,67 @@
       ],
       "source": {
         "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
-          "https://en.wikipedia.org/wiki/50s_progression"
+          "https://en.wikipedia.org/wiki/50s_progression",
+          "https://github.com/music-x-lab/POP909-Dataset"
         ],
-        "method": "charts",
+        "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "The doo-wop turnaround; its nicknames come from Heart and Soul and Stand by Me. A variation I–IV–vi–V is in More Than a Feeling (Boston)."
+      "notes": "The doo-wop loop, named after Heart and Soul and Stand by Me. The commonest four-chord loop family in POP909: 5.2 % of the songs loop it."
+    },
+    {
+      "id": "nouseva",
+      "title": "Nouseva kulku I–iii–IV–V",
+      "time": "4/4",
+      "key": "C",
+      "bpm": 92,
+      "style": "pop",
+      "parts": {
+        "intro": {
+          "bars": "F . . . | G . . ."
+        },
+        "A": {
+          "bars": "C . . . | Em . . . | F . . . | G . . ."
+        },
+        "loppu": {
+          "bars": "C . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
+        "urls": [
+          "https://github.com/music-x-lab/POP909-Dataset",
+          "https://www.hooktheory.com/blog/i-analyzed-the-chords-of-1300-popular-songs-for-patterns-this-is-what-i-found/"
+        ],
+        "method": "theory",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The bass climbs C–E–F–G. Measured, not from a theory page: the third commonest four-chord loop family in POP909 (2.1 % of the songs). Hooktheory: after iii comes vi or IV in 93 % of pop songs, so iii–IV is the natural step."
     },
     {
       "id": "kolme",
-      "title": "Kolmen soinnun kulku I–IV–V",
-      "otherTitles": [
-        "three-chord song",
-        "I–IV–V–I"
-      ],
+      "title": "Kolmen soinnun kulku I–IV–V–I",
       "time": "4/4",
       "key": "G",
       "bpm": 120,
       "style": "rock",
       "parts": {
         "intro": {
-          "bars": "D7 . . . | D7 . . ."
+          "bars": "D7 . . ."
         },
         "A": {
-          "bars": "G . . . | C . . . | D . . . | C . . ."
+          "bars": "G . . . | C . . . | D7 . . . | G . . ."
         },
         "loppu": {
           "bars": "G . . ."
@@ -162,20 +199,23 @@
       ],
       "source": {
         "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
-          "https://en.wikipedia.org/wiki/I%E2%80%93IV%E2%80%93V%E2%80%93I"
+          "https://en.wikipedia.org/wiki/I%E2%80%93IV%E2%80%93V%E2%80%93I",
+          "https://github.com/music-x-lab/POP909-Dataset"
         ],
-        "method": "charts",
+        "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "The three main chords of a key: tonic, subdominant, dominant. The base of rock and roll and of most folk and children's songs."
+      "notes": "The three main chords of a key: tonic, subdominant, dominant, home again. The base of rock and roll and of most folk and children's songs. IV–V–I is the commonest three-chord loop in POP909 (8.5 % of the songs)."
     },
     {
       "id": "kaanon",
       "title": "Kaanonin kulku",
-      "otherTitles": [
-        "Pachelbel's Canon progression"
+      "examples": [
+        "Basket Case (Green Day)",
+        "Don't Look Back in Anger (Oasis)",
+        "Streets of London (Ralph McTell)"
       ],
       "time": "4/4",
       "key": "C",
@@ -197,33 +237,34 @@
         "A",
         "A",
         "A",
-        "A",
         "loppu"
       ],
       "source": {
         "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
           "https://en.wikipedia.org/wiki/Pachelbel%27s_Canon"
         ],
-        "method": "charts",
+        "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "The bass line of Pachelbel's Canon in D (about 1690, public domain), I–V–vi–iii–IV–I–IV–V, here in C. Rain and Tears (Aphrodite's Child) was built on it."
+      "notes": "The harmony of Pachelbel's Canon in D (about 1690, public domain), I–V–vi–iii–IV–I–IV–V, two chords a bar, here in C."
     },
     {
       "id": "andalusia",
       "title": "Andalusialainen kadenssi i–VII–VI–V",
-      "otherTitles": [
-        "Andalusian cadence"
+      "examples": [
+        "Runaway (Del Shannon)",
+        "Hit the Road Jack (Ray Charles)",
+        "Walk, Don't Run (The Ventures)"
       ],
       "time": "4/4",
       "key": "Am",
       "bpm": 96,
-      "style": "bossa",
+      "style": "folkband",
       "parts": {
         "intro": {
-          "bars": "E7 . . . | E7 . . ."
+          "bars": "E7 . . ."
         },
         "A": {
           "bars": "Am . . . | G . . . | F . . . | E7 . . ."
@@ -242,20 +283,22 @@
       ],
       "source": {
         "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
-          "https://en.wikipedia.org/wiki/Andalusian_cadence"
+          "https://en.wikipedia.org/wiki/Andalusian_cadence",
+          "https://github.com/music-x-lab/POP909-Dataset"
         ],
-        "method": "charts",
+        "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "Four steps down to the dominant, from flamenco; examples on the theory page: Runaway (Del Shannon), Sultans of Swing (Dire Straits), Happy Together (The Turtles), California Dreamin' (The Mamas and the Papas)."
+      "notes": "Four steps down to the dominant, from flamenco; the major V (E7, with G♯) pulls back to Am. In POP909 the same loop in the relative major (vi–V–IV–III) is in 1.1 % of the songs."
     },
     {
       "id": "rokki",
       "title": "Rock-kulku I–V–♭VII–IV",
-      "otherTitles": [
-        "I–V–♭VII–IV"
+      "examples": [
+        "(You Make Me Feel Like) A Natural Woman (Carole King)",
+        "Rio (Duran Duran)"
       ],
       "time": "4/4",
       "key": "A",
@@ -282,21 +325,21 @@
       ],
       "source": {
         "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
           "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression"
         ],
-        "method": "charts",
+        "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "Two I–V pairs, the second a whole step lower (A–E, G–D), which gives a rock drive; the theory page lists it as a variation of I–V–vi–IV."
+      "notes": "Two I–V pairs, the second a whole step lower (A–E, G–D), which gives a rock drive; the ♭VII (G) comes from the mixolydian mode. The theory page lists it as a variation of I–V–vi–IV."
     },
     {
       "id": "kuninkaantie",
       "title": "Kuninkaantie IV–V–iii–vi",
-      "otherTitles": [
-        "Royal road progression",
-        "ōdō shinkō"
+      "examples": [
+        "Never Gonna Give You Up (Rick Astley)",
+        "I Should Be So Lucky (Kylie Minogue)"
       ],
       "time": "4/4",
       "key": "C",
@@ -310,7 +353,7 @@
           "bars": "Fmaj7 . . . | G7 . . . | Em7 . . . | Am . . ."
         },
         "loppu": {
-          "bars": "C . . ."
+          "bars": "Fmaj7 . . ."
         }
       },
       "form": [
@@ -323,20 +366,23 @@
       ],
       "source": {
         "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
-          "https://en.wikipedia.org/wiki/Royal_road_progression"
+          "https://en.wikipedia.org/wiki/Royal_road_progression",
+          "https://github.com/music-x-lab/POP909-Dataset"
         ],
-        "method": "charts",
+        "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "Japan's favourite pop progression (in 40 % of the twenty best-selling Japanese singles, says the theory page), also in Stock Aitken Waterman's Eurodisco hits."
+      "notes": "Japan's favourite pop progression (in 40 % of the twenty best-selling Japanese singles, says the theory page), also in Stock Aitken Waterman's Eurodisco hits. In POP909 its family (IV–V–iii–vi and IV–V–vi–iii) loops in about 2 % of the songs."
     },
     {
       "id": "ivii",
       "title": "Kulku I–V–ii–IV",
-      "otherTitles": [
-        "I–V–ii–IV"
+      "examples": [
+        "Just Like Heaven (The Cure)",
+        "All Star (Smash Mouth)",
+        "Closing Time (Semisonic)"
       ],
       "time": "4/4",
       "key": "C",
@@ -363,29 +409,62 @@
       ],
       "source": {
         "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
           "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression"
         ],
-        "method": "charts",
+        "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "The Axis progression with ii in place of vi: Just Like Heaven (The Cure), All Star (Smash Mouth), Closing Time (Semisonic) are named on the theory page."
+      "notes": "The Axis progression with ii in place of vi: a lighter, open sound."
+    },
+    {
+      "id": "mollikadenssi",
+      "title": "Mollikadenssi i–iv–V–i",
+      "time": "4/4",
+      "key": "Am",
+      "bpm": 84,
+      "style": "popballad",
+      "parts": {
+        "intro": {
+          "bars": "E7 . . ."
+        },
+        "A": {
+          "bars": "Am . . . | Dm . . . | E7 . . . | Am . . ."
+        },
+        "loppu": {
+          "bars": "Am . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
+        "urls": [
+          "https://mixedinkey.com/captain-plugins/wiki/the-10-biggest-chord-progressions-of-2020/"
+        ],
+        "method": "theory",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "A minor key's strongest way home: E7 has G♯, the leading note a half step under A, outside the natural minor scale (Mixed In Key: listen to E7 against Em at the same place)."
     },
     {
       "id": "popblues",
       "title": "12-tahdin blues",
-      "otherTitles": [
-        "twelve-bar blues",
-        "shuffle blues"
-      ],
       "time": "4/4",
       "key": "C",
       "bpm": 112,
       "style": "rock",
       "parts": {
         "intro": {
-          "bars": "G7 . . . | G7 . . ."
+          "bars": "G7 . . ."
         },
         "A": {
           "bars": "C7 . . . | F7 . . . | C7 . . . | C7 . . . | F7 . . . | F7 . . . | C7 . . . | C7 . . . | G7 . . . | F7 . . . | C7 . . . | G7 . . ."
@@ -403,14 +482,14 @@
       ],
       "source": {
         "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
           "https://en.wikipedia.org/wiki/Twelve-bar_blues"
         ],
-        "method": "charts",
+        "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "The shuffle blues with the quick change to IV in bar 2 and the V–IV–I ending line; every chord a seventh."
+      "notes": "The shuffle blues with the quick change to IV in bar 2 and the V–IV–I ending line; every chord a seventh. The last bar turns back with G7."
     }
   ]
 }

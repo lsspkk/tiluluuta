@@ -21,7 +21,8 @@ export interface ChartSource {
   licence: string
   reason: string
   urls: string[]
-  method: 'score' | 'charts' | 'ear'
+  /** `theory`: a named progression written from music theory pages (the study collections, Task 94). */
+  method: 'score' | 'charts' | 'ear' | 'theory'
   adaptedBy: string
 }
 
@@ -29,6 +30,8 @@ export interface Chart {
   id: string
   title: string
   otherTitles?: string[]
+  /** Songs that use the progression, "Title (Artist)", from the theory page (a progression chart only). */
+  examples?: string[]
   music?: string
   lyrics?: string
   time: string

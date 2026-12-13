@@ -49,7 +49,9 @@ export function ChartView({ chart }: ChartViewProps) {
   }
 
   const { source } = chart
-  const method = source.method === 'score' ? T.kokoelmat.fromScore : source.method === 'charts' ? T.kokoelmat.fromCharts : T.kokoelmat.fromEar
+  const method = { score: T.kokoelmat.fromScore, charts: T.kokoelmat.fromCharts, ear: T.kokoelmat.fromEar, theory: T.kokoelmat.fromTheory }[source.method]
+  const licences: Record<string, string> = { 'public domain': T.kokoelmat.licencePublic, 'common practice': T.kokoelmat.licenceCommon }
+  const licence = licences[source.licence] ?? T.kokoelmat.licenceChords
   const sheet = status !== 'stopped' && playback.arrangement ? playback.arrangement : arrangement
 
   return (
@@ -59,9 +61,10 @@ export function ChartView({ chart }: ChartViewProps) {
           <p>{[chart.otherTitles?.join(' · '), chart.music && fill(T.kokoelmat.music, { who: chart.music })].filter(Boolean).join(' — ')}</p>
         )}
         <p>
-          {source.licence === 'public domain' ? T.kokoelmat.licencePublic : T.kokoelmat.licenceChords}{' '}
+          {licence}{' '}
           {fill(method, { hosts: hostsOf(source.urls) })}
         </p>
+        {chart.examples?.length ? <p>{fill(T.kokoelmat.examples, { songs: chart.examples.join(', ') })}</p> : null}
         {approximations.length > 0 && <p>{fill(T.kokoelmat.simpler, { chords: approximations.join(', ') })}</p>}
         {fitted && <p>{T.kokoelmat.fitted}</p>}
       </div>

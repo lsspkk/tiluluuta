@@ -30,7 +30,7 @@ export function familyOfStyle(id: StyleId): Family | undefined {
 /** The look of styles outside the 4/4 families (waltzes, marches, 6/8): by genre. */
 const LOOK_OF: Partial<Record<StyleId, FamilyId>> = {
   valssi: 'pop', kehtolaulu: 'chill', hidasvalssi: 'pop', kantrivalssi: 'folk', jazzvalssi: 'jazz', pelimannivalssi: 'folk', polska: 'folk',
-  polkka: 'folk', marssi: 'folk', dixie: 'jazz', tuutu68: 'chill', jouluyo: 'chill', swing68: 'jazz', blues68: 'jazz', marssi68: 'folk',
+  polkka: 'folk', marssi: 'folk', dixie: 'jazz', tuutu68: 'chill', jouluyo: 'chill', varpunen: 'chill', taivassyli: 'chill', swing68: 'jazz', blues68: 'jazz', marssi68: 'folk',
 }
 
 export function lookOf(id: StyleId): FamilyId {

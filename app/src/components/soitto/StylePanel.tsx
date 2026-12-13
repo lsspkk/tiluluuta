@@ -54,7 +54,9 @@ export function StylePanel({ song, onPick }: StylePanelProps) {
               <span aria-hidden className={`absolute inset-0 ${on ? '' : 'opacity-50'}`}>
                 <Art id={style.id} family={lookOf(style.id)} />
               </span>
-              <span aria-hidden className={`absolute inset-0 ${on ? 'bg-black/25' : 'bg-black/40'}`} />
+              <span aria-hidden className={`absolute inset-0 ${on ? 'bg-black/10' : 'bg-black/35'}`} />
+              {/* A dark radial layer under the centred name: the light pictures need it (Task 101's mock), the edges stay bright. */}
+              <span aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(0_0_0/0.75)_0%,rgb(0_0_0/0.45)_45%,transparent_75%)]" />
               <span className="relative [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">{style.name}</span>
             </button>
           )

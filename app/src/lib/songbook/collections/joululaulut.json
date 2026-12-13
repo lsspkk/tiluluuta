@@ -131,6 +131,75 @@
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
       "notes": "15 bars counted from the Norwegian hymnal's score (melody only, D major, 4/4); the chords are ours, written to the melody. Three verses, as the hymnal prints. Intro: the last line."
+    },
+    {
+      "id": "varpunen",
+      "title": "Varpunen jouluaamuna",
+      "music": "Otto Kotilainen 1913",
+      "time": "3/4",
+      "key": "Cm",
+      "bpm": 96,
+      "style": "varpunen",
+      "fallbackStyle": "valssi",
+      "parts": {
+        "intro": { "bars": "Cm . . | Bb . . | Ab . . | Eb . . | Fm . . | Cm . . | G7 . . | Cm . ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "Cm . . | Fm . . | Cm . . | Gm . . | Cm . . | Fm . . | Bb . . | Eb . . | Cm . . | Gm . . | Eb7 . . | D7 . . | Cm . . | G7 . . | Fm . G7 | Cm . ."
+        },
+        "vali": { "label": "välisoitto", "bars": "Cm . . | Bb . . | Ab . . | Eb . . | Fm . . | Cm . . | G7 . . | Cm . ." },
+        "loppu": { "bars": "Cm . ." }
+      },
+      "form": ["intro", "A", "vali", "A", "vali", "A", "vali", "A", "vali", "loppu"],
+      "source": {
+        "licence": "public domain",
+        "reason": "melody 1913, Kotilainen died 1936",
+        "urls": [
+          "https://www.guitartabsexplorer.com/misc-christmas/varpunen-jouluaamuna-chords",
+          "https://es.ultimate-guitar.com/tab/3454430",
+          "https://webshop.fennicagehrman.fi/onix/media/2739781"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In C minor (the user's key). Two charts agree line by line (one in Cm; one in Am, moved to Cm); the last line follows the Am chart (iv, V7), the Cm chart has Hdim for them. 3/4 from Pärssinen's trio (Fennica Gehrman 2020, its preview page), one chord a bar, 16 bars a verse. Four verses, as both charts print; intro, interludes and outro are the Am chart's instrumental line."
+    },
+    {
+      "id": "taivassyli",
+      "title": "Taivas sylissäni",
+      "otherTitles": ["Himlen i min famn"],
+      "music": "Carola Häggkvist and co-writers 1999",
+      "time": "3/4",
+      "key": "Am",
+      "bpm": 78,
+      "style": "taivassyli",
+      "fallbackStyle": "kehtolaulu",
+      "parts": {
+        "intro": { "bars": "Am . . | G/A . . | Am . . | G/A . ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "Am . . | Dm7 . . | G7 . . | Cmaj7 . . | F . . | Dm7 . . | Hm7b5 . . | E7 . . | Am . . | Dm7 . . | G7 . . | Cmaj7 . . | Dm . . | Am/C . . | Hm7b5 . E7 | Am . ."
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "Am . . | Dm7 . . | G7 . . | Cmaj7 . . | F . . | Dm6 . . | E7sus4 . . | E7 . . | Am . . | Dm7 . . | G7 . . | C . . | Dm7 . . | Am/C . . | Hm7b5 . E7 | Am . ."
+        },
+        "vali": { "label": "välisoitto", "bars": "G/A . . | Am . . | G/A . . | Am . ." },
+        "loppu": { "bars": "Am . . | Dm7 . . | G . . | Cmaj7 . . | D . . | Am/C . . | Hm7b5 . E7 | Am . ." }
+      },
+      "form": ["intro", "A", "B", "vali", "A", "B", "vali", "A", "B", "loppu"],
+      "source": {
+        "licence": "chords only",
+        "reason": "in copyright (Häggkvist 1999): only the chord changes, as facts, and the title; no lyrics, no melody",
+        "urls": [
+          "https://www.chords-and-tabs.net/song/name/suvi-terasniska-taivas-sylissani-2",
+          "https://tabs.ultimate-guitar.com/tab/2230801",
+          "https://www.guitartabsexplorer.com/misc-christmas/himlen-i-mitt-fang-chords"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In A minor. Two Finnish charts agree chord for chord; the Norwegian chart (Himlen i mitt fang) has the same changes as plain triads. A third chart (ultimate-guitar 6699446) differs and was not used. 6/8 written as 3/4 (each bar six 8ths in two groups; the taivassyli style rocks in them), one chord a bar as the charts place them, 16 bars a verse and a chorus. Three verses, each with the chorus; the outro is the first line again ending on D (Am/C, Hm7b5, E7, Am)."
     }
   ]
 }
