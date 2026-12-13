@@ -1,391 +1,261 @@
 {
- "count": 388,
- "bytes": 10701300,
+ "count": 311,
+ "bytes": 5643791,
  "files": [
   {
-   "path": "piano/MF A3.m4a",
-   "bytes": 107773,
-   "sha1": "6c2ee111a4c554f69fb13ea467b5d37caee54db9"
+   "path": "fun/piano/36.m4a",
+   "bytes": 27546,
+   "sha1": "612a834ac1f67d89b74d051735b1ec389e95f564"
   },
   {
-   "path": "piano/MF B2.m4a",
-   "bytes": 131355,
-   "sha1": "07bf43a9e7b480aeb939115cd8d75e0f5fe68242"
+   "path": "fun/piano/39.m4a",
+   "bytes": 27562,
+   "sha1": "fdaff323c8f108076cca8fe4e1a7f578add6f47e"
   },
   {
-   "path": "piano/Mf B4.m4a",
-   "bytes": 74433,
-   "sha1": "9b10c1aabdd0de4419b136359086885477395253"
+   "path": "fun/piano/42.m4a",
+   "bytes": 27334,
+   "sha1": "5105031cc6c57cfeaeb539542961db3dcccf8869"
   },
   {
-   "path": "piano/MF C2.m4a",
-   "bytes": 184936,
-   "sha1": "1e6c3bdadcf61d003aece7ee02d483b106e9ce21"
+   "path": "fun/piano/45.m4a",
+   "bytes": 26950,
+   "sha1": "73833981d348fe209027f2b11acd883a6f7d4c0b"
   },
   {
-   "path": "piano/MF C4.m4a",
-   "bytes": 70841,
-   "sha1": "2a917ea108c169dbe36b35af98c4024d4ef6bd74"
+   "path": "fun/piano/48.m4a",
+   "bytes": 26835,
+   "sha1": "58fd0c02d24c56104776156e7622e0a58542932a"
   },
   {
-   "path": "piano/MF D2.m4a",
-   "bytes": 166443,
-   "sha1": "378fdc3e10b7189ec5edbe8c9807a5911f47d06b"
+   "path": "fun/piano/51.m4a",
+   "bytes": 26973,
+   "sha1": "393b7a3260fa0247cdc8ec10f5108af46e41be2f"
   },
   {
-   "path": "piano/MF D3.m4a",
-   "bytes": 149730,
-   "sha1": "bfb61f920806ab03693bbf9ed3bfeba7e3a8ef62"
+   "path": "fun/piano/54.m4a",
+   "bytes": 27012,
+   "sha1": "7ee65f609c0f34b7819d18f757ea73c19287e19e"
   },
   {
-   "path": "piano/Mf D4.m4a",
-   "bytes": 88564,
-   "sha1": "8847894cbc1f5cfb4791d6dc53ece76eb1fa00d0"
+   "path": "fun/piano/57.m4a",
+   "bytes": 24636,
+   "sha1": "00d0119b880d766f01b111163e883c72d8400c46"
   },
   {
-   "path": "piano/MF F2.m4a",
-   "bytes": 188560,
-   "sha1": "fd04082824d589aaf0e0de090775296d204bde3f"
+   "path": "fun/piano/60.m4a",
+   "bytes": 26430,
+   "sha1": "146bc3819a8c87a29a7370be782c326a096691e9"
   },
   {
-   "path": "piano/MF F3.m4a",
-   "bytes": 107752,
-   "sha1": "1dfa380626f02cf162050e062c671f3333976d2a"
+   "path": "fun/piano/63.m4a",
+   "bytes": 25843,
+   "sha1": "e0870525acc7d37439a0a2edb51ebfe73ba7a8d9"
   },
   {
-   "path": "piano/Mf F4.m4a",
-   "bytes": 113447,
-   "sha1": "4b23de4d28d81e0a0c1cf2e4afe7e523348e7c34"
+   "path": "fun/piano/66.m4a",
+   "bytes": 25561,
+   "sha1": "50d7a333df179f143f8ca2daf3a9aea225ac96b9"
   },
   {
-   "path": "piano/MF G#2.m4a",
-   "bytes": 175191,
-   "sha1": "8535e2521a25f3526fb5e8219f6ffd83e17e0b22"
+   "path": "fun/piano/69.m4a",
+   "bytes": 25043,
+   "sha1": "af9ef4dada0dcbb2a6225f72ec622bbb4f18cd8f"
   },
   {
-   "path": "piano/Mf G#4.m4a",
-   "bytes": 51811,
-   "sha1": "be265fe6ae323199a92449073beb2fc2a753f90a"
+   "path": "fun/piano/72.m4a",
+   "bytes": 24151,
+   "sha1": "099121b550eecad21bccf964cf269e797716ad7b"
   },
   {
-   "path": "piano/MF G3.m4a",
-   "bytes": 120547,
-   "sha1": "f26a81ca7a7f00869bbe1eb8c1f387b14f775e68"
+   "path": "fun/piano/75.m4a",
+   "bytes": 24689,
+   "sha1": "552f360b13bb3d7df2b467e5a4f42a47a436b2da"
   },
   {
-   "path": "piano/Mp A3.m4a",
-   "bytes": 103563,
-   "sha1": "2b5f5177211fc07ba3a12e63c7b5f5f5062d609f"
+   "path": "fun/piano/78.m4a",
+   "bytes": 23066,
+   "sha1": "77de15f696a5575440f0b62126ccdcc6e9c0ea2d"
   },
   {
-   "path": "piano/Mp B2.m4a",
-   "bytes": 174738,
-   "sha1": "964e06040c7a231ba1846bd30a1166655aa37ad7"
+   "path": "fun/piano/81.m4a",
+   "bytes": 23521,
+   "sha1": "4ee3ceaee7cf094c1f07e3a2bc57a90878a9a938"
   },
   {
-   "path": "piano/Mp B4.m4a",
-   "bytes": 80913,
-   "sha1": "22abc0d7e87b14c5730ce399f7d65060cc04c7d5"
+   "path": "fun/piano/84.m4a",
+   "bytes": 23604,
+   "sha1": "b92615be4f9d6a66f6d1a64d54216f9f3bd58571"
   },
   {
-   "path": "piano/Mp C2.m4a",
-   "bytes": 148633,
-   "sha1": "455b0e5ea45e1e898c312fa224c93fb719252a1e"
+   "path": "fun/piano/87.m4a",
+   "bytes": 22178,
+   "sha1": "1bd442f6d6a45b4ea93bf9ed100438f5f6b78405"
   },
   {
-   "path": "piano/Mp C4.m4a",
-   "bytes": 64165,
-   "sha1": "a7c0e5258dfc733fc4ae6fa729fab2a7aeff0feb"
+   "path": "fun/upright/28.m4a",
+   "bytes": 17220,
+   "sha1": "881ce249adebe262c1d0b151f7438d8aeaec6dc4"
   },
   {
-   "path": "piano/Mp D2.m4a",
-   "bytes": 114044,
-   "sha1": "a28d206ba4f8d5491e4a48e4741627bb1ea60b49"
+   "path": "fun/upright/31.m4a",
+   "bytes": 17347,
+   "sha1": "122c59ec5505dac5d623e1b0aace9acd5dd366d2"
   },
   {
-   "path": "piano/Mp D3.m4a",
-   "bytes": 121465,
-   "sha1": "bd48522e0a0cd521daca933aa9b95330a6070374"
+   "path": "fun/upright/34.m4a",
+   "bytes": 16503,
+   "sha1": "86a66b7417b2f280fc7937775ac8c8e4ef02c4a9"
   },
   {
-   "path": "piano/Mp D4.m4a",
-   "bytes": 93533,
-   "sha1": "a1ac134db4953c878963a41ca91abe6f67b5dc2f"
+   "path": "fun/upright/37.m4a",
+   "bytes": 16506,
+   "sha1": "cec8e406eb13a2b321f646c81866beffafeb221a"
   },
   {
-   "path": "piano/Mp F2.m4a",
-   "bytes": 171631,
-   "sha1": "7c10891f64319e08df40f7ac2ec85fb67175527a"
+   "path": "fun/upright/40.m4a",
+   "bytes": 16427,
+   "sha1": "2cff16a7c1c9f8b6b47d5c423572b3c4c2dc2aa0"
   },
   {
-   "path": "piano/Mp F3.m4a",
-   "bytes": 110247,
-   "sha1": "7a8bc1ed840a34099194c4b476fddebbf09d3f36"
+   "path": "fun/upright/43.m4a",
+   "bytes": 16387,
+   "sha1": "2df1e14370a406a7b1628b8e7e70ad43a0b8b1e9"
   },
   {
-   "path": "piano/Mp F4.m4a",
-   "bytes": 95600,
-   "sha1": "cdadb042074fe819879b7a5701cc79f42fc77cec"
+   "path": "fun/upright/46.m4a",
+   "bytes": 16358,
+   "sha1": "71723c68cef1b85afd07f2c51352d772d02bae27"
   },
   {
-   "path": "piano/Mp G#2.m4a",
-   "bytes": 156937,
-   "sha1": "0515903514dffa316ac04630b5b47e6d27597186"
+   "path": "fun/upright/49.m4a",
+   "bytes": 16649,
+   "sha1": "7396cba38c4ad42c4807d1067318f7c651a94349"
   },
   {
-   "path": "piano/Mp G#4.m4a",
-   "bytes": 87876,
-   "sha1": "6562410675343c54f03c0dc57078ba930ca9ab38"
+   "path": "fun/upright/52.m4a",
+   "bytes": 16458,
+   "sha1": "5e8478a7fa1b6ab7210fa9925b8da8de34374489"
   },
   {
-   "path": "piano/Mp G3.m4a",
-   "bytes": 97582,
-   "sha1": "75a76872d3725a14d516df7ca81c971f977e376b"
+   "path": "fun/upright/55.m4a",
+   "bytes": 16309,
+   "sha1": "ddbda192f382d526f459a5a3656448f8ef80e403"
   },
   {
-   "path": "bass/d_smolken_rubner_bass_pizz.sfz",
-   "bytes": 23828,
-   "sha1": "6b412734752ede03e98f9d57339234060259d1d1"
+   "path": "fun/drums/acrash.m4a",
+   "bytes": 25256,
+   "sha1": "1fa6cace6b9754e64e0b790db97cf3cd09b9ef39"
   },
   {
-   "path": "bass/pizz/pizz_a2_fa.m4a",
-   "bytes": 56613,
-   "sha1": "22e933feb4089bfb50d8cb3d2d853bd515cf5858"
+   "path": "fun/drums/ahat.m4a",
+   "bytes": 4160,
+   "sha1": "3f269b53ea55ca9fc490804ac5cb54402b64a991"
   },
   {
-   "path": "bass/pizz/pizz_a2_ma.m4a",
-   "bytes": 56646,
-   "sha1": "1ca27e9361bb8e4bbf74969771ae3f617ae69627"
+   "path": "fun/drums/ahatOpen.m4a",
+   "bytes": 25877,
+   "sha1": "402f5dd2a9edc1aafbb037de210574adf500ee02"
   },
   {
-   "path": "bass/pizz/pizz_a2_pa.m4a",
-   "bytes": 41344,
-   "sha1": "f013f1ca29280fb10bfd3158600c704ac0951f7f"
+   "path": "fun/drums/akick.m4a",
+   "bytes": 7659,
+   "sha1": "39d3a01b6a4f359e6d174a33b4e5dc9bc6610167"
   },
   {
-   "path": "bass/pizz/pizz_a3_fa.m4a",
-   "bytes": 18102,
-   "sha1": "b6906946fb9d6b094d27aab882315c574de1d964"
+   "path": "fun/drums/asnare.m4a",
+   "bytes": 10919,
+   "sha1": "0d6c2d876841e53af421e16a28c21bbef85ee2ca"
   },
   {
-   "path": "bass/pizz/pizz_a3_ma.m4a",
-   "bytes": 16812,
-   "sha1": "5c541a4d3e4413cfc3e40c511c5fc04e753b014e"
+   "path": "fun/drums/brush.m4a",
+   "bytes": 7028,
+   "sha1": "e7e418f106527ec876ff4d0fde3e0d9f3b22a616"
   },
   {
-   "path": "bass/pizz/pizz_a3_pa.m4a",
-   "bytes": 18652,
-   "sha1": "b1384c70abfcf5f750dc5f5d45549af0355723b0"
+   "path": "fun/drums/clap.m4a",
+   "bytes": 3103,
+   "sha1": "8b17fdc7215f99c71b025cad820f2e9547b4bab6"
   },
   {
-   "path": "bass/pizz/pizz_bb1_fa.m4a",
-   "bytes": 39635,
-   "sha1": "e4d82d650e5172eadeebb1af8518482df768288b"
+   "path": "fun/drums/crash.m4a",
+   "bytes": 10429,
+   "sha1": "ee7d6fbdf127d80c30c740cdc1ea486f70585d46"
   },
   {
-   "path": "bass/pizz/pizz_bb1_pa.m4a",
-   "bytes": 41012,
-   "sha1": "87c8677a4fec57b088f865942f74250470a1a911"
+   "path": "fun/drums/hat.m4a",
+   "bytes": 2148,
+   "sha1": "2914f14fe19505641a63adbab17defb6fd2aa43b"
   },
   {
-   "path": "bass/pizz/pizz_c1_fa.m4a",
-   "bytes": 65225,
-   "sha1": "3b46d66db56b2dd4e3eacf2d736e66ee3e42725a"
+   "path": "fun/drums/hatOpen.m4a",
+   "bytes": 8974,
+   "sha1": "49e20badaa7ae3a0d1d623da147466681b91351f"
   },
   {
-   "path": "bass/pizz/pizz_c1_ma.m4a",
-   "bytes": 84801,
-   "sha1": "7efea3e904050cd3fdc0623006e69720ce4bb373"
+   "path": "fun/drums/hatPedal.m4a",
+   "bytes": 3835,
+   "sha1": "2b6faf7621e1b2f0ba85e3397de0c032ddb5d250"
   },
   {
-   "path": "bass/pizz/pizz_c1_pa.m4a",
-   "bytes": 90109,
-   "sha1": "e4e8b16da5e0f0df93183512be0bf4b0cc1e9b54"
+   "path": "fun/drums/jingle.m4a",
+   "bytes": 10542,
+   "sha1": "5621cc9ca7e578d50c3999db3f8e093b5f26096a"
   },
   {
-   "path": "bass/pizz/pizz_c3_fa.m4a",
-   "bytes": 36653,
-   "sha1": "98b51428b2f1c763f24077c0347fabcb9297b962"
+   "path": "fun/drums/kick.m4a",
+   "bytes": 5410,
+   "sha1": "2651d84f7741de13650d55a2ca3bd0975e197c72"
   },
   {
-   "path": "bass/pizz/pizz_c3_ma.m4a",
-   "bytes": 40737,
-   "sha1": "fe923afb3b019eb9dedc5ed56da824d840c8f0de"
+   "path": "fun/drums/kickLong.m4a",
+   "bytes": 15813,
+   "sha1": "75dd9473398e81350fec4b4145ad7a63ad759053"
   },
   {
-   "path": "bass/pizz/pizz_c3_pa.m4a",
-   "bytes": 36229,
-   "sha1": "dc1c638bfac1bcb29b21732dd8722b10806321bf"
+   "path": "fun/drums/kickSoft.m4a",
+   "bytes": 8017,
+   "sha1": "1c12bc01d8daa54afc1fb82328efb5b10d016fbf"
   },
   {
-   "path": "bass/pizz/pizz_d2_fa.m4a",
-   "bytes": 100379,
-   "sha1": "2b1099dfe7357e99b7b4d59aef3c31efa33a24fc"
+   "path": "fun/drums/lhat.m4a",
+   "bytes": 3516,
+   "sha1": "a70596b9e48b0c9143c514c2d1db8c169f74d6c5"
   },
   {
-   "path": "bass/pizz/pizz_d2_ma.m4a",
-   "bytes": 97665,
-   "sha1": "88302acb2676e550152ad62cee67305c87680a3d"
+   "path": "fun/drums/lkick.m4a",
+   "bytes": 11163,
+   "sha1": "925c1a1135165cc295f3b9f6e4453956bbb42199"
   },
   {
-   "path": "bass/pizz/pizz_d2_pa.m4a",
-   "bytes": 88214,
-   "sha1": "92eb549307de06adb534c14853290cb9283da9e2"
+   "path": "fun/drums/lsnare.m4a",
+   "bytes": 10860,
+   "sha1": "aa7bc85ea0b70d885d4b744aed9a024acc85e43d"
   },
   {
-   "path": "bass/pizz/pizz_e3_fa.m4a",
-   "bytes": 31111,
-   "sha1": "e2f5465fb0c04db2de65c618b41c7af976d282fe"
+   "path": "fun/drums/ride.m4a",
+   "bytes": 25294,
+   "sha1": "91d416391df7d4a4a6c8292a34abb90b4c70469b"
   },
   {
-   "path": "bass/pizz/pizz_e3_ma.m4a",
-   "bytes": 32071,
-   "sha1": "075e8bdc40b8ff6d8b93a81cd6220059493faa7c"
+   "path": "fun/drums/rim.m4a",
+   "bytes": 8679,
+   "sha1": "464b29399629fcfb10f619ca858ad9bbfd5592d3"
   },
   {
-   "path": "bass/pizz/pizz_e3_pa.m4a",
-   "bytes": 24392,
-   "sha1": "b61f8dbad6ea2b7d9c863920e1019d748f908965"
+   "path": "fun/drums/shaker.m4a",
+   "bytes": 2617,
+   "sha1": "8d77b5d39d86325142832718707318eee9f7f723"
   },
   {
-   "path": "bass/pizz/pizz_eb1_fa.m4a",
-   "bytes": 38926,
-   "sha1": "0c709cabbf4d726e7067319beaf8da9ed2b407fe"
+   "path": "fun/drums/snare.m4a",
+   "bytes": 2852,
+   "sha1": "5e24aa525b713d359d1a8c199813471defd6127d"
   },
   {
-   "path": "bass/pizz/pizz_eb1_ma.m4a",
-   "bytes": 36267,
-   "sha1": "e27a8e7e748dfc31dac9e606a73821bc6c252209"
-  },
-  {
-   "path": "bass/pizz/pizz_f2_fa.m4a",
-   "bytes": 39687,
-   "sha1": "d8ca8ccd261344399ad2ab80f3327e9262765201"
-  },
-  {
-   "path": "bass/pizz/pizz_f2_ma.m4a",
-   "bytes": 37720,
-   "sha1": "07354de70a3e2cb9e78f025782d9dcc7fb339717"
-  },
-  {
-   "path": "bass/pizz/pizz_f2_pa.m4a",
-   "bytes": 30923,
-   "sha1": "3798b038a59e94faca68313ba615d375807f2dba"
-  },
-  {
-   "path": "bass/pizz/pizz_g1_fa.m4a",
-   "bytes": 73798,
-   "sha1": "22e2003c2244a9444380fdbd7a33bfa7cc2c5a76"
-  },
-  {
-   "path": "bass/pizz/pizz_g1_ma.m4a",
-   "bytes": 81625,
-   "sha1": "86f23fd2506d0c014d52a60c72dfaefc246a473f"
-  },
-  {
-   "path": "bass/pizz/pizz_g1_pa.m4a",
-   "bytes": 84285,
-   "sha1": "d1fc7829c8c07791a0047e4c08b8314266f064a5"
-  },
-  {
-   "path": "bass/pizz/pizz_g3_fa.m4a",
-   "bytes": 25045,
-   "sha1": "b0de4732eb331257dc7f7d2ec7e11166a562df5d"
-  },
-  {
-   "path": "bass/pizz/pizz_g3_ma.m4a",
-   "bytes": 30629,
-   "sha1": "4bbfe3efa51d426a878ffca5ac05bd02a941138c"
-  },
-  {
-   "path": "bass/pizz/pizz_g3_pa.m4a",
-   "bytes": 22408,
-   "sha1": "7801073cb7fca7c0560dfc0fc08c91e327bfd42f"
-  },
-  {
-   "path": "drums/h2o808/808_Clave.m4a",
-   "bytes": 2124,
-   "sha1": "ad467e4d967156ad2f8c44e4f5a3d72499ed231d"
-  },
-  {
-   "path": "drums/h2o808/808_Conga.m4a",
-   "bytes": 2287,
-   "sha1": "19ee7b3c6138fe59cad58cd96a0e946d703198bd"
-  },
-  {
-   "path": "drums/h2o808/808_Shaker.m4a",
-   "bytes": 2285,
-   "sha1": "03eb307137127c13059d87c4137b9a80af8224eb"
-  },
-  {
-   "path": "drums/h2ogmbd/Kick-Med.m4a",
-   "bytes": 5174,
-   "sha1": "bf16d13923400e6c1c2f8cfcd0478d8e357bc24c"
-  },
-  {
-   "path": "drums/h2ogmcb/Cowbell-Med.m4a",
-   "bytes": 2633,
-   "sha1": "9bda34ef25f9aad8c36a5c3da0171580c120dfc3"
-  },
-  {
-   "path": "drums/h2ogmcp/HandClap.m4a",
-   "bytes": 10897,
-   "sha1": "07997e8ac9987242513bc6b81f8fd3aaae126257"
-  },
-  {
-   "path": "drums/h2ogmcy/Bell-Med.m4a",
-   "bytes": 14469,
-   "sha1": "0675e1ba65b7b974fbecb25e472cc8ecc0e35706"
-  },
-  {
-   "path": "drums/h2ogmcy/Crash-Med.m4a",
-   "bytes": 18755,
-   "sha1": "816ad4006e9cb645f6d6566f937f3a1acbb59ed4"
-  },
-  {
-   "path": "drums/h2ogmcy/Ride-Med.m4a",
-   "bytes": 14424,
-   "sha1": "040f3e5a7656d95e2bd82c945eaa44b779c734a3"
-  },
-  {
-   "path": "drums/h2ogmft/TomFloor-Med.m4a",
-   "bytes": 18767,
-   "sha1": "db95feb0a3e7b6e2cb382a9eb9378f39df0fd069"
-  },
-  {
-   "path": "drums/h2ogmhh/HatClosed-Med.m4a",
-   "bytes": 4337,
-   "sha1": "c44eba7d7defd0d113a4c40ab687e9fc4c756f41"
-  },
-  {
-   "path": "drums/h2ogmhh/HatOpen-Med.m4a",
-   "bytes": 9941,
-   "sha1": "2402d4df652248170560036b1f9dcd9fcf7d49e6"
-  },
-  {
-   "path": "drums/h2ogmhh/HatPedal-Med.m4a",
-   "bytes": 4271,
-   "sha1": "c65ac2ed62b28a3ea65231585a10af32fb6f2031"
-  },
-  {
-   "path": "drums/h2ogmht/Tom1-Med.m4a",
-   "bytes": 18823,
-   "sha1": "810e085bdfc0065d62db07edbeb02afaa3df7732"
-  },
-  {
-   "path": "drums/h2ogmmt/Tom2-Med.m4a",
-   "bytes": 18830,
-   "sha1": "cd5479dcf8f188f40daf6d2268f721c0d04cd8a5"
-  },
-  {
-   "path": "drums/h2ogmsn/SideStick-Med.m4a",
-   "bytes": 5688,
-   "sha1": "8c39da163d1b2c97d1e3693d3789b3f280e67f90"
-  },
-  {
-   "path": "drums/h2ogmsn/Snare-Med.m4a",
-   "bytes": 9951,
-   "sha1": "25bfae0a18e041effb0371c7e4647288dff8df58"
+   "path": "fun/drums/tamb.m4a",
+   "bytes": 13181,
+   "sha1": "8476a73a8dcb28d9ff19a11e38c5410d5bf1bee4"
   },
   {
    "path": "fun/accordion/48.m4a",
@@ -776,121 +646,6 @@
    "path": "fun/drivegtr/70.m4a",
    "bytes": 9569,
    "sha1": "640ba474c29306408786d1803c62ff6020439ae2"
-  },
-  {
-   "path": "fun/drums/acrash.m4a",
-   "bytes": 25256,
-   "sha1": "1fa6cace6b9754e64e0b790db97cf3cd09b9ef39"
-  },
-  {
-   "path": "fun/drums/ahat.m4a",
-   "bytes": 4160,
-   "sha1": "3f269b53ea55ca9fc490804ac5cb54402b64a991"
-  },
-  {
-   "path": "fun/drums/ahatOpen.m4a",
-   "bytes": 25877,
-   "sha1": "402f5dd2a9edc1aafbb037de210574adf500ee02"
-  },
-  {
-   "path": "fun/drums/akick.m4a",
-   "bytes": 7659,
-   "sha1": "39d3a01b6a4f359e6d174a33b4e5dc9bc6610167"
-  },
-  {
-   "path": "fun/drums/asnare.m4a",
-   "bytes": 10919,
-   "sha1": "0d6c2d876841e53af421e16a28c21bbef85ee2ca"
-  },
-  {
-   "path": "fun/drums/brush.m4a",
-   "bytes": 7028,
-   "sha1": "e7e418f106527ec876ff4d0fde3e0d9f3b22a616"
-  },
-  {
-   "path": "fun/drums/clap.m4a",
-   "bytes": 3103,
-   "sha1": "8b17fdc7215f99c71b025cad820f2e9547b4bab6"
-  },
-  {
-   "path": "fun/drums/crash.m4a",
-   "bytes": 10429,
-   "sha1": "ee7d6fbdf127d80c30c740cdc1ea486f70585d46"
-  },
-  {
-   "path": "fun/drums/hat.m4a",
-   "bytes": 2148,
-   "sha1": "2914f14fe19505641a63adbab17defb6fd2aa43b"
-  },
-  {
-   "path": "fun/drums/hatOpen.m4a",
-   "bytes": 8974,
-   "sha1": "49e20badaa7ae3a0d1d623da147466681b91351f"
-  },
-  {
-   "path": "fun/drums/hatPedal.m4a",
-   "bytes": 3835,
-   "sha1": "2b6faf7621e1b2f0ba85e3397de0c032ddb5d250"
-  },
-  {
-   "path": "fun/drums/jingle.m4a",
-   "bytes": 10542,
-   "sha1": "5621cc9ca7e578d50c3999db3f8e093b5f26096a"
-  },
-  {
-   "path": "fun/drums/kick.m4a",
-   "bytes": 5410,
-   "sha1": "2651d84f7741de13650d55a2ca3bd0975e197c72"
-  },
-  {
-   "path": "fun/drums/kickLong.m4a",
-   "bytes": 15813,
-   "sha1": "75dd9473398e81350fec4b4145ad7a63ad759053"
-  },
-  {
-   "path": "fun/drums/kickSoft.m4a",
-   "bytes": 8017,
-   "sha1": "1c12bc01d8daa54afc1fb82328efb5b10d016fbf"
-  },
-  {
-   "path": "fun/drums/lhat.m4a",
-   "bytes": 3516,
-   "sha1": "a70596b9e48b0c9143c514c2d1db8c169f74d6c5"
-  },
-  {
-   "path": "fun/drums/lkick.m4a",
-   "bytes": 11163,
-   "sha1": "925c1a1135165cc295f3b9f6e4453956bbb42199"
-  },
-  {
-   "path": "fun/drums/lsnare.m4a",
-   "bytes": 10860,
-   "sha1": "aa7bc85ea0b70d885d4b744aed9a024acc85e43d"
-  },
-  {
-   "path": "fun/drums/ride.m4a",
-   "bytes": 25294,
-   "sha1": "91d416391df7d4a4a6c8292a34abb90b4c70469b"
-  },
-  {
-   "path": "fun/drums/rim.m4a",
-   "bytes": 8679,
-   "sha1": "464b29399629fcfb10f619ca858ad9bbfd5592d3"
-  },
-  {
-   "path": "fun/drums/shaker.m4a",
-   "bytes": 2617,
-   "sha1": "8d77b5d39d86325142832718707318eee9f7f723"
-  },
-  {
-   "path": "fun/drums/snare.m4a",
-   "bytes": 2852,
-   "sha1": "5e24aa525b713d359d1a8c199813471defd6127d"
-  },
-  {
-   "path": "fun/drums/tamb.m4a",
-   "bytes": 13181,
-   "sha1": "8476a73a8dcb28d9ff19a11e38c5410d5bf1bee4"
   },
   {
    "path": "fun/epiano/48.m4a",
@@ -1368,96 +1123,6 @@
    "sha1": "f608f4a240d337e3d776c24c65815c43aa41e5c1"
   },
   {
-   "path": "fun/piano/36.m4a",
-   "bytes": 27546,
-   "sha1": "612a834ac1f67d89b74d051735b1ec389e95f564"
-  },
-  {
-   "path": "fun/piano/39.m4a",
-   "bytes": 27562,
-   "sha1": "fdaff323c8f108076cca8fe4e1a7f578add6f47e"
-  },
-  {
-   "path": "fun/piano/42.m4a",
-   "bytes": 27334,
-   "sha1": "5105031cc6c57cfeaeb539542961db3dcccf8869"
-  },
-  {
-   "path": "fun/piano/45.m4a",
-   "bytes": 26950,
-   "sha1": "73833981d348fe209027f2b11acd883a6f7d4c0b"
-  },
-  {
-   "path": "fun/piano/48.m4a",
-   "bytes": 26835,
-   "sha1": "58fd0c02d24c56104776156e7622e0a58542932a"
-  },
-  {
-   "path": "fun/piano/51.m4a",
-   "bytes": 26973,
-   "sha1": "393b7a3260fa0247cdc8ec10f5108af46e41be2f"
-  },
-  {
-   "path": "fun/piano/54.m4a",
-   "bytes": 27012,
-   "sha1": "7ee65f609c0f34b7819d18f757ea73c19287e19e"
-  },
-  {
-   "path": "fun/piano/57.m4a",
-   "bytes": 24636,
-   "sha1": "00d0119b880d766f01b111163e883c72d8400c46"
-  },
-  {
-   "path": "fun/piano/60.m4a",
-   "bytes": 26430,
-   "sha1": "146bc3819a8c87a29a7370be782c326a096691e9"
-  },
-  {
-   "path": "fun/piano/63.m4a",
-   "bytes": 25843,
-   "sha1": "e0870525acc7d37439a0a2edb51ebfe73ba7a8d9"
-  },
-  {
-   "path": "fun/piano/66.m4a",
-   "bytes": 25561,
-   "sha1": "50d7a333df179f143f8ca2daf3a9aea225ac96b9"
-  },
-  {
-   "path": "fun/piano/69.m4a",
-   "bytes": 25043,
-   "sha1": "af9ef4dada0dcbb2a6225f72ec622bbb4f18cd8f"
-  },
-  {
-   "path": "fun/piano/72.m4a",
-   "bytes": 24151,
-   "sha1": "099121b550eecad21bccf964cf269e797716ad7b"
-  },
-  {
-   "path": "fun/piano/75.m4a",
-   "bytes": 24689,
-   "sha1": "552f360b13bb3d7df2b467e5a4f42a47a436b2da"
-  },
-  {
-   "path": "fun/piano/78.m4a",
-   "bytes": 23066,
-   "sha1": "77de15f696a5575440f0b62126ccdcc6e9c0ea2d"
-  },
-  {
-   "path": "fun/piano/81.m4a",
-   "bytes": 23521,
-   "sha1": "4ee3ceaee7cf094c1f07e3a2bc57a90878a9a938"
-  },
-  {
-   "path": "fun/piano/84.m4a",
-   "bytes": 23604,
-   "sha1": "b92615be4f9d6a66f6d1a64d54216f9f3bd58571"
-  },
-  {
-   "path": "fun/piano/87.m4a",
-   "bytes": 22178,
-   "sha1": "1bd442f6d6a45b4ea93bf9ed100438f5f6b78405"
-  },
-  {
    "path": "fun/pluck/48.m4a",
    "bytes": 11830,
    "sha1": "7c0aa013e1ad00daff7aafadc0054bd2b4ab10ab"
@@ -1816,56 +1481,6 @@
    "path": "fun/tuba/55.m4a",
    "bytes": 12000,
    "sha1": "29eb7d96c935e91338c2da613457008c0b6794ec"
-  },
-  {
-   "path": "fun/upright/28.m4a",
-   "bytes": 17220,
-   "sha1": "881ce249adebe262c1d0b151f7438d8aeaec6dc4"
-  },
-  {
-   "path": "fun/upright/31.m4a",
-   "bytes": 17347,
-   "sha1": "122c59ec5505dac5d623e1b0aace9acd5dd366d2"
-  },
-  {
-   "path": "fun/upright/34.m4a",
-   "bytes": 16503,
-   "sha1": "86a66b7417b2f280fc7937775ac8c8e4ef02c4a9"
-  },
-  {
-   "path": "fun/upright/37.m4a",
-   "bytes": 16506,
-   "sha1": "cec8e406eb13a2b321f646c81866beffafeb221a"
-  },
-  {
-   "path": "fun/upright/40.m4a",
-   "bytes": 16427,
-   "sha1": "2cff16a7c1c9f8b6b47d5c423572b3c4c2dc2aa0"
-  },
-  {
-   "path": "fun/upright/43.m4a",
-   "bytes": 16387,
-   "sha1": "2df1e14370a406a7b1628b8e7e70ad43a0b8b1e9"
-  },
-  {
-   "path": "fun/upright/46.m4a",
-   "bytes": 16358,
-   "sha1": "71723c68cef1b85afd07f2c51352d772d02bae27"
-  },
-  {
-   "path": "fun/upright/49.m4a",
-   "bytes": 16649,
-   "sha1": "7396cba38c4ad42c4807d1067318f7c651a94349"
-  },
-  {
-   "path": "fun/upright/52.m4a",
-   "bytes": 16458,
-   "sha1": "5e8478a7fa1b6ab7210fa9925b8da8de34374489"
-  },
-  {
-   "path": "fun/upright/55.m4a",
-   "bytes": 16309,
-   "sha1": "ddbda192f382d526f459a5a3656448f8ef80e403"
   },
   {
    "path": "fun/warmpad/40.m4a",

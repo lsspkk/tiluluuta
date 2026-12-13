@@ -3,12 +3,12 @@
  * belongs to one time signature. Every style is a lane style (lib/styles/fun.ts): the dance band,
  * the M14 bands, the Christmas styles, and since Task 100 the styles first converted from MMA and
  * the Nordic cards, rewritten from the theory book (poprock.ts, jazz.ts, countryfolk.ts,
- * oldtime.ts, nordic.ts; docs/patterns/style-status.md). The ending and the count-in are ours.
+ * oldtime.ts, nordic.ts; docs/patterns/style-status.md). The count-in is ours.
  * The arranger (lib/audio/arrange.ts) turns style × chords into notes.
  */
 import { T } from '../texts/fi'
-import type { DrumName, GrooveTrack, Meter, TimeSig, Variants } from './groove'
-import { BEATS_PER_BAR, fromSimple } from './groove'
+import type { Meter, TimeSig, Variants } from './groove'
+import { BEATS_PER_BAR } from './groove'
 import { NORDIC_IDS } from './nordic'
 import type { FunStyle } from './fun'
 import type { HistoryStep } from './history'
@@ -124,25 +124,13 @@ export function beatsOf(time: TimeSig): Meter {
   return BEATS_PER_BAR[time]
 }
 
-/** The held ending: one hit with a crash, everything rings for the whole bar. Ours. */
-export function ending(meter: Meter): GrooveTrack[] {
-  return fromSimple({
-    drums: [
-      { beat: 0, drum: 'crash', vel: 100 },
-      { beat: 0, drum: 'kick', vel: 105 },
-    ],
-    bass: [{ beat: 0, len: meter, deg: 'R', vel: 100 }],
-    piano: [{ beat: 0, len: meter, vel: 90 }],
-  })
-}
-
 /** Count-in length in bars: two in 2/4, so there are always at least three clicks. */
 export function countInBars(meter: Meter): number {
   return meter === 2 ? 2 : 1
 }
 
-/** The drummer's count-in clicks; `beat` counts from the start of the first count-in bar. */
-export function countIn(meter: Meter): { beat: number; drum: DrumName; vel: number }[] {
+/** The drummer's count-in clicks (the arranger plays them on the kit's rim); `beat` counts from the start of the first count-in bar. */
+export function countIn(meter: Meter): { beat: number; vel: number }[] {
   const beats = meter * countInBars(meter)
-  return Array.from({ length: beats }, (_, beat) => ({ beat, drum: 'stick' as const, vel: beat % meter === 0 ? 110 : 85 }))
+  return Array.from({ length: beats }, (_, beat) => ({ beat, vel: beat % meter === 0 ? 110 : 85 }))
 }

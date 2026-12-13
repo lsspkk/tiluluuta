@@ -32,7 +32,6 @@ describe('the acoustic bands of M14', () => {
       expect(style.group).toBeUndefined()
       const a = arrange(songIn(id), { countIn: false })
       for (const inst of needs[id]) expect(a.fun[inst]?.length, `${id} ${inst}`).toBeGreaterThan(0)
-      expect(a.drums).toHaveLength(0)
     }
   })
 

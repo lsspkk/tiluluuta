@@ -21,5 +21,5 @@ export function filterLane(a: Arrangement, listen: Listen, lane: { kind: 'drum' 
       if (kept.length) fun[name] = kept
     } else if ((lane.kind !== 'drum' && name === lane.name) === solo) fun[name] = notes
   }
-  return { ...a, fun, drums: solo ? [] : a.drums, bass: solo ? [] : a.bass, piano: solo ? [] : a.piano }
+  return { ...a, fun }
 }

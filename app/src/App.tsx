@@ -29,13 +29,13 @@ export function App() {
   const shown = songScreen && !hasSong ? 'laulut' : screen
 
   // When the app opens, on any screen (Task 54): the sounds on the device are brought up to date
-  // (only new or changed files download), and the band decodes its samples in the background,
-  // piano and bass first, so a chord tap or play doesn't wait. Decoding doesn't wait for a tap
+  // (only new or changed files download), and the lane band decodes its tap sounds in the background
+  // (piano, upright bass, the kit), so a chord tap or play doesn't wait. Decoding doesn't wait for a tap
   // (Task 66: context.ts decodes offline); the first tap anywhere wakes the context.
   useEffect(() => {
     const begin = () => {
       void import('./lib/audio/sampleCache').then((m) => m.startSoundSync())
-      void import('./lib/audio/band').then((m) => m.getBand())
+      void import('./lib/audio/tapSounds').then((m) => m.preloadTapSounds())
       void import('./lib/audio/context').then((m) => m.unlockOnFirstTap())
     }
     // After the first paint, so the screen comes first.

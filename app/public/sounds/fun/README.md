@@ -26,7 +26,7 @@ the folder from its sources. `manifest.json` lists every file. The app's dance b
 ## drums/: Hydrogen TR-808 kit, processed
 
 - Made by: the Hydrogen drum machine project, kit `h2o808`, via
-  https://github.com/smpldsnds/hydrogen-drum-samples (the same set as ../drums/h2o808/).
+  https://github.com/smpldsnds/hydrogen-drum-samples.
 - How: 808_Kick_Short, 808_Kick_Long, 808_Clap, 808_Snare_1, 808_Hat_Closed, 808_Hat_Open,
   808_Shaker and 808_Cymbal, each processed (kick saturated and compressed, clap brightened with a
   room reverb, and so on: the DRUMS table in the script).

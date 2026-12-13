@@ -75,6 +75,23 @@ let graph: Graph | null = null
 const live: AudioBufferSourceNode[] = []
 const openHats = new Map<string, AudioBufferSourceNode>()
 let mixNow: Partial<Mix> | undefined
+/** Files asked for and decoded since the loads last all finished: the play button's percent. */
+let wanted = 0
+let decoded = 0
+const progressListeners = new Set<(fraction: number) => void>()
+
+function reportProgress() {
+  const fraction = wanted ? decoded / wanted : 1
+  progressListeners.forEach((fn) => fn(fraction))
+  if (wanted && decoded >= wanted) wanted = decoded = 0
+}
+
+/** Subscribe to the loading progress (0..1) of the instruments being loaded. Returns the unsubscribe. */
+export function onFunProgress(fn: (fraction: number) => void): () => void {
+  progressListeners.add(fn)
+  fn(wanted ? decoded / wanted : 0)
+  return () => progressListeners.delete(fn)
+}
 
 /** The bus graph on the current AudioContext (made again after a sound reset closed the old one). */
 function getGraph(): Graph {
@@ -122,8 +139,15 @@ function getManifest(): Promise<Manifest> {
 }
 
 async function decode(path: string): Promise<AudioBuffer> {
-  const response = await sampleStorage.fetch(soundsUrl('fun') + path)
-  return getAudioContext().decodeAudioData(await response.arrayBuffer())
+  wanted++
+  try {
+    const response = await sampleStorage.fetch(soundsUrl('fun') + path)
+    return await getAudioContext().decodeAudioData(await response.arrayBuffer())
+  } finally {
+    // A failed file counts as done too, so the percent never sticks.
+    decoded++
+    reportProgress()
+  }
 }
 
 function loadOne(name: string): Promise<void> {
@@ -255,6 +279,7 @@ export function forgetFun(): void {
   samples.clear()
   loading.clear()
   manifest = null
+  wanted = decoded = 0
 }
 
 /** Stops everything the dance band plays or has scheduled. */

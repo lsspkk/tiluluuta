@@ -1,12 +1,12 @@
 /**
  * Keeps the sound files on the device, one entry per file, labelled by its path under sounds/
- * ("piano/Mp C4.m4a", "fun/drums/kick.m4a"), in one Cache API store (Task 54).
+ * ("fun/piano/60.m4a", "fun/drums/kick.m4a"), in one Cache API store (Task 54).
  *
  * - `sounds/files.json` (scripts/sound-files.mjs) lists every file with its sha1. On app start
  *   `startSoundSync()` compares it with the store: downloads only new or changed files (each kept
  *   with its sha1), then deletes files the list no longer names, so an update downloads just what
  *   changed and the store never holds two copies.
- * - `sampleStorage` is smplr's `storage` (and the dance band's loader): it answers from the store
+ * - `sampleStorage` is the lane band's loader: it answers from the store
  *   when the stored copy is the listed one, else downloads and stores. Only a good response (200)
  *   is kept: a failed download is tried again next time.
  * - Keeping the store: `requestPersist()` asks the browser not to evict it. Firefox shows its
@@ -138,7 +138,7 @@ async function cachedFetch(url: string): Promise<Response> {
   return download(path, store)
 }
 
-/** smplr's storage interface; the dance band and the bass sfz use it too. */
+/** The lane band's loader (funBand.ts). */
 export const sampleStorage = { fetch: cachedFetch }
 
 // ---------- the sync on app start ----------
@@ -165,7 +165,7 @@ async function refreshStorageInfo() {
 
 /**
  * Brings the device's sounds up to date with files.json: downloads what is new or changed, in the
- * list's order (piano, bass and drums first), then deletes what is no longer listed. Started once
+ * list's order (the tap sounds first: the lane piano, upright and kit), then deletes what is no longer listed. Started once
  * when the app opens; later calls return the same run.
  */
 export function startSoundSync(): Promise<void> {

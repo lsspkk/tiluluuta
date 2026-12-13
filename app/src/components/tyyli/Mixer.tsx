@@ -1,4 +1,4 @@
-import { setMix } from '../../lib/audio/band'
+import { setFunMix } from '../../lib/audio/funBand'
 import type { MixRole } from '../../lib/audio/mix'
 import { levelOf, MIX_MAX, MIX_NORMAL, MIX_ROLES } from '../../lib/audio/mix'
 import { useCurrentSong, useSongStore } from '../../stores/songStore'
@@ -16,7 +16,7 @@ export function Mixer() {
   const setLevel = (role: MixRole, level: number) => {
     const next = { ...mix, [role]: level }
     updateSong((s) => ({ ...s, mix: next }), false)
-    setMix(next)
+    setFunMix(next)
   }
 
   return (

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyParts, newSong, wholeBar, withTime } from '../song/song'
-import { arrange, FUN_DRUMS, PPQ } from './arrange'
+import { arrange, COUNT_IN_HIT, FUN_DRUMS, PPQ } from './arrange'
 
 describe('6/8 (Task 37)', () => {
   const song = withTime({ ...newSong(), form: ['A'], parts: { ...emptyParts(), A: [wholeBar({ root: 0, quality: 'maj' }, 4)] } }, '6/8')
@@ -38,9 +38,7 @@ describe('the dance band (Tasks 51–53)', () => {
   const barTicks = 4 * PPQ
   const inBar = (notes: { at: string | number }[], bar: number) => notes.filter((n) => Number(n.at) >= bar * barTicks && Number(n.at) < (bar + 1) * barTicks)
 
-  it('plays on its own lanes, not the acoustic band', () => {
-    expect(a.drums).toHaveLength(0)
-    expect(a.bass).toHaveLength(0)
+  it('plays on its own lanes', () => {
     expect(Object.keys(a.fun).sort()).toEqual(['bass', 'brass', 'drums', 'epiano', 'guitar', 'pump', 'strings'])
   })
 
@@ -81,5 +79,16 @@ describe('every style plays (Task 100)', () => {
       expect(notes, s.id).toBeGreaterThan(20)
       expect(lanes.length, s.id).toBeGreaterThanOrEqual(2)
     }
+  })
+})
+
+describe('the count-in on the lane kit (Task 105)', () => {
+  it('clicks the rim on every beat of the count-in, louder on the one, and only with a count-in', () => {
+    const song = { ...newSong(), form: ['A'] as 'A'[], parts: { ...emptyParts(), A: [wholeBar({ root: 0, quality: 'maj' }, 4)] } }
+    const a = arrange(song)
+    expect(a.countIn.map((n) => Number(n.at))).toEqual([0, 1, 2, 3].map((b) => b * PPQ))
+    expect(a.countIn.every((n) => n.note === COUNT_IN_HIT)).toBe(true)
+    expect(Number(a.countIn[0].velocity)).toBeGreaterThan(Number(a.countIn[1].velocity))
+    expect(arrange(song, { countIn: false }).countIn).toHaveLength(0)
   })
 })

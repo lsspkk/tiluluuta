@@ -8,7 +8,7 @@ import { TempoPanel } from '../components/soitto/TempoPanel'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SongNav } from '../components/ui/SongNav'
 import { arrange } from '../lib/audio/arrange'
-import { onBandProgress } from '../lib/audio/band'
+import { onFunProgress } from '../lib/audio/funBand'
 import { getPlayback, play, preview, setBpm, stop, subscribe } from '../lib/audio/player'
 import { keyOf, MAX_BPM, MIN_BPM } from '../lib/song/song'
 import type { StyleId } from '../lib/styles/styles'
@@ -38,7 +38,7 @@ export function Soitto() {
   const marker = useMarkerStore((s) => s.look)
   const cycleMarker = useMarkerStore((s) => s.cycle)
 
-  useEffect(() => onBandProgress(setProgress), [])
+  useEffect(() => onFunProgress(setProgress), [])
 
   const songArrangement = useMemo(() => (song ? arrange(song) : null), [song])
   const songKey = useMemo(() => (song ? keyOf(song) : null), [song])

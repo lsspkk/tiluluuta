@@ -1,5 +1,5 @@
 /**
- * Player: plays an arrangement on the band with smplr's Sequencer. Small face: play, stop, setBpm.
+ * Player: plays an arrangement on the lane band (funBand.ts) with smplr's Sequencer. Small face: play, stop, setBpm.
  * Beat callbacks are delayed to the moment the beat is heard, so the screen matches the sound.
  */
 import { Sequencer } from 'smplr'
@@ -7,18 +7,18 @@ import type { SequencerNote } from 'smplr'
 import type { Song } from '../song/song'
 import type { PreviewSlot } from '../song/preview'
 import { previewSong } from '../song/preview'
-import { arrange, PPQ } from './arrange'
+import { arrange, FUN_DRUMS, PPQ } from './arrange'
 import type { Arrangement, ArrangeOptions } from './arrange'
-import { getBand, isBandReady, resetBand, setMix, silenceBand } from './band'
-import { peekAudioContext, unlockAudio } from './context'
-import { forgetFun, funInstrument, isFunReady, loadFun } from './funBand'
+import { closeAudioContext, peekAudioContext, unlockAudio } from './context'
+import { forgetFun, funInstrument, isFunReady, loadFun, setFunMix, silenceFun } from './funBand'
 import { emptySoundStore, startSoundSync } from './sampleCache'
+import { preloadTapSounds } from './tapSounds'
 
-/** The dance band's lanes an arrangement uses (Task 51). */
-const funNeeds = (a: Arrangement) => Object.keys(a.fun)
-const soundReady = (a: Arrangement) => isBandReady() && isFunReady(funNeeds(a))
-/** Waits for the acoustic band and the dance band instruments this arrangement uses. */
-const loadSound = (a: Arrangement) => Promise.all([getBand().ready, loadFun(funNeeds(a))])
+/** The band's lanes an arrangement uses (Task 51), and the kit when it counts in (Task 105). */
+const funNeeds = (a: Arrangement) => [...new Set([...Object.keys(a.fun), ...(a.countIn.length ? [FUN_DRUMS] : [])])]
+const soundReady = (a: Arrangement) => isFunReady(funNeeds(a))
+/** Waits for the instruments this arrangement uses. */
+const loadSound = (a: Arrangement) => loadFun(funNeeds(a))
 
 export type PlayStatus = 'stopped' | 'loading' | 'playing'
 
@@ -119,7 +119,6 @@ function releaseWakeLock() {
 function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, withCountIn: boolean, loop = false) {
   const mySession = ++session
   const context = unlockAudio()
-  const band = getBand()
   const { meter } = arrangement
   const countInTicks = arrangement.countInBars * meter * PPQ
   /** Beats of count-in this start plays before the song beat. */
@@ -127,7 +126,7 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, wit
   const cut = countInTicks + fromSongBeat * PPQ
   const shift = lead * PPQ - cut
   const from = (notes: SequencerNote[]) => notes.filter((n) => Number(n.at) >= cut).map((n) => ({ ...n, at: Number(n.at) + shift }))
-  const countInNotes = lead ? arrangement.drums.filter((n) => Number(n.at) < countInTicks) : []
+  const countInNotes = lead ? arrangement.countIn.filter((n) => Number(n.at) < countInTicks) : []
 
   // A long lookahead: notes reach the audio thread 0.5 s early, so a busy main thread doesn't
   // make them late (docs/dev/player-performance.md). A tempo change is heard that much later.
@@ -140,10 +139,11 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, wit
     lookaheadMs: 500,
     intervalMs: 25,
   })
-  s.addTrack(band.drums, [...countInNotes, ...from(arrangement.drums)], { id: 'drums' })
-  s.addTrack(band.bass, from(arrangement.bass), { id: 'bass' })
-  s.addTrack(band.piano, from(arrangement.piano), { id: 'piano' })
-  for (const [name, notes] of Object.entries(arrangement.fun)) s.addTrack(funInstrument(name), from(notes), { id: `fun-${name}` })
+  const kit = [...countInNotes, ...from(arrangement.fun[FUN_DRUMS] ?? [])]
+  if (kit.length) s.addTrack(funInstrument(FUN_DRUMS), kit, { id: `fun-${FUN_DRUMS}` })
+  for (const [name, notes] of Object.entries(arrangement.fun)) {
+    if (name !== FUN_DRUMS) s.addTrack(funInstrument(name), from(notes), { id: `fun-${name}` })
+  }
   s.on('beat', (beatNumber: number, time: number) => {
     const delay = Math.max(0, (time - context.currentTime) * 1000)
     const seqBeat = beatNumber - 1
@@ -195,7 +195,7 @@ export async function play(song: Song, fromForm = 0): Promise<void> {
     await loadSound(arrangement)
     if (mySession !== session) return
   } else setState({ arrangement, preview: false })
-  setMix(song.mix)
+  setFunMix(song.mix)
   startBeat = blockStartBeat(arrangement, fromForm)
   startAt(song, arrangement, startBeat, true)
 }
@@ -217,7 +217,7 @@ export async function preview(song: Song, slot: PreviewSlot = 'A'): Promise<void
     await loadSound(arrangement)
     if (mySession !== session) return
   } else setState({ arrangement, preview: true })
-  setMix(song.mix)
+  setFunMix(song.mix)
   startAt(short, arrangement, 0, false)
 }
 
@@ -235,7 +235,7 @@ export async function loop(song: Song, styleOf: ArrangeOptions['styleOf'], filte
     await loadSound(arrangement)
     if (mySession !== session) return
   } else setState({ arrangement, preview: true })
-  setMix(song.mix)
+  setFunMix(song.mix)
   startAt(song, arrangement, 0, false, true)
 }
 
@@ -246,7 +246,7 @@ export function stop(): void {
     seq.stop()
     seq = null
   }
-  silenceBand()
+  silenceFun()
   releaseWakeLock()
   setPosition(null)
   if (state.status !== 'stopped') setState({ status: 'stopped' })
@@ -269,7 +269,7 @@ export function restyle(song: Song): void {
   session++
   clearTimers()
   seq?.stop()
-  silenceBand()
+  silenceFun()
   // A new dance style while playing: its instruments come in as soon as they are loaded.
   void loadFun(funNeeds(arrangement))
   setState({ arrangement })
@@ -281,10 +281,21 @@ export function setBpm(bpm: number): void {
   if (seq) seq.bpm = bpm
 }
 
+/**
+ * Starts the sound engine afresh: the AudioContext is closed and a new one made on the next sound
+ * (the lane band builds its buses on it again; decoded samples play in any context of their rate).
+ * What closing the browser did for the user (Task 45: crackling after a long session).
+ */
+function resetEngine(): void {
+  silenceFun()
+  closeAudioContext()
+  void preloadTapSounds()
+}
+
 /** Stops and starts the sound engine afresh ("Korjaa ääni" on Soita; Task 45). */
 export function resetSound(): void {
   stop()
-  resetBand()
+  resetEngine()
 }
 
 /**
@@ -295,7 +306,7 @@ export async function reloadSounds(): Promise<void> {
   stop()
   forgetFun()
   await emptySoundStore()
-  resetBand()
+  resetEngine()
   await startSoundSync()
 }
 
@@ -315,7 +326,7 @@ function onVisibility() {
   const context = peekAudioContext()
   if (!context || state.status !== 'stopped') return
   const broken = context.state !== 'running' && context.state !== 'suspended'
-  if (broken || Date.now() - hiddenAt > STALE_AFTER_MS) resetBand()
+  if (broken || Date.now() - hiddenAt > STALE_AFTER_MS) resetEngine()
 }
 
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisibility)
