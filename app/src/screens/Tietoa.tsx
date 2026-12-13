@@ -24,7 +24,7 @@ function InfoBlock({ head, children }: InfoBlockProps) {
 export function Tietoa() {
   const go = useNavStore((s) => s.go)
   return (
-    <div className="mx-auto min-h-dvh max-w-md pb-6">
+    <div className="mx-auto min-h-dvh max-w-md pb-20">
       <ScreenHeader title={T.tietoa.title} onBack={() => go('laulut')} />
       <div className="flex flex-col gap-2 px-3">
         <InfoBlock head={T.tietoa.licenceHead}>
@@ -61,6 +61,11 @@ export function Tietoa() {
           {T.tietoa.studio}
         </button>
       </div>
+      {/* Which version runs on this phone: the commit it was built from (ux-patterns § Viritin, Tietoa). */}
+      <p className="fixed inset-x-0 bottom-0 bg-background/90 px-3 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center text-xs text-ink-muted">
+        {T.tietoa.version} <span className="font-mono break-all">{__APP_VERSION__}</span>
+        {__APP_DEV__ ? ` ${T.tietoa.devVersion}` : null}
+      </p>
     </div>
   )
 }

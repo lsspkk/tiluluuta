@@ -2,16 +2,17 @@
   "format": "tiluluuta-songbook",
   "version": 1,
   "id": "pop",
-  "title": "Pophittien soinnut",
+  "title": "Pophittien kaavat",
   "language": "fi",
   "songs": [
     {
       "id": "axis",
-      "title": "Axis-kulku I–V–vi–IV",
+      "title": "Axis-kaava I–V–vi–IV",
       "examples": [
         "One of Us (Joan Osborne)",
         "Someone Like You (Adele)",
-        "Africa (Toto)"
+        "Africa (Toto)",
+        "Zombie (The Cranberries)"
       ],
       "time": "4/4",
       "key": "C",
@@ -19,21 +20,39 @@
       "style": "pop",
       "parts": {
         "intro": {
-          "bars": "F . . . | G . . ."
-        },
-        "A": {
           "bars": "C . . . | G . . . | Am . . . | F . . ."
         },
+        "A": {
+          "bars": "Am . . . | F . . . | C . . . | G . . . | Am . . . | F . . . | C . . . | G . . .",
+          "label": "säkeistö"
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "C . . . | G . . . | Am . . . | F . . . | C . . . | G . . . | Am . . . | F . . ."
+        },
+        "C": {
+          "label": "nousu",
+          "bars": "F . . . | G . . . | F . . . | G . . ."
+        },
+        "D": {
+          "label": "silta",
+          "bars": "Am . . . | G . . . | F . . . | C . . . | Am . . . | G . . . | F . . . | G . . ."
+        },
         "loppu": {
-          "bars": "C . . ."
+          "bars": "F . . . | G . . . | C . . ."
         }
       },
       "form": [
         "intro",
         "A",
+        "C",
+        "B",
         "A",
-        "A",
-        "A",
+        "C",
+        "B",
+        "D",
+        "B",
+        "B",
         "loppu"
       ],
       "source": {
@@ -42,57 +61,17 @@
         "urls": [
           "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression",
           "https://www.hooktheory.com/blog/i-analyzed-the-chords-of-1300-popular-songs-for-patterns-this-is-what-i-found/",
-          "https://github.com/music-x-lab/POP909-Dataset"
+          "https://www.musicradar.com/tutorials/music-theory-songwriting/the-verse-and-chorus-of-that-song-are-exactly-the-same-but-you-dont-really-notice-since-the-energy-of-the-chorus-is-completely-different-cracking-open-max-martins-uber-succesful-songwriting-formula",
+          "https://theory.esm.rochester.edu/integral/36-2023/osborn/"
         ],
         "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "The four-chord loop of pop: tonic, dominant, relative minor, subdominant. In POP909 (909 pop songs, scripts/pop909-loops.mjs) its rotations loop in 1.8 % of the songs; Hooktheory's 1300-song study finds IV and V as common as I."
-    },
-    {
-      "id": "herkka",
-      "title": "Herkkä kulku vi–IV–I–V",
-      "examples": [
-        "Zombie (The Cranberries)"
-      ],
-      "time": "4/4",
-      "key": "C",
-      "bpm": 80,
-      "style": "popballad",
-      "parts": {
-        "intro": {
-          "bars": "F . . . | G . . ."
-        },
-        "A": {
-          "bars": "Am . . . | F . . . | C . . . | G . . ."
-        },
-        "loppu": {
-          "bars": "Am . . ."
-        }
-      },
-      "form": [
-        "intro",
-        "A",
-        "A",
-        "A",
-        "A",
-        "loppu"
-      ],
-      "source": {
-        "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
-        "urls": [
-          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression",
-          "https://mixedinkey.com/captain-plugins/wiki/the-10-biggest-chord-progressions-of-2020/"
-        ],
-        "method": "theory",
-        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
-      },
-      "notes": "The Axis chords started from vi (the theory page calls it the pessimistic order): the loop feels minor. Mixed In Key lists it in A minor as i–VI–III–VII."
+      "notes": "A pop song of our own bars on the four Axis chords. The verse plays them from vi (vi–IV–I–V, the wistful order), the chorus from I: the same chords with more energy, as Max Martin describes. The pre-chorus (nousu) climbs IV–V twice and ends on V, so the chorus lands on I. Bridge: vi–V–IV, ends on V. Form: two rotations verse–pre-chorus–chorus, bridge, the chorus twice (Osborn: the verse–prechorus–chorus rotation of pop since 1960)."
     },
     {
       "id": "viiskyt",
-      "title": "50-luvun kulku I–vi–IV–V",
+      "title": "50-luvun kaava I–vi–IV–V",
       "examples": [
         "Stand by Me (Ben E. King)",
         "Heart and Soul (Hoagy Carmichael)",
@@ -104,10 +83,19 @@
       "style": "balladi",
       "parts": {
         "intro": {
-          "bars": "F . . . | G7 . . ."
+          "bars": "C . . . | Am . . . | F . . . | G7 . . ."
         },
         "A": {
-          "bars": "C . . . | Am . . . | F . . . | G7 . . ."
+          "bars": "C . . . | Am . . . | F . . . | G7 . . . | C . . . | Am . . . | F . . . | G7 . . .",
+          "label": "säkeistö"
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "F . . . | G7 . . . | C . . . | Am . . . | F . . . | G7 . . . | C . . . | C . . ."
+        },
+        "D": {
+          "label": "silta",
+          "bars": "F . . . | F . . . | C . . . | C . . . | D7 . . . | D7 . . . | G7 . . . | G7 . . ."
         },
         "loppu": {
           "bars": "C . . ."
@@ -116,9 +104,13 @@
       "form": [
         "intro",
         "A",
+        "B",
         "A",
+        "B",
+        "D",
         "A",
-        "A",
+        "B",
+        "B",
         "loppu"
       ],
       "source": {
@@ -126,92 +118,73 @@
         "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
           "https://en.wikipedia.org/wiki/50s_progression",
-          "https://github.com/music-x-lab/POP909-Dataset"
+          "https://en.wikipedia.org/wiki/Secondary_chord",
+          "https://github.com/music-x-lab/POP909-Dataset",
+          "https://theory.esm.rochester.edu/integral/36-2023/osborn/"
         ],
         "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "The doo-wop loop, named after Heart and Soul and Stand by Me. The commonest four-chord loop family in POP909: 5.2 % of the songs loop it."
+      "notes": "A doo-wop ballad of our own bars. Verse: the 50s loop I–vi–IV–V (the commonest four-chord loop family in POP909, 5.2 % of the songs). Chorus: starts on IV and lands on I by IV–V–I (IV–V–I is POP909's commonest three-chord loop). Bridge (the middle eight): IV, I, then II7 (D7, the dominant of the dominant) to V7, which leads back to a verse and the last choruses."
     },
     {
-      "id": "nouseva",
-      "title": "Nouseva kulku I–iii–IV–V",
+      "id": "kuninkaantie",
+      "title": "Kuninkaantie-kaava IV–V–iii–vi",
+      "examples": [
+        "Never Gonna Give You Up (Rick Astley)",
+        "I Should Be So Lucky (Kylie Minogue)"
+      ],
       "time": "4/4",
       "key": "C",
-      "bpm": 92,
-      "style": "pop",
+      "bpm": 124,
+      "style": "synthpop",
       "parts": {
         "intro": {
-          "bars": "F . . . | G . . ."
+          "bars": "Fmaj7 . . . | G7 . . . | Em7 . . . | Am . . ."
         },
         "A": {
-          "bars": "C . . . | Em . . . | F . . . | G . . ."
+          "bars": "Am . . . | F . . . | G . . . | C . . . | Am . . . | F . . . | G . . . | C . . .",
+          "label": "säkeistö"
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "Fmaj7 . . . | G7 . . . | Em7 . . . | Am . . . | Fmaj7 . . . | G7 . . . | C . . . | C . . ."
+        },
+        "C": {
+          "label": "nousu",
+          "bars": "Dm7 . . . | Em7 . . . | Fmaj7 . . . | G . . ."
         },
         "loppu": {
-          "bars": "C . . ."
+          "bars": "Fmaj7 . . . | G7 . . . | C . . ."
         }
       },
       "form": [
         "intro",
         "A",
+        "C",
+        "B",
         "A",
-        "A",
-        "A",
+        "C",
+        "B",
+        "B",
         "loppu"
       ],
       "source": {
         "licence": "common practice",
         "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
+          "https://en.wikipedia.org/wiki/Royal_road_progression",
           "https://github.com/music-x-lab/POP909-Dataset",
-          "https://www.hooktheory.com/blog/i-analyzed-the-chords-of-1300-popular-songs-for-patterns-this-is-what-i-found/"
+          "https://theory.esm.rochester.edu/integral/36-2023/osborn/"
         ],
         "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "The bass climbs C–E–F–G. Measured, not from a theory page: the third commonest four-chord loop family in POP909 (2.1 % of the songs). Hooktheory: after iii comes vi or IV in 93 % of pop songs, so iii–IV is the natural step."
-    },
-    {
-      "id": "kolme",
-      "title": "Kolmen soinnun kulku I–IV–V–I",
-      "time": "4/4",
-      "key": "G",
-      "bpm": 120,
-      "style": "rock",
-      "parts": {
-        "intro": {
-          "bars": "D7 . . ."
-        },
-        "A": {
-          "bars": "G . . . | C . . . | D7 . . . | G . . ."
-        },
-        "loppu": {
-          "bars": "G . . ."
-        }
-      },
-      "form": [
-        "intro",
-        "A",
-        "A",
-        "A",
-        "A",
-        "loppu"
-      ],
-      "source": {
-        "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
-        "urls": [
-          "https://en.wikipedia.org/wiki/I%E2%80%93IV%E2%80%93V%E2%80%93I",
-          "https://github.com/music-x-lab/POP909-Dataset"
-        ],
-        "method": "theory",
-        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
-      },
-      "notes": "The three main chords of a key: tonic, subdominant, dominant, home again. The base of rock and roll and of most folk and children's songs. IV–V–I is the commonest three-chord loop in POP909 (8.5 % of the songs)."
+      "notes": "A Eurodisco-style pop song of our own bars. Verse: vi–IV–V–I (in POP909 the commonest four-chord loop in this order, 3.6 % of the songs). Pre-chorus: the bass climbs ii–iii–IV–V. Chorus: the royal road IV–V–iii–vi, which never starts on I and keeps the song moving (Osborn: loops that neither begin nor end on tonic propel a song); the second time it resolves IV–V–I."
     },
     {
       "id": "kaanon",
-      "title": "Kaanonin kulku",
+      "title": "Kaanonikaava",
       "examples": [
         "Basket Case (Green Day)",
         "Don't Look Back in Anger (Oasis)",
@@ -223,10 +196,19 @@
       "style": "popballad",
       "parts": {
         "intro": {
-          "bars": "F . G . | C . . ."
+          "bars": "C . G . | Am . Em . | F . C . | F . G ."
         },
         "A": {
-          "bars": "C . G . | Am . Em . | F . C . | F . G ."
+          "bars": "C . . . | G . . . | Am . . . | Em . . . | F . . . | C . . . | F . . . | G . . .",
+          "label": "säkeistö"
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "C . G . | Am . Em . | F . C . | F . G . | C . G . | Am . Em . | F . C . | F . G ."
+        },
+        "D": {
+          "label": "silta",
+          "bars": "Am . . . | Em . . . | F . . . | C . . . | Dm . . . | Em . . . | F . . . | G . . ."
         },
         "loppu": {
           "bars": "C . . ."
@@ -235,24 +217,137 @@
       "form": [
         "intro",
         "A",
+        "B",
         "A",
-        "A",
+        "B",
+        "D",
+        "B",
+        "B",
         "loppu"
       ],
       "source": {
         "licence": "common practice",
         "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
-          "https://en.wikipedia.org/wiki/Pachelbel%27s_Canon"
+          "https://en.wikipedia.org/wiki/Pachelbel%27s_Canon",
+          "https://theory.esm.rochester.edu/integral/36-2023/osborn/"
         ],
         "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "The harmony of Pachelbel's Canon in D (about 1690, public domain), I–V–vi–iii–IV–I–IV–V, two chords a bar, here in C."
+      "notes": "A ballad of our own bars on the harmony of Pachelbel's Canon (about 1690, public domain), I–V–vi–iii–IV–I–IV–V. The verse plays it one chord a bar; the chorus twice as fast, two a bar, so the chorus moves more with the same chords. Bridge: vi–iii–IV–I, ii–iii–IV–V back up to the chorus."
+    },
+    {
+      "id": "nouseva",
+      "title": "Nouseva kaava I–iii–IV–V",
+      "time": "4/4",
+      "key": "C",
+      "bpm": 116,
+      "style": "purkkapop",
+      "parts": {
+        "intro": {
+          "bars": "C . . . | Em . . . | F . . . | G . . ."
+        },
+        "A": {
+          "bars": "C . . . | F . . . | C . . . | G . . . | C . . . | F . . . | G . . . | G . . .",
+          "label": "säkeistö"
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "C . . . | Em . . . | F . . . | G . . . | C . . . | Em . . . | F . . . | G . . ."
+        },
+        "C": {
+          "label": "nousu",
+          "bars": "Am . . . | Em . . . | F . . . | G . . ."
+        },
+        "loppu": {
+          "bars": "F . . . | G . . . | C . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "C",
+        "B",
+        "A",
+        "C",
+        "B",
+        "B",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
+        "urls": [
+          "https://github.com/music-x-lab/POP909-Dataset",
+          "https://www.hooktheory.com/blog/i-analyzed-the-chords-of-1300-popular-songs-for-patterns-this-is-what-i-found/",
+          "https://theory.esm.rochester.edu/integral/36-2023/osborn/"
+        ],
+        "method": "theory",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "A bright pop song of our own bars. Verse: I–IV–I–V, the three main chords. Pre-chorus: vi–iii–IV–V. Chorus: the bass climbs C–E–F–G (I–iii–IV–V, the third commonest loop family in POP909, 2.1 % of the songs; Hooktheory: after iii comes vi or IV in 93 % of pop songs)."
+    },
+    {
+      "id": "mollipop",
+      "title": "Mollipop-kaava i–VI–III–VII",
+      "time": "4/4",
+      "key": "Am",
+      "bpm": 150,
+      "style": "futurebass",
+      "parts": {
+        "intro": {
+          "bars": "Am . . . | F . . . | C . . . | G . . ."
+        },
+        "A": {
+          "bars": "Am . . . | Am . . . | F . . . | G . . . | Am . . . | Am . . . | F . . . | G . . .",
+          "label": "säkeistö"
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "Am . . . | F . . . | C . . . | G . . . | Am . . . | F . . . | C . . . | G . . ."
+        },
+        "C": {
+          "label": "nousu",
+          "bars": "Dm . . . | Dm . . . | F . . . | G . . ."
+        },
+        "D": {
+          "label": "silta",
+          "bars": "F . . . | G . . . | Em . . . | Am . . . | F . . . | G . . . | E7 . . . | E7 . . ."
+        },
+        "loppu": {
+          "bars": "F . . . | G . . . | Am . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "C",
+        "B",
+        "A",
+        "C",
+        "B",
+        "D",
+        "B",
+        "B",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
+        "urls": [
+          "https://mixedinkey.com/captain-plugins/wiki/the-10-biggest-chord-progressions-of-2020/",
+          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression",
+          "https://theory.esm.rochester.edu/integral/36-2023/osborn/"
+        ],
+        "method": "theory",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "A minor-key dance-pop song of our own bars. Verse: i–i–VI–VII. Pre-chorus: iv, VI, VII climbing into the chorus (VII–i, the minor key's own way home). Chorus: i–VI–III–VII (Mixed In Key's minor loop: the Axis chords started from vi). Bridge: VI–VII–v–i, then E7, the major V with G♯ that pulls back to A minor."
     },
     {
       "id": "andalusia",
-      "title": "Andalusialainen kadenssi i–VII–VI–V",
+      "title": "Andalusialainen kaava i–VII–VI–V",
       "examples": [
         "Runaway (Del Shannon)",
         "Hit the Road Jack (Ray Charles)",
@@ -260,14 +355,23 @@
       ],
       "time": "4/4",
       "key": "Am",
-      "bpm": 96,
-      "style": "folkband",
+      "bpm": 116,
+      "style": "diskopop",
       "parts": {
         "intro": {
-          "bars": "E7 . . ."
+          "bars": "Am . . . | G . . . | F . . . | E7 . . ."
         },
         "A": {
-          "bars": "Am . . . | G . . . | F . . . | E7 . . ."
+          "bars": "Am . . . | Dm . . . | Am . . . | E7 . . . | Am . . . | Dm . . . | E7 . . . | E7 . . .",
+          "label": "säkeistö"
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "Am . . . | G . . . | F . . . | E7 . . . | Am . . . | G . . . | F . . . | E7 . . ."
+        },
+        "D": {
+          "label": "silta",
+          "bars": "F . . . | C . . . | G . . . | Am . . . | F . . . | C . . . | Dm . . . | E7 . . ."
         },
         "loppu": {
           "bars": "Am . . ."
@@ -276,9 +380,12 @@
       "form": [
         "intro",
         "A",
+        "B",
         "A",
-        "A",
-        "A",
+        "B",
+        "D",
+        "B",
+        "B",
         "loppu"
       ],
       "source": {
@@ -286,99 +393,18 @@
         "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
           "https://en.wikipedia.org/wiki/Andalusian_cadence",
-          "https://github.com/music-x-lab/POP909-Dataset"
+          "https://mixedinkey.com/captain-plugins/wiki/the-10-biggest-chord-progressions-of-2020/",
+          "https://github.com/music-x-lab/POP909-Dataset",
+          "https://theory.esm.rochester.edu/integral/36-2023/osborn/"
         ],
         "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "Four steps down to the dominant, from flamenco; the major V (E7, with G♯) pulls back to Am. In POP909 the same loop in the relative major (vi–V–IV–III) is in 1.1 % of the songs."
-    },
-    {
-      "id": "rokki",
-      "title": "Rock-kulku I–V–♭VII–IV",
-      "examples": [
-        "(You Make Me Feel Like) A Natural Woman (Carole King)",
-        "Rio (Duran Duran)"
-      ],
-      "time": "4/4",
-      "key": "A",
-      "bpm": 116,
-      "style": "rock",
-      "parts": {
-        "intro": {
-          "bars": "D . . . | E . . ."
-        },
-        "A": {
-          "bars": "A . . . | E . . . | G . . . | D . . ."
-        },
-        "loppu": {
-          "bars": "A . . ."
-        }
-      },
-      "form": [
-        "intro",
-        "A",
-        "A",
-        "A",
-        "A",
-        "loppu"
-      ],
-      "source": {
-        "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
-        "urls": [
-          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression"
-        ],
-        "method": "theory",
-        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
-      },
-      "notes": "Two I–V pairs, the second a whole step lower (A–E, G–D), which gives a rock drive; the ♭VII (G) comes from the mixolydian mode. The theory page lists it as a variation of I–V–vi–IV."
-    },
-    {
-      "id": "kuninkaantie",
-      "title": "Kuninkaantie IV–V–iii–vi",
-      "examples": [
-        "Never Gonna Give You Up (Rick Astley)",
-        "I Should Be So Lucky (Kylie Minogue)"
-      ],
-      "time": "4/4",
-      "key": "C",
-      "bpm": 112,
-      "style": "synthpop",
-      "parts": {
-        "intro": {
-          "bars": "Fmaj7 . . . | G7 . . ."
-        },
-        "A": {
-          "bars": "Fmaj7 . . . | G7 . . . | Em7 . . . | Am . . ."
-        },
-        "loppu": {
-          "bars": "Fmaj7 . . ."
-        }
-      },
-      "form": [
-        "intro",
-        "A",
-        "A",
-        "A",
-        "A",
-        "loppu"
-      ],
-      "source": {
-        "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
-        "urls": [
-          "https://en.wikipedia.org/wiki/Royal_road_progression",
-          "https://github.com/music-x-lab/POP909-Dataset"
-        ],
-        "method": "theory",
-        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
-      },
-      "notes": "Japan's favourite pop progression (in 40 % of the twenty best-selling Japanese singles, says the theory page), also in Stock Aitken Waterman's Eurodisco hits. In POP909 its family (IV–V–iii–vi and IV–V–vi–iii) loops in about 2 % of the songs."
+      "notes": "A minor disco-pop song of our own bars. Verse: i–iv–i–V (Mixed In Key: E7's G♯ leads home to A). Chorus: the Andalusian cadence, four steps down to the dominant (in POP909 the same loop in the relative major, vi–V–IV–III, is in 1.1 % of the songs). Bridge: the relative major (F–C–G–Am), then iv–V back."
     },
     {
       "id": "ivii",
-      "title": "Kulku I–V–ii–IV",
+      "title": "Kevyt kaava I–V–ii–IV",
       "examples": [
         "Just Like Heaven (The Cure)",
         "All Star (Smash Mouth)",
@@ -386,110 +412,51 @@
       ],
       "time": "4/4",
       "key": "C",
-      "bpm": 108,
-      "style": "pop",
+      "bpm": 150,
+      "style": "euroviisu",
       "parts": {
         "intro": {
-          "bars": "F . . . | G . . ."
-        },
-        "A": {
           "bars": "C . . . | G . . . | Dm . . . | F . . ."
         },
-        "loppu": {
-          "bars": "C . . ."
-        }
-      },
-      "form": [
-        "intro",
-        "A",
-        "A",
-        "A",
-        "A",
-        "loppu"
-      ],
-      "source": {
-        "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
-        "urls": [
-          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression"
-        ],
-        "method": "theory",
-        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
-      },
-      "notes": "The Axis progression with ii in place of vi: a lighter, open sound."
-    },
-    {
-      "id": "mollikadenssi",
-      "title": "Mollikadenssi i–iv–V–i",
-      "time": "4/4",
-      "key": "Am",
-      "bpm": 84,
-      "style": "popballad",
-      "parts": {
-        "intro": {
-          "bars": "E7 . . ."
-        },
         "A": {
-          "bars": "Am . . . | Dm . . . | E7 . . . | Am . . ."
+          "bars": "F . . . | C . . . | G . . . | Am . . . | F . . . | C . . . | G . . . | Am . . .",
+          "label": "säkeistö"
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "C . . . | G . . . | Dm . . . | F . . . | C . . . | G . . . | Dm . . . | F . . ."
+        },
+        "C": {
+          "label": "nousu",
+          "bars": "Dm . . . | Em . . . | F . . . | G . . ."
         },
         "loppu": {
-          "bars": "Am . . ."
+          "bars": "G . . . | C . . ."
         }
       },
       "form": [
         "intro",
         "A",
+        "C",
+        "B",
         "A",
-        "A",
-        "A",
+        "C",
+        "B",
+        "B",
         "loppu"
       ],
       "source": {
         "licence": "common practice",
         "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
         "urls": [
-          "https://mixedinkey.com/captain-plugins/wiki/the-10-biggest-chord-progressions-of-2020/"
+          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression",
+          "https://github.com/music-x-lab/POP909-Dataset",
+          "https://theory.esm.rochester.edu/integral/36-2023/osborn/"
         ],
         "method": "theory",
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
-      "notes": "A minor key's strongest way home: E7 has G♯, the leading note a half step under A, outside the natural minor scale (Mixed In Key: listen to E7 against Em at the same place)."
-    },
-    {
-      "id": "popblues",
-      "title": "12-tahdin blues",
-      "time": "4/4",
-      "key": "C",
-      "bpm": 112,
-      "style": "rock",
-      "parts": {
-        "intro": {
-          "bars": "G7 . . ."
-        },
-        "A": {
-          "bars": "C7 . . . | F7 . . . | C7 . . . | C7 . . . | F7 . . . | F7 . . . | C7 . . . | C7 . . . | G7 . . . | F7 . . . | C7 . . . | G7 . . ."
-        },
-        "loppu": {
-          "bars": "C7 . . ."
-        }
-      },
-      "form": [
-        "intro",
-        "A",
-        "A",
-        "A",
-        "loppu"
-      ],
-      "source": {
-        "licence": "common practice",
-        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory pages; songs are only named as examples",
-        "urls": [
-          "https://en.wikipedia.org/wiki/Twelve-bar_blues"
-        ],
-        "method": "theory",
-        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
-      },
-      "notes": "The shuffle blues with the quick change to IV in bar 2 and the V–IV–I ending line; every chord a seventh. The last bar turns back with G7."
+      "notes": "A light pop song of our own bars. Verse: IV–I–V–vi (a loop in POP909, 1.3 % of the songs). Pre-chorus: the bass climbs ii–iii–IV–V. Chorus: I–V–ii–IV, the Axis progression with ii in place of vi, open and light."
     }
   ]
 }

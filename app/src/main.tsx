@@ -6,6 +6,9 @@ import '@fontsource/baloo-2/800.css'
 import '@fontsource/dancing-script/latin-600.css'
 import './index.css'
 import { App } from './App'
+import { startAppUpdates } from './lib/app/appUpdate'
+
+startAppUpdates()
 
 const root = document.getElementById('root')!
 createRoot(root).render(

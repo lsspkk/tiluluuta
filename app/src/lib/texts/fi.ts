@@ -318,6 +318,8 @@ export const T = {
     stylesLink: 'Tyylien lähteet', // EN: Style sources (link)
     studio: 'Tyylistudio', // EN: Style studio (a quiet link at the bottom of About, next to Kuviopaja)
     workbench: 'Kuviopaja', // EN: Pattern workbench (a quiet link at the bottom of About, to the tool for the adult who works the styles)
+    version: 'Versio', // new · EN: Version (the fixed line at the bottom of About, before the commit hash)
+    devVersion: 'kehitys', // new · EN: development (after the hash when the app runs on the dev server)
   },
   worlds: {
     dancelab: 'DanceLaboratory', // EN: DanceLaboratory (the dance styles' world; a brand-like name, the user's)
