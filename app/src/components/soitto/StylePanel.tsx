@@ -2,8 +2,10 @@ import type { Song } from '../../lib/song/song'
 import { timeOf } from '../../lib/song/song'
 import type { StyleFamily, StyleId } from '../../lib/styles/styles'
 import { familyOf, getStyle, stylesFor } from '../../lib/styles/styles'
+import { lookOf } from '../../lib/styles/families'
 import { T } from '../../lib/texts/fi'
 import { PAD_SELECTED } from '../ui/sheetLook'
+import { Art } from '../tyyli/Art'
 
 interface StylePanelProps {
   song: Song
@@ -12,13 +14,13 @@ interface StylePanelProps {
 }
 
 /**
- * Pad colours per family (Push-style: a family colour, state by its strength). Unchosen pads are
- * dim tints on the dark panel; the chosen one is the full colour with the white ring.
+ * Pad colours per family, under the style's art: they show through the dimmed picture of an
+ * unchosen pad, and fill in while a picture loads. The chosen pad has the white ring.
  */
 const FAMILY_PAD: Record<StyleFamily, { off: string; on: string }> = {
-  dancepop: { off: 'bg-highlight/20 text-pink-100', on: 'bg-highlight text-white' },
-  nordic: { off: 'bg-emerald-400/20 text-emerald-100', on: 'bg-emerald-600 text-white' },
-  band: { off: 'bg-primary/25 text-sky-100', on: 'bg-primary text-white' },
+  dancepop: { off: 'bg-highlight/40', on: 'bg-highlight' },
+  nordic: { off: 'bg-emerald-500/40', on: 'bg-emerald-600' },
+  band: { off: 'bg-primary/40', on: 'bg-primary' },
 }
 
 /**
@@ -44,11 +46,16 @@ export function StylePanel({ song, onPick }: StylePanelProps) {
               role="radio"
               aria-checked={on}
               onClick={() => onPick(style.id)}
-              className={`flex h-12 min-w-0 items-center justify-center rounded-lg px-1 text-center text-[11px] leading-tight font-bold tracking-wide uppercase hyphens-auto wrap-break-word active:translate-y-px ${
+              className={`relative flex h-12 min-w-0 items-center justify-center overflow-hidden rounded-lg px-1 text-center text-[11px] leading-tight font-bold tracking-wide text-white uppercase hyphens-auto wrap-break-word active:translate-y-px ${
                 on ? `${look.on} ${PAD_SELECTED}` : look.off
               }`}
             >
-              {style.name}
+              {/* The style's art under a whole-pad overlay: dimmed when not chosen (ux-patterns § Soitto, style panel). */}
+              <span aria-hidden className={`absolute inset-0 ${on ? '' : 'opacity-50'}`}>
+                <Art id={style.id} family={lookOf(style.id)} />
+              </span>
+              <span aria-hidden className={`absolute inset-0 ${on ? 'bg-black/25' : 'bg-black/40'}`} />
+              <span className="relative [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">{style.name}</span>
             </button>
           )
         })}

@@ -207,6 +207,64 @@
    78,
    81,
    84
+  ],
+  "celesta": [
+   60,
+   63,
+   66,
+   69,
+   72,
+   75,
+   78,
+   81,
+   84,
+   87,
+   90,
+   93,
+   96
+  ],
+  "glock": [
+   67,
+   70,
+   73,
+   76,
+   79,
+   82,
+   85,
+   88,
+   91,
+   94,
+   97
+  ],
+  "warmpad": [
+   40,
+   43,
+   46,
+   49,
+   52,
+   55,
+   58,
+   61,
+   64,
+   67,
+   70,
+   73,
+   76,
+   79,
+   82
+  ],
+  "glockhall": [
+   67,
+   70,
+   73,
+   76,
+   79,
+   82,
+   85,
+   88,
+   91,
+   94,
+   97
   ]
  },
  "drums": {
@@ -230,7 +288,9 @@
   "acrash": "drums/acrash.m4a",
   "lkick": "drums/lkick.m4a",
   "lsnare": "drums/lsnare.m4a",
-  "lhat": "drums/lhat.m4a"
+  "lhat": "drums/lhat.m4a",
+  "jingle": "drums/jingle.m4a",
+  "tamb": "drums/tamb.m4a"
  },
- "bytes": 3456087
+ "bytes": 4816075
 }

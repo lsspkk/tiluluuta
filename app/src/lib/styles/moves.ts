@@ -8,6 +8,7 @@
  */
 import type { Lane, LanePattern } from './fun'
 import type { Move, Step } from './pick'
+import type { Lead } from '../theory/voicing'
 import { degreeSemis } from './pick'
 
 /** The interval move of a step (V-I is up a fourth, like I-IV). */
@@ -41,6 +42,44 @@ export function moveAlts(base: string, weights: Record<string, number | Partial<
       mask: { steps: [step] },
     })),
   )
+}
+
+/**
+ * A bass line into each change: `template` has `#` for the note before and `?` for the passing
+ * note (P the scale tone, H the half step between that note and the next root, computed at play
+ * time: lib/theory/passing.ts). One pattern per change, note before and ending, id
+ * `<ending><before>@<step>` (P3@V-I: the third, then the scale passing tone into V-I).
+ */
+export function lineAlts(template: string, befores: string[], weights: Record<'P' | 'H', number>): LanePattern[] {
+  if (!template.includes('#') || !template.includes('?')) throw new Error(`no # or ? in ${template}`)
+  return STEP_VIEWS.flatMap(({ step }) =>
+    befores.flatMap((before) =>
+      (Object.entries(weights) as ['P' | 'H', number][]).map(([ending, weight]) => ({
+        id: `${ending}${before}@${step}`,
+        steps: template.replace('#', before).replace('?', ending),
+        weight,
+        mask: { steps: [step] },
+      })),
+    ),
+  )
+}
+
+/**
+ * The chords into each change, one pattern per voice-leading lead (lib/theory/voicing.ts: near,
+ * common tones, contrary to the bass, up, down), id `<lead>@<step>`; the rhythm is `steps`.
+ */
+export function leadAlts(steps: string, weights: Partial<Record<Lead, number>>, tag?: string): LanePattern[] {
+  return STEP_VIEWS.flatMap(({ step }) =>
+    (Object.entries(weights) as [Lead, number][]).map(([lead, weight]) => ({
+      id: `${lead}@${step}${tag ? `~${tag}` : ''}`, steps, weight, lead, mask: { steps: [step] },
+    })),
+  )
+}
+
+/** A pattern made with a tag (leadAlts' `~tag`: `~synk`, the tied anticipation), or undefined. */
+export function tagOf(id: string): string | undefined {
+  const at = id.indexOf('~')
+  return at > 0 ? id.slice(at + 1) : undefined
 }
 
 /** A move pattern's ending letter, or undefined for another pattern. */

@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Chord } from '../lib/theory/chords'
 import type { PartId, Song } from '../lib/song/song'
-import { emptyParts, meterOf, newSong, wholeBar } from '../lib/song/song'
+import { emptyParts, freeName, meterOf, newSong, wholeBar } from '../lib/song/song'
 
 const UNDO_LIMIT = 50
 
@@ -20,6 +20,8 @@ interface SongState {
   /** Earlier versions of the current song, newest last. Not saved. */
   past: Song[]
   createSong: () => void
+  /** Adds a ready song (a songbook copy) at the top with a free name, opens it, returns its id. */
+  addSong: (song: Song) => string
   openSong: (id: string) => void
   deleteSong: (id: string) => void
   /** Changes the current song; the old version goes to the undo list unless `record` is false. */
@@ -37,6 +39,11 @@ export const useSongStore = create<SongState>()(
       createSong: () => {
         const song = newSong()
         set({ songs: [song, ...get().songs], currentId: song.id, past: [] })
+      },
+      addSong: (song) => {
+        const added = { ...song, name: freeName(song.name, get().songs.map((s) => s.name)), updatedAt: Date.now() }
+        set({ songs: [added, ...get().songs], currentId: added.id, past: [] })
+        return added.id
       },
       openSong: (id) => set({ currentId: id, past: [] }),
       deleteSong: (id) =>

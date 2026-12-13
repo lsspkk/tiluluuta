@@ -1,0 +1,136 @@
+{
+  "format": "tiluluuta-songbook",
+  "version": 1,
+  "id": "joululaulut",
+  "title": "Joululaulut",
+  "language": "fi",
+  "songs": [
+    {
+      "id": "jouluyo",
+      "title": "Jouluyö, juhlayö",
+      "otherTitles": ["Silent Night", "Stille Nacht"],
+      "music": "Franz Xaver Gruber 1818",
+      "time": "3/4",
+      "key": "C",
+      "bpm": 66,
+      "style": "jouluyo",
+      "fallbackStyle": "valssi",
+      "parts": {
+        "intro": { "bars": "C . . | G7 . . | C . . | C . ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "C . . | C . . | C . . | C . . | G7 . . | G7 . . | C . . | C . . | F . . | F . . | C . . | C . . | F . . | F . . | C . . | C . . | G7 . . | G7 . . | C . . | C . . | C . . | G7 . . | C . . | C . ."
+        },
+        "loppu": { "bars": "C . ." }
+      },
+      "form": ["intro", "A", "A", "loppu"],
+      "source": {
+        "licence": "public domain",
+        "reason": "melody 1818, Gruber died 1863",
+        "urls": ["https://riffspot.com/music/chords-and-lyrics/silent-night/", "https://www.pianote.com/blog/?p=6700"],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The common 3/4 lullaby form, 24 bars, in C (the charts agree on I, IV, V7). Intro: the last line."
+    },
+    {
+      "id": "petteri",
+      "title": "Petteri Punakuono",
+      "otherTitles": ["Rudolph the Red-Nosed Reindeer"],
+      "music": "Johnny Marks 1949",
+      "time": "4/4",
+      "key": "C",
+      "bpm": 100,
+      "style": "porokyyti",
+      "fallbackStyle": "pop",
+      "parts": {
+        "intro": { "bars": "F . Em . | Dm . C . | G . Dm7 . | G7 . . ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "C . . . | C . . . | C . . . | G7 . . . | G7 . . . | G7 . . . | G7 . . . | C . . . | C . . . | C . . . | C . . . | G7 . . . | G7 . . . | G7 . . . | G7 . . . | C . C7 ."
+        },
+        "B": {
+          "label": "silta",
+          "bars": "F . . . | C . . . | Dm . G7 . | C . . . | G . . . | G . . . | Am . D7 . | G . G7 ."
+        },
+        "C": {
+          "label": "viimeinen säkeistö",
+          "bars": "C . . . | C . . . | C . . . | G7 . . . | G7 . . . | G7 . . . | G7 . . . | C . . . | C . . . | C . . . | C . . . | G7 . . . | G7 . . . | G7 . . . | G7 . . . | C . . ."
+        },
+        "loppu": { "bars": "C . . ." }
+      },
+      "form": ["intro", "A", "B", "C", "loppu"],
+      "source": {
+        "licence": "chords only",
+        "reason": "in copyright (Marks 1949): only the chord changes, as facts, and the title; no lyrics, no melody",
+        "urls": [
+          "https://www.guitartabsexplorer.com/autry-gene/rudolph-the-red-nosed-reindeer-chords",
+          "https://www.singing-bell.com/wp-content/uploads/2022/08/Rudolph-the-red-nosed-Reindeer_Guitar-Chords-Singing-Bell.pdf"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In C. The two charts agree on the changes (one in G, one in C); bar lengths from the phrases. Intro: the chart's intro line, two chords a bar."
+    },
+    {
+      "id": "sylvia",
+      "title": "Sylvian joululaulu",
+      "otherTitles": ["Sylvias julsång"],
+      "music": "Karl Collan 1853",
+      "time": "12/8",
+      "key": "Em",
+      "bpm": 60,
+      "style": "sylvia",
+      "parts": {
+        "intro": { "bars": "Am C7 Em H7 | Em . . ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "Em . . . | H7 . Em D7 | G . Am . | H . . . | H7 . Em . | D7 . G . | Am . D7 . | G . . . | H . Em . | A . D D7 | G . C . | Am C7 H . | H7 . Em . | H7 . Em . | A . A#dim . | Em H7 Em ."
+        },
+        "vali": { "label": "välisoitto", "bars": "Em . D7 . | Em . D7 ." },
+        "loppu": { "bars": "Em . . ." }
+      },
+      "form": ["intro", "A", "vali", "A", "vali", "A", "loppu"],
+      "source": {
+        "licence": "public domain",
+        "reason": "melody 1853, Collan died 1871",
+        "urls": [
+          "https://nuotit.info/savellykset/sylvian-joululaulu/",
+          "https://nuotit.info/nuotit/Sylvian_joululaulu.pdf",
+          "https://www.guitartabsexplorer.com/misc-christmas/sylvian-joululaulu-chords"
+        ],
+        "method": "score",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In E minor, a common key for singing it (the score is in A minor, the chart in G minor; both moved to E minor). 12/8 written as four felt beats a bar: each slot is a dotted quarter; the sylvia style plays the triplets. 16 bars from the score plus its 2-bar intro; the interlude is the chart's."
+    },
+    {
+      "id": "maakaunis",
+      "title": "Maa on niin kaunis",
+      "otherTitles": ["Dejlig er jorden", "Schönster Herr Jesu"],
+      "music": "Silesian folk tune, Breslau 1842",
+      "time": "4/4",
+      "key": "D",
+      "bpm": 76,
+      "style": "maakaunis",
+      "fallbackStyle": "pop",
+      "parts": {
+        "intro": { "bars": "D . . Em | D . A7 . | D . . ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "D . . . | A . D . | D . . . | Em A D . | D . Hm . | D . Em . | G . D . | A . . . | D . G D | D . G . | G . A A7 | Em A D . | D . . Em | D . A7 . | D . . ."
+        },
+        "loppu": { "bars": "D . . ." }
+      },
+      "form": ["intro", "A", "A", "A", "loppu"],
+      "source": {
+        "licence": "public domain",
+        "reason": "folk tune printed 1842",
+        "urls": ["https://kirken.no/globalassets/kirken.no/om-kirken/kulturliv/salmer-og-kirkemusikk/deilig%20er%20jorden%20n13%2048.pdf"],
+        "method": "score",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "15 bars counted from the Norwegian hymnal's score (melody only, D major, 4/4); the chords are ours, written to the melody. Three verses, as the hymnal prints. Intro: the last line."
+    }
+  ]
+}

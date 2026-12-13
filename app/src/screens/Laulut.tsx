@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Gauge, Info, Plus, Trash2 } from 'lucide-react'
-import { Button } from '../components/ui/Button'
+import { Gauge, Info, LibraryBig, Plus, Trash2 } from 'lucide-react'
+import { Button, VARIANT_CLASSES } from '../components/ui/Button'
 import { IconButton } from '../components/ui/IconButton'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
@@ -65,6 +65,14 @@ export function Laulut() {
             <IconButton icon={Trash2} label={T.laulut.deleteLabel} onClick={() => setConfirmId(song.id)} className="h-14 bg-surface text-ink-muted" />
           </div>
         ))}
+        <button
+          type="button"
+          onClick={() => go('kokoelmat')}
+          className={`mt-1.5 flex h-14 items-center gap-3 rounded-xl px-3 text-left font-bold active:translate-y-px ${VARIANT_CLASSES.tonal}`}
+        >
+          <LibraryBig size={22} aria-hidden className="shrink-0 text-primary" />
+          <span className="truncate text-lg">{T.laulut.songbook}</span>
+        </button>
       </main>
 
       {confirmSong && (

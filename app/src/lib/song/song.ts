@@ -187,3 +187,11 @@ export function homeChord(song: Song): Bar[] {
   const key = keyOf(song)
   return key ? [wholeBar({ root: key.tonic, quality: tonicChordQuality(key) }, meterOf(song))] : []
 }
+
+/** "Name", or "Name 2", "Name 3" … when the name is already in the list. */
+export function freeName(name: string, taken: string[]): string {
+  if (!taken.includes(name)) return name
+  let n = 2
+  while (taken.includes(`${name} ${n}`)) n++
+  return `${name} ${n}`
+}

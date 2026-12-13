@@ -1,0 +1,416 @@
+{
+  "format": "tiluluuta-songbook",
+  "version": 1,
+  "id": "pop",
+  "title": "Pophittien soinnut",
+  "language": "fi",
+  "songs": [
+    {
+      "id": "axis",
+      "title": "Axis-kulku I–V–vi–IV",
+      "otherTitles": [
+        "Axis progression",
+        "Four Chords"
+      ],
+      "time": "4/4",
+      "key": "C",
+      "bpm": 104,
+      "style": "pop",
+      "parts": {
+        "intro": {
+          "bars": "F . . . | G . . ."
+        },
+        "A": {
+          "bars": "C . . . | G . . . | Am . . . | F . . ."
+        },
+        "loppu": {
+          "bars": "C . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "Examples named on the theory page: One of Us (Joan Osborne), American Idiot (Green Day); Umbrella (Rihanna) starts it from IV. The Axis of Awesome's Four Chords medley shows how common it is."
+    },
+    {
+      "id": "herkka",
+      "title": "Herkkä kulku vi–IV–I–V",
+      "otherTitles": [
+        "Sensitive female chord progression",
+        "pop-punk progression"
+      ],
+      "time": "4/4",
+      "key": "C",
+      "bpm": 80,
+      "style": "popballad",
+      "parts": {
+        "intro": {
+          "bars": "F . . . | G . . ."
+        },
+        "A": {
+          "bars": "Am . . . | F . . . | C . . . | G . . ."
+        },
+        "loppu": {
+          "bars": "Am . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The same four chords as the Axis progression, started from vi: it sounds more wistful (the theory page calls it the pessimistic order)."
+    },
+    {
+      "id": "viiskyt",
+      "title": "50-luvun kulku I–vi–IV–V",
+      "otherTitles": [
+        "'50s progression",
+        "doo-wop progression",
+        "Heart and Soul chords",
+        "Stand by Me changes"
+      ],
+      "time": "4/4",
+      "key": "C",
+      "bpm": 76,
+      "style": "balladi",
+      "parts": {
+        "intro": {
+          "bars": "F . . . | G7 . . ."
+        },
+        "A": {
+          "bars": "C . . . | Am . . . | F . . . | G7 . . ."
+        },
+        "loppu": {
+          "bars": "C . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/50s_progression"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The doo-wop turnaround; its nicknames come from Heart and Soul and Stand by Me. A variation I–IV–vi–V is in More Than a Feeling (Boston)."
+    },
+    {
+      "id": "kolme",
+      "title": "Kolmen soinnun kulku I–IV–V",
+      "otherTitles": [
+        "three-chord song",
+        "I–IV–V–I"
+      ],
+      "time": "4/4",
+      "key": "G",
+      "bpm": 120,
+      "style": "rock",
+      "parts": {
+        "intro": {
+          "bars": "D7 . . . | D7 . . ."
+        },
+        "A": {
+          "bars": "G . . . | C . . . | D . . . | C . . ."
+        },
+        "loppu": {
+          "bars": "G . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/I%E2%80%93IV%E2%80%93V%E2%80%93I"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The three main chords of a key: tonic, subdominant, dominant. The base of rock and roll and of most folk and children's songs."
+    },
+    {
+      "id": "kaanon",
+      "title": "Kaanonin kulku",
+      "otherTitles": [
+        "Pachelbel's Canon progression"
+      ],
+      "time": "4/4",
+      "key": "C",
+      "bpm": 72,
+      "style": "popballad",
+      "parts": {
+        "intro": {
+          "bars": "F . G . | C . . ."
+        },
+        "A": {
+          "bars": "C . G . | Am . Em . | F . C . | F . G ."
+        },
+        "loppu": {
+          "bars": "C . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Pachelbel%27s_Canon"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The bass line of Pachelbel's Canon in D (about 1690, public domain), I–V–vi–iii–IV–I–IV–V, here in C. Rain and Tears (Aphrodite's Child) was built on it."
+    },
+    {
+      "id": "andalusia",
+      "title": "Andalusialainen kadenssi i–VII–VI–V",
+      "otherTitles": [
+        "Andalusian cadence"
+      ],
+      "time": "4/4",
+      "key": "Am",
+      "bpm": 96,
+      "style": "bossa",
+      "parts": {
+        "intro": {
+          "bars": "E7 . . . | E7 . . ."
+        },
+        "A": {
+          "bars": "Am . . . | G . . . | F . . . | E7 . . ."
+        },
+        "loppu": {
+          "bars": "Am . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Andalusian_cadence"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "Four steps down to the dominant, from flamenco; examples on the theory page: Runaway (Del Shannon), Sultans of Swing (Dire Straits), Happy Together (The Turtles), California Dreamin' (The Mamas and the Papas)."
+    },
+    {
+      "id": "rokki",
+      "title": "Rock-kulku I–V–♭VII–IV",
+      "otherTitles": [
+        "I–V–♭VII–IV"
+      ],
+      "time": "4/4",
+      "key": "A",
+      "bpm": 116,
+      "style": "rock",
+      "parts": {
+        "intro": {
+          "bars": "D . . . | E . . ."
+        },
+        "A": {
+          "bars": "A . . . | E . . . | G . . . | D . . ."
+        },
+        "loppu": {
+          "bars": "A . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "Two I–V pairs, the second a whole step lower (A–E, G–D), which gives a rock drive; the theory page lists it as a variation of I–V–vi–IV."
+    },
+    {
+      "id": "kuninkaantie",
+      "title": "Kuninkaantie IV–V–iii–vi",
+      "otherTitles": [
+        "Royal road progression",
+        "ōdō shinkō"
+      ],
+      "time": "4/4",
+      "key": "C",
+      "bpm": 112,
+      "style": "synthpop",
+      "parts": {
+        "intro": {
+          "bars": "Fmaj7 . . . | G7 . . ."
+        },
+        "A": {
+          "bars": "Fmaj7 . . . | G7 . . . | Em7 . . . | Am . . ."
+        },
+        "loppu": {
+          "bars": "C . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Royal_road_progression"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "Japan's favourite pop progression (in 40 % of the twenty best-selling Japanese singles, says the theory page), also in Stock Aitken Waterman's Eurodisco hits."
+    },
+    {
+      "id": "ivii",
+      "title": "Kulku I–V–ii–IV",
+      "otherTitles": [
+        "I–V–ii–IV"
+      ],
+      "time": "4/4",
+      "key": "C",
+      "bpm": 108,
+      "style": "pop",
+      "parts": {
+        "intro": {
+          "bars": "F . . . | G . . ."
+        },
+        "A": {
+          "bars": "C . . . | G . . . | Dm . . . | F . . ."
+        },
+        "loppu": {
+          "bars": "C . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The Axis progression with ii in place of vi: Just Like Heaven (The Cure), All Star (Smash Mouth), Closing Time (Semisonic) are named on the theory page."
+    },
+    {
+      "id": "popblues",
+      "title": "12-tahdin blues",
+      "otherTitles": [
+        "twelve-bar blues",
+        "shuffle blues"
+      ],
+      "time": "4/4",
+      "key": "C",
+      "bpm": 112,
+      "style": "rock",
+      "parts": {
+        "intro": {
+          "bars": "G7 . . . | G7 . . ."
+        },
+        "A": {
+          "bars": "C7 . . . | F7 . . . | C7 . . . | C7 . . . | F7 . . . | F7 . . . | C7 . . . | C7 . . . | G7 . . . | F7 . . . | C7 . . . | G7 . . ."
+        },
+        "loppu": {
+          "bars": "C7 . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Twelve-bar_blues"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The shuffle blues with the quick change to IV in bar 2 and the V–IV–I ending line; every chord a seventh."
+    }
+  ]
+}

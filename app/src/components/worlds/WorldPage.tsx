@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ChevronLeft } from 'lucide-react'
+import { Check, ChevronLeft, ClipboardCopy } from 'lucide-react'
+import { Button } from '../ui/Button'
 import { Chip } from '../paja/Chip'
 import { ScreenHeader } from '../ui/ScreenHeader'
 import { SegmentedControl } from '../ui/SegmentedControl'
@@ -12,9 +13,10 @@ import type { LaneRef, PartName } from '../../lib/styles/funEdits'
 import { lanesOf } from '../../lib/styles/funEdits'
 import { laneLabel } from '../../lib/styles/laneLabel'
 import type { LaneOption } from '../../lib/styles/moves'
-import { competing, endingOf, isPlain, laneOptions, shareOf, STEP_VIEWS } from '../../lib/styles/moves'
+import { competing, endingOf, isPlain, laneOptions, shareOf, STEP_VIEWS, tagOf } from '../../lib/styles/moves'
 import type { Step } from '../../lib/styles/pick'
-import { editedFunStyle } from '../../lib/styles/styles'
+import { editedFunStyle, exportFunEdits } from '../../lib/styles/styles'
+import { copyText } from '../../lib/util/clipboard'
 import type { World } from '../../lib/styles/worlds'
 import { worldStyles } from '../../lib/styles/worlds'
 import { T, fill } from '../../lib/texts/fi'
@@ -55,6 +57,7 @@ export function WorldPage({ world, onBack }: WorldPageProps) {
   const [styleId, setStyleId] = useState<string | null>(null)
   const [step, setStep] = useState<Step>('V-I')
   const [playing, setPlaying] = useState<string | null>(null)
+  const [copied, setCopied] = useState(false)
   useEffect(() => () => stop(), [])
 
   const halt = () => {
@@ -80,8 +83,16 @@ export function WorldPage({ world, onBack }: WorldPageProps) {
   }
   const nameOf = (ref: LaneRef, o: LaneOption) => {
     if (o.id === 'own') return T.worlds.basic
+    if (o.id === 'synk') return T.worlds.syncopated
+    if (o.id === 'synk3') return T.worlds.syncopated3
     const ending = endingOf(o.id)
-    if (ending) return T.worlds.endings[ending] ?? ending
+    if (ending) {
+      // P3: the third, then the scale passing note; a lead: how the chord's voices move.
+      const line = /^([PH])(.+)$/.exec(ending)
+      if (line) return `${line[2]} → ${T.worlds.endings[line[1]]}`
+      const name = T.worlds.leads[ending] ?? T.worlds.endings[ending] ?? ending
+      return tagOf(o.id) ? `${name} · ${T.worlds.tied}` : name
+    }
     const n = plainOptions(ref.lane).filter((p) => p.id !== 'own').findIndex((p) => p.id === o.id) + 1
     return fill(T.paja.alt, { n }) + (o.beats !== 4 ? ` · ${o.beats}` : '')
   }
@@ -155,6 +166,19 @@ export function WorldPage({ world, onBack }: WorldPageProps) {
             })}
           </>
         )}
+        <Button
+          icon={copied ? Check : ClipboardCopy}
+          onClick={() => {
+            void copyText(exportFunEdits(edits)).then((ok) => {
+              if (!ok) return
+              setCopied(true)
+              setTimeout(() => setCopied(false), 2000)
+            })
+          }}
+          className="mt-3 w-full"
+        >
+          {copied ? T.worlds.copied : T.worlds.copyChoices}
+        </Button>
       </div>
       <SongNav />
     </div>

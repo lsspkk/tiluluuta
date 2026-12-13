@@ -12,6 +12,8 @@ export interface LaneEdit {
   bars?: string[]
   weight?: number
   alts?: LanePattern[]
+  /** Volume in dB (the style studio). */
+  gain?: number
 }
 
 /** Lane key → edit. Keys: `drums.<drum>`, `bass`, `chords.<index>`. */
@@ -37,8 +39,22 @@ export function lanesOf(part: PartLanes | undefined): LaneRef[] {
   ]
 }
 
+/**
+ * The style's alternatives with the edited ones in their place (by id), then the edit's own new
+ * ones; an edited move pattern (`…@…`) the style no longer has is dropped, so the style's newer
+ * patterns show up next to the device's saved weights.
+ */
+export function mergeAlts(base: LanePattern[], edited: LanePattern[]): LanePattern[] {
+  const ids = new Set(base.map((a) => a.id))
+  return [...base.map((a) => edited.find((e) => e.id === a.id) ?? a), ...edited.filter((e) => !ids.has(e.id) && !e.id.includes('@'))]
+}
+
 function editPart(part: PartLanes, edits: PartEdits): PartLanes {
-  const lane = (key: string, l: Lane): Lane => (edits[key] ? { ...l, ...edits[key] } : l)
+  const lane = (key: string, l: Lane): Lane => {
+    const e = edits[key]
+    if (!e) return l
+    return e.alts ? { ...l, ...e, alts: mergeAlts(l.alts ?? [], e.alts) } : { ...l, ...e }
+  }
   return {
     ...part,
     drums: Object.fromEntries(Object.entries(part.drums).map(([name, l]) => [name, lane(`drums.${name}`, l!)])),

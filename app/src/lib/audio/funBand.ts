@@ -26,6 +26,8 @@ interface Manifest {
 const RELEASE: Record<string, number> = {
   strings: 0.35, supersaw: 0.3, epiano: 0.2, pluck: 0.15, guitar: 0.08, brass: 0.12, bass808: 0.1,
   piano: 0.3, upright: 0.1, steelgtr: 0.25, mandolin: 0.06, flute: 0.15, epwarm: 0.3,
+  // glockhall: its hall tail is in the sample; a long release lets it ring on.
+  celesta: 0.6, glock: 0.6, glockhall: 1.5, warmpad: 0.6,
 }
 const MIN_LEN: Record<string, number> = { epiano: 0.22, pluck: 0.12, strings: 0.3, supersaw: 0.2, brass: 0.12, flute: 0.2, steelgtr: 0.2 }
 /** Level per instrument against the kick (by ear on the bench). */
@@ -33,11 +35,15 @@ const LEVEL: Record<string, number> = {
   bass: 0.95, epiano: 0.5, guitar: 0.45, strings: 0.38, brass: 0.42, supersaw: 0.3, pluck: 0.36, synthbass: 0.8, bass808: 0.9,
   // The acoustic bands (M14): a first balance, not yet by ear on the phone.
   piano: 0.5, upright: 0.9, steelgtr: 0.45, mandolin: 0.35, flute: 0.38, epwarm: 0.5,
+  // IndieTrip's Christmas sounds (2026-12-13): a first balance, by ear still to come.
+  celesta: 0.35, glock: 0.3, glockhall: 0.3, warmpad: 0.35,
 }
+// hat: 1 (was 0.55): the GS TR-808 hat (2026-12-12) is 14 dB under the kick in its loudest 30 ms;
+// at 0.55 with a soft velocity it was some 30 dB under the kick. By ear on the phone still to come.
 const DRUM_LEVEL: Record<string, number> = {
-  kick: 1, kickLong: 1, clap: 0.7, snare: 0.6, hat: 0.55, hatOpen: 0.5, shaker: 0.6, crash: 0.5,
+  kick: 1, kickLong: 1, clap: 0.7, snare: 0.6, hat: 1, hatOpen: 0.5, shaker: 0.6, crash: 0.5,
   akick: 0.9, asnare: 0.6, ahat: 0.45, ahatOpen: 0.4, hatPedal: 0.45, ride: 0.4, rim: 0.55, brush: 0.6, kickSoft: 0.85,
-  acrash: 0.4, lkick: 0.95, lsnare: 0.65, lhat: 0.45,
+  acrash: 0.4, lkick: 0.95, lsnare: 0.65, lhat: 0.45, jingle: 0.4, tamb: 0.4,
 }
 const BASSES = new Set(['bass', 'synthbass', 'bass808', 'upright'])
 /** Hi-hat samples: each chokes the open hat of its kit, as on a real hi-hat. */
@@ -231,6 +237,15 @@ export function setFunMix(mix?: Partial<Mix>): void {
   mixNow = mix
   if (!graph) return
   for (const role of ['drums', 'bass', 'piano'] as MixRole[]) graph.roles[role].gain.value = levelGain(levelOf(mix, role))
+}
+
+/** Forgets the decoded sounds and the manifest, so the next load reads the files again. */
+export function forgetFun(): void {
+  silenceFun()
+  kit.clear()
+  samples.clear()
+  loading.clear()
+  manifest = null
 }
 
 /** Stops everything the dance band plays or has scheduled. */

@@ -9,7 +9,10 @@
  * the user keeps or drops each by ear. New beside MMA's Balladi, Swing and Folk until preferred.
  */
 import type { FunDrum, FunStyle, Lane, LanePattern, PartLanes } from './fun'
-import { moveAlts } from './moves'
+import { leadAlts, lineAlts, moveAlts } from './moves'
+
+/** Voice-leading leads into a change and their default weights (lib/theory/voicing.ts). */
+const LEADS = { near: 3, common: 2, contrary: 3, up: 1, down: 1 }
 
 const lane = (vel: Record<string, number>, ...bars: string[]): Lane => ({ bars, vel })
 const withAlts = (l: Lane, alts: LanePattern[], weight?: number): Lane => ({ ...l, alts, ...(weight ? { weight } : {}) })
@@ -24,6 +27,7 @@ const END = (kick: FunDrum, crash: FunDrum, extra: Partial<PartLanes['drums']> =
 // and 4 in the verse, snare in the chorus; strings join in the chorus.
 
 const BALLAD_ARP_ALTS: LanePattern[] = [
+  ...leadAlts('a.a.a.a.a.a.a.a.', LEADS),
   { id: 'half', steps: 'x...a.a.x...a.a.', weight: 3 },
   { id: 'blocks', steps: 'x.......x...x...', weight: 1 },
   { id: 'arp2', steps: 'a.a.a.a.', weight: 5 },
@@ -31,7 +35,9 @@ const BALLAD_ARP_ALTS: LanePattern[] = [
 const BALLAD_BASS_ALTS: LanePattern[] = [
   { id: 'roots', steps: '1.......1.......', weight: 4 },
   { id: 'half2', steps: '1.......', weight: 5 },
-  ...moveAlts('1.......5...?...', { 1: 3, 5: 3, '^': 1, v: 1, A: 1 }),
+  ...moveAlts('1.......5...?...', { 1: 3, 5: 3 }),
+  ...moveAlts('1.......5.....?.', { T: 2 }),
+  ...lineAlts('1.......#...?...', ['3', '5', '8'], { P: 2, H: 1 }),
 ]
 const BALLAD_VERSE: PartLanes = {
   drums: {
@@ -69,7 +75,9 @@ const BALLAD: FunStyle = {
         lane: withAlts(lane({ 1: 105, 5: 92 }, '1...1...1...5...'), [
           { id: 'roots', steps: '1...1...1...1...', weight: 3 },
           { id: 'q2', steps: '1...1...', weight: 5 },
-          ...moveAlts('1...1...5...?...', { 1: 3, 5: 2, A: 1, v: 1, '^': 1 }),
+          ...moveAlts('1...1...5...?...', { 1: 3, 5: 2 }),
+          ...moveAlts('1...1...5.....?.', { T: 1 }),
+          ...lineAlts('1...1...#...?...', ['3', '5', '8'], { P: 2, H: 1 }),
         ]),
         len: 0.95,
       },
@@ -79,7 +87,8 @@ const BALLAD: FunStyle = {
           lane: withAlts(lane({ x: 74 }, 'x...x...x...x...'), [
             { id: 'pop332', steps: 'x..x..x.x..x..x.', weight: 3 },
             { id: 'q2', steps: 'x...x...', weight: 5 },
-            ...moveAlts('x...x...x.....?.', { n: 3, x: 1 }),
+            ...leadAlts('x...x...x.....n.', LEADS),
+            ...leadAlts('x...x...x.....N.', { near: 2, contrary: 2 }, 'synk'),
           ]),
           len: 0.9,
         },
@@ -108,14 +117,16 @@ const WALK_ALTS: LanePattern[] = [
   { id: 'two', steps: '1...A...', weight: 5 },
   { id: 'two5', steps: '1...5...', weight: 2, mask: { next: ['same'] } },
   // The walk's last note into each change: half steps are the jazz norm; the fifth above leads a fourth up.
-  ...moveAlts('1...3...5...?...', { A: 3, '<': 2, '>': 2, v: 1, '^': 1, D: { up4: 3, up5: 1, down3: 1, up2: 2, up3: 1, down2: 1 } }),
+  ...lineAlts('1...3...#...?...', ['5', '6', '8'], { P: 2, H: 3 }),
+  ...lineAlts('1...#...5...?...', ['2', '3'], { P: 1, H: 2 }),
 ]
 const COMP_ALTS: LanePattern[] = [
   { id: 'twofour', steps: '....x.......x...', weight: 3 },
   { id: 'anticip', steps: '..x.......x.....', weight: 2 },
   { id: 'long', steps: 'x...............', weight: 1 },
   { id: 'c2', steps: 'x.......', weight: 4 },
-  ...moveAlts('x.....x.......?.', { n: 3, x: 1 }),
+  ...leadAlts('x.....x.......n.', LEADS),
+  ...leadAlts('x.....x.......N.', { near: 3, contrary: 2 }, 'synk'),
   { id: 'c2b', steps: '..x.....', weight: 2 },
 ]
 const SWING_DRUMS = (ride: number): PartLanes['drums'] => ({
@@ -178,13 +189,16 @@ const FOLK_BASS: Lane = withAlts(lane({ 1: 100, 5: 90, 8: 88 }, '1.......5......
   { id: 'octave', steps: '1.......8.......', weight: 1 },
   { id: 'two', steps: '1.......', weight: 5 },
   // Walk-ups: into a fourth up by the scale step below is the bluegrass G-run's way.
-  ...moveAlts('1.......5...?...', { 5: 2, A: 2, v: { up4: 3, up5: 2, down3: 1, up2: 2, up3: 1, down2: 1 }, '^': 1, 8: 1 }),
+  ...moveAlts('1.......5...?...', { 5: 2, 8: 1 }),
+  ...moveAlts('1.......5.....?.', { T: 1 }),
+  ...lineAlts('1.......#...?...', ['3', '5', '8'], { P: 3, H: 1 }),
 ])
 const FOLK_GUITAR = (v: number): Lane =>
   withAlts(lane({ x: v, g: v - 20 }, '....x.g.....x.g.'), [
     { id: 'chuck', steps: '....x.......x...', weight: 2 },
     { id: 'strum8', steps: 'g.g.x.g.g.g.x.g.', weight: 2 },
     { id: 'two', steps: '....x.g.', weight: 5 },
+    ...leadAlts('....x.g.....x.g.', LEADS),
   ])
 const FOLK_DRUMS = (v: number): PartLanes['drums'] => ({
   kickSoft: lane({ x: v }, 'x.......x.......'),
@@ -254,12 +268,14 @@ const CHILL_EP = (v: number): Lane =>
     { id: 'held', steps: 'x...............', weight: 2 },
     { id: 'offs', steps: '...x......x.....', weight: 1 },
     { id: 'two', steps: 'x.......', weight: 5 },
-    ...moveAlts('x.............?.', { n: 3, x: 1 }),
+    ...leadAlts('x.............n.', LEADS),
+    ...leadAlts('x.............N.', { near: 2, contrary: 2 }, 'synk'),
   ])
 const CHILL_BASS: Lane = withAlts(lane({ 1: 96, 5: 85, 8: 85 }, '1.........1.....'), [
   { id: 'fifth', steps: '1......5..1.....', weight: 2 },
   { id: 'two', steps: '1.......', weight: 5 },
-  ...moveAlts('1.........5...?.', { 5: 2, A: 2, v: 1, '>': 1 }),
+  ...moveAlts('1.........5...?.', { 5: 2, T: 2 }),
+  ...lineAlts('1.........#...?.', ['3', '5', '8'], { P: 2, H: 2 }),
 ])
 const CHILL: FunStyle = {
   id: 'chillhop',

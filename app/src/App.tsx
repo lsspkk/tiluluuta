@@ -17,6 +17,8 @@ const Soitto = lazy(() => import('./screens/Soitto').then((m) => ({ default: m.S
 const Tietoa = lazy(() => import('./screens/Tietoa').then((m) => ({ default: m.Tietoa })))
 const Viritin = lazy(() => import('./screens/Viritin').then((m) => ({ default: m.Viritin })))
 const Paja = lazy(() => import('./screens/Paja').then((m) => ({ default: m.Paja })))
+const Kokoelmat = lazy(() => import('./screens/Kokoelmat').then((m) => ({ default: m.Kokoelmat })))
+const Studio = lazy(() => import('./screens/Studio').then((m) => ({ default: m.Studio })))
 
 /** App root: picks the screen from the nav store. Song screens fall back to the list without a song. */
 export function App() {
@@ -64,6 +66,8 @@ export function App() {
       {shown === 'viritin' && <Viritin />}
       {shown === 'tietoa' && <Tietoa />}
       {shown === 'paja' && <Paja />}
+      {shown === 'studio' && <Studio />}
+      {shown === 'kokoelmat' && <Kokoelmat />}
     </Suspense>
   )
 }

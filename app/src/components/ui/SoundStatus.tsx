@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { AudioLines, HardDriveDownload } from 'lucide-react'
+import { AudioLines, Bot, HardDriveDownload, RefreshCw } from 'lucide-react'
 import type { SoundStatus as Status } from '../../lib/audio/sampleCache'
 import { getSoundStatus, requestPersist, subscribeSoundStatus } from '../../lib/audio/sampleCache'
+import { reloadSounds, resetSound } from '../../lib/audio/player'
 import { Button } from './Button'
 import { T } from '../../lib/texts/fi'
 
@@ -92,10 +93,8 @@ export function SoundStatus() {
 
       {open && (
         <div role="dialog" aria-label={T.sounds.title} className="absolute inset-x-0 top-full z-20 mx-auto max-w-md rounded-b-2xl bg-surface p-3 shadow-lg">
-          <div className="flex items-baseline justify-between">
-            <span className="font-display-fun text-2xl font-extrabold text-primary">{percent} %</span>
-            {s.phase !== 'ready' && <span className="text-sm font-semibold text-ink-muted">{T.sounds.title}</span>}
-          </div>
+          <h2 className="text-lg font-bold">{T.sounds.title}</h2>
+          <span className="font-display-fun text-2xl font-extrabold text-primary">{percent} %</span>
           <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink/10">
             <div className={`h-full rounded-full bg-primary transition-[width] ${PERCENT_WIDTH[Math.round(percent / 5)]}`} />
           </div>
@@ -114,6 +113,13 @@ export function SoundStatus() {
               {T.sounds.keep}
             </Button>
           )}
+          <Button variant="tonal" icon={Bot} onClick={resetSound} className="mt-2 w-full">
+            {T.sounds.repair}
+          </Button>
+          <Button variant="tonal" icon={RefreshCw} onClick={() => void reloadSounds()} disabled={busy || s.phase === 'unsupported'} className="mt-2 w-full">
+            {T.sounds.reload}
+          </Button>
+          <p className="mt-2 text-xs text-ink-muted">{T.sounds.engine}</p>
         </div>
       )}
     </div>

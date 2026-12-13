@@ -26,3 +26,21 @@ export function loopPattern(style: FunStyle, part: PartName, ref: LaneRef, patte
   const song = testSong(style.id, PART_OF[part], beats, step ? { kinds: mask?.kinds, steps: [step] } : mask, style.bpm)
   return loop(song, (id, time) => (id === style.id ? funStyleDef(solo) : getStyle(id, time)), (a) => filterLane(a, listen, ref))
 }
+
+/**
+ * Loops several lanes at once, each playing only its chosen pattern (the style studio, Task 86):
+ * the moment's choices heard together; `listen` solos or mutes `focus`. `step`: over that change.
+ */
+export function loopPatterns(style: FunStyle, part: PartName, lanes: { ref: LaneRef; patternId: string }[], focus: LaneRef, listen: Listen, step?: Step): Promise<void> {
+  const edits = Object.fromEntries(
+    lanes.map(({ ref, patternId }) => {
+      const lane = soloPattern(ref.lane, patternId)
+      return [ref.key, { bars: lane.bars, weight: lane.weight, alts: lane.alts }]
+    }),
+  )
+  const solo = withEdits(style, { [part]: edits })
+  // A change: one bar each (C → G for V-I …). The held bar (no change): each chord held for two
+  // bars (C C F F), so the pattern is heard while the chord stays, as well as into a change.
+  const song = step ? testSong(style.id, PART_OF[part], 4, { steps: [step] }, style.bpm) : testSong(style.id, PART_OF[part], 8, undefined, style.bpm)
+  return loop(song, (id, time) => (id === style.id ? funStyleDef(solo) : getStyle(id, time)), (a) => filterLane(a, listen, focus))
+}

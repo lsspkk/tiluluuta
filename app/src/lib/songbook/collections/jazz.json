@@ -1,0 +1,295 @@
+{
+  "format": "tiluluuta-songbook",
+  "version": 1,
+  "id": "jazz",
+  "title": "Jazzin soinnut",
+  "language": "fi",
+  "songs": [
+    {
+      "id": "iivi",
+      "title": "ii–V–I duurissa",
+      "otherTitles": [
+        "ii–V–I"
+      ],
+      "time": "4/4",
+      "key": "C",
+      "bpm": 120,
+      "style": "swingband",
+      "parts": {
+        "intro": {
+          "bars": "Dm7 . . . | G7 . . ."
+        },
+        "A": {
+          "bars": "Dm7 . . . | G7 . . . | Cmaj7 . . . | Cmaj7 . . ."
+        },
+        "loppu": {
+          "bars": "Cmaj7 . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Ii%E2%80%93V%E2%80%93I_progression"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The most common cadence in jazz: subdominant, dominant, tonic."
+    },
+    {
+      "id": "iivimolli",
+      "title": "ii–V–i mollissa",
+      "otherTitles": [
+        "minor ii–V–i"
+      ],
+      "time": "4/4",
+      "key": "Am",
+      "bpm": 120,
+      "style": "bossa",
+      "parts": {
+        "intro": {
+          "bars": "Hdim . . . | E7 . . ."
+        },
+        "A": {
+          "bars": "Hdim . . . | E7 . . . | Am . . . | Am . . ."
+        },
+        "loppu": {
+          "bars": "Am . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Ii%E2%80%93V%E2%80%93I_progression"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In minor the ii is half-diminished (Hm7♭5); the band plays it as Hdim, the nearest kind the app has."
+    },
+    {
+      "id": "jazzblues",
+      "title": "Jazzblues",
+      "otherTitles": [
+        "bebop blues",
+        "jazz blues"
+      ],
+      "time": "4/4",
+      "key": "F",
+      "bpm": 140,
+      "style": "swingband",
+      "parts": {
+        "intro": {
+          "bars": "Gm7 . C7 . | F7 . C7 ."
+        },
+        "A": {
+          "bars": "F7 . . . | Bb7 . . . | F7 . . . | Cm7 . F7 . | Bb7 . . . | Hdim . . . | F7 . . . | D7 . . . | Gm7 . . . | C7 . . . | F7 . D7 . | Gm7 . C7 ."
+        },
+        "loppu": {
+          "bars": "F7 . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Twelve-bar_blues"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The bop blues the theory page shows (I7 IV7 I7, ii–V into IV, ♯IV°, VI7–ii–V turnarounds), as in Now's the Time, Billie's Bounce and Tenor Madness. The ♭9 on D7 is played as plain D7."
+    },
+    {
+      "id": "mollblues",
+      "title": "Mollblues",
+      "otherTitles": [
+        "minor blues"
+      ],
+      "time": "4/4",
+      "key": "Cm",
+      "bpm": 120,
+      "style": "swingband",
+      "parts": {
+        "intro": {
+          "bars": "Ab7 . . . | G7 . . ."
+        },
+        "A": {
+          "bars": "Cm7 . . . | Cm7 . . . | Cm7 . . . | Cm7 . . . | Fm7 . . . | Fm7 . . . | Cm7 . . . | Cm7 . . . | Ab7 . . . | G7 . . . | Cm7 . . . | G7 . . ."
+        },
+        "loppu": {
+          "bars": "Cm7 . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Twelve-bar_blues"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "i7 iv7 i7, then ♭VI7 V7 i7, as in Equinox and Mr. P.C. (John Coltrane), named on the theory page. The last bar turns back with G7."
+    },
+    {
+      "id": "rytmi",
+      "title": "Rytmimuutokset (Rhythm changes)",
+      "otherTitles": [
+        "rhythm changes"
+      ],
+      "time": "4/4",
+      "key": "Bb",
+      "bpm": 150,
+      "style": "swingband",
+      "parts": {
+        "A": {
+          "bars": "Bb . Gm . | Cm . F7 . | Bb . Gm . | Cm . F7 . | Bb . Bb7 . | Eb . Ebm . | Bb . F7 . | Bb . . ."
+        },
+        "B": {
+          "label": "silta",
+          "bars": "D7 . . . | D7 . . . | G7 . . . | G7 . . . | C7 . . . | C7 . . . | F7 . . . | F7 . . ."
+        },
+        "intro": {
+          "bars": "Cm . F7 . | Cm . F7 ."
+        },
+        "loppu": {
+          "bars": "Bb . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "B",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Rhythm_changes"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The 32-bar AABA form the theory page writes out: A is I–vi–ii–V twice, then I–I7–IV–iv–I–V–I; the bridge is III7–VI7–II7–V7, two bars each. From Gershwin's I Got Rhythm; contrafacts include Anthropology (Parker, Gillespie) and Cotton Tail (Ellington)."
+    },
+    {
+      "id": "kaanne",
+      "title": "Jazzkäänne I–vi–ii–V (valssi)",
+      "otherTitles": [
+        "turnaround",
+        "I–vi–ii–V"
+      ],
+      "time": "3/4",
+      "key": "C",
+      "bpm": 132,
+      "style": "jazzvalssi",
+      "parts": {
+        "intro": {
+          "bars": "Dm7 . . | G7 . ."
+        },
+        "A": {
+          "bars": "Cmaj7 . . | Am7 . . | Dm7 . . | G7 . ."
+        },
+        "loppu": {
+          "bars": "Cmaj7 . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Turnaround_(music)",
+          "https://en.wikipedia.org/wiki/Circle_progression"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "The commonest jazz turnaround, the last bars of many tunes, here as a 3/4 jazz waltz loop."
+    },
+    {
+      "id": "kvinttikierto",
+      "title": "Kvinttikierto mollissa",
+      "otherTitles": [
+        "circle progression",
+        "cycle of fifths"
+      ],
+      "time": "4/4",
+      "key": "Em",
+      "bpm": 116,
+      "style": "bossa",
+      "parts": {
+        "intro": {
+          "bars": "F#dim . . . | H7 . . ."
+        },
+        "A": {
+          "bars": "Am7 . . . | D7 . . . | Gmaj7 . . . | Cmaj7 . . . | F#dim . . . | H7 . . . | Em . . . | Em . . ."
+        },
+        "loppu": {
+          "bars": "Em . . ."
+        }
+      },
+      "form": [
+        "intro",
+        "A",
+        "A",
+        "A",
+        "A",
+        "loppu"
+      ],
+      "source": {
+        "licence": "common practice",
+        "reason": "a chord progression is common musical practice; the bars are ours, written from the theory page; songs are named only as examples",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Circle_progression"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "Every root a fifth down: iv–VII–III–VI in the relative major, then ii–V–i in E minor; the cycle many standards use. F♯m7♭5 is played as F♯dim."
+    }
+  ]
+}

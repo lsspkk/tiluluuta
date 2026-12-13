@@ -64,21 +64,64 @@ function inversions(pcs: number[], lo: number): number[][] {
 }
 
 /**
- * Voices a chord close to the previous voicing: the inversion with the least total movement, the
- * top note held steady when it can be; the first chord sits with its top near G4 (MIDI 67).
+ * How the voices move into the next chord (voice-leading motion types: music21's
+ * VoiceLeadingQuartet, [lib-music21-voiceleading](../../../../docs/web/lib-music21-voiceleading.txt);
+ * common tones and the shortest way, [vl-berklee-voice-leading](../../../../docs/web/vl-berklee-voice-leading.txt),
+ * [vl-wiki-voice-leading](../../../../docs/web/vl-wiki-voice-leading.txt)):
+ * - near: the least total movement (the law of the shortest way);
+ * - common: keep as many notes as possible where they are, then the least movement;
+ * - contrary: the voices move against the bass (bass up, voices down, and back);
+ * - up / down: the voices rise / fall together (similar motion), the top note too.
+ * Every kind avoids a top voice in parallel fifths or octaves with the bass where it can.
  */
-export function voiceChord(chord: Chord, kind: VoicingKind, key: Key | null, prev: number[] | null): number[] {
+export type Lead = 'near' | 'common' | 'contrary' | 'up' | 'down'
+export const LEADS: Lead[] = ['near', 'common', 'contrary', 'up', 'down']
+/** A lead the arranger plays: a voice-leading lead, or a top-tone lead of the theory book (voicing.yaml). */
+export type AnyLead = Lead | `top.${string}`
+export const isTopLead = (lead: AnyLead | undefined): lead is `top.${string}` => !!lead && lead.startsWith('top.')
+
+/** The bass's move into this chord (MIDI notes), for contrary motion and parallels. */
+export interface BassMove { from: number; to: number }
+
+/** Signed movement of each voice, voice by voice from the bottom. */
+function motion(v: number[], prev: number[]): number[] {
+  return Array.from({ length: Math.min(v.length, prev.length) }, (_, i) => v[i] - prev[i])
+}
+
+/**
+ * Voices a chord after the previous voicing by `lead` (near when unset); the first chord sits with
+ * its top near G4 (MIDI 67). Inversions an octave either way are tried, kept between C3 and C6.
+ */
+export function voiceChord(chord: Chord, kind: VoicingKind, key: Key | null, prev: number[] | null, lead: Lead = 'near', bass?: BassMove): number[] {
   const ivs = colourIntervals(chord, kind, key)
   if (kind === 'wide') {
     const r = 48 + pc(chord.root - 48)
     return [...new Set([r, r + 7, ...ivs.filter((i) => i !== 0 && i !== 7).map((i) => r + 12 + pc(i)), r + 19])].sort((a, b) => a - b)
   }
-  const all = inversions([...new Set(ivs.map((i) => pc(chord.root + i)))], 55)
-  if (!prev?.length) return all.reduce((a, b) => (Math.abs(a.at(-1)! - 67) <= Math.abs(b.at(-1)! - 67) ? a : b))
-  const cost = (v: number[]) => {
-    let s = 0
-    for (let i = 0; i < Math.min(v.length, prev.length); i++) s += Math.abs(v[i] - prev[i])
-    return s + 0.6 * Math.abs(v.at(-1)! - prev.at(-1)!)
+  const base = inversions([...new Set(ivs.map((i) => pc(chord.root + i)))], 55)
+  if (!prev?.length) return base.reduce((a, b) => (Math.abs(a.at(-1)! - 67) <= Math.abs(b.at(-1)! - 67) ? a : b))
+  const all = [-12, 0, 12].flatMap((o) => base.map((v) => v.map((n) => n + o))).filter((v) => v[0] >= 48 && v.at(-1)! <= 84)
+  const bassDir = bass ? Math.sign(bass.to - bass.from) : 0
+  const parallel = (v: number[]) => {
+    if (!bass || !bassDir) return 0
+    const top = v.at(-1)! - prev.at(-1)!
+    const was = pc(prev.at(-1)! - bass.from), now = pc(v.at(-1)! - bass.to)
+    return Math.sign(top) === bassDir && was === now && (now === 0 || now === 7) ? 6 : 0
   }
-  return all.reduce((a, b) => (cost(a) <= cost(b) ? a : b))
+  const cost = (v: number[]) => motion(v, prev).reduce((s, m) => s + Math.abs(m), 0) + 0.6 * Math.abs(v.at(-1)! - prev.at(-1)!) + parallel(v)
+  const sum = (v: number[]) => motion(v, prev).reduce((s, m) => s + m, 0)
+  const best = (vs: number[][]) => vs.reduce((a, b) => (cost(a) <= cost(b) ? a : b))
+  const toward = (dir: number) => all.filter((v) => Math.sign(sum(v)) === dir && Math.sign(v.at(-1)! - prev.at(-1)!) !== -dir)
+  const pick = (vs: number[][]) => (vs.length ? best(vs) : best(all))
+  switch (lead) {
+    case 'up': return pick(toward(1))
+    case 'down': return pick(toward(-1))
+    case 'contrary': return bassDir ? pick(toward(-bassDir)) : best(all)
+    case 'common': {
+      const shared = (v: number[]) => v.filter((n) => prev.includes(n)).length
+      const most = Math.max(...all.map(shared))
+      return best(all.filter((v) => shared(v) === most))
+    }
+    default: return best(all)
+  }
 }

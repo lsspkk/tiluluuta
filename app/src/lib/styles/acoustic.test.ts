@@ -65,3 +65,18 @@ describe('the acoustic bands of M14', () => {
     expect(kicks.some((bar) => bar >= 1)).toBe(false)
   })
 })
+
+describe('the bass line into a change, from the note played before', () => {
+  it('plays C, E, then F into G (I → V in C): the scale passing tone', async () => {
+    const { lineAlts } = await import('./moves')
+    const g = { root: 7, quality: 'maj' as const }
+    const base = FUN_STYLES.find((st) => st.id === 'popballad')!
+    // Only "3 → scale" into I → V is on: weight 9 wins where it fits.
+    const line = lineAlts('1.......#...?...', ['3'], { P: 9, H: 0 }).filter((a) => a.id === 'P3@I-V')
+    const style = withEdits(base, { verse: { bass: { alts: line, weight: 0 } } })
+    const song = { ...newSong(), key: { tonic: 0, mode: 'major' as const }, form: ['A'] as 'A'[], parts: { ...emptyParts(), A: [wholeBar(c, 4), wholeBar(g, 4)] }, styles: { frame: 'popballad' as const, A: 'popballad' as const, B: 'popballad' as const } }
+    const a = arrange(song, { countIn: false, ending: false, styleOf: (id, time) => (id === 'popballad' ? funStyleDef(style) : getStyle(id, time)) })
+    const bar0 = a.fun.upright.filter((n) => Number(n.at) < 4 * PPQ).map((n) => Number(n.note) % 12)
+    expect(bar0).toEqual([0, 4, 5])
+  })
+})

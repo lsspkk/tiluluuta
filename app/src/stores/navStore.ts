@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { useSongStore } from './songStore'
 
-export type Screen = 'laulut' | 'soinnut' | 'kappale' | 'tyyli' | 'soitto' | 'viritin' | 'tietoa' | 'paja'
+export type Screen = 'laulut' | 'soinnut' | 'kappale' | 'tyyli' | 'soitto' | 'viritin' | 'tietoa' | 'paja' | 'studio' | 'kokoelmat'
 
 /**
  * Which screen is shown, kept in the address (`#/laulu/<id>/tyyli`) so the phone's back gesture
@@ -9,7 +9,9 @@ export type Screen = 'laulut' | 'soinnut' | 'kappale' | 'tyyli' | 'soitto' | 'vi
  * `go()` writes the browser history, and the back gesture (popstate) sets the screen from it.
  *
  * Levels: the song list is 0; a song's tabs, the tuner and About are 1; a sub-view (Tyyli's
- * per-part style list) is 2. Going deeper pushes a history entry; moving sideways (tab to tab)
+ * per-part style list) is 2. The songbook (Task 93) nests by sub: `#/kokoelmat` lists the collections,
+ * `#/kokoelmat/joululaulut` one collection, `#/kokoelmat/joululaulut/jouluyo` one chart.
+ * Going deeper pushes a history entry; moving sideways (tab to tab)
  * replaces it, so back from any tab goes straight to the song list; going up goes back.
  */
 interface NavState {
@@ -29,17 +31,18 @@ function isSongScreen(screen: Screen): boolean {
   return screen in SONG_PATHS
 }
 
-/** The address of a screen: `#/`, `#/viritin`, `#/laulu/<id>/soinnut`, `#/laulu/<id>/tyyli/A`. */
+/** The address of a screen: `#/`, `#/viritin`, `#/kokoelmat/joululaulut`, `#/laulu/<id>/soinnut`, `#/laulu/<id>/tyyli/A`. */
 function hashFor(screen: Screen, songId: string | null, sub: string | null): string {
   if (screen === 'laulut') return '#/'
-  if (!isSongScreen(screen)) return `#/${screen}`
+  if (!isSongScreen(screen)) return `#/${screen}${sub ? `/${sub}` : ''}`
   return `#/laulu/${songId ?? ''}/${SONG_PATHS[screen]}${sub ? `/${sub}` : ''}`
 }
 
 /** Reads an address back; anything unknown is the song list. */
 function parse(hash: string): { screen: Screen; songId: string | null; sub: string | null } {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean)
-  if (parts[0] === 'viritin' || parts[0] === 'tietoa' || parts[0] === 'paja') return { screen: parts[0], songId: null, sub: null }
+  if (parts[0] === 'kokoelmat') return { screen: 'kokoelmat', songId: null, sub: parts.slice(1).join('/') || null }
+  if (parts[0] === 'viritin' || parts[0] === 'tietoa' || parts[0] === 'paja' || parts[0] === 'studio') return { screen: parts[0], songId: null, sub: null }
   if (parts[0] === 'laulu' && parts[1]) {
     const screen = (Object.keys(SONG_PATHS) as Screen[]).find((s) => SONG_PATHS[s] === parts[2])
     if (screen) return { screen, songId: parts[1], sub: parts[3] ?? null }

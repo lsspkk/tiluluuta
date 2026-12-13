@@ -6,7 +6,7 @@
  * quarter note in 4/4, 3/4 and 2/4, and a dotted quarter in 6/8 (eighths at 1/3 and 2/3).
  */
 
-import type { VoicingKind } from '../theory/voicing'
+import type { AnyLead, VoicingKind } from '../theory/voicing'
 import type { Pattern } from './pick'
 
 /** Felt beats per bar: one chord slot per beat, one sequencer beat per beat. */
@@ -36,6 +36,8 @@ export interface GrooveNote {
   vel: number
   /**
    * Bass only, MMA notation: chord degree 1–7, `#`/`b` for a semitone, each `+`/`-` an octave.
+   * `P` / `H` = a passing note into the next root from the note played before: the scale tone or
+   * the half step between (lib/theory/passing.ts).
    * `A` = a step into the next chord's root, the nearer half step; `A<` `A>` a half step below /
    * above it, `Av` `A^` the scale step below / above it, `AD` its fifth above (lib/theory/approach.ts).
    */
@@ -48,6 +50,13 @@ export interface GrooveNote {
   arp?: boolean
   /** Dance band chords: held through the bar, so the sample keeps its soft attack. */
   held?: boolean
+  /**
+   * Dance band bass and chords: an anticipation tied over the change: the next chord's note
+   * sounds early and is held, and the next chord's own first hit on the change is not struck.
+   */
+  tie?: boolean
+  /** Dance band chords: how the voices move into the next chord (lib/theory/voicing.ts Lead, or a book top-tone lead). */
+  lead?: AnyLead
 }
 
 export interface Humanize {

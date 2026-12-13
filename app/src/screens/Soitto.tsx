@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { ChevronDown, ChevronUp, Drum, LoaderCircle, Music, Bot, Play, Sparkles, Square } from 'lucide-react'
+import { ChevronDown, ChevronUp, Drum, LoaderCircle, Music, Play, Sparkles, Square } from 'lucide-react'
 import { Button, VARIANT_CLASSES } from '../components/ui/Button'
 import { ChordSheet } from '../components/ui/ChordSheet'
 import { CountIn } from '../components/soitto/CountIn'
@@ -9,7 +9,7 @@ import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SongNav } from '../components/ui/SongNav'
 import { arrange } from '../lib/audio/arrange'
 import { onBandProgress } from '../lib/audio/band'
-import { getPlayback, play, preview, resetSound, setBpm, stop, subscribe } from '../lib/audio/player'
+import { getPlayback, play, preview, setBpm, stop, subscribe } from '../lib/audio/player'
 import { keyOf, MAX_BPM, MIN_BPM } from '../lib/song/song'
 import type { StyleId } from '../lib/styles/styles'
 import type { MarkerLook } from '../stores/markerStore'
@@ -89,14 +89,6 @@ export function Soitto() {
       {/* The sheet gets all the room; the count-in shows big on top of it */}
       <section className={`relative min-h-0 flex-1 px-2 ${status === 'stopped' ? 'overflow-y-auto' : 'overflow-hidden'}`}>
         <ChordSheet arrangement={arr} songKey={songKey} marker={marker} beatSeconds={60 / song.bpm} playing={status === 'playing'} />
-        {status === 'stopped' && (
-          // Out of the way at the song's end: starts the sound engine afresh (Task 45)
-          <div className="flex justify-center py-3">
-            <Button variant="text" icon={Bot} onClick={resetSound}>
-              {T.soitto.repairSound}
-            </Button>
-          </div>
-        )}
         {status === 'playing' && <CountIn />}
       </section>
 

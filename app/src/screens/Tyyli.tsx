@@ -1,8 +1,11 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, FlaskConical } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import { WorldPage } from '../components/worlds/WorldPage'
 import { shownWorlds, WORLDS } from '../lib/styles/worlds'
-import { StyleList } from '../components/tyyli/StyleList'
+import { StyleTiles } from '../components/tyyli/StyleTiles'
+import { LabSwitcher } from '../components/tyyli/LabSwitcher'
+import type { FamilyId } from '../lib/styles/families'
+import { FAMILIES, familyOfStyle } from '../lib/styles/families'
 import { Button } from '../components/ui/Button'
 import { Mixer } from '../components/tyyli/Mixer'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
@@ -43,6 +46,9 @@ export function Tyyli() {
   const picking = STYLE_SLOTS.some((slot) => slot.key === sub) ? (sub as Slot) : null
   /** "Osat erikseen" opened: per-part rows shown even while all parts share a style. */
   const [split, setSplit] = useState(false)
+  /** The family shown (4/4); null = the chosen style's. */
+  const [familyPick, setFamilyPick] = useState<FamilyId | null>(null)
+  const [mixerOpen, setMixerOpen] = useState(false)
   if (!song) return null
 
   const time = timeOf(song)
@@ -67,6 +73,12 @@ export function Tyyli() {
   const same = A === B && B === frame
   const showParts = split || !same
 
+  const all = stylesFor(time)
+  // 4/4: the family picked, else the chosen style's, else the first.
+  const family = time === '4/4' ? (FAMILIES.find((f) => f.id === familyPick) ?? familyOfStyle(getStyle(A, time).id) ?? FAMILIES[0]) : undefined
+  const shown = family ? family.styles.map((id) => all.find((st) => st.id === id)).filter((st) => st !== undefined) : all
+  const lab = family ? shownWorlds().find((w) => w.id === family.world) : undefined
+
   const world = WORLDS.find((w) => w.id === sub)
   if (world) return <WorldPage world={world} onBack={closeSub} />
   if (picking) {
@@ -75,7 +87,7 @@ export function Tyyli() {
       <div className="mx-auto min-h-dvh max-w-md pb-20">
         <ScreenHeader title={slot?.title ?? ''} onBack={closeSub} backLabel={T.nav.style} backIcon={ChevronLeft} />
         <div className="px-3">
-          <StyleList styles={stylesFor(time)} chosen={getStyle(song.styles[picking], time).id} onPick={(id) => setStyle(picking, id)} />
+          <StyleTiles styles={stylesFor(time)} chosen={getStyle(song.styles[picking], time).id} onPick={(id) => setStyle(picking, id)} />
         </div>
         <SongNav />
       </div>
@@ -97,26 +109,26 @@ export function Tyyli() {
         <p className="mt-0.5 text-sm text-ink-muted">{METER_HINTS[time]}</p>
       </section>
 
-      <section className="mt-2 px-3">
-        <StyleList styles={stylesFor(time)} chosen={same ? getStyle(A, time).id : null} onPick={setSongStyle} />
-        {/* The style worlds: hear a style's options and choose how often they play (Task 56). */}
-        {time === '4/4' && (
-          <div className="mt-2 flex flex-wrap gap-2">
-            {shownWorlds().map((w) => (
-              <Button key={w.id} icon={FlaskConical} onClick={() => openSub(w.id)}>
-                {w.name}
-              </Button>
-            ))}
-          </div>
+      {/* 4/4: one group at a time; its lab banner switches the groups (ux-patterns § Tyyli, Task 90) */}
+      <section className="mt-2 flex flex-col gap-2 px-3">
+        {family && lab && (
+          <LabSwitcher
+            id={lab.id}
+            name={lab.name}
+            family={family.id}
+            index={FAMILIES.indexOf(family)}
+            count={FAMILIES.length}
+            onMove={(step) => setFamilyPick(FAMILIES[(FAMILIES.indexOf(family) + step + FAMILIES.length) % FAMILIES.length].id)}
+            onOpen={() => openSub(lab.id)}
+          />
         )}
+        <StyleTiles styles={shown} chosen={same ? getStyle(A, time).id : null} onPick={setSongStyle} />
       </section>
 
-      <section className="mt-2 px-3">
-        {!showParts && (
-          <Button variant="text" icon={ChevronRight} onClick={() => setSplit(true)} className="px-1">
-            {T.tyyli.splitParts}
-          </Button>
-        )}
+      <section className="mt-3 px-3">
+        <Button variant="text" icon={showParts ? ChevronDown : ChevronRight} onClick={() => setSplit(!split)} className="px-1">
+          {T.tyyli.splitParts}
+        </Button>
         {showParts && (
           <ul aria-label={T.tyyli.splitParts} className="divide-y divide-ink/10 overflow-hidden rounded-xl bg-surface">
             {STYLE_SLOTS.map((slot) => {
@@ -137,11 +149,11 @@ export function Tyyli() {
             })}
           </ul>
         )}
+        <Button variant="text" icon={mixerOpen ? ChevronDown : ChevronRight} onClick={() => setMixerOpen(!mixerOpen)} className="px-1">
+          {T.tyyli.mixerToggle}
+        </Button>
       </section>
-
-      <div className="mt-4">
-        <Mixer />
-      </div>
+      {mixerOpen && <Mixer />}
 
       <SongNav />
     </div>

@@ -22,6 +22,8 @@ interface WorkbenchState {
   editLane: (edit: LaneEdit) => void
   /** Replaces the edit of any lane (the style worlds' choices, Task 56). */
   setLaneEdit: (styleId: FunStyle['id'], part: PartName, laneKey: string, edit: LaneEdit) => void
+  /** Replaces every edit (the studio's imported file). */
+  setEdits: (edits: FunEdits) => void
   /** Forgets this device's edit of the chosen lane. */
   resetLane: () => void
 }
@@ -45,6 +47,7 @@ export const useWorkbenchStore = create<WorkbenchState>()(
         const style = edits[styleId] ?? {}
         set({ edits: { ...edits, [styleId]: { ...style, [part]: { ...(style[part] ?? {}), [laneKey]: edit } } } })
       },
+      setEdits: (edits) => set({ edits }),
       resetLane: () => {
         const { edits, styleId, part, laneKey } = get()
         const partEdits = { ...(edits[styleId]?.[part] ?? {}) }

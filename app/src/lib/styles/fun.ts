@@ -9,8 +9,10 @@
  * Bass letters: 1 root, 8 octave, 7 the minor 7th under the octave, 5 fifth, 3 third, 2 4 6 the
  * chord's scale steps (a walking line), d a dead
  * note (very short, quiet octave), p the next chord's root pushed in early; approaches into the next
- * root (lib/theory/approach.ts): A the nearer half step, < a half step below, > above, v the scale
+ * root (lib/theory/approach.ts): P the scale tone and H the half step between the note played
+ * before and the next root (a passing note, lib/theory/passing.ts), A the nearer half step, < a half step below, > above, v the scale
  * step below, ^ the scale step above, D its fifth above.
+ * T (bass) and N (chords): the next chord anticipated and tied over the change (not struck again).
  * Chord letters: x the chord, n the next chord pushed in early, h the chord held, a one note of the
  * voicing (cycling up), t the top note only.
  *
@@ -19,15 +21,38 @@
  * per chord span or bar (lib/styles/pick.ts). The lane's own bars then join in as unmasked 4-beat
  * patterns of weight `weight` (5 if unset).
  */
-import type { VoicingKind } from '../theory/voicing'
+import type { AnyLead, VoicingKind } from '../theory/voicing'
 import type { DrumName, Groove, GrooveNote, GrooveTrack, Variants } from './groove'
 import type { Mask, Pattern } from './pick'
 import { ACOUSTIC_STYLES } from './acoustic'
-import { moveAlts } from './moves'
+import { CHRISTMAS_STYLES } from './christmas'
+import { leadAlts, lineAlts, moveAlts } from './moves'
+import { syncopations } from '../theory/rhythm'
 
 /** An alternative to a lane's bars, picked per chord span or bar (Task 55). */
-export interface LanePattern { id: string; steps: string; weight: number; mask?: Mask }
-export interface Lane { bars: string[]; vel: Record<string, number>; alts?: LanePattern[]; weight?: number }
+export interface LanePattern {
+  id: string
+  steps: string
+  weight: number
+  mask?: Mask
+  lead?: AnyLead
+  /** A whole-band pattern this lane pattern belongs to (the style studio, Task 86): when the part has
+   * band patterns, one is drawn per phrase and every lane plays its own pattern of it. */
+  band?: string
+  /** How often the band pattern is drawn, 0–9 (the same on every lane of it). */
+  bandWeight?: number
+}
+/** `gain`: the lane's volume in dB (the style studio, 0 or missing = as the style has it). */
+export interface Lane { bars: string[]; vel: Record<string, number>; alts?: LanePattern[]; weight?: number; gain?: number }
+/**
+ * A lane's velocity with its volume: the band plays velocity to the power 1.5 (instruments) or 1.6
+ * (drums), so `gain` dB is velocity × 10^(dB / 20 / 1.55). Above 127 is fine: the dance band only
+ * scales by it (lib/audio/funBand.ts).
+ */
+const velOf = (l: Lane, ch: string): number => {
+  const v = ch === '.' ? 0 : (l.vel[ch] ?? Object.values(l.vel)[0])
+  return l.gain ? Math.round(v * 10 ** (l.gain / 31)) : v
+}
 const lane = (vel: Record<string, number>, ...bars: string[]): Lane => ({ bars, vel })
 
 export interface BassLane { inst: string; lane: Lane; len: number }
@@ -47,17 +72,24 @@ export type FunDrum =
   | 'kick' | 'clap' | 'snare' | 'hat' | 'hatOpen' | 'shaker' | 'crash'
   | 'akick' | 'asnare' | 'ahat' | 'ahatOpen' | 'hatPedal' | 'ride' | 'rim' | 'brush' | 'kickSoft' | 'acrash'
   | 'lkick' | 'lsnare' | 'lhat'
+  | 'jingle' | 'tamb'
 
 /** The groove-format drum a kit sample stands for (the pump ducks on every `kick`). */
 const DRUM_OF: Partial<Record<FunDrum, DrumName>> = {
   akick: 'kick', kickSoft: 'kick', lkick: 'kick', asnare: 'snare', lsnare: 'snare', brush: 'snare', rim: 'stick',
-  ahat: 'hat', lhat: 'hat', ahatOpen: 'hatOpen', acrash: 'crash',
+  ahat: 'hat', lhat: 'hat', ahatOpen: 'hatOpen', acrash: 'crash', jingle: 'shaker', tamb: 'shaker',
 }
 
-export type FunStyleId = 'diskopop' | 'euroviisu' | 'synthpop' | 'futurebass' | 'popballad' | 'swingband' | 'folkband' | 'chillhop'
+export type FunStyleId =
+  | 'diskopop' | 'euroviisu' | 'synthpop' | 'futurebass' | 'popballad' | 'swingband' | 'folkband' | 'chillhop'
+  | 'jouluyo' | 'porokyyti' | 'sylvia' | 'maakaunis' // lib/styles/christmas.ts, IndieTrip's Christmas styles
 
 export interface FunStyle {
   id: FunStyleId
+  /** 3/4: a bar is 12 sixteenths (3 beats) and the style is listed under 3/4; 4/4 when unset. */
+  time?: '4/4' | '3/4'
+  /** Steps per beat: 4 (16ths, the default) or 3 (triplet 8ths: 12/8, a bar of 12 steps in 4/4). */
+  grid?: 3 | 4
   /** The tempo the style was made for (the bench's tempo; not set on the song yet). */
   bpm: number
   voicing: VoicingKind
@@ -65,6 +97,8 @@ export interface FunStyle {
   longKick?: boolean
   /** Listed under Dancepop; the acoustic bands (M14) are listed with the other styles. */
   dancepop?: boolean
+  /** The bass's volume in this style, a velocity factor on every bass note: 1 (unset) as written, 0.85 a bit softer. */
+  bassLevel?: number
   /** Swung 8ths: where the off-beat 8th lands, as a fraction of the beat (0.5 straight, 0.67 triplet). */
   swing8?: number
   /** Swung 16ths: where the off-beat 16th lands, as a fraction of an 8th (0.5 straight). */
@@ -118,9 +152,16 @@ const DISKO_BASS_ALTS: LanePattern[] = [
  * this chord's root (50 %) or its fifth (25 %) more often than the next root early (11–15 %), an
  * approach under 3 % (docs/research/accompaniment-data.md § 2). Weights follow those odds.
  */
-const DISKO_BASS_MOVES: LanePattern[] = moveAlts('1.d8.18.1.d87.8?', { 1: 4, 5: 3, p: 2, A: 1, '<': 1, v: 1 })
-/** The e-piano's last hit: pushed into the next chord (n) or on this one (x). */
-const DISKO_EP_MOVES: LanePattern[] = moveAlts('......x........?', { n: 3, x: 2 })
+const DISKO_BASS_MOVES: LanePattern[] = [
+  ...moveAlts('1.d8.18.1.d87.8?', { 1: 4, 5: 3, p: 2 }),
+  ...moveAlts('1.d8.18.1.d87.?.', { T: 2 }),
+  ...lineAlts('1.d8.18.1.d87.#?', ['8', '5', '3'], { P: 1, H: 1 }),
+]
+/** The e-piano into each change, one pattern per voice-leading lead (lib/theory/voicing.ts). */
+const DISKO_EP_MOVES: LanePattern[] = [
+  ...leadAlts('......x........n', { near: 3, common: 2, contrary: 3, up: 1, down: 1 }),
+  ...leadAlts('......x.......N.', { near: 2, contrary: 2 }, 'synk'),
+]
 
 /** funk-disco.sty's clap, second bar: `R4 X4 R4 X8 X8` (2, 4 and the "and" of 4). */
 const DISKO_CLAP_ALTS: LanePattern[] = [{ id: 'iv1', steps: '....x.......x.x.', weight: 2 }]
@@ -233,7 +274,8 @@ const EURO: FunStyle = {
   },
 }
 
-const HATS8 = lane({ x: 48, g: 28 }, 'x.g.x.g.x.g.x.g.')
+// The off-beat hit is the loud one: on the beat the kick masks the hat (disco and house practice, as diskopop).
+const HATS8 = lane({ x: 40, a: 72 }, 'x.a.x.a.x.a.x.a.')
 const HATS16 = lane({ x: 50, g: 28 }, 'xgxgxgxgxgxgxgxg')
 const PAD: ChordLane = { inst: 'supersaw', lane: lane({ h: 50 }, 'h'), len: 3.9, voicing: 'wide' }
 
@@ -304,12 +346,29 @@ const withFourParts = (style: FunStyle): FunStyle => ({
   parts: { ...style.parts, c: style.parts.c ?? style.parts.verse, d: style.parts.d ?? style.parts.chorus },
 })
 
-export const FUN_STYLES: FunStyle[] = [DISKO, EURO, SYNTHPOP, FUTURE, ...ACOUSTIC_STYLES].map(withFourParts)
+/** A lane with its first bar's syncopations as rare alternatives (lib/theory/rhythm.ts). */
+function syncopated(l: Lane): Lane {
+  const extra = syncopations(l.bars[0]).filter((s) => !l.alts?.some((a) => a.id === s.id)).map((s) => ({ ...s, weight: 1 }))
+  return extra.length ? { ...l, alts: [...(l.alts ?? []), ...extra] } : l
+}
+/** Bass and chord lanes of the verse and chorus get syncopated alternatives. */
+const withSyncopations = (style: FunStyle): FunStyle => {
+  // Anticipation works in 16ths; a triplet grid (12/8) keeps its own patterns.
+  if (style.grid === 3) return style
+  const part = (p: PartLanes): PartLanes => ({
+    ...p,
+    bass: p.bass ? { ...p.bass, lane: syncopated(p.bass.lane) } : undefined,
+    chords: p.chords.map((c) => ({ ...c, lane: syncopated(c.lane) })),
+  })
+  return { ...style, parts: { ...style.parts, verse: part(style.parts.verse), chorus: part(style.parts.chorus) } }
+}
+
+export const FUN_STYLES: FunStyle[] = [DISKO, EURO, SYNTHPOP, FUTURE, ...ACOUSTIC_STYLES, ...CHRISTMAS_STYLES].map(withSyncopations).map(withFourParts)
 
 // ---------- lanes → grooves ----------
 
 const BASS_DEG: Record<string, string> = {
-  1: '1', 2: '2', 4: '4', 6: '6', 8: '1+', 7: 'm7', 5: '5', 3: '3', d: '1+', p: 'p', A: 'A', '<': 'A<', '>': 'A>', v: 'Av', '^': 'A^', D: 'AD',
+  1: '1', 2: '2', 4: '4', 6: '6', 8: '1+', P: 'P', H: 'H', T: 'p', 7: 'm7', 5: '5', 3: '3', d: '1+', p: 'p', A: 'A', '<': 'A<', '>': 'A>', v: 'Av', '^': 'A^', D: 'AD',
 }
 const DEAD_NOTE_LEN = 0.06
 
@@ -332,63 +391,72 @@ function feelOf(style: FunStyle): Feel {
 }
 
 /** Bars a lane plays over: its own bar list, repeated to the groove's length. */
-function laneBars(l: Lane, bars: number, note: (ch: string, beat: number, vel: number) => GrooveNote | null, feel: Feel = straight): GrooveNote[][] {
+function laneBars(l: Lane, bars: number, note: (ch: string, beat: number, vel: number) => GrooveNote | null, feel: Feel = straight, beats = 4): GrooveNote[][] {
   return Array.from({ length: bars }, (_, b) => {
     const s = l.bars[b % l.bars.length]
     const out: GrooveNote[] = []
     for (let k = 0; k < s.length; k++) {
-      const vel = s[k] === '.' ? 0 : (l.vel[s[k]] ?? Object.values(l.vel)[0])
+      const vel = velOf(l, s[k])
       if (!vel) continue
-      const n = note(s[k], feel((k * 4) / s.length), vel)
+      const n = note(s[k], feel((k * beats) / s.length), vel)
       if (n) out.push(n)
     }
     return out
   })
 }
 
-/** A lane's patterns when it has alternatives: its own bars (4 beats) and the alts. */
-function lanePatterns(l: Lane, note: (ch: string, beat: number, vel: number) => GrooveNote | null, feel: Feel = straight): Pattern[] | undefined {
+/** A lane's patterns when it has alternatives: its own bars (a whole bar: `beats`) and the alts. */
+function lanePatterns(l: Lane, note: (ch: string, beat: number, vel: number) => GrooveNote | null, feel: Feel = straight, beats = 4, grid = 4): Pattern[] | undefined {
   if (!l.alts?.length) return undefined
   const notes = (steps: string) => {
     const out: GrooveNote[] = []
     for (let k = 0; k < steps.length; k++) {
       // A letter the lane's table lacks (an approach in a bass pattern) plays at its first velocity.
-      const vel = steps[k] === '.' ? 0 : (l.vel[steps[k]] ?? Object.values(l.vel)[0])
-      const n = vel ? note(steps[k], feel((k * 4) / Math.max(steps.length, 16)), vel) : null
+      const vel = velOf(l, steps[k])
+      const n = vel ? note(steps[k], feel((k * beats) / Math.max(steps.length, beats * grid)), vel) : null
       if (n) out.push(n)
     }
     return out
   }
-  const own = l.bars.map((steps, b) => ({ id: `bar${b}`, beats: 4, weight: l.weight ?? 5, notes: notes(steps) }))
-  return [...own, ...l.alts.map((a) => ({ id: a.id, beats: a.steps.length / 4, weight: a.weight, mask: a.mask, notes: notes(a.steps) }))]
+  const own = l.bars.map((steps, b) => ({ id: `bar${b}`, beats, weight: l.weight ?? 5, notes: notes(steps) }))
+  return [...own, ...l.alts.map((a) => ({
+    id: a.id, beats: a.steps.length / grid, weight: a.weight, mask: a.mask, band: a.band, bandWeight: a.bandWeight,
+    notes: a.lead ? notes(a.steps).map((n) => ({ ...n, lead: a.lead })) : notes(a.steps),
+  }))]
 }
 
 const STILL = { vol: 0, skip: 0, time: 0 }
 const lcm = (a: number, b: number): number => { const g = (x: number, y: number): number => (y ? g(y, x % y) : x); return (a * b) / g(a, b) }
 
-/** One part of a style as a groove for the arranger (4/4). */
+/** Beats in one bar of a style (3/4 styles: 3). */
+export const beatsOfStyle = (style: FunStyle): 3 | 4 => (style.time === '3/4' ? 3 : 4)
+
+/** One part of a style as a groove for the arranger (a bar of `beatsOfStyle`). */
 export function partGroove(style: FunStyle, part: PartLanes): Groove {
   const lanes = [...Object.values(part.drums), ...(part.bass ? [part.bass.lane] : []), ...part.chords.map((c) => c.lane)]
   const bars = lanes.reduce((n, l) => lcm(n, l.bars.length), 1)
   const tracks: GrooveTrack[] = []
   const feel = feelOf(style)
+  const B = beatsOfStyle(style)
+  const G = style.grid ?? 4
   for (const [name, l] of Object.entries(part.drums) as [FunDrum, Lane][]) {
     const fun = name === 'kick' && style.longKick ? 'kickLong' : name
     const hit = (_: string, beat: number, vel: number) => ({ beat, len: 0, vel })
-    tracks.push({ role: 'drums', drum: DRUM_OF[name] ?? (name as DrumName), fun, human: STILL, bars: laneBars(l, bars, hit, feel), patterns: lanePatterns(l, hit, feel) })
+    tracks.push({ role: 'drums', drum: DRUM_OF[name] ?? (name as DrumName), fun, human: STILL, bars: laneBars(l, bars, hit, feel, B), patterns: lanePatterns(l, hit, feel, B, G) })
   }
   if (part.bass) {
     const { inst, len } = part.bass
-    const note = (ch: string, beat: number, vel: number) => ({ beat, vel, len: ch === 'd' ? DEAD_NOTE_LEN : len, deg: BASS_DEG[ch] ?? '1' })
-    tracks.push({ role: 'bass', fun: inst, human: STILL, bars: laneBars(part.bass.lane, bars, note, feel), patterns: lanePatterns(part.bass.lane, note, feel) })
+    const level = style.bassLevel ?? 1
+    const note = (ch: string, beat: number, vel: number) => ({ beat, vel: Math.round(vel * level), len: ch === 'd' ? DEAD_NOTE_LEN : len, deg: BASS_DEG[ch] ?? '1', ...(ch === 'T' ? { tie: true } : {}) })
+    tracks.push({ role: 'bass', fun: inst, human: STILL, bars: laneBars(part.bass.lane, bars, note, feel, B), patterns: lanePatterns(part.bass.lane, note, feel, B, G) })
   }
   for (const c of part.chords) {
     const note = (ch: string, beat: number, vel: number) => ({
       beat, vel, len: c.len,
       ...(c.top ? { top: c.top } : {}),
-      ...(ch === 'n' ? { next: true } : ch === 'a' ? { arp: true } : ch === 'h' ? { held: true } : ch === 't' ? { top: 1 } : {}),
+      ...(ch === 'n' ? { next: true } : ch === 'N' ? { next: true, tie: true } : ch === 'a' ? { arp: true } : ch === 'h' ? { held: true } : ch === 't' ? { top: 1 } : {}),
     })
-    tracks.push({ role: 'piano', fun: c.inst, voicing: c.voicing ?? style.voicing, octave: c.octave, strum: c.strum, human: STILL, bars: laneBars(c.lane, bars, note, feel), patterns: lanePatterns(c.lane, note, feel) })
+    tracks.push({ role: 'piano', fun: c.inst, voicing: c.voicing ?? style.voicing, octave: c.octave, strum: c.strum, human: STILL, bars: laneBars(c.lane, bars, note, feel, B), patterns: lanePatterns(c.lane, note, feel, B, G) })
   }
   return { source: `ours: lib/styles/fun.ts ${style.id}`, bars, tracks, pump: part.pump }
 }

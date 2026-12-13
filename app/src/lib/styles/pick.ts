@@ -55,6 +55,9 @@ export interface Pattern {
   mask?: Mask
   /** Notes from the pattern's start, in beats. */
   notes: GrooveNote[]
+  /** The whole-band pattern it belongs to, and how often that is drawn (lib/styles/fun.ts LanePattern). */
+  band?: string
+  bandWeight?: number
 }
 
 /** A stretch of one chord inside one part, at most `MAX_SPAN` beats. Beats are song beats. */
@@ -155,7 +158,8 @@ export function placePattern(pattern: Pattern, span: Pick<Span, 'start' | 'beats
     for (const n of pattern.notes) {
       const beat = span.start + offset + n.beat
       if (beat >= end - 1e-6) continue
-      out.push({ ...n, beat, len: Math.min(n.len, end - beat) })
+      // A tied anticipation sounds on over the change: only it keeps its whole length.
+      out.push({ ...n, beat, len: n.tie ? n.len : Math.min(n.len, end - beat) })
     }
   }
   return out
@@ -180,6 +184,28 @@ export interface BarContext {
   /** The bar's place in its part. */
   phrase: Phrase
   rnd: () => number
+  /** The whole-band pattern drawn for this phrase (drawBand); a lane then plays only its patterns of
+   * it and those of no band (the patterns made for one chord change). */
+  band?: string | null
+}
+
+/** Every lane plays one band pattern for this many bars, then one is drawn again. */
+export const BAND_PHRASE = 4
+
+/**
+ * The band patterns of a part's tracks with their weights; one drawn by weight (a 9 always wins,
+ * as for patterns), or null when the part has none.
+ */
+export function drawBand(tracks: { patterns?: Pattern[] }[], rnd: () => number): string | null {
+  const weights = new Map<string, number>()
+  for (const t of tracks) for (const p of t.patterns ?? []) if (p.band) weights.set(p.band, Math.max(weights.get(p.band) ?? 0, p.bandWeight ?? 5))
+  let bands = [...weights].filter(([, w]) => w > 0)
+  if (!bands.length) return null
+  const nines = bands.filter(([, w]) => w >= 9)
+  if (nines.length) bands = nines
+  let draw = rnd() * bands.reduce((s, [, w]) => s + w, 0)
+  for (const [id, w] of bands) if ((draw -= w) < 0) return id
+  return bands[bands.length - 1][0]
 }
 
 /**
@@ -193,7 +219,9 @@ export function patternBar(track: { role: string; patterns: Pattern[] }, bar: Ba
   if (!chosen) state.chosen.set(track, (chosen = new Map()))
   const choose = (span: Span) => {
     if (!chosen.has(span.start)) {
-      const p = pickPattern(track.patterns, span, bar.rnd, state.prev.get(track))
+      // With a band pattern drawn, only its patterns and those of no band; else those of no band.
+      const mine = track.patterns.filter((p) => !p.band || p.band === bar.band)
+      const p = pickPattern(mine, span, bar.rnd, state.prev.get(track))
       if (p) state.prev.set(track, p.id)
       chosen.set(span.start, p)
     }

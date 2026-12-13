@@ -230,6 +230,20 @@ async function runSync(): Promise<void> {
 }
 
 /**
+ * Empties the store, for downloading every file again (the sound panel's reload button,
+ * ux-patterns §3 Sound status): waits for a sync that is running; the next `startSoundSync()`
+ * runs anew and shows in the status as the first did.
+ */
+export async function emptySoundStore(): Promise<void> {
+  await syncing?.catch(() => undefined)
+  if (supported) await caches.delete(CACHE).catch(() => false)
+  opened = null
+  listed.clear()
+  setStatus({ phase: supported ? 'idle' : 'unsupported', stored: 0, bytesStored: 0, current: null })
+  syncing = null
+}
+
+/**
  * Asks the browser to keep the sounds (persistent storage). Call it from a tap: Firefox shows its
  * prompt only then; Chrome and Safari decide by themselves.
  */

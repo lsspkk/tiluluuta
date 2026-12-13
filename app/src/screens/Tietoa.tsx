@@ -57,6 +57,9 @@ export function Tietoa() {
         <button type="button" onClick={() => go('paja')} className="mt-2 h-11 self-start px-3 text-sm text-ink-muted underline">
           {T.tietoa.workbench}
         </button>
+        <button type="button" onClick={() => go('studio')} className="h-11 self-start px-3 text-sm text-ink-muted underline">
+          {T.tietoa.studio}
+        </button>
       </div>
     </div>
   )

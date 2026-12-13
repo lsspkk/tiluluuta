@@ -20,12 +20,15 @@ import type { Chord } from '../theory/chords'
 import { arpeggioNotes, bassRoot, chordSymbol, pianoVoicing, scaleOf } from '../theory/chords'
 import type { PartId, Song } from '../song/song'
 import { keyOf, meterOf, styleSlotOf, timeOf } from '../song/song'
-import { voiceChord } from '../theory/voicing'
+import type { AnyLead } from '../theory/voicing'
+import { colourIntervals, isTopLead, voiceChord } from '../theory/voicing'
+import { voiceByTop } from '../theory/book/voice'
+import { passingNote, scalePcs } from '../theory/passing'
 import type { ApproachKind } from '../theory/approach'
 import { approachNote } from '../theory/approach'
 import type { Key } from '../theory/key'
 import type { Span } from '../styles/pick'
-import { chordSpans, newPickState, patternBar } from '../styles/pick'
+import { BAND_PHRASE, chordSpans, drawBand, newPickState, patternBar } from '../styles/pick'
 import type { Groove, GrooveNote, GrooveTrack, Meter, TimeSig, Variant } from '../styles/groove'
 import type { StyleDef, StyleId } from '../styles/styles'
 import { countIn, countInBars, ending, getStyle as libraryStyle } from '../styles/styles'
@@ -207,6 +210,22 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
 
   // Dance band: the last voicing per track (voice leading), the arpeggio step per track, held ids.
   const lastVoicing = new Map<GrooveTrack, number[]>()
+  // The chord each track voiced last and the lead its last note asked for (into the next chord);
+  // the bass note each bass track played last (passing notes start from it).
+  const lastVoiced = new Map<GrooveTrack, Chord>()
+  const leadOf = new Map<GrooveTrack, AnyLead | undefined>()
+  const lastBass = new Map<GrooveTrack, number>()
+  // A tied anticipation: the song beat of the change it was tied over, per track (that hit is not struck).
+  const tiedAt = new Map<GrooveTrack, number>()
+  /** The beat where the chord after `songBeat` starts (the end of the song if none). */
+  const changeAfter = (songBeat: number) => {
+    const here = chordAt(songBeat)
+    for (let b = Math.floor(songBeat) + 1; b < totalBeats; b++) if (!sameChord(out.beatChords[b], here)) return b
+    return totalBeats
+  }
+  const MAJOR = [0, 2, 4, 5, 7, 9, 11]
+  const MINOR = [0, 2, 3, 5, 7, 8, 10]
+  const lineScale = (c: Chord) => (key ? scalePcs(key.tonic, key.mode === 'major' ? MAJOR : MINOR) : scalePcs(c.root, scaleOf(c)))
   let heldId = 0
 
   /** A dance band track: kit hits plus the pump, bass in C2..B2, chords voiced by the style. */
@@ -216,6 +235,12 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
     let arp = 0
     for (const n of notes) {
       const start = barStart + n.beat
+      // The first hit of a chord that a tied anticipation already sounds is left out.
+      const tied = tiedAt.get(track)
+      if (tied !== undefined && start >= tied - 1e-6) {
+        tiedAt.delete(track)
+        if (Math.abs(start - tied) < 1e-6) continue
+      }
       if (track.role === 'drums') {
         funLane(FUN_DRUMS).push({ note: name, at: toTicks(start), velocity: n.vel })
         if (track.drum === 'kick' && pump > 0) funLane(PUMP).push({ note: 0, at: toTicks(start), velocity: Math.round(pump * 127) })
@@ -226,19 +251,45 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
         if (!chord) continue
         const next = nextChordAfter(start)
         const low = (c: Chord) => 36 + ((c.root - 36 + 120) % 12)
-        if (n.deg === 'p' || n.len < 1) {
-          // p: the next chord's root, pushed in early (it belongs to the next chord).
+        if (n.deg === 'P' || n.deg === 'H') {
+          // A passing note from the note this line played before into the next root.
+          const target = low(next ?? chord)
+          const note = passingNote(lastBass.get(track) ?? low(chord), target, n.deg === 'P' ? 'scale' : 'half', lineScale(chord))
+          funLane(name).push({ note, at: toTicks(start), duration: Math.max(1, Math.round(Math.min(n.len, 1) * PPQ)), velocity: n.vel })
+          lastBass.set(track, note)
+        } else if (n.deg === 'p' || n.len < 1) {
+          // p: the next chord's root, pushed in early (it belongs to the next chord); tied: held
+          // over the change for the note's length.
           const note = n.deg === 'p' ? low(next ?? chord) : bassNote(n.deg ?? '1', chord, next, low(chord), key)
+          if (n.tie) tiedAt.set(track, changeAfter(start))
           funLane(name).push({ note, at: toTicks(start), duration: Math.max(1, Math.round(n.len * PPQ)), velocity: n.vel })
-        } else addHeld(funLane(name), start, n.len, n.vel, (c, isFirst) => [bassNote(isFirst ? (n.deg ?? '1') : '1', c, nextChordAfter(start), low(c), key)])
+          lastBass.set(track, note)
+        } else {
+          addHeld(funLane(name), start, n.len, n.vel, (c, isFirst) => [bassNote(isFirst ? (n.deg ?? '1') : '1', c, nextChordAfter(start), low(c), key)])
+          lastBass.set(track, bassNote(n.deg ?? '1', chord, next, low(chord), key))
+        }
         continue
       }
       // Chords.
       const chord = n.next ? (nextChordAfter(start) ?? chordAt(start)) : chordAt(start)
       if (!chord) continue
+      // A new chord is voiced by the lead of the note before it (the pattern leading into the
+      // change), or of this note when it pushes the next chord in early.
+      const lead = n.next ? n.lead : leadOf.get(track)
+      leadOf.set(track, n.lead)
       const voiced = (c: Chord) => {
-        const v = voiceChord(c, track.voicing ?? 'triad', key, lastVoicing.get(track) ?? null)
+        const before = lastVoiced.get(track)
+        const changed = !!before && !sameChord(before, c)
+        const low = (r: number) => 36 + ((r - 36 + 120) % 12)
+        const prevV = lastVoicing.get(track) ?? null
+        const bassMove = before ? { from: low(before.root), to: low(c.root) } : undefined
+        const kind = track.voicing ?? 'triad'
+        // A top-tone lead of the theory book (Task 85) picks the voicing by its top note.
+        const v = changed && isTopLead(lead) && prevV && kind !== 'wide'
+          ? voiceByTop({ root: c.root, kind: c.quality }, lead, prevV, { bass: bassMove, prevChord: { root: before!.root, kind: before!.quality }, key: key ?? undefined, tones: colourIntervals(c, kind, key) })
+          : voiceChord(c, kind, key, prevV, changed && !isTopLead(lead) ? (lead ?? 'near') : 'near', bassMove)
         lastVoicing.set(track, v)
+        lastVoiced.set(track, c)
         return v.map((m) => m + (track.octave ?? 0))
       }
       const duration = Math.max(1, Math.round(n.len * PPQ))
@@ -252,6 +303,12 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
       } else {
         const v = voiced(chord)
         const notes = n.top ? v.slice(-n.top) : v
+        if (n.tie) {
+          // Held over the change for the note's length; the chord's own hit there is not struck.
+          tiedAt.set(track, changeAfter(start))
+          for (const note of notes) funLane(name).push({ note, at: toTicks(start), duration, velocity: n.vel })
+          continue
+        }
         // A strum: down from the low string on the beat, up from the top off the beat.
         const up = !!track.strum && start % 1 >= 0.25
         const order = up ? [...notes].reverse() : notes
@@ -327,12 +384,15 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
     const isLast = withEnding && i === out.bars.length - 1
     const partLen = song.parts[info.part].length
     const phrase = info.partBar === partLen - 1 ? 'last' : info.partBar === 0 ? 'first' : 'middle'
-    const notesOf = (track: GrooveTrack, bar: number, t: number) =>
+    const notesOf = (track: GrooveTrack, bar: number, t: number, band: string | null) =>
       track.patterns
-        ? patternBar({ role: track.role, patterns: track.patterns }, { start: i * meter, meter, spans: spans[info.formIndex], phrase, rnd: random(i * 131 + t * 7 + 1) }, picks)
+        ? patternBar({ role: track.role, patterns: track.patterns }, { start: i * meter, meter, spans: spans[info.formIndex], phrase, rnd: random(i * 131 + t * 7 + 1), band }, picks)
         : (track.bars[bar] ?? [])
-    const play = (groove: Groove, bar: number) =>
-      groove.tracks.forEach((track, t) => addTrack(track, notesOf(track, bar, t), i, random(i * 97 + t), groove.pump ?? 0))
+    const play = (groove: Groove, bar: number) => {
+      // One whole-band pattern per phrase of the part, the same draw for every lane (Task 86).
+      const band = drawBand(groove.tracks, random(info.formIndex * 1009 + Math.floor(info.partBar / BAND_PHRASE) * 31 + 5))
+      groove.tracks.forEach((track, t) => addTrack(track, notesOf(track, bar, t, band), i, random(i * 97 + t), groove.pump ?? 0))
+    }
     const held = () => ending(meter).forEach((track, t) => addTrack(track, track.bars[0], i, random(i * 97 + t)))
 
     if (info.part === 'loppu' || isLast) {

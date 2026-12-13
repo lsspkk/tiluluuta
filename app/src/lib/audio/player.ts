@@ -11,7 +11,8 @@ import { arrange, PPQ } from './arrange'
 import type { Arrangement, ArrangeOptions } from './arrange'
 import { getBand, isBandReady, resetBand, setMix, silenceBand } from './band'
 import { peekAudioContext, unlockAudio } from './context'
-import { funInstrument, isFunReady, loadFun } from './funBand'
+import { forgetFun, funInstrument, isFunReady, loadFun } from './funBand'
+import { emptySoundStore, startSoundSync } from './sampleCache'
 
 /** The dance band's lanes an arrangement uses (Task 51). */
 const funNeeds = (a: Arrangement) => Object.keys(a.fun)
@@ -284,6 +285,18 @@ export function setBpm(bpm: number): void {
 export function resetSound(): void {
   stop()
   resetBand()
+}
+
+/**
+ * Downloads every sound file again and starts the band afresh on them (the sound panel's reload
+ * button): the store is emptied first, so the band's loads fetch the files anew.
+ */
+export async function reloadSounds(): Promise<void> {
+  stop()
+  forgetFun()
+  await emptySoundStore()
+  resetBand()
+  await startSoundSync()
 }
 
 /** Away this long (ms) while stopped, and the engine starts afresh on return. */
