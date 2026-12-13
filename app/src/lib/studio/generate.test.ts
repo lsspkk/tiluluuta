@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FUN_STYLES } from '../styles/fun'
-import { approachSteps, compSteps, drumSteps, endcutSteps, endingSteps, ghostSteps, lineSteps, slotsOf, thinSteps } from './generate'
+import { approachSteps, compSteps, drumSteps, fitSteps, endcutSteps, endingSteps, ghostSteps, lineSteps, slotsOf, thinSteps } from './generate'
 import { fromFile, mergeFile, toFile } from './file'
 import { candidateOf, clearChange, EDIT, editId, NO_WORK, partEdits, removePattern, roll, saveChange, savePattern, setPatternWeight, shareOfPattern, toggleStep } from './bands'
 import { BOOK } from '../theory/book/book'
@@ -20,10 +20,19 @@ describe('the variation generator', () => {
   })
 
   it('offers real drummers\' patterns for every drum of a style', () => {
+    // Every style whose verse has a kick; a lullaby or a slow waltz plays its verse without drums.
     for (const s of FUN_STYLES) {
       const kick = slotsOf(s, 'verse').find((x) => x.lane.kind === 'drum' && x.kind === 'groove' && /kick/i.test(x.lane.name))
+      if (!kick) continue
       expect(kick?.candidates.filter((c) => c.group === 'drummer').length ?? 0, s.id).toBeGreaterThanOrEqual(8)
     }
+  })
+
+  it('fits a measured bar to the lane\'s meter (Task 100)', () => {
+    expect(fitSteps('x...x...x...x...', 8, 4)).toBe('x...x...')
+    expect(fitSteps('x..x..x..x..', 6, 3)).toBe('x..x..')
+    expect(fitSteps('x.x.x.x.x.x.x.x.', 12, 3)).toBe('x.xx.xx.xx.x')
+    expect(fitSteps('x...........', 16, 4)).toBeNull()
   })
 
   it('puts an approach note on beat 4', () => {

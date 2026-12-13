@@ -314,7 +314,7 @@ export const T = {
     sounds: 'Splendid Grand Piano (Public Domain) · Smolken double bass (CC0) · Hydrogen drum samples (GPL-2.0) · GeneralUser GS by S. Christian Collins (GeneralUser GS License) · Dancepop-syntikat: omat', // EN: sound credits (licences as each set's repository states them); the dance band: GeneralUser GS instruments, our own synths
     soundsLink: 'Äänten lähteet ja lisenssit', // EN: Sound sources and licences (link)
     stylesHead: 'Tyylit', // EN: Styles (heading of the style credits)
-    styles: 'Useimmat tyylit ovat Bob van der Poelin MMA-ohjelmasta (Musical MIDI Accompaniment, GPL-2.0-or-later). Dancepop-tyylit ovat omia; diskorummutuksen voimakkuudet on mitattu Googlen Groove MIDI Datasetista (CC BY 4.0).', // EN: Most styles come from MMA. The Dancepop styles are our own; the disco drum velocities were measured from Google's Groove MIDI Dataset (CC BY 4.0).
+    styles: 'Tyylit on kirjoitettu musiikin teorian ja internetistä haettujen kuvausten perusteella. Monen tyylin ensimmäinen versio oli Bob van der Poelin MMA-ohjelmasta (Musical MIDI Accompaniment, GPL-2.0-or-later). Rumpukuviot on mitattu Googlen Groove MIDI Datasetista (CC BY 4.0).', // EN: The styles were written from music theory and descriptions found on the internet. Many styles' first version was from Bob van der Poel's MMA (GPL-2.0-or-later). The drum patterns were measured from Google's Groove MIDI Dataset (CC BY 4.0).
     stylesLink: 'Tyylien lähteet', // EN: Style sources (link)
     studio: 'Tyylistudio', // EN: Style studio (a quiet link at the bottom of About, next to Kuviopaja)
     workbench: 'Kuviopaja', // EN: Pattern workbench (a quiet link at the bottom of About, to the tool for the adult who works the styles)
@@ -521,6 +521,11 @@ export const T = {
       glock: 'Kellopeli', // new · EN: Glockenspiel
       glockhall: 'Kaikuva kellopeli', // new · EN: Glockenspiel with a long echo (reverb)
       warmpad: 'Lämmin syntikka', // new · EN: Warm synth (a soft held pad)
+      tuba: 'Tuuba', // EN: Tuba
+      accordion: 'Haitari', // EN: Accordion
+      clarinet: 'Klarinetti', // EN: Clarinet
+      nylon: 'Nailonkielinen kitara', // EN: Nylon-string guitar (bossa nova)
+      drivegtr: 'Särökitara', // EN: Overdriven (distorted) electric guitar
     },
   },
 } as const

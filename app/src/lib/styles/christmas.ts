@@ -48,6 +48,7 @@ const JOULU_DRUMS = (v: number): PartLanes['drums'] => ({
 
 const JOULUYO: FunStyle = {
   id: 'jouluyo',
+  history: [{ code: 'written-research', date: '2026-12-13', task: 'Task 92', sources: ['docs/research/christmas-indie.md'] }],
   time: '3/4',
   bpm: 66,
   voicing: 'wide',
@@ -146,6 +147,7 @@ const PORO_GLOCK: Lane = withAlts(lane({ t: 48 }, '..t...t.........'), [
 
 const POROKYYTI: FunStyle = {
   id: 'porokyyti',
+  history: [{ code: 'written-research', date: '2026-12-13', task: 'Task 92', sources: ['docs/research/christmas-indie.md'] }],
   bpm: 100,
   // The bass a bit down against the e-piano and pad (the user 2026-12-13).
   bassLevel: 0.85,
@@ -227,6 +229,7 @@ const SYLVIA_DRUMS = (v: number): PartLanes['drums'] => ({
 
 const SYLVIA: FunStyle = {
   id: 'sylvia',
+  history: [{ code: 'written-research', date: '2026-12-13', task: 'Task 92', sources: ['docs/research/christmas-indie.md'] }],
   grid: 3,
   bpm: 60,
   voicing: 'triad',
@@ -286,6 +289,7 @@ const MAA_BASS: Lane = withAlts(lane({ 1: 86, 5: 76 }, '1.......5.......'), [
 
 const MAAKAUNIS: FunStyle = {
   id: 'maakaunis',
+  history: [{ code: 'written-research', date: '2026-12-13', task: 'Task 92', sources: ['docs/research/christmas-indie.md'] }],
   bpm: 76,
   voicing: 'seventh',
   parts: {
@@ -358,6 +362,7 @@ const VARPU_CHIRP: Lane = withAlts(lane({ t: 40 }, '.........t.t'), [
 
 const VARPUNEN: FunStyle = {
   id: 'varpunen',
+  history: [{ code: 'written-research', date: '2026-12-13', task: 'Task 102', sources: ['docs/research/christmas-indie.md'] }],
   time: '3/4',
   bpm: 96,
   voicing: 'triad',
@@ -430,6 +435,7 @@ const SYLI_DRUMS = (v: number): PartLanes['drums'] => ({
 
 const TAIVASSYLI: FunStyle = {
   id: 'taivassyli',
+  history: [{ code: 'written-research', date: '2026-12-13', task: 'Task 102', sources: ['docs/research/christmas-indie.md'] }],
   time: '3/4',
   bpm: 78,
   voicing: 'wide',

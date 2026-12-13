@@ -43,11 +43,25 @@ export interface Slot {
 const FAMILY: Record<FunStyleId, string> = {
   diskopop: 'disco', euroviisu: 'pop', synthpop: 'pop', futurebass: 'pop',
   popballad: 'ballad', swingband: 'swing', folkband: 'folk', chillhop: 'chillhop', jouluyo: 'ballad', porokyyti: 'ballad', sylvia: 'ballad', maakaunis: 'ballad', varpunen: 'ballad', taivassyli: 'ballad',
+  // Task 100
+  pop: 'pop', rock: 'pop', purkkapop: 'pop', balladi: 'ballad', disko: 'disco', dance: 'disco',
+  swing: 'swing', dixie: 'swing', jazzvalssi: 'swing', bossa: 'swing', swing68: 'swing', blues68: 'ballad',
+  folk: 'folk', country: 'folk', kantrivalssi: 'folk',
+  valssi: 'folk', kehtolaulu: 'ballad', polkka: 'folk', marssi: 'folk', marssi68: 'folk', tuutu68: 'ballad',
+  pelimannivalssi: 'folk', hidasvalssi: 'folk', polska: 'folk', sottiisi: 'folk', jenkka: 'folk',
 }
 /** Our styles → the drum families of drums.yaml (measured from the Groove MIDI Dataset). */
 const DRUM_FAMILY: Record<FunStyleId, string> = {
   diskopop: 'dance', euroviisu: 'dance', synthpop: 'dance', futurebass: 'dance',
-  popballad: 'ballad', swingband: 'swing', folkband: 'folk', chillhop: 'hiphop', jouluyo: 'ballad', porokyyti: 'ballad', sylvia: 'ballad', maakaunis: 'ballad', varpunen: 'ballad', taivassyli: 'ballad',
+  popballad: 'ballad', swingband: 'swing', folkband: 'folk', chillhop: 'hiphop', porokyyti: 'ballad', sylvia: 'ballad', maakaunis: 'ballad',
+  // The 3/4 ones: the drummers' waltz bars (Task 100).
+  jouluyo: 'waltz', varpunen: 'waltz', taivassyli: 'waltz',
+  // Task 100: rock, latin, neworleans, rock68 and waltz were measured for these (scripts/gmd-patterns.mjs).
+  pop: 'rock', rock: 'rock', purkkapop: 'rock', balladi: 'ballad', disko: 'dance', dance: 'dance',
+  swing: 'swing', dixie: 'neworleans', jazzvalssi: 'waltz', bossa: 'latin', swing68: 'rock68', blues68: 'rock68',
+  folk: 'folk', country: 'folk', kantrivalssi: 'waltz',
+  valssi: 'waltz', kehtolaulu: 'waltz', polkka: 'folk', marssi: 'neworleans', marssi68: 'rock68', tuutu68: 'rock68',
+  pelimannivalssi: 'waltz', hidasvalssi: 'waltz', polska: 'waltz', sottiisi: 'folk', jenkka: 'folk',
 }
 /** Our lane drums → the drum measured in the dataset. */
 const DRUM_OF: Record<string, string> = {
@@ -123,6 +137,21 @@ export function approachSteps(base: string, rule: string): string | null {
  * A measured drum pattern in the lane's letters: each hit gets the letter whose loudness, relative
  * to the lane's loudest, is nearest the hit's, relative to the pattern's loudest.
  */
+/**
+ * A measured bar (drums.yaml: 16 16ths in 4/4, 12 in 3/4 and 6/8) in a lane's bar of `length` steps
+ * on `grid` steps a beat, or null when it doesn't fit: 2/4 takes the first half of a 4/4 bar, 6/8
+ * (six 8ths) every other 16th of a 6/8 bar, a triplet grid the beat and the swung 8th (Task 100).
+ */
+export function fitSteps(measured: string, length: number, grid: number): string | null {
+  if (measured.length === length) return measured
+  if (measured.length === 16 && length === 8) return measured.slice(0, 8)
+  if (measured.length === 12 && length === 6) return [...measured].filter((_, i) => i % 2 === 0).join('')
+  if (measured.length === 16 && grid === 3 && length === 12) {
+    return Array.from({ length: 4 }, (_, b) => `${measured[b * 4]}.${measured[b * 4 + 2]}`).join('')
+  }
+  return null
+}
+
 export function drumSteps(measured: string, vel: Record<string, number>): string {
   const letters = Object.entries(vel)
   const top = Math.max(...letters.map(([, v]) => v))
@@ -245,8 +274,9 @@ export function slotsOf(style: FunStyle, part: PartName): Slot[] {
       add('groove', measured)
     } else if (lane.kind === 'drum') {
       const fam = BOOK.drums[DRUM_FAMILY[style.id]] as DrumFamily | undefined
-      const measured = (fam?.drums[DRUM_OF[lane.name]] ?? []).flatMap((p, i) =>
-        make('drummer', `${i + 1}`, drumSteps(p.steps, lane.lane.vel)).map((c) => ({ ...c, share: p.share })),
+      const fitted = (fam?.drums[DRUM_OF[lane.name]] ?? []).map((p) => ({ ...p, steps: fitSteps(p.steps, base.length, style.grid ?? 4) }))
+      const measured = fitted.flatMap((p, i) =>
+        p.steps && /[^.]/.test(p.steps) ? make('drummer', `${i + 1}`, drumSteps(p.steps, lane.lane.vel)).map((c) => ({ ...c, share: p.share })) : [],
       )
       add('groove', [...measured, ...make('thin', 'thin', thinSteps(base)), ...('g' in lane.lane.vel ? make('ghost', 'ghost', ghostSteps(base)) : [])])
       add('phrase', make('endcut', 'endcut', endcutSteps(base), { mask: { phrase: ['last'] } }))

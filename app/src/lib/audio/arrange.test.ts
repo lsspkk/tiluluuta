@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyParts, newSong, wholeBar, withTime } from '../song/song'
-import { arrange, PPQ } from './arrange'
+import { arrange, FUN_DRUMS, PPQ } from './arrange'
 
 describe('6/8 (Task 37)', () => {
   const song = withTime({ ...newSong(), form: ['A'], parts: { ...emptyParts(), A: [wholeBar({ root: 0, quality: 'maj' }, 4)] } }, '6/8')
@@ -18,7 +18,8 @@ describe('6/8 (Task 37)', () => {
     expect(a.time).toBe('6/8')
     expect(a.beatChords).toHaveLength(4)
     const start = a.countInBars * 2 * PPQ
-    const offBeats = a.drums.map((n) => Number(n.at) - start).filter((t) => t > 0 && t < PPQ)
+    // Since Task 100 the 6/8 styles are lane styles: their drums play on the band's kit lane.
+    const offBeats = (a.fun[FUN_DRUMS] ?? []).map((n) => Number(n.at) - start).filter((t) => t > 0 && t < PPQ)
     expect(offBeats.some((t) => Math.abs(t - (2 * PPQ) / 3) <= 10)).toBe(true)
   })
 })
@@ -62,5 +63,23 @@ describe('the dance band (Tasks 51–53)', () => {
     const push = a.fun.epiano.filter((n) => [1, 3, 5, 7, 9].some((bar) => Number(n.at) === bar * barTicks - PPQ / 4))
     expect(push.length).toBeGreaterThan(0)
     expect(push.some((n) => Number(n.note) % 12 === 5)).toBe(true)
+  })
+})
+
+describe('every style plays (Task 100)', () => {
+  it('arranges a song with a chorus in each style and its time signature, with drums or bass and chords', async () => {
+    const { STYLES } = await import('../styles/styles')
+    const c = { root: 0, quality: 'maj' as const }
+    const g = { root: 7, quality: '7' as const }
+    for (const s of STYLES) {
+      const base = withTime(newSong(), s.time)
+      const bars = [c, g, c, g].map((ch) => wholeBar(ch, base.meter))
+      const song = { ...base, form: ['A', 'B', 'A'] as ('A' | 'B')[], parts: { ...emptyParts(), A: bars, B: bars }, styles: { frame: s.id, A: s.id, B: s.id } }
+      const a = arrange(song)
+      const lanes = Object.entries(a.fun).filter(([name]) => name !== 'pump')
+      const notes = lanes.reduce((n, [, l]) => n + l.length, 0)
+      expect(notes, s.id).toBeGreaterThan(20)
+      expect(lanes.length, s.id).toBeGreaterThanOrEqual(2)
+    }
   })
 })

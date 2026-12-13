@@ -17,11 +17,15 @@ export interface World {
 }
 
 export const WORLDS: World[] = [
-  { id: 'dancelab', name: T.worlds.dancelab, styles: ['diskopop', 'euroviisu', 'synthpop', 'futurebass'] },
-  { id: 'hitstudio', name: T.worlds.hitstudio, styles: ['popballad'] },
-  { id: 'vintage', name: T.worlds.vintage, styles: ['swingband'] },
-  { id: 'etno', name: T.worlds.etno, styles: ['folkband'] },
-  { id: 'indie', name: T.worlds.indie, styles: ['chillhop', 'porokyyti', 'jouluyo', 'sylvia', 'maakaunis', 'varpunen', 'taivassyli'] },
+  { id: 'dancelab', name: T.worlds.dancelab, styles: ['diskopop', 'euroviisu', 'synthpop', 'futurebass', 'disko', 'dance'] },
+  { id: 'hitstudio', name: T.worlds.hitstudio, styles: ['popballad', 'pop', 'purkkapop', 'rock', 'balladi'] },
+  { id: 'vintage', name: T.worlds.vintage, styles: ['swingband', 'swing', 'bossa', 'dixie', 'jazzvalssi', 'swing68', 'blues68'] },
+  {
+    id: 'etno',
+    name: T.worlds.etno,
+    styles: ['folkband', 'folk', 'country', 'kantrivalssi', 'valssi', 'polkka', 'marssi', 'marssi68', 'pelimannivalssi', 'hidasvalssi', 'polska', 'sottiisi', 'jenkka'],
+  },
+  { id: 'indie', name: T.worlds.indie, styles: ['chillhop', 'porokyyti', 'jouluyo', 'sylvia', 'maakaunis', 'varpunen', 'taivassyli', 'kehtolaulu', 'tuutu68'] },
 ]
 
 /** A dance style with options: some lane of its verse or chorus has alternatives. */

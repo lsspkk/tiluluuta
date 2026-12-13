@@ -28,6 +28,7 @@ const RELEASE: Record<string, number> = {
   piano: 0.3, upright: 0.1, steelgtr: 0.25, mandolin: 0.06, flute: 0.15, epwarm: 0.3,
   // glockhall: its hall tail is in the sample; a long release lets it ring on.
   celesta: 0.6, glock: 0.6, glockhall: 1.5, warmpad: 0.6,
+  tuba: 0.1, accordion: 0.12, clarinet: 0.12, nylon: 0.3, drivegtr: 0.08,
 }
 const MIN_LEN: Record<string, number> = { epiano: 0.22, pluck: 0.12, strings: 0.3, supersaw: 0.2, brass: 0.12, flute: 0.2, steelgtr: 0.2 }
 /** Level per instrument against the kick (by ear on the bench). */
@@ -36,16 +37,24 @@ const LEVEL: Record<string, number> = {
   // The acoustic bands (M14): a first balance, not yet by ear on the phone.
   piano: 0.5, upright: 0.9, steelgtr: 0.45, mandolin: 0.35, flute: 0.38, epwarm: 0.5,
   // IndieTrip's Christmas sounds (2026-12-13): a first balance, by ear still to come.
-  celesta: 0.35, glock: 0.3, glockhall: 0.3, warmpad: 0.35,
+  // Measured (Task 100): the bells and the pad were 13 dB under the piano, near inaudible; now the
+  // bells 4 dB under it and the pad 6 dB under it (docs/research/mixing.md § 3). The ear decides next.
+  celesta: 0.35, glock: 0.82, glockhall: 0.8, warmpad: 0.79,
+  // Task 100's instruments, from the measured loudness of each sample (docs/research/mixing.md § 3):
+  // a comping instrument as loud as the piano (−14 dB), the clarinet's held top note 2 dB under it,
+  // the tuba as loud as the double bass.
+  tuba: 1.6, accordion: 0.6, clarinet: 0.3, nylon: 0.5, drivegtr: 0.6,
 }
 // hat: 1 (was 0.55): the GS TR-808 hat (2026-12-12) is 14 dB under the kick in its loudest 30 ms;
 // at 0.55 with a soft velocity it was some 30 dB under the kick. By ear on the phone still to come.
 const DRUM_LEVEL: Record<string, number> = {
   kick: 1, kickLong: 1, clap: 0.7, snare: 0.6, hat: 1, hatOpen: 0.5, shaker: 0.6, crash: 0.5,
-  akick: 0.9, asnare: 0.6, ahat: 0.45, ahatOpen: 0.4, hatPedal: 0.45, ride: 0.4, rim: 0.55, brush: 0.6, kickSoft: 0.85,
+  // akick, kickSoft and the hats got the shared room in Task 100: levels moved by the measured change
+  // in loudness, so the balance stays (akick +3.0 dB, kickSoft +2.7, ahat −1.6, ahatOpen +1.6, hatPedal +2.2).
+  akick: 0.64, asnare: 0.6, ahat: 0.54, ahatOpen: 0.33, hatPedal: 0.35, ride: 0.4, rim: 0.55, brush: 0.6, kickSoft: 0.62,
   acrash: 0.4, lkick: 0.95, lsnare: 0.65, lhat: 0.45, jingle: 0.4, tamb: 0.4,
 }
-const BASSES = new Set(['bass', 'synthbass', 'bass808', 'upright'])
+const BASSES = new Set(['bass', 'synthbass', 'bass808', 'upright', 'tuba'])
 /** Hi-hat samples: each chokes the open hat of its kit, as on a real hi-hat. */
 const CHOKES: Record<string, string> = { hat: 'hatOpen', hatOpen: 'hatOpen', ahat: 'ahatOpen', ahatOpen: 'ahatOpen', hatPedal: 'ahatOpen' }
 /** Voices at once before the oldest is cut (Task 45: a phone's audio thread must not fall behind). */

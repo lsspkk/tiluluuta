@@ -99,10 +99,11 @@ export interface LaneOption {
   steps?: Step[]
 }
 
-export function laneOptions(lane: Lane): LaneOption[] {
+/** `barBeats`: the style's beats a bar (3 in 3/4, 2 in 2/4 and 6/8); `grid`: its steps a beat (3 on a triplet grid). */
+export function laneOptions(lane: Lane, barBeats = 4, grid = 4): LaneOption[] {
   return [
-    { id: 'own', beats: 4, weight: lane.weight ?? 5, count: lane.bars.length },
-    ...(lane.alts ?? []).map((a) => ({ id: a.id, beats: a.steps.length / 4, weight: a.weight, count: 1, moves: a.mask?.next, steps: a.mask?.steps })),
+    { id: 'own', beats: barBeats, weight: lane.weight ?? 5, count: lane.bars.length },
+    ...(lane.alts ?? []).map((a) => ({ id: a.id, beats: a.steps.length / grid, weight: a.weight, count: 1, moves: a.mask?.next, steps: a.mask?.steps })),
   ]
 }
 

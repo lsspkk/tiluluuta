@@ -51,6 +51,11 @@ const BALLAD_VERSE: PartLanes = {
 }
 const BALLAD: FunStyle = {
   id: 'popballad',
+  history: [
+    { code: 'written-research', date: '2026-12-13', task: 'Task 60', sources: ['docs/research/theory-variations.md'] },
+    { code: 'variations', date: '2026-12-13', task: 'Task 60' },
+    { code: 'human-ear', date: '2026-12-13', task: 'Task 60', note: 'variations generated, scored and picked by ear' },
+  ],
   bpm: 72,
   voicing: 'triad',
   parts: {
@@ -136,6 +141,11 @@ const SWING_DRUMS = (ride: number): PartLanes['drums'] => ({
 })
 const SWING: FunStyle = {
   id: 'swingband',
+  history: [
+    { code: 'written-research', date: '2026-12-13', task: 'Task 60', sources: ['docs/research/theory-variations.md'] },
+    { code: 'variations', date: '2026-12-13', task: 'Task 60' },
+    { code: 'human-ear', date: '2026-12-13', task: 'Task 60', note: 'variations generated, scored and picked by ear' },
+  ],
   bpm: 132,
   voicing: 'ninth',
   swing8: 0.64,
@@ -206,6 +216,10 @@ const FOLK_DRUMS = (v: number): PartLanes['drums'] => ({
 })
 const FOLK: FunStyle = {
   id: 'folkband',
+  history: [
+    { code: 'written-research', date: '2026-12-13', task: 'Task 68', sources: ['docs/research/folk-patterns.md'] },
+    { code: 'variations', date: '2026-12-13', task: 'Task 68' },
+  ],
   bpm: 108,
   voicing: 'triad',
   parts: {
@@ -279,6 +293,10 @@ const CHILL_BASS: Lane = withAlts(lane({ 1: 96, 5: 85, 8: 85 }, '1.........1....
 ])
 const CHILL: FunStyle = {
   id: 'chillhop',
+  history: [
+    { code: 'written-research', date: '2026-12-13', task: 'Task 69', sources: ['docs/research/accompaniment-data.md'] },
+    { code: 'variations', date: '2026-12-13', task: 'Task 69' },
+  ],
   bpm: 80,
   voicing: 'ninth',
   swing16: 0.6,

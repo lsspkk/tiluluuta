@@ -9,6 +9,7 @@ import { OptionSlider } from './OptionSlider'
 import { loopPattern } from '../../lib/audio/patternLoop'
 import { stop } from '../../lib/audio/player'
 import type { FunStyle, Lane } from '../../lib/styles/fun'
+import { beatsOfStyle } from '../../lib/styles/fun'
 import type { LaneRef, PartName } from '../../lib/styles/funEdits'
 import { lanesOf } from '../../lib/styles/funEdits'
 import { laneLabel } from '../../lib/styles/laneLabel'
@@ -42,7 +43,7 @@ const TABS: { value: Tab; label: string }[] = [
 ]
 
 /** The plain options of a lane: the own bars and the unmasked alternatives (moves are listed per change). */
-const plainOptions = (lane: Lane) => laneOptions(lane).filter(isPlain)
+const plainOptions = (lane: Lane, style: FunStyle) => laneOptions(lane, beatsOfStyle(style), style.grid ?? 4).filter(isPlain)
 const hasMoves = (lane: Lane) => !!lane.alts?.some((a) => endingOf(a.id))
 
 /**
@@ -74,7 +75,7 @@ export function WorldPage({ world, onBack }: WorldPageProps) {
   const style: FunStyle | undefined = styles.find((s) => s.id === styleId) ?? styles[0]
   if (!style) return null
   const lanes = lanesOf(style.parts[part])
-  const withOptions = lanes.filter((l) => plainOptions(l.lane).length > 1)
+  const withOptions = lanes.filter((l) => plainOptions(l.lane, style).length > 1)
   const withMoves = lanes.filter((l) => hasMoves(l.lane))
 
   const setWeight = (ref: LaneRef, id: string, weight: number) => {
@@ -93,8 +94,8 @@ export function WorldPage({ world, onBack }: WorldPageProps) {
       const name = T.worlds.leads[ending] ?? T.worlds.endings[ending] ?? ending
       return tagOf(o.id) ? `${name} · ${T.worlds.tied}` : name
     }
-    const n = plainOptions(ref.lane).filter((p) => p.id !== 'own').findIndex((p) => p.id === o.id) + 1
-    return fill(T.paja.alt, { n }) + (o.beats !== 4 ? ` · ${o.beats}` : '')
+    const n = plainOptions(ref.lane, style).filter((p) => p.id !== 'own').findIndex((p) => p.id === o.id) + 1
+    return fill(T.paja.alt, { n }) + (o.beats !== beatsOfStyle(style) ? ` · ${o.beats}` : '')
   }
 
   const rows = (ref: LaneRef, options: LaneOption[], groupOf: (o: LaneOption) => LaneOption[], over?: Step) => (
@@ -148,7 +149,7 @@ export function WorldPage({ world, onBack }: WorldPageProps) {
         )}
         {tab === 'style' &&
           withOptions.map((ref) => {
-            const options = plainOptions(ref.lane)
+            const options = plainOptions(ref.lane, style)
             return rows(ref, options, (o) => competing(options, o.beats))
           })}
         {tab !== 'style' && withMoves.length > 0 && (
@@ -161,7 +162,7 @@ export function WorldPage({ world, onBack }: WorldPageProps) {
               ))}
             </div>
             {withMoves.map((ref) => {
-              const group = competing(laneOptions(ref.lane), 4, step)
+              const group = competing(laneOptions(ref.lane, beatsOfStyle(style), style.grid ?? 4), beatsOfStyle(style), step)
               return rows(ref, group, () => group, step)
             })}
           </>

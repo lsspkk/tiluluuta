@@ -2409,6 +2409,1590 @@
      }
     ]
    }
+  },
+  "rock": {
+   "say": "Rock, Pop, Purkkapop",
+   "gmd": "rock punk",
+   "measured": {
+    "files": 192,
+    "bars": 6008
+   },
+   "drums": {
+    "snare": [
+     {
+      "steps": "....8.......8...",
+      "share": 26.2
+     },
+     {
+      "steps": "..........5.....",
+      "share": 5.3
+     },
+     {
+      "steps": "........8.......",
+      "share": 3.7
+     },
+     {
+      "steps": "3.3.8.4.3.5.8.4.",
+      "share": 1
+     },
+     {
+      "steps": "............8...",
+      "share": 1
+     },
+     {
+      "steps": "....7....5..8...",
+      "share": 1
+     },
+     {
+      "steps": "....8.....5.8...",
+      "share": 0.9
+     },
+     {
+      "steps": "....9..7.7..9...",
+      "share": 0.9
+     },
+     {
+      "steps": ".3..8..4.3..8..4",
+      "share": 0.8
+     },
+     {
+      "steps": "..8...8...8...8.",
+      "share": 0.8
+     },
+     {
+      "steps": "....9.......8..5",
+      "share": 0.8
+     },
+     {
+      "steps": "....8...........",
+      "share": 0.8
+     }
+    ],
+    "hatPedal": [
+     {
+      "steps": "5...5...5...5...",
+      "share": 6.3
+     },
+     {
+      "steps": "..6...6...6...6.",
+      "share": 5.1
+     },
+     {
+      "steps": "4...............",
+      "share": 5
+     },
+     {
+      "steps": "....5.......5...",
+      "share": 4.6
+     },
+     {
+      "steps": "7.....7.....6...",
+      "share": 4.4
+     },
+     {
+      "steps": "............5...",
+      "share": 3.4
+     },
+     {
+      "steps": "....4...........",
+      "share": 1.6
+     },
+     {
+      "steps": "......7.....6...",
+      "share": 1.3
+     },
+     {
+      "steps": "....5...3...5...",
+      "share": 1.2
+     },
+     {
+      "steps": "6.4.6.4.6.4.6.4.",
+      "share": 1.1
+     },
+     {
+      "steps": "...4.......4....",
+      "share": 1.1
+     },
+     {
+      "steps": "........5.......",
+      "share": 0.9
+     }
+    ],
+    "kick": [
+     {
+      "steps": "7...6...6...6...",
+      "share": 9.3
+     },
+     {
+      "steps": "....6...........",
+      "share": 7
+     },
+     {
+      "steps": "..4.5..4..4.5..4",
+      "share": 4.7
+     },
+     {
+      "steps": "5...............",
+      "share": 3.1
+     },
+     {
+      "steps": "7.......6.......",
+      "share": 2
+     },
+     {
+      "steps": "8.......6.6.....",
+      "share": 1.8
+     },
+     {
+      "steps": "....6.......6...",
+      "share": 1.4
+     },
+     {
+      "steps": "8.......7..7....",
+      "share": 1.3
+     },
+     {
+      "steps": "1.53..5.6.......",
+      "share": 1.3
+     },
+     {
+      "steps": "..8.....7.7...8.",
+      "share": 1.2
+     },
+     {
+      "steps": "7.7.....6.7.....",
+      "share": 1.2
+     },
+     {
+      "steps": "6.......5.5...5.",
+      "share": 1.1
+     }
+    ],
+    "hat": [
+     {
+      "steps": "7.4.7.5.6.5.7.5.",
+      "share": 2.8
+     },
+     {
+      "steps": "5454.4545454.455",
+      "share": 1.1
+     },
+     {
+      "steps": "8...9...8...9...",
+      "share": 1.1
+     },
+     {
+      "steps": "6.4.7.4.7.5.7...",
+      "share": 0.7
+     },
+     {
+      "steps": "7...............",
+      "share": 0.5
+     },
+     {
+      "steps": "4.3...5.3.4...5.",
+      "share": 0.5
+     },
+     {
+      "steps": "..4.7.5.6.6.7.5.",
+      "share": 0.5
+     },
+     {
+      "steps": "....8.3.7.4.7.4.",
+      "share": 0.4
+     },
+     {
+      "steps": "..7...7...7...7.",
+      "share": 0.4
+     },
+     {
+      "steps": "73.383.373...4.3",
+      "share": 0.4
+     },
+     {
+      "steps": "7.5.8.6.........",
+      "share": 0.3
+     },
+     {
+      "steps": "7.3.2.5.5.436.3.",
+      "share": 0.3
+     }
+    ],
+    "hatOpen": [
+     {
+      "steps": "..........5.....",
+      "share": 1.9
+     },
+     {
+      "steps": "5...............",
+      "share": 1.6
+     },
+     {
+      "steps": "..............6.",
+      "share": 1.4
+     },
+     {
+      "steps": "7...8...8...8...",
+      "share": 1.1
+     },
+     {
+      "steps": "......3.........",
+      "share": 1.1
+     },
+     {
+      "steps": "...........7....",
+      "share": 1.1
+     },
+     {
+      "steps": "............6...",
+      "share": 1
+     },
+     {
+      "steps": "...............5",
+      "share": 1
+     },
+     {
+      "steps": "..4.............",
+      "share": 0.9
+     },
+     {
+      "steps": "....6...........",
+      "share": 0.8
+     },
+     {
+      "steps": "..........2.1...",
+      "share": 0.6
+     },
+     {
+      "steps": ".........5......",
+      "share": 0.5
+     }
+    ],
+    "rim": [
+     {
+      "steps": "....5...........",
+      "share": 0.9
+     },
+     {
+      "steps": "............5...",
+      "share": 0.9
+     },
+     {
+      "steps": ".........4......",
+      "share": 0.7
+     },
+     {
+      "steps": "...............4",
+      "share": 0.6
+     },
+     {
+      "steps": "..............5.",
+      "share": 0.6
+     },
+     {
+      "steps": "..........5.....",
+      "share": 0.5
+     },
+     {
+      "steps": "......5.........",
+      "share": 0.4
+     },
+     {
+      "steps": ".............5..",
+      "share": 0.4
+     },
+     {
+      "steps": "..5.............",
+      "share": 0.4
+     },
+     {
+      "steps": "........4.......",
+      "share": 0.3
+     },
+     {
+      "steps": ".......4........",
+      "share": 0.3
+     },
+     {
+      "steps": ".....4..........",
+      "share": 0.3
+     }
+    ],
+    "ride": [
+     {
+      "steps": "7.4.7.5.6.6.7.5.",
+      "share": 4.9
+     },
+     {
+      "steps": "7...7...7...7...",
+      "share": 1.5
+     },
+     {
+      "steps": "6...............",
+      "share": 1.4
+     },
+     {
+      "steps": "6.3.6.444.6.3.5.",
+      "share": 1.2
+     },
+     {
+      "steps": "45..7.5.45.6..6.",
+      "share": 1.1
+     },
+     {
+      "steps": "6...8..56...8..5",
+      "share": 0.8
+     },
+     {
+      "steps": "....8.4.6.5.8.4.",
+      "share": 0.8
+     },
+     {
+      "steps": "8.4.4.6.7.437.4.",
+      "share": 0.8
+     },
+     {
+      "steps": "45..7.5.45..6.5.",
+      "share": 0.6
+     },
+     {
+      "steps": "645.7.545.7.4.6.",
+      "share": 0.6
+     },
+     {
+      "steps": "8.5.8.6.........",
+      "share": 0.5
+     },
+     {
+      "steps": "45..7.5.45.46.6.",
+      "share": 0.5
+     }
+    ]
+   }
+  },
+  "latin": {
+   "say": "Bossa",
+   "gmd": "latin",
+   "measured": {
+    "files": 48,
+    "bars": 3545
+   },
+   "drums": {
+    "kick": [
+     {
+      "steps": "4...3...3...4...",
+      "share": 12
+     },
+     {
+      "steps": "3..23..22..23..2",
+      "share": 9.5
+     },
+     {
+      "steps": "2.....2.2.....2.",
+      "share": 5.2
+     },
+     {
+      "steps": "...3..3....3..3.",
+      "share": 4.7
+     },
+     {
+      "steps": "7..5..4.7..5..5.",
+      "share": 4.6
+     },
+     {
+      "steps": "4...............",
+      "share": 4.2
+     },
+     {
+      "steps": "4..3....3..3....",
+      "share": 3.8
+     },
+     {
+      "steps": "8..5.....4.38...",
+      "share": 2.9
+     },
+     {
+      "steps": "21....2.2.....2.",
+      "share": 2.2
+     },
+     {
+      "steps": "21....2.21....2.",
+      "share": 2.1
+     },
+     {
+      "steps": "3.....2.21....2.",
+      "share": 1.7
+     },
+     {
+      "steps": "...3..3....3....",
+      "share": 1.5
+     }
+    ],
+    "hat": [
+     {
+      "steps": "3.4.3.3.3.3.3.3.",
+      "share": 0.9
+     },
+     {
+      "steps": "....6...6.......",
+      "share": 0.6
+     },
+     {
+      "steps": "..2.4.3.4.3.4.2.",
+      "share": 0.6
+     },
+     {
+      "steps": "4.35.35.3.35.35.",
+      "share": 0.5
+     },
+     {
+      "steps": "325.325.335.436.",
+      "share": 0.5
+     },
+     {
+      "steps": "92493...5938....",
+      "share": 0.5
+     },
+     {
+      "steps": ".........5......",
+      "share": 0.4
+     },
+     {
+      "steps": "8.58.8.68.8.88.6",
+      "share": 0.4
+     },
+     {
+      "steps": "....8...8...8...",
+      "share": 0.4
+     },
+     {
+      "steps": "............3...",
+      "share": 0.4
+     },
+     {
+      "steps": "924931..5938....",
+      "share": 0.3
+     },
+     {
+      "steps": "3..33..33..33..4",
+      "share": 0.3
+     }
+    ],
+    "snare": [
+     {
+      "steps": "6335536345445444",
+      "share": 2.5
+     },
+     {
+      "steps": "......9.......9.",
+      "share": 1.7
+     },
+     {
+      "steps": ".336.2.2.335....",
+      "share": 1.4
+     },
+     {
+      "steps": "....4...........",
+      "share": 1.1
+     },
+     {
+      "steps": "......9.......98",
+      "share": 0.9
+     },
+     {
+      "steps": "..2.............",
+      "share": 0.9
+     },
+     {
+      "steps": "...5..6...6.....",
+      "share": 0.8
+     },
+     {
+      "steps": "...............5",
+      "share": 0.8
+     },
+     {
+      "steps": "6...............",
+      "share": 0.8
+     },
+     {
+      "steps": ".........7......",
+      "share": 0.7
+     },
+     {
+      "steps": "633553.345335533",
+      "share": 0.7
+     },
+     {
+      "steps": "...7..85...8..94",
+      "share": 0.7
+     }
+    ],
+    "rim": [
+     {
+      "steps": "...5............",
+      "share": 2.2
+     },
+     {
+      "steps": "..........4.....",
+      "share": 2.1
+     },
+     {
+      "steps": "......5.........",
+      "share": 2
+     },
+     {
+      "steps": "...............5",
+      "share": 2
+     },
+     {
+      "steps": "....4......4....",
+      "share": 1.9
+     },
+     {
+      "steps": ".........5......",
+      "share": 1.9
+     },
+     {
+      "steps": "....4...........",
+      "share": 1.8
+     },
+     {
+      "steps": "....4.....4.....",
+      "share": 1.7
+     },
+     {
+      "steps": "...........4....",
+      "share": 1.4
+     },
+     {
+      "steps": "..3.............",
+      "share": 1.4
+     },
+     {
+      "steps": "5...5...5...5...",
+      "share": 1.2
+     },
+     {
+      "steps": "............5...",
+      "share": 1.1
+     }
+    ],
+    "hatOpen": [
+     {
+      "steps": "............9...",
+      "share": 2.3
+     },
+     {
+      "steps": "7...............",
+      "share": 1.4
+     },
+     {
+      "steps": "8...........8...",
+      "share": 0.6
+     },
+     {
+      "steps": ".............3..",
+      "share": 0.6
+     },
+     {
+      "steps": "............94..",
+      "share": 0.4
+     },
+     {
+      "steps": "..............6.",
+      "share": 0.4
+     },
+     {
+      "steps": ".4..............",
+      "share": 0.4
+     },
+     {
+      "steps": "...............5",
+      "share": 0.4
+     },
+     {
+      "steps": ".........4......",
+      "share": 0.4
+     },
+     {
+      "steps": ".3...3...3...3..",
+      "share": 0.3
+     },
+     {
+      "steps": ".......6........",
+      "share": 0.3
+     },
+     {
+      "steps": "....3...........",
+      "share": 0.3
+     }
+    ],
+    "hatPedal": [
+     {
+      "steps": "..5...5...5...5.",
+      "share": 27.6
+     },
+     {
+      "steps": "4...5...4...5...",
+      "share": 13.7
+     },
+     {
+      "steps": "....5.......5...",
+      "share": 8.3
+     },
+     {
+      "steps": "5.6.5.6.5.6.5.6.",
+      "share": 5.8
+     },
+     {
+      "steps": "....6...2...5...",
+      "share": 3.2
+     },
+     {
+      "steps": "4...............",
+      "share": 2.4
+     },
+     {
+      "steps": "3...........5...",
+      "share": 1.6
+     },
+     {
+      "steps": "2...5.......5...",
+      "share": 1.1
+     },
+     {
+      "steps": "..5...5.3.5...6.",
+      "share": 0.7
+     },
+     {
+      "steps": "..4...........4.",
+      "share": 0.7
+     },
+     {
+      "steps": "6...6...6.3.6...",
+      "share": 0.7
+     },
+     {
+      "steps": ".5..5.5..5..5.5.",
+      "share": 0.6
+     }
+    ],
+    "ride": [
+     {
+      "steps": "4.4.4.3.4.4.4.4.",
+      "share": 8.7
+     },
+     {
+      "steps": "446.446.446.446.",
+      "share": 2.3
+     },
+     {
+      "steps": "....6.3.4.6.3.3.",
+      "share": 1.7
+     },
+     {
+      "steps": "8...8...8...8...",
+      "share": 1.3
+     },
+     {
+      "steps": "6...............",
+      "share": 1.2
+     },
+     {
+      "steps": "7..6.4.7.6..75..",
+      "share": 1.1
+     },
+     {
+      "steps": "9...9.3.9...9...",
+      "share": 1
+     },
+     {
+      "steps": "5.4.6.4.4.4.6...",
+      "share": 0.9
+     },
+     {
+      "steps": "7.3.9.457.4.7...",
+      "share": 0.9
+     },
+     {
+      "steps": "6...5.3.4.5.4.4.",
+      "share": 0.8
+     },
+     {
+      "steps": "....6...5.......",
+      "share": 0.8
+     },
+     {
+      "steps": "8.3.9.458.4.8.4.",
+      "share": 0.7
+     }
+    ]
+   }
+  },
+  "neworleans": {
+   "say": "Dixie (New Orleans second line, street beat)",
+   "gmd": "neworleans",
+   "measured": {
+    "files": 13,
+    "bars": 723
+   },
+   "drums": {
+    "snare": [
+     {
+      "steps": "5375347345654474",
+      "share": 6.8
+     },
+     {
+      "steps": "53653483374584.3",
+      "share": 3.6
+     },
+     {
+      "steps": "8..8..8..8..9.9.",
+      "share": 2.1
+     },
+     {
+      "steps": "83473493.74584.4",
+      "share": 1.9
+     },
+     {
+      "steps": "83.8358448458566",
+      "share": 1.8
+     },
+     {
+      "steps": "....8.......8.8.",
+      "share": 1.7
+     },
+     {
+      "steps": "8..8..8..8..9...",
+      "share": 1.5
+     },
+     {
+      "steps": "835833943893.344",
+      "share": 1.4
+     },
+     {
+      "steps": "7..8..8..8...8..",
+      "share": 1.4
+     },
+     {
+      "steps": "83.73594.8359467",
+      "share": 1.2
+     },
+     {
+      "steps": "412.2.6.313.6432",
+      "share": 1
+     },
+     {
+      "steps": "93493594479.8.93",
+      "share": 1
+     }
+    ],
+    "hatPedal": [
+     {
+      "steps": "..5...5...5...5.",
+      "share": 37.9
+     },
+     {
+      "steps": "5...5...5...5...",
+      "share": 6.6
+     },
+     {
+      "steps": "3...............",
+      "share": 6.4
+     },
+     {
+      "steps": "3...........3...",
+      "share": 3.2
+     },
+     {
+      "steps": "2.2...2...2.2.2.",
+      "share": 2.8
+     },
+     {
+      "steps": "........3.......",
+      "share": 1.9
+     },
+     {
+      "steps": "2.3...3...2...2.",
+      "share": 1.8
+     },
+     {
+      "steps": "..2...3...2.2.2.",
+      "share": 1.7
+     },
+     {
+      "steps": "2.3...3.2.2.2.2.",
+      "share": 1.7
+     },
+     {
+      "steps": "......3.........",
+      "share": 1.5
+     },
+     {
+      "steps": "........4...2...",
+      "share": 1.4
+     },
+     {
+      "steps": "..5...5...5.....",
+      "share": 1.2
+     }
+    ],
+    "kick": [
+     {
+      "steps": "8..36..37..37..3",
+      "share": 9.4
+     },
+     {
+      "steps": "2...2...2...2...",
+      "share": 8.9
+     },
+     {
+      "steps": "3.........3.....",
+      "share": 4.8
+     },
+     {
+      "steps": "3.......3.3.....",
+      "share": 4.7
+     },
+     {
+      "steps": "3..3..3.3..3..3.",
+      "share": 4
+     },
+     {
+      "steps": "3..3..3..3..33..",
+      "share": 2.4
+     },
+     {
+      "steps": "......2...2...2.",
+      "share": 1.8
+     },
+     {
+      "steps": "3..2..3.3..2..31",
+      "share": 1.7
+     },
+     {
+      "steps": "7..4.4.35..4....",
+      "share": 1.5
+     },
+     {
+      "steps": "7..4.4.35.43..1.",
+      "share": 1.5
+     },
+     {
+      "steps": "5..3..4..3..4.3.",
+      "share": 1.4
+     },
+     {
+      "steps": "6..4.4.35.535.5.",
+      "share": 1.4
+     }
+    ],
+    "ride": [
+     {
+      "steps": "8...............",
+      "share": 3.5
+     },
+     {
+      "steps": "..5.9.548.7.8.4.",
+      "share": 1.2
+     },
+     {
+      "steps": "7.7.6.5.........",
+      "share": 0.8
+     },
+     {
+      "steps": "55.56.55.56.548.",
+      "share": 0.7
+     },
+     {
+      "steps": "..5.9.4.7.6.7.4.",
+      "share": 0.7
+     },
+     {
+      "steps": "7.6.9.4.7.6.....",
+      "share": 0.6
+     },
+     {
+      "steps": "55.55.6.56.66.5.",
+      "share": 0.4
+     },
+     {
+      "steps": "55.55.55.56.5...",
+      "share": 0.4
+     }
+    ],
+    "rim": [
+     {
+      "steps": "..5.............",
+      "share": 4.1
+     },
+     {
+      "steps": "3...3...3...3...",
+      "share": 4
+     },
+     {
+      "steps": "........5.......",
+      "share": 2.6
+     },
+     {
+      "steps": "....5...........",
+      "share": 1.9
+     },
+     {
+      "steps": ".......4........",
+      "share": 1.5
+     },
+     {
+      "steps": "..5.....4.......",
+      "share": 1.5
+     },
+     {
+      "steps": "...............5",
+      "share": 1.2
+     },
+     {
+      "steps": "....3...3...3...",
+      "share": 1.1
+     },
+     {
+      "steps": "..............4.",
+      "share": 1
+     },
+     {
+      "steps": "............5...",
+      "share": 1
+     },
+     {
+      "steps": ".........5......",
+      "share": 1
+     },
+     {
+      "steps": ".....5..........",
+      "share": 0.8
+     }
+    ],
+    "hat": [
+     {
+      "steps": "5.3.7.3.5.3.7.3.",
+      "share": 3.3
+     },
+     {
+      "steps": "5.3.8.3.5.4.669.",
+      "share": 2.2
+     },
+     {
+      "steps": "..3.6.3.5.3.6.3.",
+      "share": 1.7
+     },
+     {
+      "steps": "936652928.83....",
+      "share": 1.7
+     },
+     {
+      "steps": ".47....9.37.....",
+      "share": 0.8
+     },
+     {
+      "steps": ".25552928.91....",
+      "share": 0.8
+     },
+     {
+      "steps": "6.2.5.3.5.3...3.",
+      "share": 0.7
+     },
+     {
+      "steps": "5.2.5...4.2.6.3.",
+      "share": 0.6
+     },
+     {
+      "steps": ".37653929.9.....",
+      "share": 0.6
+     },
+     {
+      "steps": "..3.5.3...3.5.4.",
+      "share": 0.4
+     },
+     {
+      "steps": "..3...3...3.5.3.",
+      "share": 0.4
+     },
+     {
+      "steps": "5.2.5.4.........",
+      "share": 0.4
+     }
+    ],
+    "hatOpen": [
+     {
+      "steps": "............9.8.",
+      "share": 5.1
+     },
+     {
+      "steps": "9...........9.9.",
+      "share": 3.5
+     },
+     {
+      "steps": "............7...",
+      "share": 1.2
+     },
+     {
+      "steps": "6...............",
+      "share": 1.2
+     },
+     {
+      "steps": "..............6.",
+      "share": 1.1
+     },
+     {
+      "steps": "9.8.........9.9.",
+      "share": 0.7
+     },
+     {
+      "steps": "......3.........",
+      "share": 0.6
+     },
+     {
+      "steps": "6.......6.......",
+      "share": 0.6
+     },
+     {
+      "steps": "7...........7...",
+      "share": 0.6
+     },
+     {
+      "steps": "8.............9.",
+      "share": 0.6
+     },
+     {
+      "steps": "9.........9.9.9.",
+      "share": 0.6
+     },
+     {
+      "steps": "..........6.....",
+      "share": 0.4
+     }
+    ]
+   }
+  },
+  "rock68": {
+   "say": "6/8 styles (a bar of six 8ths on 12 16th steps)",
+   "gmd": "rock",
+   "measured": {
+    "files": 5,
+    "bars": 101
+   },
+   "drums": {
+    "kick": [
+     {
+      "steps": "5..5.44..5.4",
+      "share": 13.9
+     },
+     {
+      "steps": "5...........",
+      "share": 9.9
+     },
+     {
+      "steps": "4..5.45..5..",
+      "share": 6.9
+     },
+     {
+      "steps": "66.5.44..5.4",
+      "share": 6.9
+     },
+     {
+      "steps": "55.5.445.5..",
+      "share": 4
+     },
+     {
+      "steps": "87.5.346.5.3",
+      "share": 3
+     },
+     {
+      "steps": "55.535......",
+      "share": 3
+     },
+     {
+      "steps": "4..4..4..4.3",
+      "share": 3
+     },
+     {
+      "steps": "7.........4.",
+      "share": 3
+     }
+    ],
+    "ride": [
+     {
+      "steps": "4.3.4.4.4.4.",
+      "share": 28.7
+     },
+     {
+      "steps": "4.4.4.4.3...",
+      "share": 6.9
+     },
+     {
+      "steps": "4.4.5.5.....",
+      "share": 5
+     },
+     {
+      "steps": "..3132423232",
+      "share": 5
+     },
+     {
+      "steps": "323233434...",
+      "share": 5
+     },
+     {
+      "steps": "..4.5.4.4.4.",
+      "share": 4
+     }
+    ],
+    "snare": [
+     {
+      "steps": ".7..8..8..8.",
+      "share": 14.9
+     },
+     {
+      "steps": "....8..8..8.",
+      "share": 10.9
+     },
+     {
+      "steps": "......8.....",
+      "share": 10.9
+     },
+     {
+      "steps": "....8.....8.",
+      "share": 7.9
+     },
+     {
+      "steps": "......8..69.",
+      "share": 5
+     },
+     {
+      "steps": "....7.......",
+      "share": 4
+     },
+     {
+      "steps": ".6..7.....8.",
+      "share": 4
+     },
+     {
+      "steps": ".7..8..597..",
+      "share": 3
+     },
+     {
+      "steps": ".8..9..7..88",
+      "share": 3
+     },
+     {
+      "steps": "......8..7..",
+      "share": 3
+     },
+     {
+      "steps": "......8.269.",
+      "share": 3
+     }
+    ],
+    "hatPedal": [
+     {
+      "steps": "........3...",
+      "share": 4
+     },
+     {
+      "steps": "......4.4.4.",
+      "share": 4
+     },
+     {
+      "steps": ".......23...",
+      "share": 3
+     },
+     {
+      "steps": "......3.....",
+      "share": 3
+     }
+    ],
+    "rim": [
+     {
+      "steps": ".......6....",
+      "share": 5.9
+     },
+     {
+      "steps": "..........6.",
+      "share": 5
+     },
+     {
+      "steps": "...........4",
+      "share": 3
+     }
+    ],
+    "hatOpen": [
+     {
+      "steps": "......7.....",
+      "share": 5
+     }
+    ],
+    "hat": [
+     {
+      "steps": "6.6.6.6.6.6.",
+      "share": 9.9
+     },
+     {
+      "steps": "..6.7.6.4.7.",
+      "share": 3
+     },
+     {
+      "steps": "6.6.7...7.8.",
+      "share": 3
+     }
+    ]
+   }
+  },
+  "waltz": {
+   "say": "Valssit (3/4; jazz, latin and rock drummers)",
+   "gmd": "jazz latin rock",
+   "measured": {
+    "files": 5,
+    "bars": 566
+   },
+   "drums": {
+    "hatPedal": [
+     {
+      "steps": "....5...5...",
+      "share": 11.5
+     },
+     {
+      "steps": "....5.......",
+      "share": 6
+     },
+     {
+      "steps": "5.5.5.5.5.5.",
+      "share": 6
+     },
+     {
+      "steps": "..6...6...6.",
+      "share": 5.7
+     },
+     {
+      "steps": "5...5...5...",
+      "share": 3.5
+     },
+     {
+      "steps": "...5....5...",
+      "share": 3
+     },
+     {
+      "steps": "...5........",
+      "share": 2.8
+     },
+     {
+      "steps": "......5.....",
+      "share": 2.7
+     },
+     {
+      "steps": "...5...5....",
+      "share": 2.3
+     },
+     {
+      "steps": "4...........",
+      "share": 2.1
+     },
+     {
+      "steps": "..........4.",
+      "share": 1.4
+     },
+     {
+      "steps": "....5.....5.",
+      "share": 1.2
+     }
+    ],
+    "rim": [
+     {
+      "steps": "5.....5.....",
+      "share": 15.2
+     },
+     {
+      "steps": ".....5......",
+      "share": 3.5
+     },
+     {
+      "steps": "......5.....",
+      "share": 1.6
+     },
+     {
+      "steps": "5...........",
+      "share": 1.4
+     },
+     {
+      "steps": "........6...",
+      "share": 1.4
+     },
+     {
+      "steps": "5..4..5.....",
+      "share": 0.9
+     },
+     {
+      "steps": "...5........",
+      "share": 0.9
+     },
+     {
+      "steps": "...........6",
+      "share": 0.7
+     },
+     {
+      "steps": ".......5....",
+      "share": 0.5
+     },
+     {
+      "steps": "........5.5.",
+      "share": 0.5
+     },
+     {
+      "steps": ".....5....6.",
+      "share": 0.5
+     }
+    ],
+    "snare": [
+     {
+      "steps": ".3.8.6.4..7.",
+      "share": 3.2
+     },
+     {
+      "steps": "7...........",
+      "share": 2.3
+     },
+     {
+      "steps": ".......4...1",
+      "share": 1.4
+     },
+     {
+      "steps": ".23.92.8.23.",
+      "share": 1.2
+     },
+     {
+      "steps": ".3.8.6.4....",
+      "share": 1.2
+     },
+     {
+      "steps": "33..43...2..",
+      "share": 1.1
+     },
+     {
+      "steps": "5.3...4.3...",
+      "share": 1.1
+     },
+     {
+      "steps": ".3.7.7.5.3.5",
+      "share": 1.1
+     },
+     {
+      "steps": "......4.....",
+      "share": 0.9
+     },
+     {
+      "steps": "..2......23.",
+      "share": 0.9
+     },
+     {
+      "steps": "..2.........",
+      "share": 0.9
+     },
+     {
+      "steps": "..6.....5.4.",
+      "share": 0.9
+     }
+    ],
+    "hatOpen": [
+     {
+      "steps": "........6.5.",
+      "share": 3.4
+     },
+     {
+      "steps": "5...........",
+      "share": 1.4
+     },
+     {
+      "steps": "..........6.",
+      "share": 1.2
+     },
+     {
+      "steps": "........5...",
+      "share": 0.9
+     },
+     {
+      "steps": "..3.........",
+      "share": 0.9
+     },
+     {
+      "steps": ".......4....",
+      "share": 0.7
+     },
+     {
+      "steps": "..4...5.....",
+      "share": 0.5
+     },
+     {
+      "steps": "...4........",
+      "share": 0.5
+     },
+     {
+      "steps": "...5..4.....",
+      "share": 0.5
+     },
+     {
+      "steps": ".........5..",
+      "share": 0.5
+     }
+    ],
+    "kick": [
+     {
+      "steps": "3...........",
+      "share": 10.2
+     },
+     {
+      "steps": "....4...4...",
+      "share": 10.1
+     },
+     {
+      "steps": "........4...",
+      "share": 5.8
+     },
+     {
+      "steps": "3.......3...",
+      "share": 5.7
+     },
+     {
+      "steps": "6..5..34....",
+      "share": 5.3
+     },
+     {
+      "steps": "4.........3.",
+      "share": 4.1
+     },
+     {
+      "steps": "31......3...",
+      "share": 3.4
+     },
+     {
+      "steps": "3...3...3...",
+      "share": 2.5
+     },
+     {
+      "steps": "6..5..5.....",
+      "share": 2.5
+     },
+     {
+      "steps": "...........4",
+      "share": 2.3
+     },
+     {
+      "steps": "6..5...4....",
+      "share": 2.3
+     },
+     {
+      "steps": "..........3.",
+      "share": 1.9
+     }
+    ],
+    "hat": [
+     {
+      "steps": "4.3.3.4.3.3.",
+      "share": 18.9
+     },
+     {
+      "steps": "5.325.325.32",
+      "share": 1.8
+     },
+     {
+      "steps": "5.433.5.3.3.",
+      "share": 1.6
+     },
+     {
+      "steps": "33.23.2.....",
+      "share": 1.2
+     },
+     {
+      "steps": "5.3.3.5.....",
+      "share": 1.1
+     },
+     {
+      "steps": "..3.2.2.5.5.",
+      "share": 1.1
+     },
+     {
+      "steps": "5.2.3.3.5...",
+      "share": 0.9
+     },
+     {
+      "steps": "4.315.31....",
+      "share": 0.9
+     },
+     {
+      "steps": "32.3.332.33.",
+      "share": 0.7
+     },
+     {
+      "steps": ".5..........",
+      "share": 0.5
+     },
+     {
+      "steps": "4.2.2...5...",
+      "share": 0.5
+     },
+     {
+      "steps": "6...........",
+      "share": 0.5
+     }
+    ],
+    "ride": [
+     {
+      "steps": "4...3..43...",
+      "share": 12.2
+     },
+     {
+      "steps": "4...3.3.3...",
+      "share": 12.2
+     },
+     {
+      "steps": "6.3.3.4.6.5.",
+      "share": 5.5
+     },
+     {
+      "steps": "4.325.324.32",
+      "share": 3
+     },
+     {
+      "steps": "....3..43...",
+      "share": 2.5
+     },
+     {
+      "steps": "3.324.324.3.",
+      "share": 1.4
+     },
+     {
+      "steps": "..4.3.4.7.6.",
+      "share": 1.2
+     },
+     {
+      "steps": "4...........",
+      "share": 1.2
+     },
+     {
+      "steps": "5.4.4.......",
+      "share": 1.1
+     },
+     {
+      "steps": "4.225.2.3.22",
+      "share": 1.1
+     },
+     {
+      "steps": "6.4.5.5.....",
+      "share": 1.1
+     },
+     {
+      "steps": "7.3.4.3.5...",
+      "share": 1.1
+     }
+    ]
+   }
   }
  },
  "feel": {
@@ -2649,6 +4233,516 @@
    "ending": {
     "density": 0.4,
     "cadence": "authentic"
+   }
+  }
+ },
+ "genres": {
+  "source": [
+   "data:groove-midi",
+   "data:pop909",
+   "repo:mma",
+   "repo:improvisor"
+  ],
+  "pop": {
+   "styles": [
+    "pop",
+    "purkkapop"
+   ],
+   "say": "8-beat pop-rock; the backbeat is the song's clock",
+   "source": [
+    "data:groove-midi",
+    "web:pat-drums-producerhive-10-beats",
+    "web:drums-oak-pop-contrast",
+    "web:pat-cadenza-eightbeat"
+   ],
+   "drums": {
+    "hat": {
+     "steps": "x.x.x.x.x.x.x.x.",
+     "accent": "on-beat",
+     "say": "8ths, the beat louder (rock family: 7.4.7.5)"
+    },
+    "kick": {
+     "main": "x.......x.x.....",
+     "alts": {
+      "x...x...x...x...": 3,
+      "x......xx.x.....": 2,
+      "x.....x.x.......": 2
+     }
+    },
+    "snare": {
+     "steps": "....x.......x...",
+     "ghost-before-3": 1
+    },
+    "energy": {
+     "verse": [
+      "hat",
+      "kick-sparse",
+      "rim-or-snare"
+     ],
+     "chorus": [
+      "open-hat-or-ride",
+      "kick-busier",
+      "snare",
+      "crash-on-1"
+     ]
+    }
+   },
+   "bass": {
+    "verse": "roots in 8ths or quarters",
+    "chorus": "driving 8ths on the root",
+    "into-change": [
+     "own.root",
+     "own.fifth",
+     "next.early"
+    ],
+    "source": [
+     "web:bass-musicradar-root-notes",
+     "data:pop909"
+    ]
+   },
+   "comping": {
+    "verse": "guitar or piano on 2 and 4, or the 3-3-2 push",
+    "chorus": "block chords in 8ths, push into the change",
+    "source": [
+     "data:pop909",
+     "web:gen-guitarworld-acoustic-strumming"
+    ]
+   }
+  },
+  "rock": {
+   "styles": [
+    "rock"
+   ],
+   "say": "the backbeat hard, 8th-note drive, power chords",
+   "source": [
+    "data:groove-midi"
+   ],
+   "drums": {
+    "measured": "drums.yaml rock: snare ....8.......8... 26 %; kick 7...6...6...6... 9 %, ....6... 7 %; ride 7.4.7.5. 5 %",
+    "hat": {
+     "steps": "x.x.x.x.x.x.x.x.",
+     "open-in-chorus": true
+    },
+    "kick": {
+     "main": "x.......x.x.....",
+     "alts": {
+      "x.x.....x.x.....": 3,
+      "x...x...x...x...": 2
+     }
+    },
+    "snare": {
+     "steps": "....x.......x..."
+    }
+   },
+   "bass": {
+    "all": "straight 8ths on the root (the pedal-8th rock bass)",
+    "into-change": [
+     "own.root",
+     "next.early",
+     "approach-rare"
+    ],
+    "source": [
+     "web:waltz-dummies-lh-patterns",
+     "web:bass-musicradar-root-notes"
+    ]
+   },
+   "comping": {
+    "guitar": "overdriven power chords (root, fifth, octave) in 8ths, muted on the off 8ths in the verse",
+    "source": [
+     "web:waltz-dummies-lh-patterns"
+    ]
+   }
+  },
+  "ballad": {
+   "styles": [
+    "balladi"
+   ],
+   "say": "a band ballad, 6/8-feel arpeggios over a slow backbeat (the 80s power ballad's verse)",
+   "source": [
+    "data:groove-midi",
+    "data:pop909",
+    "web:ballad-berklee-piano-songwriting",
+    "web:ballad-pwj-accompaniment-6-steps"
+   ],
+   "drums": {
+    "verse": "cross-stick on 2 and 4, kick on 1 and the and of 2",
+    "chorus": "snare, 8th hats, crash on 1"
+   },
+   "bass": {
+    "verse": "whole or half notes, root",
+    "chorus": "root 8ths pushing",
+    "into-change": [
+     "own.fifth",
+     "pass.scale"
+    ]
+   },
+   "comping": {
+    "verse": "broken chords in 8ths (comping.yaml slow broken)",
+    "chorus": "block chords on the beats with strings held"
+   }
+  },
+  "disco": {
+   "styles": [
+    "disko"
+   ],
+   "say": "70s Eurodisco: four on the floor, open hat on the off-beats, octave bass, strings",
+   "source": [
+    "web:fun-ni-disco",
+    "web:fun-attack-eurodisco",
+    "web:fun-splice-disco-jafunk",
+    "web:pat-attack-disco-chords"
+   ],
+   "drums": {
+    "kick": "x...x...x...x...",
+    "hatOpen": "..x...x...x...x.",
+    "hat": "x.x.x.x.x.x.x.x. (16ths in the chorus)",
+    "snare": "....x.......x..."
+   },
+   "bass": {
+    "all": "octave 8ths 1-8-1-8 (the disco octave bass)",
+    "into-change": [
+     "next.early",
+     "own.fifth"
+    ]
+   },
+   "comping": {
+    "guitar": "muted 16th chanks",
+    "strings": "held, a rising stab into the chorus",
+    "piano": "off-beat 8ths"
+   }
+  },
+  "kpopclub": {
+   "styles": [
+    "dance"
+   ],
+   "say": "the K-pop club beat (the style's name and hint, the user's): Jersey club, 140 bpm",
+   "source": [
+    "web:pat-orphiq-jersey-club",
+    "web:pat-ni-jersey-club",
+    "web:fun-wiki-super-shy",
+    "web:pat-wiki-jersey-club"
+   ],
+   "drums": {
+    "kick": "x...x...x..x..x. (five kicks spaced 4-4-3-3-2)",
+    "snare": "........x..x.... (bar 2 adds a ghost on the 11th)",
+    "chorus": "clap on 2 and 4, 16th hats, open hats"
+   },
+   "bass": {
+    "bass808": "on the kick figure, the last an octave up",
+    "into-change": [
+     "octave",
+     "next.early"
+    ]
+   },
+   "comping": {
+    "epiano": "chops in the kick's gaps ..x...x...x..x.., at least 0.22 s (docs/research/fun-patterns.md 7)",
+    "supersaw": "pumping 8ths in the chorus"
+   }
+  },
+  "swing": {
+   "styles": [
+    "swing"
+   ],
+   "say": "medium swing, four to the bar",
+   "source": [
+    "data:groove-midi",
+    "web:swing-pwj-two-feel",
+    "web:swing-instrumentalist-drumset",
+    "web:comp-wiki-comping"
+   ],
+   "drums": {
+    "ride": "ding ding-a ding ding-a",
+    "hatPedal": "2 and 4",
+    "kick": "feathered quarters"
+   },
+   "bass": {
+    "verse": "two-feel",
+    "chorus": "walking",
+    "into-change": [
+     "pass.half",
+     "pass.scale"
+    ]
+   },
+   "comping": {
+    "piano": "Charleston, its anticipations, rootless ninths"
+   },
+   "feel": {
+    "swing8": 0.62
+   }
+  },
+  "dixie": {
+   "styles": [
+    "dixie"
+   ],
+   "say": "two-beat trad jazz in 2/4: tuba on 1 and 3 of the 4/4 bar, banjo or piano on every beat",
+   "source": [
+    "web:dixie-syncopated-west-coast",
+    "data:groove-midi",
+    "repo:improvisor"
+   ],
+   "drums": {
+    "measured": "drums.yaml neworleans: hatPedal ..5...5...5...5. 38 %, kick 8..36..3 9 %, snare press rolls",
+    "snare": "press roll 8ths, accent on 2",
+    "hatPedal": "the off-beats"
+   },
+   "bass": {
+    "tuba": "root on 1, fifth on 2 (each beat of the 2/4 bar); a scale walk into the change in the last bar"
+   },
+   "comping": {
+    "piano": "chords on both beats, even (plunk-plunk)",
+    "clarinet": "a held chord tone, an upper voice"
+   },
+   "feel": {
+    "swing8": 0.6
+   }
+  },
+  "jazzwaltz": {
+   "styles": [
+    "jazzvalssi"
+   ],
+   "say": "jazz in three: ride 1, 2-and, 3-and; feathered kick; comping around the beat",
+   "source": [
+    "web:jwaltz-soundbrenner",
+    "data:groove-midi"
+   ],
+   "drums": {
+    "measured": "drums.yaml waltz: ride 4...3..43... 12 %, hatPedal ....5...5... 12 %, rim 5.....5..... 15 %",
+    "ride": "x...x.x.x.x.",
+    "hatPedal": "....x...x...",
+    "kickSoft": "x..........."
+   },
+   "bass": {
+    "verse": "dotted half (one-feel)",
+    "chorus": "walking in three",
+    "into-change": [
+     "pass.half"
+    ]
+   },
+   "comping": {
+    "piano": "on 2, or the and of 1 and 3; never the ballroom oom-pah-pah"
+   },
+   "feel": {
+    "swing8": 0.62
+   }
+  },
+  "bossa": {
+   "styles": [
+    "bossa"
+   ],
+   "say": "bossa nova: bass 1 and 3 with the dotted-quarter push, nylon guitar thumb and fingers, the clave",
+   "source": [
+    "web:bossa-talkingbass-beginners",
+    "web:bossa-guitarworld-basic-rhythm",
+    "web:bossa-soundbrenner-rhythm",
+    "web:latin-yamaha-rhythms",
+    "web:pat-improvisor-bossa",
+    "data:groove-midi"
+   ],
+   "drums": {
+    "measured": "drums.yaml latin: hatPedal ..5...5...5...5. 28 %, kick 4...3...3...4... 12 %, 3..23..2 10 %",
+    "rim": "clave 3-2 x..x..x...x.x...",
+    "kick": "x..xx..xx..xx..x (the surdo heartbeat)",
+    "shaker": "16ths"
+   },
+   "bass": {
+    "main": "1..5....5..1....  (root, the dotted-quarter push to the fifth)",
+    "two-feel": "1.......5......."
+   },
+   "comping": {
+    "guitar": "chord on 1, top notes on 2, chord on the and of 3 accented (Guitar World 3 steps)",
+    "alts": [
+     "partido-alto"
+    ]
+   }
+  },
+  "sixeight": {
+   "styles": [
+    "swing68",
+    "blues68",
+    "tuutu68",
+    "marssi68"
+   ],
+   "say": "6/8: two felt beats of three 8ths; the slow blues counted in 12/8",
+   "source": [
+    "web:blues-soundbrenner-slow-shuffle",
+    "web:blues-pianogroove-128-grooves",
+    "data:groove-midi"
+   ],
+   "drums": {
+    "measured": "drums.yaml rock68: ride 4.3.4.4.4.4. 29 %, kick 5..5.44..5.4 14 %, snare .7..8..8..8. 15 %, ....8..8..8. 11 %",
+    "ride-or-hat": "every 8th",
+    "snare": "the second group (8th 4)",
+    "kick": "1, sometimes the 3rd 8th"
+   },
+   "bass": {
+    "blues": "R-3-5-6-b7-6 (the 12/8 boogie line, PianoGroove: R 5 6 b7)",
+    "lullaby": "dotted quarters",
+    "swing": "root and fifth on the groups"
+   },
+   "comping": {
+    "blues": "8th triplets in the right hand",
+    "lullaby": "broken chord up and back down",
+    "march": "oom-pah on the groups"
+   }
+  },
+  "march": {
+   "styles": [
+    "marssi",
+    "marssi68"
+   ],
+   "say": "march: bass drum on the beats, snare 8ths with an accent and a pickup, tuba oom, brass pah",
+   "source": [
+    "web:march-soundbrenner-rhythm",
+    "repo:improvisor",
+    "repo:mma"
+   ],
+   "drums": {
+    "kick": "every beat",
+    "snare": "8ths, the 2 accented, a 16th pickup into the next bar",
+    "crash": "on 1 of the chorus, every 2 bars"
+   },
+   "bass": {
+    "tuba": "root on 1, fifth on 2 (alternating bass)",
+    "into-change": [
+     "scale-walk"
+    ]
+   },
+   "comping": {
+    "brass": "the pah: chords on the off-beats",
+    "piano": "the same"
+   }
+  },
+  "polka": {
+   "styles": [
+    "polkka"
+   ],
+   "say": "polka in 2/4: oom-pah, bass root then fifth, chords on the off-beats; accordion",
+   "source": [
+    "web:pat-polka-soundbrenner",
+    "web:pat-humppa-wikipedia",
+    "web:pat-accordion-7-bass",
+    "repo:improvisor"
+   ],
+   "drums": {
+    "kick": "beats",
+    "snare": "the and of each beat",
+    "hat": "8ths quiet"
+   },
+   "bass": {
+    "main": "root on 1, fifth on 2; next bar root, third or fifth",
+    "into-change": [
+     "scale-walk"
+    ]
+   },
+   "comping": {
+    "accordion": "chords on the and of each beat, short"
+   }
+  },
+  "waltz": {
+   "styles": [
+    "valssi",
+    "kantrivalssi",
+    "pelimannivalssi",
+    "hidasvalssi"
+   ],
+   "say": "waltz: bass on 1, chord on 2 and 3; ONE two three; the bass alternates root and fifth per bar",
+   "source": [
+    "web:waltz-soundbrenner-viennese",
+    "web:waltz-dummies-lh-patterns",
+    "data:groove-midi"
+   ],
+   "drums": {
+    "measured": "drums.yaml waltz: hat 4.3.3.4.3.3. 19 %, kick 3........... 10 %",
+    "kick": "beat 1",
+    "snare-or-brush": "beats 2 and 3, soft",
+    "hatPedal": "2 and 3"
+   },
+   "bass": {
+    "main": "root on 1 of the first bar, fifth on 1 of the second (Dummies: the alternating bass)",
+    "into-change": [
+     "scale-walk-on-3"
+    ]
+   },
+   "comping": {
+    "piano": "short chords on 2 and 3, the 3 lighter",
+    "country": "Dummies chord picking: root, the top two notes, the fifth below"
+   }
+  },
+  "lullaby": {
+   "styles": [
+    "kehtolaulu"
+   ],
+   "say": "a cradle song in 3: broken chords, a held bass, no drums or a soft kick",
+   "source": [
+    "web:ballad-pwj-accompaniment-6-steps",
+    "web:waltz-dummies-lh-patterns"
+   ],
+   "comping": {
+    "piano": "root-fifth-octave up and down in 8ths (Dummies: the constant arpeggio)"
+   },
+   "bass": {
+    "main": "dotted half on the root"
+   }
+  },
+  "folk": {
+   "styles": [
+    "folk",
+    "country",
+    "kantrivalssi"
+   ],
+   "say": "acoustic folk and country: boom-chuck, alternating bass, the train beat",
+   "source": [
+    "web:folk-artistworks-boom-chuck",
+    "web:folk-wiki-alternate-bass",
+    "web:folk-premier-bluegrass-rhythm",
+    "data:groove-midi"
+   ],
+   "drums": {
+    "country": "train beat: snare 16ths with accents on 2 and 4 (brushes)",
+    "folk": "kick 1 and 3, snare or rim 2 and 4, shaker 8ths"
+   },
+   "bass": {
+    "main": "root on 1, fifth on 3 (alternate bass), a walk into the change"
+   },
+   "comping": {
+    "guitar": "boom-chuck: bass note on 1 and 3, the strum on 2 and 4; down-up 8ths in the chorus"
+   }
+  },
+  "nordic": {
+   "styles": [
+    "polska",
+    "sottiisi",
+    "jenkka",
+    "pelimannivalssi",
+    "hidasvalssi"
+   ],
+   "say": "Nordic dances (Väsen, Frigg, Ale Möller; the user's taste) on guitar, mandolin, accordion and upright bass",
+   "source": [
+    "web:folk-wiki-polska",
+    "web:pat-polska-wikipedia",
+    "web:pat-schottische-wikipedia",
+    "web:folk-norbeck-swedtrad",
+    "web:folk-wiki-nordic-dance-music",
+    "web:folk-fmq-accordion-dance",
+    "web:pat-nordic-dance-wikipedia"
+   ],
+   "polska": {
+    "meter": "3/4",
+    "say": "the 16th polska: beat 1 long, beat 3 early; the bass on 1 and 3, the chords on 2",
+    "bass": "1.......5...",
+    "chords": "....x...x..."
+   },
+   "sottiisi": {
+    "meter": "4/4",
+    "say": "schottische: bouncy and staccato, 140-155 bpm; the bass on 1 and 3, the chords on 2 and 4 with a soft pickup before 4 (the Nordic cards)",
+    "bass": "1.......5.......",
+    "chords": "....x.....g.x..."
+   },
+   "jenkka": {
+    "meter": "4/4",
+    "say": "jenkka: the Finnish schottische, faster and crisper than the sottiisi (155-170 bpm, shorter notes, no pickup: the Nordic cards, docs/patterns/recommended.md)",
+    "bass": "1.......5.......",
+    "chords": "....x.......x..."
    }
   }
  },
@@ -3973,5 +6067,5 @@
    }
   }
  },
- "_hash": "20467f0c7a125a77c3d6eb1c8c8ebe4269e1553a92c241006fa6a4f198e192e9"
+ "_hash": "19382699949dd598e9b6f78bdcf629afc6e9712905a66a218ddd0b86484f00d1"
 }

@@ -26,8 +26,14 @@ import type { DrumName, Groove, GrooveNote, GrooveTrack, Variants } from './groo
 import type { Mask, Pattern } from './pick'
 import { ACOUSTIC_STYLES } from './acoustic'
 import { CHRISTMAS_STYLES } from './christmas'
+import { POPROCK_STYLES } from './poprock'
+import { JAZZ_STYLES } from './jazz'
+import { COUNTRYFOLK_STYLES } from './countryfolk'
+import { OLDTIME_STYLES } from './oldtime'
+import { NORDIC_STYLES } from './nordic'
 import { leadAlts, lineAlts, moveAlts } from './moves'
 import { syncopations } from '../theory/rhythm'
+import type { HistoryStep } from './history'
 
 /** An alternative to a lane's bars, picked per chord span or bar (Task 55). */
 export interface LanePattern {
@@ -83,13 +89,30 @@ const DRUM_OF: Partial<Record<FunDrum, DrumName>> = {
 export type FunStyleId =
   | 'diskopop' | 'euroviisu' | 'synthpop' | 'futurebass' | 'popballad' | 'swingband' | 'folkband' | 'chillhop'
   | 'jouluyo' | 'porokyyti' | 'sylvia' | 'maakaunis' | 'varpunen' | 'taivassyli' // lib/styles/christmas.ts, IndieTrip's Christmas styles
+  // Task 100: the MMA and Nordic styles rewritten from research (poprock.ts, jazz.ts, countryfolk.ts, oldtime.ts, nordic.ts)
+  | 'pop' | 'rock' | 'purkkapop' | 'balladi' | 'disko' | 'dance'
+  | 'swing' | 'dixie' | 'jazzvalssi' | 'bossa' | 'swing68' | 'blues68'
+  | 'folk' | 'country' | 'kantrivalssi'
+  | 'valssi' | 'kehtolaulu' | 'polkka' | 'marssi' | 'marssi68' | 'tuutu68'
+  | 'pelimannivalssi' | 'hidasvalssi' | 'polska' | 'sottiisi' | 'jenkka'
+
 
 export interface FunStyle {
   id: FunStyleId
-  /** 3/4: a bar is 12 sixteenths (3 beats) and the style is listed under 3/4; 4/4 when unset. */
-  time?: '4/4' | '3/4'
-  /** Steps per beat: 4 (16ths, the default) or 3 (triplet 8ths: 12/8, a bar of 12 steps in 4/4). */
+  /**
+   * 3/4: a bar is 12 sixteenths (3 beats); 2/4: 8 sixteenths (2 beats); 6/8: two felt beats of
+   * three 8ths, written on grid 3 (a bar of 6 steps). Listed under its time signature; 4/4 when unset.
+   */
+  time?: '4/4' | '3/4' | '2/4' | '6/8'
+  /** Steps per beat: 4 (16ths, the default) or 3 (triplet 8ths: 12/8, a bar of 12 steps in 4/4; 6/8). */
   grid?: 3 | 4
+  /** Where it comes from and what was done to it, oldest first (lib/styles/history.ts). */
+  history: HistoryStep[]
+  /**
+   * false: no anticipated (syncopated) alternatives on the bass and chords. An oom-pah march,
+   * polka or waltz keeps its beats where they are (docs/theory-book/genres.yaml).
+   */
+  syncopate?: boolean
   /** The tempo the style was made for (the bench's tempo; not set on the song yet). */
   bpm: number
   voicing: VoicingKind
@@ -168,6 +191,11 @@ const DISKO_CLAP_ALTS: LanePattern[] = [{ id: 'iv1', steps: '....x.......x.x.', 
 
 const DISKO: FunStyle = {
   id: 'diskopop',
+  history: [
+    { code: 'written-research', date: '2026-12-09', task: 'Task 52', sources: ['docs/research/fun-patterns.md'] },
+    { code: 'human-ear', date: '2026-12-09', task: 'Task 52', note: 'grooves picked by ear on the listening bench (app/demo/fun.html)' },
+    { code: 'variations', date: '2026-12-13', task: 'Task 60', note: 'generated, scored and picked by ear' },
+  ],
   dancepop: true,
   bpm: 116,
   voicing: 'seventh',
@@ -223,6 +251,11 @@ const DISKO: FunStyle = {
 
 const EURO: FunStyle = {
   id: 'euroviisu',
+  history: [
+    { code: 'written-research', date: '2026-12-09', task: 'Task 53', sources: ['docs/research/fun-patterns.md'] },
+    { code: 'human-ear', date: '2026-12-09', task: 'Task 53', note: 'grooves picked by ear on the listening bench (app/demo/fun.html)' },
+    { code: 'variations', date: '2026-12-13', task: 'Task 60', note: 'generated, scored and picked by ear' },
+  ],
   dancepop: true,
   bpm: 150,
   voicing: 'triad',
@@ -287,6 +320,11 @@ const SYNTHPOP_VERSE: PartLanes = {
 }
 const SYNTHPOP: FunStyle = {
   id: 'synthpop',
+  history: [
+    { code: 'written-research', date: '2026-12-09', task: 'Task 53', sources: ['docs/research/fun-dance-pop.md'] },
+    { code: 'human-ear', date: '2026-12-09', task: 'Task 53', note: 'grooves picked by ear on the listening bench (app/demo/fun.html)' },
+    { code: 'variations', date: '2026-12-13', task: 'Task 60', note: 'generated, scored and picked by ear' },
+  ],
   dancepop: true,
   bpm: 124,
   voicing: 'ninth',
@@ -319,6 +357,11 @@ const FUTURE_VERSE: PartLanes = {
 }
 const FUTURE: FunStyle = {
   id: 'futurebass',
+  history: [
+    { code: 'written-research', date: '2026-12-09', task: 'Task 53', sources: ['docs/research/fun-dance-pop.md'] },
+    { code: 'human-ear', date: '2026-12-09', task: 'Task 53', note: 'grooves picked by ear on the listening bench (app/demo/fun.html)' },
+    { code: 'variations', date: '2026-12-13', task: 'Task 60', note: 'generated, scored and picked by ear' },
+  ],
   dancepop: true,
   bpm: 150,
   voicing: 'wide',
@@ -354,7 +397,7 @@ function syncopated(l: Lane): Lane {
 /** Bass and chord lanes of the verse and chorus get syncopated alternatives. */
 const withSyncopations = (style: FunStyle): FunStyle => {
   // Anticipation works in 16ths; a triplet grid (12/8) keeps its own patterns.
-  if (style.grid === 3) return style
+  if (style.grid === 3 || style.syncopate === false) return style
   const part = (p: PartLanes): PartLanes => ({
     ...p,
     bass: p.bass ? { ...p.bass, lane: syncopated(p.bass.lane) } : undefined,
@@ -363,7 +406,10 @@ const withSyncopations = (style: FunStyle): FunStyle => {
   return { ...style, parts: { ...style.parts, verse: part(style.parts.verse), chorus: part(style.parts.chorus) } }
 }
 
-export const FUN_STYLES: FunStyle[] = [DISKO, EURO, SYNTHPOP, FUTURE, ...ACOUSTIC_STYLES, ...CHRISTMAS_STYLES].map(withSyncopations).map(withFourParts)
+export const FUN_STYLES: FunStyle[] = [
+  DISKO, EURO, SYNTHPOP, FUTURE, ...ACOUSTIC_STYLES, ...CHRISTMAS_STYLES,
+  ...POPROCK_STYLES, ...JAZZ_STYLES, ...COUNTRYFOLK_STYLES, ...OLDTIME_STYLES, ...NORDIC_STYLES,
+].map(withSyncopations).map(withFourParts)
 
 // ---------- lanes → grooves ----------
 
@@ -429,7 +475,7 @@ const STILL = { vol: 0, skip: 0, time: 0 }
 const lcm = (a: number, b: number): number => { const g = (x: number, y: number): number => (y ? g(y, x % y) : x); return (a * b) / g(a, b) }
 
 /** Beats in one bar of a style (3/4 styles: 3). */
-export const beatsOfStyle = (style: FunStyle): 3 | 4 => (style.time === '3/4' ? 3 : 4)
+export const beatsOfStyle = (style: FunStyle): 2 | 3 | 4 => (style.time === '3/4' ? 3 : style.time === '2/4' || style.time === '6/8' ? 2 : 4)
 
 /** One part of a style as a groove for the arranger (a bar of `beatsOfStyle`). */
 export function partGroove(style: FunStyle, part: PartLanes): Groove {

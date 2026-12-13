@@ -12,7 +12,11 @@ import type { Key } from './key'
  * (rootless; no 9th where it would be a ♭9). wide: the future-bass spread, root and 5th low, the
  * colour notes an octave up.
  */
-export type VoicingKind = 'triad' | 'seventh' | 'ninth' | 'wide'
+/**
+ * `power`: the rock guitar's power chord, root, fifth and octave from the root in E2–E3 (no third:
+ * distortion makes a third sound muddy; Task 100, docs/theory-book/genres.yaml rock).
+ */
+export type VoicingKind = 'triad' | 'seventh' | 'ninth' | 'wide' | 'power'
 
 const OWN: Record<Chord['quality'], number[]> = {
   maj: [0, 4, 7], min: [0, 3, 7], '7': [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], dim: [0, 3, 6], sus4: [0, 5, 7],
@@ -40,6 +44,7 @@ function seventhOf(chord: Chord, key: Key | null): number | null {
 /** Intervals over the root a voicing kind plays (the bass has the root in `ninth`). */
 export function colourIntervals(chord: Chord, kind: VoicingKind, key: Key | null): number[] {
   const own = OWN[chord.quality]
+  if (kind === 'power') return [0, chord.quality === 'dim' ? 6 : 7, 12]
   if (kind === 'triad' || chord.quality === 'dim' || chord.quality === 'sus4') return own
   const seventh = seventhOf(chord, key)
   const withSeventh = seventh ? [...own.filter((i) => i < 10), seventh] : own
@@ -94,6 +99,10 @@ function motion(v: number[], prev: number[]): number[] {
  */
 export function voiceChord(chord: Chord, kind: VoicingKind, key: Key | null, prev: number[] | null, lead: Lead = 'near', bass?: BassMove): number[] {
   const ivs = colourIntervals(chord, kind, key)
+  if (kind === 'power') {
+    const r = 40 + pc(chord.root - 40)
+    return [r, r + (chord.quality === 'dim' ? 6 : 7), r + 12]
+  }
   if (kind === 'wide') {
     const r = 48 + pc(chord.root - 48)
     return [...new Set([r, r + 7, ...ivs.filter((i) => i !== 0 && i !== 7).map((i) => r + 12 + pc(i)), r + 19])].sort((a, b) => a - b)
