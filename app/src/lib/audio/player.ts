@@ -144,9 +144,12 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, wit
   for (const [name, notes] of Object.entries(arrangement.fun)) {
     if (name !== FUN_DRUMS) s.addTrack(funInstrument(name), from(notes), { id: `fun-${name}` })
   }
+  /** Sequencer beats until the end: smplr reports beats up to its lookahead past the end too. */
+  const endBeat = (arrangement.totalTicks + shift) / PPQ
   s.on('beat', (beatNumber: number, time: number) => {
     const delay = Math.max(0, (time - context.currentTime) * 1000)
     const seqBeat = beatNumber - 1
+    if (!loop && seqBeat >= endBeat - 1e-6) return
     // Count-in beats are negative bars; then song bars of the whole arrangement.
     const beatPosition =
       seqBeat < lead
@@ -154,7 +157,8 @@ function startAt(song: Song, arrangement: Arrangement, fromSongBeat: number, wit
         : { bar: Math.floor((fromSongBeat + seqBeat - lead) / meter) % (loop ? arrangement.bars.length : Infinity), beat: (fromSongBeat + seqBeat - lead) % meter }
     timers.push(
       window.setTimeout(() => {
-        if (mySession !== session) return
+        // Ended (seq cleared by 'end') or replaced: a late beat must not start "playing" again.
+        if (mySession !== session || seq !== s) return
         if (state.status !== 'playing') setState({ status: 'playing' })
         setPosition(beatPosition)
       }, delay),

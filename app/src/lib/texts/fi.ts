@@ -54,12 +54,12 @@ export const T = {
     licencePublic: 'Vapaa käyttää: tekijänoikeus on päättynyt.', // new · EN: Free to use: the copyright has expired.
     licenceChords: 'Laulu on tekijänoikeuden alainen, tässä on vain sen soinnut.', // new · EN: The song is under copyright; only its chords are here.
     fromScore: 'Soinnut nuoteista: {hosts}', // new · EN: Chords read from sheet music: {hosts} (web site names)
-    fromCharts: 'Soinnut sointulapuista: {hosts}', // new · EN: Chords from chord charts: {hosts} (web site names)
+    fromCharts: 'Lähteet: {hosts}', // new · EN: Sources: {hosts} (web site names of the chord charts; the user's wording, 2026-12-13)
     fromEar: 'Soinnut korvakuulolta.', // new · EN: Chords written down by ear.
-    licenceCommon: 'Yleinen sointukulku, vapaa soittaa.', // new · EN: A common chord progression, free to play. (a progression chart, not a song)
-    fromTheory: 'Kulku musiikkiteorian sivuilta: {hosts}', // new · EN: The progression from music theory pages: {hosts} (web site names)
+    licenceCommon: 'Paljon käytetty sointukierto.', // new · EN: A much-used chord progression (the user's wording, 2026-12-13). (a progression chart, not a song)
+    fromTheory: 'Musiikin teorian lähteet: {hosts}', // new · EN: Music theory sources: {hosts} (web site names; the user's wording, 2026-12-13)
     examples: 'Esimerkkejä: {songs}', // new · EN: Examples: {songs} (songs that use this progression, title and artist)
-    simpler: 'Bändi soittaa yksinkertaisemmin: {chords}', // new · EN: The band plays these chords simpler: {chords}
+    simpler: 'Soinnut, joita yksinkertaistettu: {chords}', // new · EN: Chords that were simplified: {chords} (the user's wording, 2026-12-13)
     fitted: 'Joidenkin tahtien pituutta on muutettu.', // new · EN: Some bars were changed to the song's bar length.
   },
   soinnut: {
