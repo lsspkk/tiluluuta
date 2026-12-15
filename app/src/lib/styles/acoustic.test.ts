@@ -41,7 +41,8 @@ describe('the acoustic bands of M14', () => {
 
   it('swings the off-beat 8ths of the swing trio', () => {
     const a = arrange(songIn('swingband'), { countIn: false })
-    const offs = a.fun.drums.map((n) => Number(n.at) % PPQ).filter((t) => t > 0)
+    // Off-beats but the fills' first triplet (Task 109: a swing fill plays 8ths and triplets).
+    const offs = a.fun.drums.map((n) => Number(n.at) % PPQ).filter((t) => t > 0 && Math.abs(t - PPQ / 3) > 1)
     expect(offs.length).toBeGreaterThan(0)
     for (const t of offs) expect(Math.abs(t - 0.64 * PPQ)).toBeLessThanOrEqual(1)
   })
@@ -59,7 +60,7 @@ describe('the acoustic bands of M14', () => {
     const quiet = withEdits(base, { c: { 'drums.lkick': { bars: ['................'], alts: [] } } })
     const song = { ...songIn('chillhop'), form: ['A', 'C'] as ('A' | 'C')[], parts: { ...emptyParts(), A: [wholeBar(c, 4)], C: [wholeBar(c, 4), wholeBar(f, 4)] } }
     const a = arrange(song, { countIn: false, ending: false, styleOf: (id, time) => (id === 'chillhop' ? funStyleDef(quiet) : getStyle(id, time)) })
-    const kicks = a.fun.drums.filter((n) => n.note === 'lkick').map((n) => Number(n.at) / (4 * PPQ))
+    const kicks = a.fun.drums.filter((n) => n.note === 'chill.lkick').map((n) => Number(n.at) / (4 * PPQ))
     expect(kicks.some((bar) => bar < 1)).toBe(true)
     expect(kicks.some((bar) => bar >= 1)).toBe(false)
   })

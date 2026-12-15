@@ -309,7 +309,9 @@ const CHILL: FunStyle = {
     verse: {
       drums: {
         lkick: CHILL_KICK,
-        lsnare: lane({ x: 70 }, '....x.......x...'),
+        // A 2-bar groove with one ghost skip into bar 3, as the chorus (Task 109: chill drummers'
+        // grooves are 2 bars in 61 % of bars, ghosts at a quarter of the backbeat; drum-moves.yaml).
+        lsnare: lane({ x: 70, g: 24 }, '....x.......x...', '....x.......x..g'),
         lhat: lane({ x: 42, g: 22 }, 'x.gxx.g.x.gxx.g.'),
       },
       bass: { inst: 'upright', lane: CHILL_BASS, len: 1.4 },

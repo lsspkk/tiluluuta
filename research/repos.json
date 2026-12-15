@@ -30,5 +30,85 @@
       "code": 11
     },
     "notes": "docs/research/repos/free-midi-chords.md"
+  },
+  "tonal": {
+    "url": "https://github.com/tonaljs/tonal",
+    "commit": "6c71cf55272b1bd2265033fd97e106f82544bbba",
+    "cloned": "2026-12-10",
+    "licence": "NO LICENCE FILE - all rights reserved until proven otherwise",
+    "licenceFile": null,
+    "counts": {
+      "midi": 0,
+      "style": 0,
+      "soundbank": 0,
+      "sample": 0,
+      "chart": 0,
+      "code": 162
+    },
+    "notes": "docs/research/repos/tonal.md"
+  },
+  "strudel": {
+    "url": "https://codeberg.org/uzu/strudel",
+    "commit": "2aeca6d4cba642ab903a5d22c6fef350d1dc12bb",
+    "cloned": "2026-12-10",
+    "licence": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3",
+    "licenceFile": "LICENSE",
+    "counts": {
+      "midi": 0,
+      "style": 3,
+      "soundbank": 0,
+      "sample": 0,
+      "chart": 0,
+      "code": 303
+    },
+    "notes": "docs/research/repos/strudel.md"
+  },
+  "jjazzlab": {
+    "url": "https://github.com/jjazzboss/JJazzLab",
+    "commit": "cd1944afdf8a18b659cdbf63538b6df625a515ec",
+    "cloned": "2026-12-10",
+    "licence": "GNU LESSER GENERAL PUBLIC LICENSE Version 2",
+    "licenceFile": "LICENSE",
+    "counts": {
+      "midi": 17,
+      "style": 1,
+      "soundbank": 0,
+      "sample": 0,
+      "chart": 72,
+      "code": 1177
+    },
+    "notes": "docs/research/repos/jjazzlab.md"
+  },
+  "improvisor": {
+    "url": "https://github.com/Impro-Visor/Impro-Visor",
+    "commit": "550bbb554962249aceb0e82a72142e3e5b3c0d4a",
+    "cloned": "2026-12-10",
+    "licence": "GNU General Public License as published by * the Free Software Foundation; either version 2",
+    "licenceFile": "COPYING.txt",
+    "counts": {
+      "midi": 17,
+      "style": 3844,
+      "soundbank": 0,
+      "sample": 16,
+      "chart": 7,
+      "code": 1549
+    },
+    "notes": "docs/research/repos/improvisor.md"
+  },
+  "pop909": {
+    "url": "https://github.com/music-x-lab/POP909-Dataset",
+    "commit": "d83e6edba6872a704f5d3b8b32f5cb540088dae6",
+    "cloned": "2026-12-10",
+    "licence": "MIT License",
+    "licenceFile": "LICENSE",
+    "counts": {
+      "midi": 2898,
+      "style": 0,
+      "soundbank": 0,
+      "sample": 0,
+      "chart": 0,
+      "code": 1
+    },
+    "notes": "docs/research/repos/pop909.md"
   }
 }

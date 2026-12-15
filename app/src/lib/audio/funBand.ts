@@ -16,6 +16,7 @@ import type { Mix, MixRole } from './mix'
 import { levelGain, levelOf } from './mix'
 import { sampleStorage } from './sampleCache'
 import { soundsUrl } from './sounds'
+import { pieceOf } from '../styles/kits'
 
 interface Manifest {
   instruments: Record<string, number[]>
@@ -53,6 +54,8 @@ const DRUM_LEVEL: Record<string, number> = {
   // in loudness, so the balance stays (akick +3.0 dB, kickSoft +2.7, ahat −1.6, ahatOpen +1.6, hatPedal +2.2).
   akick: 0.64, asnare: 0.6, ahat: 0.54, ahatOpen: 0.33, hatPedal: 0.35, ride: 0.4, rim: 0.55, brush: 0.6, kickSoft: 0.62,
   acrash: 0.4, lkick: 0.95, lsnare: 0.65, lhat: 0.45, jingle: 0.4, tamb: 0.4,
+  // The labs' toms (Task 109) are rendered 3 dB under the snare; the snare's level.
+  tomHi: 0.6, tomMid: 0.6, tomLow: 0.6,
 }
 const BASSES = new Set(['bass', 'synthbass', 'bass808', 'upright', 'tuba'])
 /** Hi-hat samples: each chokes the open hat of its kit, as on a real hi-hat. */
@@ -227,24 +230,28 @@ function playNote(name: string, e: StartEvent) {
 
 function playHit(e: StartEvent) {
   const name = String(e.note)
+  // A lab kit's sample (`pop.akick`): its level and choke go by the piece (lib/styles/kits.ts).
+  const piece = pieceOf(name)
+  const prefix = name.slice(0, name.length - piece.length)
   const buffer = kit.get(name)
   if (!buffer) return
   const g = getGraph()
   const time = Math.max(e.time ?? g.ctx.currentTime, g.ctx.currentTime)
   // A closed or open hat chokes the open one, as on a real hi-hat.
-  const open = CHOKES[name] ? openHats.get(CHOKES[name]) : undefined
+  const choke = CHOKES[piece] ? prefix + CHOKES[piece] : undefined
+  const open = choke ? openHats.get(choke) : undefined
   if (open) {
     try { open.stop(time) } catch { /* already done */ }
-    openHats.delete(CHOKES[name])
+    openHats.delete(choke!)
   }
   const src = g.ctx.createBufferSource()
   src.buffer = buffer
   const amp = g.ctx.createGain()
-  amp.gain.value = ((e.velocity ?? 100) / 127) ** 1.6 * (DRUM_LEVEL[name] ?? 0.6)
+  amp.gain.value = ((e.velocity ?? 100) / 127) ** 1.6 * (DRUM_LEVEL[piece] ?? 0.6)
   src.connect(amp).connect(g.roles.drums)
   src.start(time)
   keep(src)
-  if (name === 'hatOpen' || name === 'ahatOpen') openHats.set(name, src)
+  if (piece === 'hatOpen' || piece === 'ahatOpen') openHats.set(name, src)
 }
 
 function duck(e: StartEvent) {

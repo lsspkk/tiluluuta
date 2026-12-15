@@ -1,0 +1,47 @@
+# Pitch material: scales, chord kinds, chord-scales. Conventions: README.md.
+
+scales:
+  major:          { steps: [0, 2, 4, 5, 7, 9, 11] }
+  natural-minor:  { steps: [0, 2, 3, 5, 7, 8, 10] }
+  harmonic-minor: { steps: [0, 2, 3, 5, 7, 8, 11], say: "minor with a leading tone, for V in minor" }
+  dorian:         { steps: [0, 2, 3, 5, 7, 9, 10], say: "minor with a bright 6th; m7 chords in funk, chillhop" }
+  mixolydian:     { steps: [0, 2, 4, 5, 7, 9, 10], say: "major with a flat 7th; dominant 7 chords, folk, rock" }
+  lydian:         { steps: [0, 2, 4, 6, 7, 9, 11], say: "major with #4; maj7#11 colour in lo-fi" }
+  major-pentatonic: { steps: [0, 2, 4, 7, 9], say: "no half steps; nothing clashes, good for riffs and fills" }
+  minor-pentatonic: { steps: [0, 3, 5, 7, 10] }
+  blues:          { steps: [0, 3, 5, 6, 7, 10], source: [web:pat-splice-basslines], say: "disco and funk bass runs" }
+
+# Chord kinds. tones are semitones from the root. measured = share of all chords in POP909.
+chords:
+  maj:   { tones: [0, 4, 7],      names: [R, 3, 5],        scale: major,         measured: 49.7 }
+  min:   { tones: [0, 3, 7],      names: [R, b3, 5],       scale: natural-minor, measured: 31.2 }
+  sus2:  { tones: [0, 2, 7],      names: [R, 2, 5],        scale: major,         measured: 5.1 }
+  m7:    { tones: [0, 3, 7, 10],  names: [R, b3, 5, b7],   scale: dorian,        measured: 4.5 }
+  maj7:  { tones: [0, 4, 7, 11],  names: [R, 3, 5, 7],     scale: major,         measured: 2.8 }
+  sus4:  { tones: [0, 5, 7],      names: [R, 4, 5],        scale: mixolydian,    measured: 2.5 }
+  '7':   { tones: [0, 4, 7, 10],  names: [R, 3, 5, b7],    scale: mixolydian,    measured: 1.4 }
+  7sus4: { tones: [0, 5, 7, 10],  names: [R, 4, 5, b7],    scale: mixolydian,    measured: 1.1 }
+  '6':   { tones: [0, 4, 7, 9],   names: [R, 3, 5, 6],     scale: major,         measured: 0.7 }
+  dim:   { tones: [0, 3, 6],      names: [R, b3, b5],      measured: 0.6 }
+  m7b5:  { tones: [0, 3, 6, 10],  names: [R, b3, b5, b7],  measured: 0.2 }
+  dim7:  { tones: [0, 3, 6, 9],   names: [R, b3, b5, 6],   measured: 0.1 }
+  aug:   { tones: [0, 4, 8],      names: [R, 3, '#5'],     measured: 0.2 }
+  m6:    { tones: [0, 3, 7, 9],   names: [R, b3, 5, 6],    scale: dorian,        measured: 0.1 }
+  add9:  { tones: [0, 4, 7, 14],  names: [R, 3, 5, 9],     scale: major,  source: [web:harm-splice-lofi-chords] }
+  maj9:  { tones: [0, 4, 7, 11, 14], names: [R, 3, 5, 7, 9], scale: major, source: [web:harm-splice-lofi-chords] }
+  m9:    { tones: [0, 3, 7, 10, 14], names: [R, b3, 5, b7, 9], scale: dorian, source: [web:harm-splice-lofi-chords] }
+  mmaj7: { tones: [0, 3, 7, 11],  names: [R, b3, 5, 7], say: "the second chord of the minor line cliché" }
+measured_by: data:pop909-harmony
+note: >
+  Pop is mostly plain triads (81 % maj or min). Colour comes from sus2 and sus4 (8.6 % together)
+  more than from 7th chords. Seventh and ninth chords are a style choice (voicing.yaml colour-by-style).
+
+# Which scale tones are safe over a chord, for fills, riffs and arpeggios.
+# avoid = sounds wrong when held on a strong beat; fine as a short passing note.
+chord-scales:
+  maj:  { scale: major,         avoid: ['4'],  say: "F over C rubs against E; only in passing" }
+  min:  { scale: natural-minor, avoid: [b6] }
+  '7':  { scale: mixolydian,    avoid: ['4'] }
+  m7:   { scale: dorian,        avoid: [] }
+  sus4: { scale: mixolydian,    avoid: ['3'], say: "the 3rd is what sus4 leaves out" }
+source: [general]

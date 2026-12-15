@@ -1,6 +1,6 @@
 {
- "count": 311,
- "bytes": 5643791,
+ "count": 356,
+ "bytes": 6138835,
  "files": [
   {
    "path": "fun/piano/36.m4a",
@@ -173,6 +173,56 @@
    "sha1": "e7e418f106527ec876ff4d0fde3e0d9f3b22a616"
   },
   {
+   "path": "fun/drums/chill/acrash.m4a",
+   "bytes": 16290,
+   "sha1": "f8adbde23fab6d5f24fa15733976218c37fa7792"
+  },
+  {
+   "path": "fun/drums/chill/brush.m4a",
+   "bytes": 6995,
+   "sha1": "1ee390593be779ea2fdfaf1e6c701dc1f2781a58"
+  },
+  {
+   "path": "fun/drums/chill/kickSoft.m4a",
+   "bytes": 7720,
+   "sha1": "042dadc56f16a4d09628baf64be9e0e19269ea31"
+  },
+  {
+   "path": "fun/drums/chill/lhat.m4a",
+   "bytes": 2990,
+   "sha1": "dc6fb1e8d445730d1d9987e69a6dbe167ade0875"
+  },
+  {
+   "path": "fun/drums/chill/lkick.m4a",
+   "bytes": 7145,
+   "sha1": "67d359e69aabbf691efb0e78900c55de9afa5a9c"
+  },
+  {
+   "path": "fun/drums/chill/lsnare.m4a",
+   "bytes": 9753,
+   "sha1": "a8a1d9fd19ef57f892976ed05e9e2aa8a665c2a7"
+  },
+  {
+   "path": "fun/drums/chill/rim.m4a",
+   "bytes": 7415,
+   "sha1": "20bb125da283c1cfb1ca3c6dd3b041d117cc5216"
+  },
+  {
+   "path": "fun/drums/chill/tomHi.m4a",
+   "bytes": 10354,
+   "sha1": "c18427746ab68ca9deb000fa20cfbbb909eb1531"
+  },
+  {
+   "path": "fun/drums/chill/tomLow.m4a",
+   "bytes": 14317,
+   "sha1": "8bfd02a6084582f5b40c78604e7b426de4dc4bde"
+  },
+  {
+   "path": "fun/drums/chill/tomMid.m4a",
+   "bytes": 13157,
+   "sha1": "fbf332012aad5b73566c126edde0f049012b511d"
+  },
+  {
    "path": "fun/drums/clap.m4a",
    "bytes": 3103,
    "sha1": "8b17fdc7215f99c71b025cad820f2e9547b4bab6"
@@ -181,6 +231,61 @@
    "path": "fun/drums/crash.m4a",
    "bytes": 10429,
    "sha1": "ee7d6fbdf127d80c30c740cdc1ea486f70585d46"
+  },
+  {
+   "path": "fun/drums/folk/acrash.m4a",
+   "bytes": 14042,
+   "sha1": "01e23aefa7d8874b3876b20bce07ded1bcbe1ca2"
+  },
+  {
+   "path": "fun/drums/folk/ahat.m4a",
+   "bytes": 4044,
+   "sha1": "d58c834854c3080f65e3c86beaa2381ebcc9ba77"
+  },
+  {
+   "path": "fun/drums/folk/akick.m4a",
+   "bytes": 9790,
+   "sha1": "cd75b361faef9257451c7ee5559c8c4cce3800fb"
+  },
+  {
+   "path": "fun/drums/folk/asnare.m4a",
+   "bytes": 12234,
+   "sha1": "37910a8c088d6aa17ade0ab9ded16eb6a9f4ccc7"
+  },
+  {
+   "path": "fun/drums/folk/brush.m4a",
+   "bytes": 8669,
+   "sha1": "03e5b502771623f07fc1cb5b1c441041b5a1ca84"
+  },
+  {
+   "path": "fun/drums/folk/hatPedal.m4a",
+   "bytes": 3638,
+   "sha1": "2e3d45a80831ff261a9852e959dfb7a4b4e49bbc"
+  },
+  {
+   "path": "fun/drums/folk/kickSoft.m4a",
+   "bytes": 9692,
+   "sha1": "29ab04fe2329176a976b03c93216519e0ffe148b"
+  },
+  {
+   "path": "fun/drums/folk/rim.m4a",
+   "bytes": 7443,
+   "sha1": "bb22a5a363b3e9abe827bc2e3332c1730ab82552"
+  },
+  {
+   "path": "fun/drums/folk/tomHi.m4a",
+   "bytes": 10596,
+   "sha1": "d5365976cdc6e05bd6fc768bdd4c3a4f5077b777"
+  },
+  {
+   "path": "fun/drums/folk/tomLow.m4a",
+   "bytes": 12519,
+   "sha1": "9af99459be0b30632b7a03920c20b440e6b56b36"
+  },
+  {
+   "path": "fun/drums/folk/tomMid.m4a",
+   "bytes": 13899,
+   "sha1": "1d2dcbbea5b96d70ff62eece09b56e73e60a3e71"
   },
   {
    "path": "fun/drums/hat.m4a",
@@ -196,6 +301,66 @@
    "path": "fun/drums/hatPedal.m4a",
    "bytes": 3835,
    "sha1": "2b6faf7621e1b2f0ba85e3397de0c032ddb5d250"
+  },
+  {
+   "path": "fun/drums/jazz/acrash.m4a",
+   "bytes": 30222,
+   "sha1": "c550733c3620b74b68b5b1577f9ebf0d9c36c46b"
+  },
+  {
+   "path": "fun/drums/jazz/ahat.m4a",
+   "bytes": 3375,
+   "sha1": "12b63aa8a5508f86728747c46a476ab5528b5422"
+  },
+  {
+   "path": "fun/drums/jazz/akick.m4a",
+   "bytes": 9677,
+   "sha1": "7f851ceaf3bc44e1603c9e8c6b206e991c865480"
+  },
+  {
+   "path": "fun/drums/jazz/asnare.m4a",
+   "bytes": 10560,
+   "sha1": "d8ce1b6c673a1c3ba702321cf5d96cab19890c98"
+  },
+  {
+   "path": "fun/drums/jazz/brush.m4a",
+   "bytes": 7079,
+   "sha1": "0f69b7296a706ce5249284b02ebee3b985a3d189"
+  },
+  {
+   "path": "fun/drums/jazz/hatPedal.m4a",
+   "bytes": 3282,
+   "sha1": "c2c36d0ad7ff04f13a44f00a2d2cf441aec8fbb9"
+  },
+  {
+   "path": "fun/drums/jazz/kickSoft.m4a",
+   "bytes": 8517,
+   "sha1": "440145331e9baead723786d42e44d1bdc2f560e6"
+  },
+  {
+   "path": "fun/drums/jazz/ride.m4a",
+   "bytes": 27548,
+   "sha1": "49c4983da5842a61d145b60ca09c8c6898d84e7a"
+  },
+  {
+   "path": "fun/drums/jazz/rim.m4a",
+   "bytes": 6178,
+   "sha1": "d51f219898155d65ba9af8d8afce46645e2e8ac3"
+  },
+  {
+   "path": "fun/drums/jazz/tomHi.m4a",
+   "bytes": 13109,
+   "sha1": "16622bbbf39102a7103ecb5bda6bba916b88ef6b"
+  },
+  {
+   "path": "fun/drums/jazz/tomLow.m4a",
+   "bytes": 15287,
+   "sha1": "9148b7baa087066546f9eadeea5498a998ab6e42"
+  },
+  {
+   "path": "fun/drums/jazz/tomMid.m4a",
+   "bytes": 14249,
+   "sha1": "2dcde2d30c0ebe5df222fd2908e4f0866cbfed51"
   },
   {
    "path": "fun/drums/jingle.m4a",
@@ -231,6 +396,66 @@
    "path": "fun/drums/lsnare.m4a",
    "bytes": 10860,
    "sha1": "aa7bc85ea0b70d885d4b744aed9a024acc85e43d"
+  },
+  {
+   "path": "fun/drums/pop/acrash.m4a",
+   "bytes": 27557,
+   "sha1": "aba0a776281a509b107409de0ce62cb35d725957"
+  },
+  {
+   "path": "fun/drums/pop/ahat.m4a",
+   "bytes": 3332,
+   "sha1": "69b465be191970e1b43f3c4ef1a0fee337ebc8ef"
+  },
+  {
+   "path": "fun/drums/pop/ahatOpen.m4a",
+   "bytes": 13468,
+   "sha1": "acfd9f94f071cb78304a7876dc4bd743b32d7c43"
+  },
+  {
+   "path": "fun/drums/pop/akick.m4a",
+   "bytes": 7814,
+   "sha1": "9dc4d7f8674d82951a4c0251d332fd98c59e824b"
+  },
+  {
+   "path": "fun/drums/pop/asnare.m4a",
+   "bytes": 11128,
+   "sha1": "801d31e499960058194c6c3ea20b3693047c6ef7"
+  },
+  {
+   "path": "fun/drums/pop/brush.m4a",
+   "bytes": 6080,
+   "sha1": "60297a9089b0fe49e0d0fd7e7a46a33bbcc69c84"
+  },
+  {
+   "path": "fun/drums/pop/kickSoft.m4a",
+   "bytes": 5540,
+   "sha1": "45a48f43fa617f51ef4ca8d2ec0633a575e9be8a"
+  },
+  {
+   "path": "fun/drums/pop/ride.m4a",
+   "bytes": 22717,
+   "sha1": "c52e8e1acf100e3b1749177514a000952e4e0559"
+  },
+  {
+   "path": "fun/drums/pop/rim.m4a",
+   "bytes": 6173,
+   "sha1": "80bb154b2f0f18bc27ca5f6e64b432e55c82dfd3"
+  },
+  {
+   "path": "fun/drums/pop/tomHi.m4a",
+   "bytes": 10054,
+   "sha1": "b3dd5304db7bcef92d2313e363bcf79ff4ea5f69"
+  },
+  {
+   "path": "fun/drums/pop/tomLow.m4a",
+   "bytes": 14181,
+   "sha1": "0cb0a5f89dded40a1817800128129e3329553ab0"
+  },
+  {
+   "path": "fun/drums/pop/tomMid.m4a",
+   "bytes": 13373,
+   "sha1": "1a7e81945027c5bb1c6bcc09b35e89b3e36f7953"
   },
   {
    "path": "fun/drums/ride.m4a",
@@ -1054,8 +1279,8 @@
   },
   {
    "path": "fun/manifest.json",
-   "bytes": 3221,
-   "sha1": "15467272cb8f53ff7db47a396659f3e4f4f79135"
+   "bytes": 5063,
+   "sha1": "72fdfc21f5ab3f8030c770db9cbc0cd859408484"
   },
   {
    "path": "fun/nylon/40.m4a",

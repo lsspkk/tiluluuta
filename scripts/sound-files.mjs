@@ -6,8 +6,9 @@
  *
  *   node scripts/sound-files.mjs
  *
- * Run after any change in app/public/sounds/ (fetch-sounds.mjs and render-fun-sounds.py run it).
- * Order: the acoustic band first (piano, bass, drums: a chord tap needs them), then the dance band.
+ * Run after any change in app/public/sounds/ (render-fun-sounds.py runs it).
+ * Order: the tap sounds first (the lane band's piano and upright: a chord tap needs them; the kit:
+ * the count-in), then the rest of the lane band (Task 105).
  * Docs, licences and the folder's own lists are left out.
  */
 import { createHash } from 'node:crypto'
@@ -18,7 +19,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(fileURLToPath(import.meta.url), '..', '..')
 const DIR = join(ROOT, 'app/public/sounds')
 const SKIP = /(^|\/)(README|LICENSE|FILES)[^/]*$|\.md$|^files\.json$/
-const ORDER = ['piano', 'bass', 'drums', 'fun']
+const ORDER = ['fun/piano', 'fun/upright', 'fun/drums']
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -28,7 +29,7 @@ function walk(dir) {
 }
 
 const rank = (path) => {
-  const i = ORDER.indexOf(path.split('/')[0])
+  const i = ORDER.findIndex((folder) => path.startsWith(folder + '/'))
   return i < 0 ? ORDER.length : i
 }
 

@@ -247,7 +247,10 @@ The fiddle-led folk styles are the EtnoJourney world of M11. Task 57's research
 
 ## M14 — Theory and variations (v1.3, the user, 2026-12-09; refined 2026-12-10)
 
-Status: plan. Tasks in this order: 59 → 55 → 61 → 56 → 60, then 67 → 68 → 69. Task 67 (sounds)
+Status: plan. Tasks in this order: 70, 71, 72 (research: ready-made libraries, generators, datasets) → 59 → 55 → 61 → 56 → 60, then 67 → 68 → 69.
+All in review 2026-12-10 (straight run: the four styles by hand in `lib/styles/acoustic.ts`);
+the skipped parts are Tasks 73 (generator), 74 (fills), 75 (sounds by ear), 76 (style tempo),
+77 (chillhop research). Task 67 (sounds)
 may run any time before 68 and 69. The style worlds of M11 come with it: one world page (Task 56),
 each world opened with its first M14 style.
 
@@ -316,6 +319,179 @@ world page's (Task 56), for the child and the user alike.
 
 The style worlds (M11) read the same library.
 
+## M15 — Style studio: generate many variations, score them, build the style library (the user, 2026-12-11)
+
+Status: superseded as the way to build styles by M19 (2026-12-13: the user does not score by ear; styles are rebuilt from real playing, patterns/style-method.md). The studio and Kuviopaja stay as tools. The plan as it was: Tasks in this order:
+1. The knowledge: 82 (the theory book in TypeScript), then the research that fills the book:
+   84 (modern Nordic folk), 79 (drums), 80 (arpeggio line), 83 (bass tracks measured).
+2. 85: the variation generator.
+3. 86: the scoring studio on a desktop.
+4. 87: the style library made from the scores.
+
+The user: "desktop version of the rhythm pattern builder, cause the mobile one is too clumsy … you
+generate lot of them, and then i just score them, and from this scoreboard … json … files, that
+will form the actual patterns. i have plan to let my kid be involved in this phase … the tool would
+be used to build the actual style library for the whole app. we still can have the labs for each
+genre there."
+
+Purpose: the band's patterns stop being written one by one by hand. They are generated from the
+theory book (docs/theory-book/), and two listeners (the user and the child) pick the good ones by
+ear. The style library the app ships is the result of that scoring.
+
+How it works:
+1. **Research fills the book.** Every rule is written as data with a weight and a source.
+2. **The generator** combines the book's rules per style, part, instrument and chord change into
+   candidates. Hundreds per style, each a playable pattern with a stable id that names the rules
+   behind it. It drops candidates that sound the same as another on the test changes, or that
+   break the style's constraints.
+3. **The studio** is a desktop page made for long listening sessions. A queue of candidates, each
+   looped in context (the whole band, or the instrument alone), scored with one key or click.
+   It is easy enough for a child, and every listener has their own scores.
+4. **The scoreboard becomes the library.** It is JSON files in the repo, one per style. The
+   top-scored candidates become the defaults, the next tier the variations; weights follow the
+   scores.
+
+What stays: the world pages ("labs", Task 56) still let a child choose among the library's
+options on the phone, and Kuviopaja (Task 61) stays for editing one pattern by hand. Not in it:
+writing patterns by hand in lib/styles/*.ts, except while the library is being built.
+
+---
+
+## M16 — Songbook from the internet: chord collections to copy into your songs (the user, 2026-12-13)
+
+Status: plan. MVP tasks first, in this order: 91 (research and the format), 92 (Joululaulut, the
+first collection), 93 (the collections on the song list), 94 (pop and jazz change templates for
+improvising). Then 95: the keyboard chord grid, a laptop way to type a chart (for the songbook and
+for a song's parts); its chord list grows with M17. After the first collections: 99, find free sources of chord changes for
+real tunes (open licence or public domain, chords only). Later tasks are added by the agents who work on this epic (below).
+
+The user: "on the song list page, there should be button for chord collections, that has songs
+that user can pick/copy into their songlist ... public chord changes, taken from the internet ...
+Joululaulut for now. on that page it should say Sointulappuja netistä ... the songs get the
+original name and are copied so that user can change the chords without affecting the original
+template ... pop, and basic jazz chord change templates, for improvisation ... a songbook made from
+internet knowledge, that the app can use."
+
+Purpose: a child (or a teacher) starts from a real song instead of an empty one. The app ships
+read-only collections of chord charts. A tap copies one into the song list as an ordinary song,
+which can then be changed freely; the collection stays as it was.
+
+How it works:
+1. A songbook file format of our own (Task 91): plain data with clear bars, a time signature per
+   song and per bar when it changes, beats per bar that may differ in one bar, parts and form,
+   key, tempo, and where each chart came from (source, licence, who adapted it). It maps onto the
+   song model (lib/song/song.ts: parts of bars, one chord slot per beat) and keeps what the app
+   cannot play yet (an odd bar, a meter change) so nothing is lost when the app learns it.
+2. Collections are files in the repo (one per collection), written or converted by an agent from
+   public sources: a chart is adapted by hand (bars counted from a score or a recording), never
+   scraped in bulk.
+3. The song list gets a "collections" entry: a page "Sointulappuja netistä" with the collections,
+   each a list of songs to preview (hear it with its style) and copy.
+4. Improvisation templates (Task 94): common pop progressions and basic jazz changes (blues,
+   ii–V–I, rhythm changes as an idea, not a copy of a tune) as a collection of their own.
+
+The first collection is Joululaulut: the four Christmas songs the IndieTrip styles were made for
+(Task 92): Jouluyö (Silent Night), Porokyyti (Rudolph), Sylvian joululaulu and Maa on niin kaunis.
+Each chart names the style to play it with.
+
+A reactive epic: the agent working on a task may add up to two draft tasks to this epic for what
+its research shows is needed next (another collection, a converter, a format field), each with
+its reason and source, in docs/todo.md, and list them in its review message. The user decides
+which become pending.
+
+Licences (docs/research/README.md § Licence policy): chord progressions alone are generally not
+protected, but a site's text, tab layout and lyrics are. We store the chords, the bar structure,
+the title and the source link; never lyrics or a site's own tab text. Public-domain songs first;
+for a song still in copyright (Rudolph, 1949) only its chords and title, with the source named.
+
+---
+
+## M17 — Richer chords: jazz kinds and a bass note per chord (the user, 2026-12-13)
+
+Status: plan (tasks 96–98 are drafts). The app's chord kinds today: maj, min, 7, maj7, m7, dim,
+sus4 (lib/theory/chords.ts `Quality`). The songbook (M16) and the keyboard editor (Task 95) will
+meet charts with more: aug, sus2, 6, m6, 9, add9, m9, 11, 13, m7♭5 (ø), dim7, 7♭9, 7♯9 and slash
+chords (C/E, Am/G). The user: "tab opening a dropdown containing all possible chord choices maj
+min 7 maj7 dim aug, sus4 sus2 even jazz chords, 13 11 ... that deserves its own epic ... jazz /
+complicated chords and different bass notation per chord".
+
+How it works:
+1. Research and model (Task 96): the chord-symbol grammar (what charts write, Finnish H/B), a
+   chord as root + kind + optional bass note, which kinds the app offers a child and which only a
+   chart may carry; one parser shared by the songbook import, the keyboard editor and the picker.
+2. The band plays them (Task 97): voicings for the new kinds (which tones a 13 keeps, the theory
+   book's voicing rules), and the bass plays the slash note, including the bass lanes' moves and
+   approaches (lib/styles/moves.ts) aimed at it.
+3. The picker (Task 98): Soinnut gets the extra kinds behind a "more" step, so the two-round
+   entry stays simple for a child (memory: chord entry is roots then kinds).
+
+Saved songs keep migrating (the song store's `version`). Replaces the v2 Chords line "More
+kinds: … behind a Lisää button".
+
+---
+
+## M18 — Style files: versioned import and export of patterns and styles (the user, 2026-12-13)
+
+Status: plan (tasks 103–104 are drafts). The user: "versioned import export so that i can import
+export patterns and custom created style studio patterns into music style library. need typical
+format for such situations where version number matters, and the point would be to also support
+later situations, where user can create patterns, adding chords and drums and all instruments for
+a pattern."
+
+Today each kind of data has its own file and its own rules: the songbook (`tiluluuta-songbook`
+v1, docs/patterns/songbook-format.md), the style studio's export (`tiluluuta-styles` v2,
+lib/studio/file.ts, which refuses every other version, so an old file is lost after a change),
+the style edits (fun-edits.json), the song store (zustand `version` with a migrate), and M7's
+planned song files. Nothing says how one moves to the next version.
+
+How it works:
+1. The format (Task 103): research how lasting file formats carry a version (a format name and a
+   version number in the file, a step-by-step upgrade from each old version to the next, readers
+   that keep fields they don't know, a clear refusal for a file from a newer app), then write one
+   envelope for all our files and the pattern format inside it: a pattern of one bar or a few,
+   with lanes per instrument (chords, bass, drums, arpeggio, lead) in the lane letters we already
+   use, so it fits every key. The studio's v2 files and fun-edits.json upgrade into it.
+2. Import and export (Task 104): the style studio and the style library export and import
+   pattern files; a file is checked, upgraded, and merged, and what it adds or replaces is shown
+   before it is taken.
+3. Later (not planned yet): the user makes patterns, chords, drums and every instrument in one
+   pattern, in an editor that writes the same format; M7's song files use the same envelope.
+
+---
+
+## M19 — Styles from real playing: rebuild every style by the new method (the user, 2026-12-13)
+
+Status: plan. The method: [patterns/style-method.md](patterns/style-method.md), refined by every
+task of this epic. Why: [research/backing-process-review.md](research/backing-process-review.md).
+Tasks: 106 (Pop drums from real drummers, and the checks), 107 (Pop comping from POP909), 108 (Pop
+bass), then the other styles one by one, the ones the songbook charts use first.
+
+The user: "this should be the way we rebuild styles, and this must be well documented, and doc
+refined when the epic is being done. Also it must be mentioned somewhere, that next time we try to
+improve styles, this will be a new method that is going to be used." Earlier the same day: Pop
+"sound so bad"; MMA "was super boring and bad sounding"; "just theory makes no music"; "i want
+totally automated process".
+
+Purpose: styles that sound like a band, made without listening tests. Phrases real musicians
+played (Groove MIDI drummers, POP909 pianists) are picked per style, held through a musical phrase
+with their own timing and loudness, fitted to our chords by the theory we have, and judged by
+automated checks measured against the same data.
+
+How it works:
+1. Per style, web research gives a spec of what the style must and must not have
+   (docs/research/styles/<style>.yaml).
+2. Scripts cut the open data into phrase libraries per role and genre.
+3. The arranger picks per musical phrase the phrase that fits the chords and follows the last one,
+   fills at phrase ends, a lift into the chorus.
+4. A vitest per style checks the spec, consistency, chord fit, form and feel against the data.
+
+Rules for this epic's tasks: each task updates style-method.md with what it learned (its § 8
+Changes gets a line); a style keeps its id, so songs keep their style; every phrase source gets
+its row in sources.md and its credit. Replaces M15's way (generate candidates, score by ear) and
+Task 100's theory rewrites; M14's theory stays as the fitting layer.
+
+---
+
 ## M13 — Engine bench: how the app plays sound on a phone (the user, 2026-12-09; later, not yet)
 
 smplr was picked by ear from demos (Task 3, closed 2026-12-07); the full comparison never
@@ -368,7 +544,7 @@ anything cut from the MVP.
 ## v2 Chords
 
 - Two chords per bar; 6/8 and other compound meters; changing meter inside a song (4/4, 3/4, 2/4 shipped in Task 6).
-- More kinds: maj7, m7, sus4, dim, aug, 6, 9 — behind a "Lisää" button.
+- More kinds: maj7, m7, sus4, dim, aug, 6, 9 — behind a "Lisää" button. Now planned as M17 (richer chords and slash bass).
 - Long-press to copy a bar; copy a whole row; undo.
 - Transpose the whole song; Roman-numeral view; chord-shape helper (guitar, ukulele, piano, kantele).
 - "Surprise me": a random but musical progression.

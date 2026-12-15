@@ -1,6 +1,7 @@
 // Our own reader for Groove MIDI Dataset files (CC-BY 4.0 data, read only).
 // Data: research/repos/groove-midi/ (groove-v1.0.0-midionly.zip, unzipped; git-ignored).
-// Usage: node scripts/gmd-grid.mjs <file.mid> [...]  → per drum, per 16th step of a 4/4 bar:
+// Usage: node scripts/gmd-grid.mjs [--triplets] <file.mid> [...]  → per drum, per 16th step of a 4/4 bar
+// (with --triplets: per 8th-note triplet, 12 steps, for swing):
 // how often it is hit (% of bars), mean velocity, mean timing offset (ms) from the grid.
 import { readFileSync } from 'node:fs'
 
@@ -37,24 +38,26 @@ function readMidi(buf) {
   return { tpq, tempo, notes }
 }
 
+const TRIP = process.argv.includes('--triplets')
+const STEPS = TRIP ? 12 : 16
 const stats = {}; let barsTotal = 0
-for (const f of process.argv.slice(2)) {
+for (const f of process.argv.slice(2).filter((a) => a !== '--triplets')) {
   const { tpq, tempo, notes } = readMidi(readFileSync(f))
   const msPerTick = tempo / 1000 / tpq
-  const stepTicks = tpq / 4
+  const stepTicks = tpq / (STEPS / 4)
   const bars = Math.ceil((notes.at(-1)?.tick ?? 0) / (tpq * 4))
   barsTotal += bars
   for (const { tick, n, v } of notes) {
     const drum = MAP[n] ?? `n${n}`
     const q = Math.round(tick / stepTicks)
-    const step = q % 16
+    const step = q % STEPS
     const off = (tick - q * stepTicks) * msPerTick
-    const s = (stats[drum] ??= Array.from({ length: 16 }, () => ({ c: 0, v: 0, off: 0 })))[step]
+    const s = (stats[drum] ??= Array.from({ length: STEPS }, () => ({ c: 0, v: 0, off: 0 })))[step]
     s.c++; s.v += v; s.off += off
   }
 }
 console.log(`bars: ${barsTotal}`)
-console.log('drum      ' + Array.from({ length: 16 }, (_, i) => String(i + 1).padStart(4)).join(''))
+console.log('drum      ' + Array.from({ length: STEPS }, (_, i) => String(i + 1).padStart(4)).join(''))
 for (const [drum, steps] of Object.entries(stats).sort((a, b) => b[1].reduce((x, s) => x + s.c, 0) - a[1].reduce((x, s) => x + s.c, 0))) {
   const pct = steps.map((s) => String(Math.round((100 * s.c) / barsTotal)).padStart(4)).join('')
   const vel = steps.map((s) => String(s.c ? Math.round(s.v / s.c) : '').padStart(4)).join('')

@@ -33,6 +33,7 @@ status (**plan** / **built** / **superseded**), so a reader gets the point witho
 | `docs/screens/`  | One spec per screen: Soinnut (chord picker), Kappale (parts), Tyyli (style), Soittimet (instruments), Soitto (player) |
 | `docs/audio/`    | How the app makes sound: the playback engine, soundbanks, device storage, licences — **start at `docs/audio/README.md`** |
 | `docs/patterns/` | The musical content: groove/pattern format, chord vocabulary, where each pattern came from and its licence |
+| `docs/theory-book/` | The music theory as YAML rules with weights and sources (harmony, voicing, bass, rhythm, feel, form); the pattern and variation generators are built from it |
 | `docs/research/` | How we study existing projects (tools, rules, licence policy), the candidate list, one notes file per studied repo. **Not authoritative** — the folders above win |
 | `docs/web/`      | Local copies of web pages we rely on (git-ignored). Check `docs/web/INDEX.md` before any web lookup |
 | `docs/prompts/`  | `next-task.md` builds one task and stops at `review`; `finish-task.md` fixes the human's findings, documents, marks `done`, logs |
@@ -58,6 +59,9 @@ to test. Test it, report what's wrong, then hand it `docs/prompts/finish-task.md
 - **Finnish UI text goes only in `app/src/lib/texts/fi.ts`, marked `new`.** Claude's Finnish is
   weak: the human checks every new text through `docs/dev/texts.md`. At `review`, paste the
   output of `node scripts/texts.mjs` so the human can fix the texts in the same reply.
+- **Styles are made by `docs/patterns/style-method.md`** (M19, since 2026-12-13): real players'
+  phrases from open data, fitted by theory, judged by automated checks. Never theory rules alone,
+  never a listening test as the gate. Read it before any change to a style or the arranger.
 - **One task at a time.** Build it, stop at `review`, say what to test.
 - **Get the shape right.** Organise code by part of the problem (a screen, a stage of the audio
   pipeline), not by kind of code. A new concern gets its own module with a small face of plain

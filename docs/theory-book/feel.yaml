@@ -1,0 +1,38 @@
+# Feel: timing and dynamics applied to everything. Conventions: README.md.
+
+swing:
+  eighth:
+    say: "the swing ratio (long 8th to short 8th) falls as the tempo rises; 2:1 (triplet) only near one tempo"
+    source: [web:swing-friberg-ratio-tempo]
+    # measured ends (3.5 slow, 1.0 fast) from the source; the points between are a straight line
+    jazz: { by-bpm: [[60, 3.5], [120, 2.2], [180, 1.7], [240, 1.3], [300, 1.0]] }
+    shuffle: { ratio: 2.0, say: "blues and rock shuffle; a fixed triplet feel" }
+  sixteenth:
+    say: drum-machine swing as a percentage of the 16th pair; 50 straight; only the even 16ths move
+    source: [web:swing-attack-daw-swing]
+    straight: 50
+    loose: 54      # loosens a straight beat without sounding swung (house, pop)
+    light: 58      # chillhop, R&B
+    medium: 62
+    triplet: 66    # about a triplet; hip hop, chillhop
+    heavy: 71
+  by-style: { chillhop: 58, house: 54, disco: 54, pop: 50, swing: jazz, ballad: 50, folk: 50 }
+
+accents:
+  source: [data:gmd-grid, web:pat-groove-midi-dataset]
+  say: velocity per 16th; downbeats strongest, offbeat 8ths medium, 16ths weak
+  pop16: [100, 40, 60, 45, 90, 40, 65, 45, 95, 40, 60, 45, 90, 40, 70, 50]
+  swing8: [90, 0, 0, 0, 70, 0, 55, 0, 85, 0, 0, 0, 70, 0, 60, 0]
+
+humanise:
+  source: [repo:mma]
+  time-ms: 6
+  velocity: 8
+  say: small random timing and velocity; more on acoustic styles, none on electronic
+
+# Small fixed offsets per role (laid back or pushed).
+pocket:
+  source: [general]
+  bass:  { ms: 0 }
+  snare: { ms: 8, style: [chillhop, ballad], say: "a late snare relaxes the groove" }
+  hat:   { ms: -3, style: [disco], say: "a pushed hat drives" }

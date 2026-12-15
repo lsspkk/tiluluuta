@@ -1,0 +1,97 @@
+# Comping rhythms measured: the most common one-bar right-hand rhythms of the piano accompaniment
+# in POP909 (909 Chinese pop songs, MIT, Music X Lab), per tempo band, by scripts/pop909-comping.mjs.
+# block: steps where two or more right-hand notes start together (a chord struck);
+# broken: steps where any right-hand note starts (broken chords, arpeggios).
+# steps: 16 characters, '.' a rest, 1–9 the mean velocity (127 = 9). share: % of the band's bars.
+# Do not edit by hand: rerun the script.
+source: data:pop909
+
+mid:
+  bpm: [85, 110]
+  measured: { songs: 177, bars: 15250 }
+  block:
+    - { steps: '....6.......7...', share: 7.1 }
+    - { steps: '6.......6.......', share: 5.8 }
+    - { steps: '6...6...6...6...', share: 5.1 }
+    - { steps: '6...............', share: 4.5 }
+    - { steps: '..6...6...6...6.', share: 3.1 }
+    - { steps: '....6...........', share: 2.6 }
+    - { steps: '7...6.....7.....', share: 2.2 }
+    - { steps: '6.......6...6...', share: 2.1 }
+    - { steps: '........6.......', share: 2 }
+    - { steps: '............6...', share: 1.8 }
+    - { steps: '6.....6.....6...', share: 1.5 }
+    - { steps: '....6.....6.....', share: 1.3 }
+  broken:
+    - { steps: '6.5.6.5.6.5.6.6.', share: 5.8 }
+    - { steps: '..6...6...6...6.', share: 2.7 }
+    - { steps: '6...6.5.6.6.6.6.', share: 2.5 }
+    - { steps: '..5.6.6.6.6.6.6.', share: 2.1 }
+    - { steps: '6...6...6...6...', share: 1.9 }
+    - { steps: '6.5.6.5.6.5.6...', share: 1.7 }
+    - { steps: '6...............', share: 1.7 }
+    - { steps: '..5.6.6...5.6.6.', share: 1.6 }
+    - { steps: '....7..6....7.6.', share: 1.2 }
+    - { steps: '....6.6.....6.6.', share: 1.2 }
+    - { steps: '6...6.6.6...6...', share: 1.1 }
+    - { steps: '6...6.6.6...6.6.', share: 1.1 }
+
+slow:
+  bpm: [0, 85]
+  measured: { songs: 598, bars: 40277 }
+  block:
+    - { steps: '6...7...6...7...', share: 14.5 }
+    - { steps: '6...............', share: 3 }
+    - { steps: '....6.......6...', share: 3 }
+    - { steps: '6.......6.......', share: 2.8 }
+    - { steps: '............6...', share: 2.6 }
+    - { steps: '6.......6...6...', share: 2.5 }
+    - { steps: '........6.......', share: 2.4 }
+    - { steps: '6...6...6.......', share: 1.9 }
+    - { steps: '....6...........', share: 1.8 }
+    - { steps: '....6...6...6...', share: 1.4 }
+    - { steps: '........6...6...', share: 1.3 }
+    - { steps: '6...6.......6...', share: 1.2 }
+  broken:
+    - { steps: '6...6...6...7...', share: 3.8 }
+    - { steps: '6.5.6.6.6.5.6.6.', share: 2.8 }
+    - { steps: '....6.5.....6.5.', share: 1.4 }
+    - { steps: '6...6...6...7.6.', share: 1.4 }
+    - { steps: '6...6.5.6...6...', share: 1.2 }
+    - { steps: '6...6.5.6.5.6.5.', share: 1.1 }
+    - { steps: '6...6.6.6...6.6.', share: 1 }
+    - { steps: '6.5.6.5.6.5.6...', share: 1 }
+    - { steps: '...67.66...68.76', share: 0.9 }
+    - { steps: '6...6.6.6.5.6...', share: 0.8 }
+    - { steps: '..5.6.6...5.6.6.', share: 0.8 }
+    - { steps: '.5667666.5667676', share: 0.8 }
+
+fast:
+  bpm: [110, 999]
+  measured: { songs: 134, bars: 13127 }
+  block:
+    - { steps: '6.......6.......', share: 6.9 }
+    - { steps: '6...............', share: 6.4 }
+    - { steps: '....6.......6...', share: 5.6 }
+    - { steps: '....6.....6...6.', share: 3.1 }
+    - { steps: '6...6.....7.....', share: 3.1 }
+    - { steps: '6.....6.....6...', share: 2.6 }
+    - { steps: '....5...........', share: 2.6 }
+    - { steps: '6...6...6...6...', share: 2.4 }
+    - { steps: '....6.....6.....', share: 2.4 }
+    - { steps: '6.....7...7.....', share: 1.6 }
+    - { steps: '...6.......6....', share: 1.6 }
+    - { steps: '..........6.....', share: 1.4 }
+  broken:
+    - { steps: '6.5.5.5.5.5.5.5.', share: 4.8 }
+    - { steps: '6...5.5.5.5.5.5.', share: 2.9 }
+    - { steps: '6...5...5...5...', share: 2.3 }
+    - { steps: '5.......5.......', share: 2.1 }
+    - { steps: '....6.......7...', share: 1.8 }
+    - { steps: '6...6...6.6...6.', share: 1.8 }
+    - { steps: '6.6.6...6.6...6.', share: 1.7 }
+    - { steps: '6...6.5.5.6...6.', share: 1.6 }
+    - { steps: '5.......5...5...', share: 1.3 }
+    - { steps: '6...5.6...6.6.6.', share: 1.3 }
+    - { steps: '6...6.5...6...6.', share: 1.2 }
+    - { steps: '6.5.6.5.5.6...6.', share: 1.2 }

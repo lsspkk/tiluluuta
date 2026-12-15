@@ -1,0 +1,146 @@
+# Genres: what each style's playing is made of, per role (Task 100). One family per genre of the
+# styles rewritten from MMA and the Nordic cards. Each rule says the drum, bass, comping and feel
+# a style of that genre plays, with a weight where there is a choice, and its sources:
+# web:<name> a saved page (docs/web/<name>.txt), data:<set> a measurement (drums.yaml families,
+# comping.yaml), repo:<name> a studied repo (docs/research/repos/<name>.md).
+# Rhythm strings: one character per step, '.' a rest; 4/4 has 16 steps, 3/4 12, 2/4 8,
+# 6/8 6 (8ths). The styles (app/src/lib/styles/*.ts) cite the family they were written from.
+source: [data:groove-midi, data:pop909, repo:mma, repo:improvisor]
+
+pop:
+  styles: [pop, purkkapop]
+  say: 8-beat pop-rock; the backbeat is the song's clock
+  source: [data:groove-midi, web:pat-drums-producerhive-10-beats, web:drums-oak-pop-contrast, web:pat-cadenza-eightbeat]
+  drums:
+    hat: { steps: 'x.x.x.x.x.x.x.x.', accent: on-beat, say: "8ths, the beat louder (rock family: 7.4.7.5)" }
+    kick: { main: 'x.......x.x.....', alts: { 'x...x...x...x...': 3, 'x......xx.x.....': 2, 'x.....x.x.......': 2 } }
+    snare: { steps: '....x.......x...', ghost-before-3: 1 }
+    energy: { verse: [hat, kick-sparse, rim-or-snare], chorus: [open-hat-or-ride, kick-busier, snare, crash-on-1] }
+  bass: { verse: 'roots in 8ths or quarters', chorus: 'driving 8ths on the root', into-change: [own.root, own.fifth, next.early], source: [web:bass-musicradar-root-notes, data:pop909] }
+  comping: { verse: 'guitar or piano on 2 and 4, or the 3-3-2 push', chorus: 'block chords in 8ths, push into the change', source: [data:pop909, web:gen-guitarworld-acoustic-strumming] }
+
+rock:
+  styles: [rock]
+  say: the backbeat hard, 8th-note drive, power chords
+  source: [data:groove-midi]
+  drums:
+    measured: 'drums.yaml rock: snare ....8.......8... 26 %; kick 7...6...6...6... 9 %, ....6... 7 %; ride 7.4.7.5. 5 %'
+    hat: { steps: 'x.x.x.x.x.x.x.x.', open-in-chorus: true }
+    kick: { main: 'x.......x.x.....', alts: { 'x.x.....x.x.....': 3, 'x...x...x...x...': 2 } }
+    snare: { steps: '....x.......x...' }
+  bass: { all: 'straight 8ths on the root (the pedal-8th rock bass)', into-change: [own.root, next.early, approach-rare], source: [web:waltz-dummies-lh-patterns, web:bass-musicradar-root-notes] }
+  comping: { guitar: 'overdriven power chords (root, fifth, octave) in 8ths, muted on the off 8ths in the verse', source: [web:waltz-dummies-lh-patterns] }
+
+ballad:
+  styles: [balladi]
+  say: a band ballad, 6/8-feel arpeggios over a slow backbeat (the 80s power ballad's verse)
+  source: [data:groove-midi, data:pop909, web:ballad-berklee-piano-songwriting, web:ballad-pwj-accompaniment-6-steps]
+  drums: { verse: 'cross-stick on 2 and 4, kick on 1 and the and of 2', chorus: 'snare, 8th hats, crash on 1' }
+  bass: { verse: 'whole or half notes, root', chorus: 'root 8ths pushing', into-change: [own.fifth, pass.scale] }
+  comping: { verse: 'broken chords in 8ths (comping.yaml slow broken)', chorus: 'block chords on the beats with strings held' }
+
+disco:
+  styles: [disko]
+  say: "70s Eurodisco: four on the floor, open hat on the off-beats, octave bass, strings"
+  source: [web:fun-ni-disco, web:fun-attack-eurodisco, web:fun-splice-disco-jafunk, web:pat-attack-disco-chords]
+  drums: { kick: 'x...x...x...x...', hatOpen: '..x...x...x...x.', hat: 'x.x.x.x.x.x.x.x. (16ths in the chorus)', snare: '....x.......x...' }
+  bass: { all: 'octave 8ths 1-8-1-8 (the disco octave bass)', into-change: [next.early, own.fifth] }
+  comping: { guitar: 'muted 16th chanks', strings: 'held, a rising stab into the chorus', piano: 'off-beat 8ths' }
+
+kpopclub:
+  styles: [dance]
+  say: "the K-pop club beat (the style's name and hint, the user's): Jersey club, 140 bpm"
+  source: [web:pat-orphiq-jersey-club, web:pat-ni-jersey-club, web:fun-wiki-super-shy, web:pat-wiki-jersey-club]
+  drums: { kick: 'x...x...x..x..x. (five kicks spaced 4-4-3-3-2)', snare: '........x..x.... (bar 2 adds a ghost on the 11th)', chorus: 'clap on 2 and 4, 16th hats, open hats' }
+  bass: { bass808: 'on the kick figure, the last an octave up', into-change: [octave, next.early] }
+  comping: { epiano: "chops in the kick's gaps ..x...x...x..x.., at least 0.22 s (docs/research/fun-patterns.md 7)", supersaw: 'pumping 8ths in the chorus' }
+
+swing:
+  styles: [swing]
+  say: medium swing, four to the bar
+  source: [data:groove-midi, web:swing-pwj-two-feel, web:swing-instrumentalist-drumset, web:comp-wiki-comping]
+  drums: { ride: 'ding ding-a ding ding-a', hatPedal: '2 and 4', kick: feathered quarters }
+  bass: { verse: two-feel, chorus: walking, into-change: [pass.half, pass.scale] }
+  comping: { piano: 'Charleston, its anticipations, rootless ninths' }
+  feel: { swing8: 0.62 }
+
+dixie:
+  styles: [dixie]
+  say: "two-beat trad jazz in 2/4: tuba on 1 and 3 of the 4/4 bar, banjo or piano on every beat"
+  source: [web:dixie-syncopated-west-coast, data:groove-midi, repo:improvisor]
+  drums: { measured: 'drums.yaml neworleans: hatPedal ..5...5...5...5. 38 %, kick 8..36..3 9 %, snare press rolls', snare: 'press roll 8ths, accent on 2', hatPedal: 'the off-beats' }
+  bass: { tuba: 'root on 1, fifth on 2 (each beat of the 2/4 bar); a scale walk into the change in the last bar' }
+  comping: { piano: 'chords on both beats, even (plunk-plunk)', clarinet: 'a held chord tone, an upper voice' }
+  feel: { swing8: 0.6 }
+
+jazzwaltz:
+  styles: [jazzvalssi]
+  say: "jazz in three: ride 1, 2-and, 3-and; feathered kick; comping around the beat"
+  source: [web:jwaltz-soundbrenner, data:groove-midi]
+  drums: { measured: 'drums.yaml waltz: ride 4...3..43... 12 %, hatPedal ....5...5... 12 %, rim 5.....5..... 15 %', ride: 'x...x.x.x.x.', hatPedal: '....x...x...', kickSoft: 'x...........' }
+  bass: { verse: 'dotted half (one-feel)', chorus: 'walking in three', into-change: [pass.half] }
+  comping: { piano: 'on 2, or the and of 1 and 3; never the ballroom oom-pah-pah' }
+  feel: { swing8: 0.62 }
+
+bossa:
+  styles: [bossa]
+  say: "bossa nova: bass 1 and 3 with the dotted-quarter push, nylon guitar thumb and fingers, the clave"
+  source: [web:bossa-talkingbass-beginners, web:bossa-guitarworld-basic-rhythm, web:bossa-soundbrenner-rhythm, web:latin-yamaha-rhythms, web:pat-improvisor-bossa, data:groove-midi]
+  drums: { measured: 'drums.yaml latin: hatPedal ..5...5...5...5. 28 %, kick 4...3...3...4... 12 %, 3..23..2 10 %', rim: 'clave 3-2 x..x..x...x.x...', kick: 'x..xx..xx..xx..x (the surdo heartbeat)', shaker: 16ths }
+  bass: { main: '1..5....5..1....  (root, the dotted-quarter push to the fifth)', two-feel: '1.......5.......' }
+  comping: { guitar: 'chord on 1, top notes on 2, chord on the and of 3 accented (Guitar World 3 steps)', alts: [partido-alto] }
+
+sixeight:
+  styles: [swing68, blues68, tuutu68, marssi68]
+  say: "6/8: two felt beats of three 8ths; the slow blues counted in 12/8"
+  source: [web:blues-soundbrenner-slow-shuffle, web:blues-pianogroove-128-grooves, data:groove-midi]
+  drums: { measured: 'drums.yaml rock68: ride 4.3.4.4.4.4. 29 %, kick 5..5.44..5.4 14 %, snare .7..8..8..8. 15 %, ....8..8..8. 11 %', ride-or-hat: 'every 8th', snare: 'the second group (8th 4)', kick: '1, sometimes the 3rd 8th' }
+  bass: { blues: 'R-3-5-6-b7-6 (the 12/8 boogie line, PianoGroove: R 5 6 b7)', lullaby: 'dotted quarters', swing: 'root and fifth on the groups' }
+  comping: { blues: '8th triplets in the right hand', lullaby: 'broken chord up and back down', march: 'oom-pah on the groups' }
+
+march:
+  styles: [marssi, marssi68]
+  say: "march: bass drum on the beats, snare 8ths with an accent and a pickup, tuba oom, brass pah"
+  source: [web:march-soundbrenner-rhythm, repo:improvisor, repo:mma]
+  drums: { kick: 'every beat', snare: '8ths, the 2 accented, a 16th pickup into the next bar', crash: 'on 1 of the chorus, every 2 bars' }
+  bass: { tuba: 'root on 1, fifth on 2 (alternating bass)', into-change: [scale-walk] }
+  comping: { brass: 'the pah: chords on the off-beats', piano: 'the same' }
+
+polka:
+  styles: [polkka]
+  say: "polka in 2/4: oom-pah, bass root then fifth, chords on the off-beats; accordion"
+  source: [web:pat-polka-soundbrenner, web:pat-humppa-wikipedia, web:pat-accordion-7-bass, repo:improvisor]
+  drums: { kick: 'beats', snare: 'the and of each beat', hat: '8ths quiet' }
+  bass: { main: 'root on 1, fifth on 2; next bar root, third or fifth', into-change: [scale-walk] }
+  comping: { accordion: 'chords on the and of each beat, short' }
+
+waltz:
+  styles: [valssi, kantrivalssi, pelimannivalssi, hidasvalssi]
+  say: "waltz: bass on 1, chord on 2 and 3; ONE two three; the bass alternates root and fifth per bar"
+  source: [web:waltz-soundbrenner-viennese, web:waltz-dummies-lh-patterns, data:groove-midi]
+  drums: { measured: 'drums.yaml waltz: hat 4.3.3.4.3.3. 19 %, kick 3........... 10 %', kick: 'beat 1', snare-or-brush: 'beats 2 and 3, soft', hatPedal: '2 and 3' }
+  bass: { main: 'root on 1 of the first bar, fifth on 1 of the second (Dummies: the alternating bass)', into-change: [scale-walk-on-3] }
+  comping: { piano: 'short chords on 2 and 3, the 3 lighter', country: 'Dummies chord picking: root, the top two notes, the fifth below' }
+
+lullaby:
+  styles: [kehtolaulu]
+  say: "a cradle song in 3: broken chords, a held bass, no drums or a soft kick"
+  source: [web:ballad-pwj-accompaniment-6-steps, web:waltz-dummies-lh-patterns]
+  comping: { piano: 'root-fifth-octave up and down in 8ths (Dummies: the constant arpeggio)' }
+  bass: { main: 'dotted half on the root' }
+
+folk:
+  styles: [folk, country, kantrivalssi]
+  say: "acoustic folk and country: boom-chuck, alternating bass, the train beat"
+  source: [web:folk-artistworks-boom-chuck, web:folk-wiki-alternate-bass, web:folk-premier-bluegrass-rhythm, data:groove-midi]
+  drums: { country: 'train beat: snare 16ths with accents on 2 and 4 (brushes)', folk: 'kick 1 and 3, snare or rim 2 and 4, shaker 8ths' }
+  bass: { main: 'root on 1, fifth on 3 (alternate bass), a walk into the change' }
+  comping: { guitar: 'boom-chuck: bass note on 1 and 3, the strum on 2 and 4; down-up 8ths in the chorus' }
+
+nordic:
+  styles: [polska, sottiisi, jenkka, pelimannivalssi, hidasvalssi]
+  say: Nordic dances (Väsen, Frigg, Ale Möller; the user's taste) on guitar, mandolin, accordion and upright bass
+  source: [web:folk-wiki-polska, web:pat-polska-wikipedia, web:pat-schottische-wikipedia, web:folk-norbeck-swedtrad, web:folk-wiki-nordic-dance-music, web:folk-fmq-accordion-dance, web:pat-nordic-dance-wikipedia]
+  polska: { meter: '3/4', say: 'the 16th polska: beat 1 long, beat 3 early; the bass on 1 and 3, the chords on 2', bass: '1.......5...', chords: '....x...x...' }
+  sottiisi: { meter: '4/4', say: "schottische: bouncy and staccato, 140-155 bpm; the bass on 1 and 3, the chords on 2 and 4 with a soft pickup before 4 (the Nordic cards)", bass: '1.......5.......', chords: '....x.....g.x...' }
+  jenkka: { meter: '4/4', say: "jenkka: the Finnish schottische, faster and crisper than the sottiisi (155-170 bpm, shorter notes, no pickup: the Nordic cards, docs/patterns/recommended.md)", bass: '1.......5.......', chords: '....x.......x...' }

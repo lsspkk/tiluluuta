@@ -34,6 +34,8 @@ import { NORDIC_STYLES } from './nordic'
 import { leadAlts, lineAlts, moveAlts } from './moves'
 import { syncopations } from '../theory/rhythm'
 import type { HistoryStep } from './history'
+import { lookOf } from './families'
+import { kitHit } from './kits'
 
 /** An alternative to a lane's bars, picked per chord span or bar (Task 55). */
 export interface LanePattern {
@@ -49,7 +51,15 @@ export interface LanePattern {
   bandWeight?: number
 }
 /** `gain`: the lane's volume in dB (the style studio, 0 or missing = as the style has it). */
-export interface Lane { bars: string[]; vel: Record<string, number>; alts?: LanePattern[]; weight?: number; gain?: number }
+export interface Lane {
+  bars: string[]
+  vel: Record<string, number>
+  alts?: LanePattern[]
+  weight?: number
+  gain?: number
+  /** A real player's phrase (lib/styles/realPlaying.ts, M19): played as it is, never varied by rule. */
+  real?: boolean
+}
 /**
  * A lane's velocity with its volume: the band plays velocity to the power 1.5 (instruments) or 1.6
  * (drums), so `gain` dB is velocity × 10^(dB / 20 / 1.55). Above 127 is fine: the dance band only
@@ -61,7 +71,19 @@ const velOf = (l: Lane, ch: string): number => {
 }
 const lane = (vel: Record<string, number>, ...bars: string[]): Lane => ({ bars, vel })
 
-export interface BassLane { inst: string; lane: Lane; len: number }
+export interface BassLane {
+  inst: string
+  lane: Lane
+  len: number
+  /** How long a real line's notes ring (Lane.real; docs/research/styles/pop.yaml bass.length). */
+  articulation?: Articulation
+}
+/**
+ * A bassist's note lengths (Task 108): `long` holds each note into the next (legato, the pedal feel
+ * that gives weight), else short (staccato, a pulse); `snareGap` cuts a held note on beats 2 and 4
+ * so the snare speaks; `offbeatLonger` plays 8ths on the beat shorter than those off it.
+ */
+export interface Articulation { long: boolean; snareGap?: boolean; offbeatLonger?: boolean }
 export interface ChordLane { inst: string; lane: Lane; len: number; voicing?: VoicingKind; top?: number; octave?: number; strum?: number }
 export interface PartLanes {
   drums: Partial<Record<FunDrum, Lane>>
@@ -79,6 +101,7 @@ export type FunDrum =
   | 'akick' | 'asnare' | 'ahat' | 'ahatOpen' | 'hatPedal' | 'ride' | 'rim' | 'brush' | 'kickSoft' | 'acrash'
   | 'lkick' | 'lsnare' | 'lhat'
   | 'jingle' | 'tamb'
+  | 'tomHi' | 'tomMid' | 'tomLow' // only in the labs' kits (lib/styles/kits.ts)
 
 /** The groove-format drum a kit sample stands for (the pump ducks on every `kick`). */
 const DRUM_OF: Partial<Record<FunDrum, DrumName>> = {
@@ -391,6 +414,7 @@ const withFourParts = (style: FunStyle): FunStyle => ({
 
 /** A lane with its first bar's syncopations as rare alternatives (lib/theory/rhythm.ts). */
 function syncopated(l: Lane): Lane {
+  if (l.real) return l
   const extra = syncopations(l.bars[0]).filter((s) => !l.alts?.some((a) => a.id === s.id)).map((s) => ({ ...s, weight: 1 }))
   return extra.length ? { ...l, alts: [...(l.alts ?? []), ...extra] } : l
 }
@@ -451,6 +475,32 @@ function laneBars(l: Lane, bars: number, note: (ch: string, beat: number, vel: n
   })
 }
 
+/**
+ * A real line's note lengths by the bassists' rules (Articulation; pop.yaml bass.length): each note
+ * against the gap to the next one (across the bar line too): long 95 % of it, short 45 % (an 8th
+ * on the beat 35 %, off it 70 % with offbeatLonger); a held note cut just before beat 2 or 4.
+ */
+function articulate(bars: GrooveNote[][], art: Articulation, beats: number): GrooveNote[][] {
+  const all = bars.flatMap((notes, b) => notes.map((n) => b * beats + n.beat))
+  const total = bars.length * beats
+  return bars.map((notes, b) =>
+    notes.map((n) => {
+      const at = b * beats + n.beat
+      const next = all.find((x) => x > at + 1e-6) ?? (all.length ? all[0] + total : at + beats)
+      const gap = next - at
+      const inBeat = n.beat - Math.floor(n.beat)
+      const share = art.long ? 0.95 : art.offbeatLonger ? (inBeat < 1e-6 ? 0.35 : Math.abs(inBeat - 0.5) < 1e-6 ? 0.7 : 0.45) : 0.45
+      let len = gap * share
+      if (art.snareGap) {
+        // Beats 2 and 4 of the bar (1 and 3 counted from 0) that the note would ring over.
+        const snare = [1, 3].map((x) => x - n.beat).find((d) => d > 0.05 && d < len)
+        if (snare !== undefined) len = snare - 0.05
+      }
+      return { ...n, len: Math.max(0.1, len) }
+    }),
+  )
+}
+
 /** A lane's patterns when it has alternatives: its own bars (a whole bar: `beats`) and the alts. */
 function lanePatterns(l: Lane, note: (ch: string, beat: number, vel: number) => GrooveNote | null, feel: Feel = straight, beats = 4, grid = 4): Pattern[] | undefined {
   if (!l.alts?.length) return undefined
@@ -486,7 +536,8 @@ export function partGroove(style: FunStyle, part: PartLanes): Groove {
   const B = beatsOfStyle(style)
   const G = style.grid ?? 4
   for (const [name, l] of Object.entries(part.drums) as [FunDrum, Lane][]) {
-    const fun = name === 'kick' && style.longKick ? 'kickLong' : name
+    // The family's own kit (lib/styles/kits.ts); the dance kit's names stay as they are.
+    const fun = name === 'kick' && style.longKick ? 'kickLong' : kitHit(lookOf(style.id), name)
     const hit = (_: string, beat: number, vel: number) => ({ beat, len: 0, vel })
     tracks.push({ role: 'drums', drum: DRUM_OF[name] ?? (name as DrumName), fun, human: STILL, bars: laneBars(l, bars, hit, feel, B), patterns: lanePatterns(l, hit, feel, B, G) })
   }
@@ -494,7 +545,9 @@ export function partGroove(style: FunStyle, part: PartLanes): Groove {
     const { inst, len } = part.bass
     const level = style.bassLevel ?? 1
     const note = (ch: string, beat: number, vel: number) => ({ beat, vel: Math.round(vel * level), len: ch === 'd' ? DEAD_NOTE_LEN : len, deg: BASS_DEG[ch] ?? '1', ...(ch === 'T' ? { tie: true } : {}) })
-    tracks.push({ role: 'bass', fun: inst, human: STILL, bars: laneBars(part.bass.lane, bars, note, feel, B), patterns: lanePatterns(part.bass.lane, note, feel, B, G) })
+    const lines = laneBars(part.bass.lane, bars, note, feel, B)
+    const art = part.bass.articulation
+    tracks.push({ role: 'bass', fun: inst, human: STILL, bars: part.bass.lane.real && art ? articulate(lines, art, B) : lines, patterns: lanePatterns(part.bass.lane, note, feel, B, G) })
   }
   for (const c of part.chords) {
     const note = (ch: string, beat: number, vel: number) => ({

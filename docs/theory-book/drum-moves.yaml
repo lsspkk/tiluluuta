@@ -1,0 +1,236 @@
+# The drummer's moves, measured: how ten real drummers held a groove, placed and shaped fills,
+# landed after them, and played ghost notes and accents (Task 79). Written by scripts/gmd-moves.mjs from
+# the Groove MIDI Dataset (Google Magenta, CC BY 4.0; Gillick, Roberts, Engel, Eck, Bamman 2019):
+# every 4/4 "beat" performance of 16 bars or more (fills happen inside them), and the short
+# "fill" clips. Hits on the nearest 16th. A fill bar: two toms or more, or the hat or ride stops in
+# the second half while the hands play the drums. Percentages unless named. Do not edit by hand.
+# The rules these numbers test: drumming.yaml.
+source: data:groove-midi
+
+all:
+  gmd: "every 4/4 file"
+  measured: { performances: 249, bars: 15647 }
+  hold: { say: "consecutive groove bars playing the same skeleton (kick and loud snare, 3/4 of hits shared)", same-as-before: 36.4, same-as-one-of-two-before: 54.5, run-median-bars: 1, runs-of-4-or-more: 5.8 }
+  fills:
+    per-100-bars: 9.3
+    gap-bars:
+      "1": 20.5
+      "2": 10.7
+      "3": 4.4
+      "4": 23.4
+      "5": 2
+      "6": 2.6
+      "7": 2.9
+      "8": 13.5
+      "9-16": 13.3
+      longer: 6.6
+    on-bar-4-of-4: 36.5
+    on-bar-8-of-8: 19.5
+    by-chance: { bar-4-of-4: 25, bar-8-of-8: 12.5 }
+    length: { half: 32.8, bar: 28, three-beats: 25.1, beat: 14 }
+    crescendo: 38.4
+  crash: { after-fill: 28.3, after-fill-with-kick: 26.3, any-downbeat: 10.3 }
+  cymbal-switch: { say: bars where the time-keeper changes between hat and ride, per-100-bars: 6.3, right-after-fill: 25.3, fill-bar-base-rate: 9.3 }
+  dynamics:
+    say: "MIDI velocity medians in groove bars; ghost = an off-backbeat snare under half the backbeat"
+    snare-backbeat: 121
+    snare-other: 43
+    ghost: 34
+    ghost-share-of-off-backbeat-snares: 67.4
+    ghost-steps: { "1": 9.3, "5": 8.1, "7": 10.1, "9": 8.8, "15": 10.3 }
+    hat-on-beat: 85
+    hat-off-beat: 50
+  clips:
+    clips: 647
+    length: { bar: 74.2, beat: 10.6, half: 9.5, three-beats: 5.6 }
+    kind: { snare-to-toms: 73.1, snare: 14.5, toms: 7.7, kick-snare: 4.7 }
+    crescendo: 62.5
+pop:
+  gmd: pop rock punk
+  measured: { performances: 100, bars: 6281 }
+  hold: { say: "consecutive groove bars playing the same skeleton (kick and loud snare, 3/4 of hits shared)", same-as-before: 41.9, same-as-one-of-two-before: 58.3, run-median-bars: 1, runs-of-4-or-more: 7.1 }
+  fills:
+    per-100-bars: 10.7
+    gap-bars:
+      "1": 25.5
+      "2": 9.9
+      "3": 3.6
+      "4": 23.1
+      "5": 1.5
+      "6": 2.7
+      "7": 2.6
+      "8": 12.3
+      "9-16": 12.5
+      longer: 6.2
+    on-bar-4-of-4: 33.2
+    on-bar-8-of-8: 17.7
+    by-chance: { bar-4-of-4: 25, bar-8-of-8: 12.5 }
+    length: { half: 34, bar: 27.7, three-beats: 24.9, beat: 13.4 }
+    crescendo: 39.1
+  crash: { after-fill: 33.8, after-fill-with-kick: 30.5, any-downbeat: 14.4 }
+  cymbal-switch: { say: bars where the time-keeper changes between hat and ride, per-100-bars: 6.4, right-after-fill: 30.4, fill-bar-base-rate: 10.7 }
+  dynamics:
+    say: "MIDI velocity medians in groove bars; ghost = an off-backbeat snare under half the backbeat"
+    snare-backbeat: 127
+    snare-other: 45
+    ghost: 33
+    ghost-share-of-off-backbeat-snares: 65.4
+    ghost-steps: { "1": 9.4, "7": 10.5, "9": 9.6, "10": 7.8, "15": 11.9 }
+    hat-on-beat: 97
+    hat-off-beat: 59
+  clips:
+    clips: 193
+    length: { bar: 71.5, beat: 16.1, half: 7.3, three-beats: 5.2 }
+    kind: { snare-to-toms: 76.2, toms: 9.3, snare: 8.3, kick-snare: 6.2 }
+    crescendo: 52.6
+jazz:
+  gmd: jazz
+  measured: { performances: 35, bars: 2172 }
+  hold: { say: "consecutive groove bars playing the same skeleton (kick and loud snare, 3/4 of hits shared)", same-as-before: 21.6, same-as-one-of-two-before: 31.9, run-median-bars: 1, runs-of-4-or-more: 3 }
+  fills:
+    per-100-bars: 7.6
+    gap-bars:
+      "1": 16.8
+      "2": 16.1
+      "3": 7.3
+      "4": 19
+      "5": 2.2
+      "6": 0.7
+      "7": 3.6
+      "8": 7.3
+      "9-16": 19
+      longer: 8
+    on-bar-4-of-4: 30.3
+    on-bar-8-of-8: 14.5
+    by-chance: { bar-4-of-4: 25, bar-8-of-8: 12.5 }
+    length: { half: 38.2, three-beats: 30.9, bar: 21.8, beat: 9.1 }
+    crescendo: 39.4
+  crash: { after-fill: 21.4, after-fill-with-kick: 17.6, any-downbeat: 6.7 }
+  cymbal-switch: { say: bars where the time-keeper changes between hat and ride, per-100-bars: 4.9, right-after-fill: 28, fill-bar-base-rate: 7.6 }
+  dynamics:
+    say: "MIDI velocity medians in groove bars; ghost = an off-backbeat snare under half the backbeat"
+    snare-backbeat: 73
+    snare-other: 44
+    ghost: 26
+    ghost-share-of-off-backbeat-snares: 34.1
+    ghost-steps: { "1": 8, "2": 9.5, "3": 8.7, "5": 8.8, "9": 9.6 }
+    hat-on-beat: 61
+    hat-off-beat: 64
+  clips:
+    clips: 51
+    length: { bar: 74.5, beat: 9.8, three-beats: 7.8, half: 7.8 }
+    kind: { snare-to-toms: 74.5, toms: 11.8, snare: 11.8, kick-snare: 2 }
+    crescendo: 57.1
+bossa:
+  gmd: latin
+  measured: { performances: 44, bars: 3503 }
+  hold: { say: "consecutive groove bars playing the same skeleton (kick and loud snare, 3/4 of hits shared)", same-as-before: 40.4, same-as-one-of-two-before: 55.8, run-median-bars: 1, runs-of-4-or-more: 7.6 }
+  fills:
+    per-100-bars: 8.5
+    gap-bars:
+      "1": 23.4
+      "2": 14.2
+      "3": 5
+      "4": 18.8
+      "5": 2.7
+      "6": 3.8
+      "7": 2.7
+      "8": 8.8
+      "9-16": 11.5
+      longer: 9.2
+    on-bar-4-of-4: 38.4
+    on-bar-8-of-8: 19.2
+    by-chance: { bar-4-of-4: 25, bar-8-of-8: 12.5 }
+    length: { half: 35.4, bar: 30, three-beats: 23.9, beat: 10.8 }
+    crescendo: 34.2
+  crash: { after-fill: 12, after-fill-with-kick: 11.6, any-downbeat: 6.5 }
+  cymbal-switch: { say: bars where the time-keeper changes between hat and ride, per-100-bars: 9.6, right-after-fill: 16.6, fill-bar-base-rate: 8.5 }
+  dynamics:
+    say: "MIDI velocity medians in groove bars; ghost = an off-backbeat snare under half the backbeat"
+    snare-backbeat: 42
+    snare-other: 46
+    ghost: 12
+    ghost-share-of-off-backbeat-snares: 12.4
+    ghost-steps: { "2": 8, "5": 10, "7": 9.3, "10": 8.1, "13": 8.3 }
+    hat-on-beat: 61
+    hat-off-beat: 49
+  clips:
+    clips: 46
+    length: { bar: 84.8, beat: 8.7, half: 4.3, three-beats: 2.2 }
+    kind: { snare-to-toms: 71.7, snare: 17.4, kick-snare: 10.9 }
+    crescendo: 73.8
+folk:
+  gmd: country reggae
+  measured: { performances: 6, bars: 403 }
+  hold: { say: "consecutive groove bars playing the same skeleton (kick and loud snare, 3/4 of hits shared)", same-as-before: 54.9, same-as-one-of-two-before: 63.5, run-median-bars: 1, runs-of-4-or-more: 10.1 }
+  fills:
+    per-100-bars: 14.4
+    gap-bars:
+      "1": 17.3
+      "2": 5.8
+      "3": 5.8
+      "4": 19.2
+      "5": 5.8
+      "7": 11.5
+      "8": 23.1
+      "9-16": 9.6
+      longer: 1.9
+    on-bar-4-of-4: 43.1
+    on-bar-8-of-8: 24.1
+    by-chance: { bar-4-of-4: 25, bar-8-of-8: 12.5 }
+    length: { bar: 39.7, half: 31, beat: 15.5, three-beats: 13.8 }
+    crescendo: 48.2
+  crash: { after-fill: 9.1, after-fill-with-kick: 9.1, any-downbeat: 2.5 }
+  cymbal-switch: { say: bars where the time-keeper changes between hat and ride, per-100-bars: 1.7, right-after-fill: 71.4, fill-bar-base-rate: 14.4 }
+  dynamics:
+    say: "MIDI velocity medians in groove bars; ghost = an off-backbeat snare under half the backbeat"
+    snare-backbeat: 42
+    snare-other: 38
+    ghost: 11
+    ghost-share-of-off-backbeat-snares: 24.6
+    ghost-steps: { "1": 9.7, "2": 8.5, "5": 19.6, "11": 12.7, "15": 9 }
+    hat-on-beat: 55
+    hat-off-beat: 51
+  clips:
+    clips: 43
+    length: { bar: 72.1, half: 18.6, beat: 7, three-beats: 2.3 }
+    kind: { snare-to-toms: 62.8, snare: 18.6, toms: 14, kick-snare: 4.7 }
+    crescendo: 72.2
+chill:
+  gmd: hiphop soul funk
+  measured: { performances: 64, bars: 3288 }
+  hold: { say: "consecutive groove bars playing the same skeleton (kick and loud snare, 3/4 of hits shared)", same-as-before: 30.2, same-as-one-of-two-before: 60.8, run-median-bars: 1, runs-of-4-or-more: 3.8 }
+  fills:
+    per-100-bars: 7.9
+    gap-bars:
+      "1": 6.6
+      "2": 6.6
+      "3": 3.8
+      "4": 33.8
+      "5": 1.4
+      "6": 2.8
+      "7": 1.4
+      "8": 23.9
+      "9-16": 15
+      longer: 4.7
+    on-bar-4-of-4: 45.2
+    on-bar-8-of-8: 27
+    by-chance: { bar-4-of-4: 25, bar-8-of-8: 12.5 }
+    length: { bar: 27.8, three-beats: 25.9, half: 23.9, beat: 22.4 }
+    crescendo: 38.6
+  crash: { after-fill: 42.1, after-fill-with-kick: 41.7, any-downbeat: 9.6 }
+  cymbal-switch: { say: bars where the time-keeper changes between hat and ride, per-100-bars: 3.7, right-after-fill: 27.9, fill-bar-base-rate: 7.9 }
+  dynamics:
+    say: "MIDI velocity medians in groove bars; ghost = an off-backbeat snare under half the backbeat"
+    snare-backbeat: 127
+    snare-other: 37
+    ghost: 31
+    ghost-share-of-off-backbeat-snares: 73.5
+    ghost-steps: { "1": 9, "5": 8.2, "7": 14.2, "9": 11.4, "15": 14 }
+    hat-on-beat: 90
+    hat-off-beat: 43
+  clips:
+    clips: 203
+    length: { bar: 72.4, half: 10.7, beat: 9.7, three-beats: 7.1 }
+    kind: { snare-to-toms: 77, snare: 15.3, kick-snare: 5.1, toms: 2.6 }
+    crescendo: 65.3

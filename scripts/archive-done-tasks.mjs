@@ -25,7 +25,7 @@ function taskNumber(block) {
 }
 
 function isDone(block) {
-  return /\*\*Status:\*\*\s+done/.test(block)
+  return /^(\*\*)?Status:(\*\*)?\s+done/m.test(block)
 }
 
 // ── Read todo.md ─────────────────────────────────────────────────────────────

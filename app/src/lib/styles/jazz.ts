@@ -177,15 +177,18 @@ const JAZZVALSSI: FunStyle = {
 }
 
 // ---------- Bossa: bossa nova (genres.yaml bossa) ----------
-// The surdo-like kick of the latin drummers' commonest bar (drums.yaml latin: x..xx..xx..xx..x),
-// the cross-stick clave 3-2, a shaker in 16ths, the pedal hat on the off-beats (28 % of bars); the
+// The kick plays the surdo, 1 and 3 each with a softer 8th before it, the bass's own rhythm (MusicRadar,
+// Brit+Co: drum-musicradar-bossa, drum-britco-bossa); the cross-stick bossa clave over two bars: 1,
+// the and of 2, 4, then 2 and the and of 3 (drum-britco-bossa; Task 109 corrected both: the kick was
+// written twice as fast as the bass, the clave had a stray hit); a shaker in 16ths, the pedal hat on
+// the off-beats (28 % of bars); the
 // bass root and fifth with the dotted-quarter push (TalkingBass); the nylon guitar's chord on 1, top
 // notes on 2 and the accented "and" of 3 (Guitar World's three steps), or João Gilberto's
 // syncopated chords; a warm electric piano and a flute in the chorus.
 
 const BOSSA_DRUMS = (v: number): PartLanes['drums'] => ({
-  kickSoft: lane({ x: v, g: v - 16 }, 'x..gx..gx..gx..g'),
-  rim: lane({ x: v - 8 }, 'x..x..x.....x...', '....x...x.......'),
+  kickSoft: lane({ x: v, g: v - 16 }, 'x.....g.x.....g.'),
+  rim: lane({ x: v - 8 }, 'x.....x.....x...', '....x.....x.....'),
   shaker: lane({ x: 40, g: 24 }, 'xgggxgggxgggxggg'),
   hatPedal: lane({ x: 44 }, '..x...x...x...x.'),
 })

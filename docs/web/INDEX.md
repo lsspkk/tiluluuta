@@ -298,3 +298,214 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | style-nng-glanceable-fonts | 2026-12-10 | https://www.nngroup.com/articles/glanceable-fonts/ | NN/g glanceable fonts: all caps helps glancing at a short label, hurts longer text |
 | style-stanford-all-caps | 2026-12-10 | https://uit.stanford.edu/accessibility/learn-about/typography/all-caps | Stanford accessibility: all caps reduces readability; set caps with CSS text-transform, not typed |
 | pad-ableton-push2-colors | 2026-12-10 | https://www.ableton.com/en/manual/using-push-2 | Ableton Push 2 manual: pads take the track colour, subtle shades show state |
+| bass-bassmag-back-to-roots | 2026-12-10 | https://bassmagazine.com/issues/issue-9/jazz-concepts-back-to-the-roots/ | Bass Magazine: walking bass, root on 1, chord/scale tones on 2-3, chromatic approach on 4 |
+| bass-guitarworld-walking-approach | 2026-12-10 | https://www.guitarworld.com/lessons/how-to-combine-chords-and-walking-basslines-on-guitar | Guitar World: walking basslines with chromatic approach notes a semitone above or below the next root |
+| bass-talkingbass-approach-notes | 2026-12-10 | https://www.talkingbass.net/approach-notes/ | TalkingBass: diatonic and chromatic approach notes, placement before the chord change |
+| bass-yamaha-walking | 2026-12-10 | https://hub.yamaha.com/guitars/bass/how-to-construct-walking-basslines | Yamaha Hub: how to construct walking basslines, half-step pull into the next root |
+| bass-musicradar-root-notes | 2026-12-10 | https://www.musicradar.com/how-to/write-bassline-root-notes | MusicRadar: writing basslines by working around root notes |
+| bass-notreble-connecting-chords | 2026-12-10 | https://www.notreble.com/buzz/2014/05/28/connecting-chords-a-guide-to-playing-fluid-bass-lines/ | No Treble: connecting chords, fluid bass lines |
+| comp-pianowithjonny-guide | 2026-12-10 | https://pianowithjonny.com/piano-lessons/jazz-piano-comping-guide-beginner-to-pro/ | PianoWithJonny: jazz comping guide, rhythms (Charleston) and shell voicings |
+| comp-wiki-comping | 2026-12-10 | https://en.wikipedia.org/wiki/Comping_(jazz) | Wikipedia: comping in jazz |
+| ballad-berklee-piano-songwriting | 2026-12-10 | https://online.berklee.edu/takenote/simple-piano-tips-for-songwriters/ | Berklee: keyboard approaches for songwriting, sparse verse building to chorus |
+| ballad-pwj-accompaniment-6-steps | 2026-12-10 | https://pianowithjonny.com/piano-lessons/piano-accompaniment-6-steps-from-beginner-to-pro/ | PianoWithJonny: piano accompaniment in 6 steps, beginner to pro |
+| vl-berklee-voice-leading | 2026-12-10 | https://online.berklee.edu/takenote/voice-leading-paradigms-for-harmony-in-music-composition/ | Berklee: voice leading principles, common tones, smooth connection in pop/jazz |
+| vl-wiki-voice-leading | 2026-12-10 | https://en.wikipedia.org/wiki/Voice_leading | Wikipedia: voice leading, common tones, law of the shortest way |
+| fill-musicradar-5-steps | 2026-12-10 | https://www.musicradar.com/tuition/tech/learn-how-drum-fills-work-in-5-easy-steps-639154 | MusicRadar: how drum fills work, fills at phrase ends, crash on 1 |
+| fill-ni-drum-fills | 2026-12-10 | https://www.native-instruments.com/blogs/blog/drum-fills | Native Instruments: drum fills, placement and length |
+| fill-drumeo-beginner | 2026-12-10 | https://www.drumeo.com/beat/beginner-drum-fills/ | Drumeo: beginner drum fills, last bar of four-bar phrase |
+| drums-drumlessons-half-time | 2026-12-10 | https://www.drumlessons.com/?p=279 | DrumLessons: half-time drum beats, cross-stick |
+| drums-oak-pop-contrast | 2026-12-10 | https://www.thenational.academy/teachers/programmes/music-secondary-ks4-aqa/units/intro-to-pop-music/lessons/composing-a-drum-beat-and-contrast-in-pop-song-structure | Oak National Academy: drum beat and contrast between verse and chorus |
+| swing-pwj-two-feel | 2026-12-10 | https://pianowithjonny.com/piano-lessons/how-to-play-a-two-feel-bass-line-on-piano/ | PianoWithJonny: two-feel bass line, half notes on 1 and 3 vs walking |
+| swing-instrumentalist-drumset | 2026-12-10 | https://theinstrumentalist.com/august-2013/swing-drumset-basics | The Instrumentalist: swing drumset basics, ride, hat on 2 and 4, feathered kick |
+| theory-omt-embellishing-tones | 2026-12-10 | https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/ | Open Music Theory: embellishing tones (passing, neighbour, appoggiatura, anticipation, suspension), CC BY-SA |
+| theory-omt-chords-satb | 2026-12-10 | https://viva.pressbooks.pub/openmusictheory/chapter/chords-in-satb-style/ | Open Music Theory: chords in SATB style, range, spacing, doubling |
+| lib-music21-voiceleading | 2026-12-10 | https://www.music21.org/music21docs/moduleReference/moduleVoiceLeading.html | music21 voiceLeading module: VoiceLeadingQuartet, parallel and hidden fifths checks |
+| gen-accomontage-paper | 2026-12-10 | https://ar5iv.labs.arxiv.org/html/2108.11213 | AccoMontage (ISMIR 2021): piano accompaniment by phrase selection from POP909 and style transfer, CC BY 4.0 paper |
+| data-pop909-license | 2026-12-10 | https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/LICENSE | POP909 dataset LICENSE file (primary) |
+| data-pop909-readme | 2026-12-10 | https://github.com/music-x-lab/POP909-Dataset | POP909: 909 pop songs, piano arrangements (melody, bridge, piano tracks), beat and chord annotations |
+| data-filobass-about | 2026-12-10 | https://aim-qmul.github.io/FiloBass/about | FiloBass: 48 jazz bass transcriptions, research-only access terms |
+| data-wjazzd-overview | 2026-12-10 | https://jazzomat.hfm-weimar.de/dbformat/dboverview.html | Weimar Jazz Database overview: solos, beat track with bass pitch, chords; licence |
+| ui-babich-list-vs-grid | 2026-12-10 | https://babich.biz/blog/mobile-ux-design-list-view-and-grid-view | Babich: mobile list view vs grid view, details in lists, pictures in grids, grids scroll more |
+| ui-m3-tabs-usage | 2026-12-10 | https://www.sap.com/design-system/fiori-design-android/v26-4/components/m3-standard-components/tabs/usage | M3 tabs usage (SAP Fiori Android): group similar content at the same level, primary vs secondary tabs |
+| swing-friberg-ratio-tempo | 2026-12-11 | https://acoustics.org/pressroom/httpdocs/137th/friberg.html | Friberg & Sundström: swing ratio of jazz drummers falls with tempo (3.5:1 slow to 1:1 fast) |
+| swing-attack-daw-swing | 2026-12-11 | https://attackmagazine.com/technique/passing-notes/daw-drum-machine-swing/2 | Attack: swing in DAWs and drum machines, MPC/Linn swing percentages 50-75% |
+| harm-hooktheory-1300-songs | 2026-12-11 | https://www.hooktheory.com/blog/i-analyzed-the-chords-of-1300-popular-songs-for-patterns-this-is-what-i-found/ | Hooktheory: chords of 1300 popular songs, I-V-vi-IV, chord use by degree, transitions |
+| data-slakh2100 | 2026-12-11 | https://interactiveaudiolab.github.io/resources/datasets/slakh.html | Slakh2100: 2100 Lakh MIDI songs with bass, piano, guitar, drums tracks; CC BY 4.0 |
+| harm-hooktheory-inversions | 2026-12-11 | https://www.hooktheory.com/blog/statistical-study-inversions-slash-chords-popular-music/ | Hooktheory: statistical study of inversions and slash chords in popular music (G/B to Am, C/E to F) |
+| harm-landr-slash-chords | 2026-12-11 | https://blog.landr.com/slash-chords | LANDR: slash chords add movement, C G/B Am walk-down bass |
+| harm-jazzpianosite-line-cliches | 2026-12-11 | https://www.thejazzpianosite.com/jazz-piano-lessons/jazz-chord-progressions/line-cliches/ | Jazz Piano Site: line cliches, a stepwise line against a stationary chord (m, m(maj7), m7, m6) |
+| harm-omt-tendency-tones | 2026-12-11 | https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_1e_(Wharton_and_Shaffer_Eds)/02%3A_Voice-Leading_and_Model_Composition/2.12%3A_Strict_Four-Voice_Composition_-_Tendency_Tones_and_Functional_Harmonic_Dissonances | Open Music Theory: tendency tones and functional dissonances (leading tone up, dissonance down by step) |
+| harm-milne-dominant-seventh | 2026-12-11 | https://milnepublishing.geneseo.edu/fundamentals-function-form/chapter/19-the-dominant-seventh-chord/ | Fundamentals, Function and Form: the dominant seventh chord, 7 and 4 tendency tones resolve |
+| harm-wiki-secondary-chord | 2026-12-11 | https://en.wikipedia.org/wiki/Secondary_chord | Wikipedia: secondary chords, V/x secondary dominants |
+| harm-landr-secondary-dominants | 2026-12-11 | https://blog.landr.com/secondary-dominants | LANDR: secondary dominants add drama, V of vi and others in pop |
+| harm-landr-pedal-point | 2026-12-11 | https://blog.landr.com/pedal-point | LANDR: pedal point, a single bass note under changing chords |
+| harm-hooktheory-pedal | 2026-12-11 | https://www.hooktheory.com/blog/pedal-harmony-hooktheory-i-excerpt/ | Hooktheory: pedal harmony, tonic pedal, repeated degree under changing chords |
+| harm-hooktheory-suspended | 2026-12-11 | https://www.hooktheory.com/blog/suspended-chords/ | Hooktheory: suspended chords, sus4 in cadences, Vsus4 V I |
+| harm-musicradar-suspensions | 2026-12-11 | https://musicradar.com/how-to/the-easy-guide-to-music-theory-how-to-use-suspensions-and-suspended-chords | MusicRadar: suspensions and suspended chords, 4-3 resolution |
+| harm-splice-lofi-chords | 2026-12-11 | https://splice.com/blog/lo-fi-chord-progressions/ | Splice: lo-fi chord progressions, maj7 m7 9ths, voicings |
+| harm-ni-lofi-chords | 2026-12-11 | https://www.native-instruments.com/blogs/blog/lo-fi-chord-progressions | Native Instruments: lo-fi chord progressions and voicings |
+| nfolk-4tu-melodic-beat-data | 2026-12-11 | https://data.4tu.nl/datasets/b722ff25-578a-4c9a-9082-b55e69a023b4 | 4TU dataset: The Melodic beat, asymmetry in polska performance (Misgeld, Holzapfel, Kallioinen, Ahlbäck), CSV beat annotations |
+| nfolk-centria-tune-to-togetherness | 2026-12-11 | https://net.centria.fi/wp-content/uploads/2023/02/From-tune-to-togetherness.pdf | Centria: From tune to togetherness, folk music arranging methods (keys, chords, scales) |
+| var-soundfly-theme-variation-hiphop | 2026-12-11 | https://flypaper.soundfly.com/produce/the-importance-of-theme-and-variation-in-hip-hop-beat-making/ | Soundfly: theme and variation in hip-hop beat making, change one element every 4-8 bars |
+| var-ni-loops-in-music | 2026-12-11 | https://www.native-instruments.com/blogs/blog/loops-in-music | Native Instruments: loops in music, varying the second half of a loop |
+| var-sos-unlooping | 2026-12-11 | https://www.soundonsound.com/techniques/unlooping-loop | Sound On Sound: unlooping the loop, variation techniques |
+| var-musicradar-end-bar-cuts | 2026-12-11 | https://www.musicradar.com/tuition/tech/how-to-breathe-life-into-loops-with-end-bar-cuts-and-drops-555173 | MusicRadar: end-bar cuts and drops to breathe life into loops |
+| ui-logic-drummer-editor | 2026-12-11 | https://help.apple.com/logicpro/mac/10.4/en.lproj/lgcp898c7532.html | Apple: Logic Drummer editor, XY pad complexity/loudness, fills, per-piece variation |
+| ui-elektronauts-trig-conditions | 2026-12-11 | https://www.elektronauts.com/t/trig-condition-vs-probability/133488 | Elektronauts: trig conditions (A:B cycles, fill) vs probability |
+| ui-sos-ableton-generators | 2026-12-11 | https://www.soundonsound.com/techniques/ableton-live-12-midi-generators | Sound On Sound: Ableton Live 12 MIDI generators (rhythm, seed, euclidean) |
+| ui-ableton-midi-tools-manual | 2026-12-11 | https://www.ableton.com/en/live-manual/12/midi-tools/ | Ableton Live 12 manual: MIDI tools, generators and transformations, auto apply |
+| ui-musicradar-xo-review | 2026-12-11 | https://musicradar.com/reviews/xln-audio-xo | MusicRadar review: XLN XO playground, combine and randomize patterns, accept/cancel |
+| ui-sos-scaler2 | 2026-12-11 | https://www.soundonsound.com/reviews/plugin-boutique-scaler-2 | Sound On Sound review: Scaler 2, chord variations, voicings, performance patterns |
+| gen-ujam-lofi-guide | 2026-12-11 | https://www.ujam.com/tutorials/the-ultimate-guide-to-lofi-hip-hop/ | UJAM: ultimate guide to lofi hip hop, swing, drums, chords |
+| gen-ableton-swing-tips | 2026-12-11 | https://www.ableton.com/en/blog/get-swing-drum-programming-tips/ | Ableton: get that swing, drum programming tips |
+| gen-musicradar-80s-synth-track | 2026-12-11 | https://www.musicradar.com/how-to/how-to-make-an-80s-style-synth-track-in-your-daw | MusicRadar: how to make an 80s-style synth track (drums, bass, arps) |
+| gen-musicradar-arps-riffs | 2026-12-11 | https://www.musicradar.com/news/producers-guide-arps-riffs-sequences | MusicRadar: producer guide to arps, riffs and sequences |
+| gen-landr-kpop | 2026-12-11 | https://blog.landr.com/what-is-k-pop | LANDR: what is K-pop, production tips, beat switches |
+| gen-soundtrap-kpop | 2026-12-11 | https://blog.soundtrap.com/k-pop-music/ | Soundtrap: K-pop production step by step, structure and breaks |
+| gen-pwj-piano-accompaniment | 2026-12-11 | https://pianowithjonny.com/piano-lessons/piano-accompaniment-6-steps-from-beginner-to-pro/ | PianoWithJonny: piano accompaniment 6 steps, inversions, syncopation, extensions |
+| gen-ujam-piano-ballads | 2026-12-11 | https://www.ujam.com/tutorials/how-to-write-piano-ballads/ | UJAM: how to write piano ballads, sparse verse, build to chorus |
+| gen-guitarworld-acoustic-strumming | 2026-12-11 | https://www.guitarworld.com/acoustic-nation/acoustic-guitar-strumming-patterns | Guitar World: acoustic strumming patterns, accents, muted strums, rests |
+| gen-musicradar-bigband-drums | 2026-12-11 | https://www.musicradar.com/tuition/drums/guide-to-big-band-drumming-key-techniques-618085 | MusicRadar: big band drumming key techniques, ride, feathering, setups |
+| ux-ucla-three-options | 2026-12-11 | https://anderson-review.ucla.edu/as-few-as-three-options-can-be-too-many-for-online-shoppers | UCLA Anderson: as few as three options can be too many (anticipated regret) |
+| ux-kolenda-four-options | 2026-12-11 | https://nickkolenda.com/newsletter/2024-02-02 | Kolenda: show four options or fewer, group larger sets |
+| ux-bws-children | 2026-12-11 | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8516750/ | Best-worst scaling vs Likert ratings with young children (reliability) |
+| ux-nng-common-region | 2026-12-11 | https://www.nngroup.com/articles/common-region/ | NN/g: common region, items inside one boundary read as a group; tinted backgrounds or borders make sections, override proximity |
+| ux-nng-image-vs-list-nav | 2026-12-12 | https://www.nngroup.com/articles/image-vs-list-mobile-navigation/ | NN/g: image grids vs lists for mobile navigation (about 4 image items visible) |
+| ux-spotify-browse-art | 2026-12-12 | https://creativebloq.com/news/spotify-playlist-covers | Creative Bloq: bespoke genre artwork in Spotify Browse (Vasava) |
+| ux-baymard-category-page | 2026-12-12 | https://baymard.com/blog/ecommerce-category-page | Baymard: category pages, subcategory tiles, grouping |
+| ux-spotify-duotone-transform | 2026-12-12 | https://www.transformmagazine.net/articles/2015/spotify-gets-visceral/ | Transform: duotone makes any supplied photo recognisably on-brand |
+| art-bluenote-covers | 2026-12-12 | https://en.wikipedia.org/wiki/Album_covers_of_Blue_Note_Records | Wikipedia: Blue Note covers, Reid Miles, duotone photos and bold type |
+| art-synthwave-outrun | 2026-12-12 | https://medium.com/@cywjoel/outrun-the-aesthetic-deconstructed-dbd3cd8679b7 | Outrun aesthetic deconstructed: striped sun, grid, neon magenta/cyan, chrome |
+| art-synthwave-trend | 2026-12-12 | https://trends.daisyui.com/trend/synthwave-outrun/ | daisyUI trends: synthwave/outrun design overview, palette, UI caveats |
+| art-lofi-wikipedia | 2026-12-12 | https://en.wikipedia.org/wiki/Lofi_hip_hop | Wikipedia: lofi hip hop, the Lofi Girl anime visual anchor |
+| art-linocut-trend | 2026-12-12 | https://creativemarket.com/blog/linocut-graphics-and-effects | Creative Market: linocut graphics and effects, history and look |
+| art-risograph-guide | 2026-12-12 | https://dribbble.com/stories/2020/03/02/intro-to-risograph | Dribbble: intro to risograph printing, spot inks, overprint, misregistration |
+| art-chat2svg | 2026-12-12 | https://arxiv.org/html/2411.16602v2 | Chat2SVG: LLM writes SVG templates from primitives, refined; LLMs good at simple shapes |
+| art-pattern-designer-poisson | 2026-12-12 | https://blog-a3m.pages.dev/blog/building-pattern-designer | Pattern designer: icons scattered with Poisson disk sampling, spacing control |
+| art-generative-svg-starter | 2026-12-12 | https://dev.to/georgedoescode/a-generative-svg-starter-kit-5cm1 | George Francis: generative SVG starter kit, viewBox-relative drawing, seeded random |
+| lic-game-icons | 2026-12-12 | https://game-icons.net/about.html | game-icons.net about: icons CC BY 3.0, credit the author per icon |
+| ux-nng-carousel-usability | 2026-12-12 | https://www.nngroup.com/articles/designing-effective-carousels/ | NN/g: designing effective carousels (arrows, dots, swipe, visible next item) |
+| xmas-hoffman-silent-night | 2026-12-13 | https://app.hoffmanacademy.com/blog/silent-night-sheet-music | Silent Night: 6/8 left hand dotted 8th-16th-8th figure, siciliana lilt; 3/4 lullaby version common |
+| xmas-pianote-silent-night | 2026-12-13 | https://www.pianote.com/blog/?p=6700 | Pianote: Silent Night, broken-chord left hand, 6 eighths G-B-D-G-D-B-G fit 6/8 |
+| xmas-thomann-classic | 2026-12-13 | https://www.thomannmusic.com/blog/?p=10107079 | Thomann: what makes a Christmas song (sleigh bells, glockenspiel phrases, soft chorus synth) |
+| xmas-wiki-spector-gift | 2026-12-13 | https://en.wikipedia.org/wiki/A_Christmas_Gift_for_You_from_Phil_Spector | Spector's Christmas album: Wall of Sound on Christmas standards (Rudolph included) |
+| xmas-musicradar-be-my-baby | 2026-12-13 | https://www.musicradar.com/news/drums/classic-drum-sounds-be-my-baby-590941 | MusicRadar: Hal Blaine's Be My Baby beat |
+| xmas-avclub-be-my-baby | 2026-12-13 | https://avclub.com/kick-kick-kick-snare-repeat-15-songs-that-borrow-the-1798240471 | AV Club: kick kick kick snare, songs borrowing the Be My Baby intro |
+| ux-polaris-illustrations | 2026-12-13 | https://polaris.shopify.com/design/illustrations | Shopify Polaris: illustrations use whites, greys and two or three colours each |
+| ux-lenovo-illustration | 2026-12-13 | https://brandworld.lenovo.com/visual-identity/illustration/ | Lenovo: base all illustration colours on the brand palette, exact HEX |
+| ux-backbase-illustration-theming | 2026-12-13 | https://designsystem.backbase.com/latest/theming/illustration-theming-RklF1fpz | Backbase: illustrations coloured through colour tokens |
+| xmas-wiki-sylvian-joululaulu | 2026-12-13 | https://en.wikipedia.org/wiki/Sylvian_joululaulu | Sylvian joululaulu: Topelius 1853, melody Karl Collan |
+| xmas-wiki-dejlig-er-jorden | 2026-12-13 | https://en.wikipedia.org/wiki/Dejlig_er_jorden | Dejlig er jorden / Maa on niin kaunis: Silesian melody Schönster Herr Jesu |
+| xmas-fi-wiki-sylvian | 2026-12-13 | https://fi.wikipedia.org/wiki/Sylvian_joululaulu | Sylvian joululaulu (Finnish Wikipedia) |
+| xmas-fi-wiki-maa-on-niin-kaunis | 2026-12-13 | https://fi.wikipedia.org/wiki/Maa_on_niin_kaunis | Maa on niin kaunis (Finnish Wikipedia) |
+| xmas-nuotit-sylvian | 2026-12-13 | https://nuotit.info/savellykset/sylvian-joululaulu/ | nuotit.info: Sylvian joululaulu free score page (Collan, Topelius/Korpilahti) |
+| fmt-chordpro-grid | 2026-12-13 | https://chordpro.org/beta/directives-env_grid/ | ChordPro start_of_grid: chord grid, one cell per beat, bar lines, repeats, voltas |
+| fmt-chordpro-cheatsheet | 2026-12-13 | https://chordpro.org/beta/chordpro-cheat_sheet/ | ChordPro 6 cheat sheet: directives incl. metadata (title, key, time, tempo) |
+| fmt-ireal-renderer | 2026-12-13 | https://www.npmjs.com/package/ireal-renderer | ireal-renderer: iReal Pro charts, rows of 16 cells, irealb schema |
+| fmt-pyrealparser | 2026-12-13 | https://github.com/drs251/pyRealParser | pyRealParser: parse iReal Pro URLs (bars, time signatures, sections) |
+| data-choco | 2026-12-13 | https://github.com/smashub/choco | ChoCo chord corpus: 18 sources in JAMS JSON, jazz (JAAH) and pop partitions, per-partition licences |
+| data-chordonomicon | 2026-12-13 | https://github.com/spyroskantarelis/chordonomicon | Chordonomicon: 666k user-made chord progressions (CSV, MIT stated), no bar timing |
+| xmas-chords-sylvian-gte | 2026-12-13 | https://www.guitartabsexplorer.com/misc-christmas/sylvian-joululaulu-chords | Sylvian joululaulu chord chart (user-made, Cm key, 12/8) |
+| xmas-chords-rudolph-gte | 2026-12-13 | https://www.guitartabsexplorer.com/autry-gene/rudolph-the-red-nosed-reindeer-chords | Rudolph chord chart, Gene Autry version |
+| xmas-chords-silent-night-riffspot | 2026-12-13 | https://riffspot.com/music/chords-and-lyrics/silent-night/ | Silent Night chords (riffspot) |
+| style-smashing-text-over-images | 2026-12-13 | https://smashingmagazine.com/2023/08/designing-accessible-text-over-images-part1 | Smashing: accessible text over images, scrims, overlays, 4.5:1 contrast |
+| style-ishadeed-text-over-image | 2026-12-13 | https://ishadeed.com/article/handling-text-over-image-css/ | Ishadeed: handling text over image in CSS, gradient overlay tests |
+| prog-wiki-axis | 2026-12-13 | https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression | I–V–vi–IV (Axis) progression, songs that use it |
+| prog-wiki-50s | 2026-12-13 | https://en.wikipedia.org/wiki/50s_progression | 50s / doo-wop progression I–vi–IV–V |
+| prog-wiki-andalusian | 2026-12-13 | https://en.wikipedia.org/wiki/Andalusian_cadence | Andalusian cadence i–VII–VI–V |
+| prog-wiki-royal-road | 2026-12-13 | https://en.wikipedia.org/wiki/Royal_road_progression | Royal road progression IV–V–iii–vi (J-pop) |
+| prog-wiki-pachelbel | 2026-12-13 | https://en.wikipedia.org/wiki/Pachelbel%27s_Canon | Pachelbel's Canon, the canon progression |
+| prog-wiki-ii-v-i | 2026-12-13 | https://en.wikipedia.org/wiki/Ii%E2%80%93V%E2%80%93I_progression | ii–V–I progression in jazz, major and minor |
+| prog-wiki-12-bar-blues | 2026-12-13 | https://en.wikipedia.org/wiki/Twelve-bar_blues | Twelve-bar blues forms incl. jazz blues |
+| prog-wiki-rhythm-changes | 2026-12-13 | https://en.wikipedia.org/wiki/Rhythm_changes | Rhythm changes: A I–vi–ii–V, bridge III7–VI7–II7–V7 |
+| prog-wiki-circle | 2026-12-13 | https://en.wikipedia.org/wiki/Circle_progression | Circle progression (cycle of fifths), Autumn Leaves-like |
+| prog-wiki-turnaround | 2026-12-13 | https://en.wikipedia.org/wiki/Turnaround_(music) | Turnaround I–vi–ii–V and variants |
+| prog-wiki-mixolydian-rock | 2026-12-13 | https://en.wikipedia.org/wiki/I%E2%80%93IV%E2%80%93V%E2%80%93I | I–IV–V–I and three-chord songs |
+| xmas-chords-varpunen-gte | 2026-12-13 | https://www.guitartabsexplorer.com/misc-christmas/varpunen-jouluaamuna-chords | Varpunen jouluaamuna chord chart (user-made, Cm) |
+| xmas-chords-varpunen-ug | 2026-12-13 | https://es.ultimate-guitar.com/tab/3454430 | Varpunen jouluaamuna chords (UG, Am, Suvi Teräsniska version) |
+| xmas-chords-taivas-ug | 2026-12-13 | https://tabs.ultimate-guitar.com/tab/2230801 | Taivas sylissäni chords (UG, Suvi Teräsniska) |
+| xmas-chords-himlen-gte | 2026-12-13 | https://www.guitartabsexplorer.com/misc-christmas/himlen-i-mitt-fang-chords | Himlen i mitt fang (Taivas sylissäni original) chord chart, Am |
+| xmas-wiki-carola | 2026-12-13 | https://en.wikipedia.org/wiki/Carola_H%C3%A4ggkvist | Carola Häggkvist: co-wrote Himlen i min famn (Jul i Betlehem, 1999) |
+| xmas-fg-varpunen-hpstr | 2026-12-13 | https://webshop.fennicagehrman.fi/page/product/varpunen-jouluaamuna/1131156 | Fennica Gehrman: Varpunen jouluaamuna for voice and orchestra, parts for harp and strings |
+| xmas-fg-varpunen-trio | 2026-12-13 | https://webshop.fennicagehrman.fi/page/product/9790550165298 | Fennica Gehrman: Varpunen jouluaamuna trio arr. Pärssinen 2020 (3/4, Moderato con calore) |
+| xmas-chords-taivas-ug2 | 2026-12-13 | https://tabs.ultimate-guitar.com/tab/6699446 | Taivas sylissäni chords (UG 6699446, the user's pick) |
+| xmas-chords-taivas-cat | 2026-12-13 | https://www.chords-and-tabs.net/song/name/suvi-terasniska-taivas-sylissani-2 | Taivas sylissäni chords (chords-and-tabs.net, the user's second pick) |
+| prog-wiki-dorian | 2026-12-13 | https://en.wikipedia.org/wiki/Dorian_mode | Dorian mode: the raised sixth, i–IV vamps (Oye Como Va, Evil Ways), modal jazz |
+| prog-wiki-modal-jazz | 2026-12-13 | https://en.wikipedia.org/wiki/Modal_jazz | Modal jazz: few chords held long, scales over chords (Kind of Blue, So What, Impressions) |
+| ux-musescore-chord-symbols | 2026-12-13 | https://musescore.org/en/handbook/4/chord-symbols | MuseScore 4 handbook: chord symbol entry, Space to next beat, Tab next bar |
+| ux-mdn-grid-role | 2026-12-13 | https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/grid_role | MDN: ARIA grid role, keyboard interactions, roving tabindex, gridcell, aria-selected |
+| ux-mdn-combobox-role | 2026-12-13 | https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/combobox_role | MDN: ARIA combobox role, listbox popup, aria-activedescendant, keys |
+| bossa-talkingbass-beginners | 2026-12-13 | https://www.talkingbass.net/bossa-nova-bass-lines-beginners/ | TalkingBass: bossa nova bass lines, root and fifth, dotted quarter |
+| waltz-dummies-lh-patterns | 2026-12-13 | https://www.dummies.com/article/academics-the-arts/music/instruments/piano/great-left-hand-accompaniment-patterns-for-the-piano-or-keyboard-153052/ | Piano For Dummies: left-hand accompaniment patterns (waltz chord picking, octaves) |
+| blues-soundbrenner-slow-shuffle | 2026-12-13 | https://www.soundbrenner.com/blogs/articles/slow-blues-shuffle | Soundbrenner: slow blues shuffle, 12/8 triplet ride, backbeat |
+| march-soundbrenner-rhythm | 2026-12-13 | https://www.soundbrenner.com/blogs/articles/march-rhythm | Soundbrenner: march rhythm, bass drum on the beats, snare 8ths, cymbals |
+| bossa-soundbrenner-rhythm | 2026-12-13 | https://www.soundbrenner.com/blogs/articles/bossa-nova-rhythm | Soundbrenner: bossa nova rhythm, clave, bass on 1 and 3 |
+| waltz-soundbrenner-viennese | 2026-12-13 | https://www.soundbrenner.com/blogs/articles/viennese-waltz | Soundbrenner: Viennese waltz rhythm, ONE two three accent |
+| jwaltz-soundbrenner | 2026-12-13 | https://www.soundbrenner.com/blogs/articles/rhythm-library-jazz-waltz | Soundbrenner: jazz waltz ride patterns, feathered kick |
+| mix-sos-depth-field | 2026-12-13 | https://www.soundonsound.com/techniques/how-create-depth-field-your-mixes | Sound On Sound: creating depth in a mix (reverb, EQ, level) |
+| mix-musicradar-3-reverb | 2026-12-13 | https://musicradar.com/how-to/3-reverb-approach | MusicRadar: the 3-reverb approach (short, medium, long) for a mix |
+| bossa-guitarworld-basic-rhythm | 2026-12-13 | https://www.guitarworld.com/lessons/jazz-guitar-corner-basic-bossa-rhythm-guitar | Guitar World: basic bossa rhythm guitar, thumb bass and finger chords |
+| dixie-syncopated-west-coast | 2026-12-13 | https://syncopatedtimes.com/texas-shout-34-west-coast-revival-style-dixieland-part-1/ | Syncopated Times: West Coast revival Dixieland, banjo and tuba two-beat |
+| trance-musicradar-rolling-bass | 2026-12-13 | https://musicradar.com/tuition/tech/creating-a-trance-style-rolling-bassline-606885 | MusicRadar: trance rolling bassline |
+| mix-yamaha-reverb-delay-2 | 2026-12-13 | https://hub.yamaha.com/using-reverb-and-delay-part-2/ | Yamaha Hub: using reverb and delay part 2, per instrument |
+| blues-pianogroove-128-grooves | 2026-12-13 | https://pianogroove.com/blues-piano-lessons/12-8-grooves-rhythmic-feel/ | PianoGroove: 12/8 slow blues grooves, left-hand R-5-6-b7 pattern, right-hand triplets |
+| latin-yamaha-rhythms | 2026-12-13 | https://hub.yamaha.com/keyboards/k-how-to/exploring-latin-rhythms | Yamaha Hub: exploring Latin rhythms on keyboard (bossa, samba) |
+| trance-attack-bassline-styles | 2026-12-13 | https://www.attackmagazine.com/technique/tutorials/low-end-theory-exploring-eight-common-bassline-styles/ | Attack Magazine: eight common bassline styles (offbeat, rolling, root) |
+| gen-biab-dare-to-compare | 2026-12-13 | https://www.pgmusic.com/dare-to-compare.htm | PG Music: MIDI styles vs RealTracks (recorded musicians), vendor comparison |
+| gen-lm-drummers-eval | 2026-12-13 | https://arxiv.org/abs/2301.01162 | Language Models are Drummers: established metrics unsuitable, pattern-and-fill analysis instead |
+| gen-mmtbert-metrics | 2026-12-13 | https://arxiv.org/abs/2409.00919 | MMT-BERT: chord-aware multitrack generation, groove consistency vs human ground truth |
+| gen-accomontage3 | 2026-12-13 | https://ar5iv.labs.arxiv.org/html/2310.16334 | AccoMontage-3: full-band accompaniment from POP909 piano phrases, orchestrated |
+| drum-musicradar-ghost-notes | 2026-12-15 | https://musicradar.com/tuition/tech/how-to-add-groove-and-pace-to-a-beat-using-ghost-notes-625526 | MusicRadar: ghost notes add groove; felt not heard, backbeat must cut through |
+| drum-soundbrenner-ghost-notes | 2026-12-15 | https://www.soundbrenner.com/blogs/articles/ghost-notes | Soundbrenner: ghost notes explained, soft notes around the backbeat |
+| drum-musicradar-dynamics | 2026-12-15 | https://musicradar.com/tuition/drums/how-to-improve-your-dynamics-at-the-drum-kit-616451 | MusicRadar: dynamics at the drum kit, levels and balance between limbs |
+| drum-ni-programming-101 | 2026-12-15 | https://blog.native-instruments.com/drum-programming-101/ | Native Instruments: drum programming 101, velocity and ghost notes |
+| drum-worship-drumming-guide | 2026-12-15 | https://worshiponline.com/worship-drumming-guide/ | Worship Online: drumming guide, cross-stick verse to full chorus, open hat on and of 4 |
+| drum-musicradar-snare-build | 2026-12-15 | https://www.musicradar.com/how-to/how-to-create-the-ultimate-snare-roll-build-up | MusicRadar: the snare roll build-up, rising density and velocity |
+| drum-soundfly-chorus-impact | 2026-12-15 | https://flypaper.soundfly.com/produce/chorus-impact-accentuators-explained/ | Soundfly: chorus impact accentuators (pre-chorus drops, builds, hits) |
+| drum-splice-buildups | 2026-12-15 | https://splice.com/blog/6-tips-for-effective-build-ups/ | Splice: 6 tips for effective build-ups |
+| drum-drumeo-endings | 2026-12-15 | https://www.drumeo.com/beat/?p=6493 | Drumeo: how to end a song on drums (trash-can ending, final crash) |
+| drum-izotope-song-endings | 2026-12-15 | https://www.izotope.com/en/learn/songwriting-techniques-13-ways-to-end-a-song | iZotope: 13 ways to end a song (cold ending, ritardando, fade) |
+| drum-musicradar-bossa | 2026-12-15 | https://www.musicradar.com/how-to/how-to-program-and-transfer-authentic-bossa-nova-beats | MusicRadar: authentic bossa nova beats, cross-stick and kick |
+| drum-freedrumlessons-bossa | 2026-12-15 | https://www.freedrumlessons.com/drum-lessons/bossa-nova-beats.php | FreeDrumLessons: bossa nova beats, cross-stick pattern, kick pairs |
+| drum-musicradar-lofi | 2026-12-15 | https://musicradar.com/tutorials/you-can-easily-construct-your-own-bespoke-beat-rather-than-relying-on-stock-loops-how-to-make-fresh-lo-fi-beats | MusicRadar: how to make fresh lo-fi beats |
+| drum-ni-hiphop-101 | 2026-12-15 | https://www.native-instruments.com/blogs/blog/hip-hop-drums-101 | Native Instruments: hip hop drums 101, swing, ghost notes |
+| drum-ujam-lofi | 2026-12-15 | https://www.ujam.com/tutorials/how-to-produce-lofi-hip-hop-beats-with-beatmaker-cozy/ | UJAM: lofi hip hop beats, swing on hats, restrained fills |
+| drum-byu-charts | 2026-12-15 | https://percussion.byu.edu/charts-interpretation | BYU percussion: big band chart interpretation, setups end before the band enters |
+| drum-yamaha-jazz-figures | 2026-12-15 | https://hub.yamaha.com/music-educators/instruments/perc/jazz-figures-drum-set | Yamaha: setting up jazz figures on the drum set |
+| drum-alfred-big-band | 2026-12-15 | https://www.alfred.com/blogs/alfred-music-blog/big-band-drumming-what-and-what-not-play | Alfred: big band drumming, what and what not to play |
+| drum-musicradar-brent-fitz | 2026-12-15 | https://www.musicradar.com/news/drums/slash-drummer-brent-fitzs-top-5-tips-for-writing-musical-drum-parts-634912 | MusicRadar: Brent Fitz's tips for musical drum parts, less is more |
+| drum-onlinedrummer-what-is-fill | 2026-12-15 | https://onlinedrummer.com/drum-lessons/what-is-a-drum-fill-really | Online Drummer: what is a drum fill really, a rest can be a fill |
+| drum-gear4music-fills | 2026-12-15 | https://www.gear4music.com/blog/drum-fills/ | Gear4music: easy drum fills, full or half bar, crash and kick on 1 |
+| drum-drumeo-fill-types | 2026-12-15 | https://www.drumeo.com/beat/?p=12063 | Drumeo: fill types (variation, tension, notification), lengths |
+| drum-wiki-drumbeat | 2026-12-15 | https://en.wikipedia.org/wiki/Drumbeat | Wikipedia: drumbeat, the fill at the end of the last of repeated measures |
+| drum-onlinedrummer-crash-fill | 2026-12-15 | https://www.onlinedrummer.com/blogs/drum-lessons/crash-your-fill | Online Drummer: crash your fill, crash placement after a fill |
+| drum-musicradar-brushed | 2026-12-15 | https://www.musicradar.com/tuition/tech/how-to-program-a-jazzy-beat-using-brushed-drum-samples-642641 | MusicRadar: program a jazzy beat with brushed drum samples |
+| drum-pas-country-grooves | 2026-12-15 | https://pas.org/pas-blog/country-music-grooves-variations-on-the-classics/ | PAS: country music grooves, train beat, brushes, quarter notes moved |
+| drum-musicradar-anticipated-crash | 2026-12-15 | https://www.musicradar.com/how-to/next-level-grooves-part-4-anticipated-crashes | MusicRadar: anticipated crashes before the downbeat |
+| mix-emastered-jazz | 2026-12-15 | https://emastered.com/blog/mixing-jazz | eMastered: mixing jazz, automation over compression, natural drums |
+| mix-landr-drums | 2026-12-15 | https://blog.landr.com/mixing-drums | LANDR: mixing drums, parallel compression, punch |
+| mix-splice-punch | 2026-12-15 | https://splice.com/blog/3-tips-to-add-punch-to-drums/ | Splice: 3 tips to add punch to drums (kick HPF 40 Hz, attack) |
+| mix-sonarworks-drum-comp | 2026-12-15 | https://www.sonarworks.com/soundid-reference/blog/learn/killer-drum-tracks-compression-tips/ | Sonarworks: drum compression, 3-6 dB on kick and snare, slow attack |
+| mix-soundsheavy-natural | 2026-12-15 | https://soundsheavy.pages.dev/mixing-techniques/natural-drum-sound-mixing | Sounds Heavy: natural drum sound mixing for jazz, folk, acoustic pop |
+| mix-plap-empty-sky | 2026-12-15 | https://producelikeapro.com/blog/mixing-david-bennetts-under-an-empty-sky-from-drum-recording-to-final-mix/amp/ | Produce Like A Pro: warm controlled 70s singer-songwriter drums, short room |
+| mix-musicradar-lofi-9 | 2026-12-15 | https://www.musicradar.com/how-to/9-ways-to-add-lo-fi-processing-to-your-sounds | MusicRadar: 9 ways to add lo-fi processing (filters, bitcrush, tape) |
+| mix-ni-lofi | 2026-12-15 | https://www.native-instruments.com/blogs/blog/how-to-make-lofi-music | Native Instruments: how to make lofi music, drum processing |
+| mix-yamaha-lofi | 2026-12-15 | https://hub.yamaha.com/proaudio/recording/how-to-create-lo-fi | Yamaha: how to create lo-fi, sample rate reduction and filtering |
+| mix-landr-phone-bass | 2026-12-15 | https://blog.landr.com/make-bass-audible-phone-speakers | LANDR: make bass audible on phone speakers, harmonics from saturation |
+| mix-sonarworks-small-speakers | 2026-12-15 | https://www.sonarworks.com/blog/learn/make-your-mix-sound-great-on-small-speakers | Sonarworks: mixes on small speakers, harmonics, parallel drive |
+| mix-musictech-subs-small | 2026-12-15 | https://www.musictech.com/tutorials/subs-for-small-speakers/ | MusicTech: subs that cut through on small speakers |
+| mix-producerhive-808-kick | 2026-12-15 | https://producerhive.com/music-production-recording-tips/how-to-make-an-808-kick-sound-better/ | ProducerHive: 808 kick cut through, click layer 2-5 kHz |
+| drum-britco-bossa | 2026-12-15 | https://guides.brit.co/guides/play-a-bossa-nova-groove-on-the-drum-set | Brit+Co guide: bossa nova groove on drum set, cross-stick clave bar 1: 1, and of 2, 4; bar 2: 2, and of 3 |
+| bass-soundfly-locking-in | 2026-12-15 | https://flypaper.soundfly.com/write/rhythm-section-locking-in-with-bass-and-drums/ | Soundfly: locking in bass and drums, same rhythm as the kick bar to bar |
+| bass-ni-write-bassline | 2026-12-15 | https://www.native-instruments.com/blogs/blog/how-to-write-a-bassline | Native Instruments: how to write a bassline, roots on the changes, octaves, syncopation, lock roots with the kick |
+| bass-oak-pop-rhythm-section | 2026-12-15 | https://www.thenational.academy/teachers/programmes/music-secondary-ks4-edexcel/units/intro-to-pop-music/lessons/the-rhythm-section-and-bass-lines-in-pop-songs | Oak National Academy: the rhythm section and bass lines in pop songs, roots, passing notes, octave leaps, syncopation |
+| bass-musicradar-kick-bass | 2026-12-15 | https://musicradar.com/how-to/beat-programming-drums-bass-rhythm-section | MusicRadar: get kick and bass working together |
+| bass-landr-10-basslines | 2026-12-15 | https://blog.landr.com/10-basslines-every-producer-should-know | LANDR: 10 bassline styles every producer should know |
+| bass-premierguitar-layering | 2026-12-15 | https://www.premierguitar.com/on-bass-layering-the-low-end | Premier Guitar: layering synth bass with electric bass in modern pop |
+| lic-lakh-midi | 2026-12-15 | https://colinraffel.com/projects/lmd/ | Lakh MIDI Dataset: CC-BY 4.0 compilation, files scraped from the web, not transcribed by the author |
+| lic-slakh2100 | 2026-12-15 | https://interactiveaudiolab.github.io/resources/datasets/slakh.html | Slakh2100: synthesized from Lakh MIDI, licence |
+| bass-premierguitar-note-length | 2026-12-15 | https://www.premierguitar.com/the-space-between-a-bassists-guide-to-note-length | Premier Guitar: the space between, a bassist's guide to note length |
+| bass-notreble-pulse-pedal | 2026-12-15 | https://www.notreble.com/?p=84572 | No Treble: eighth notes on the bass, pulse vs pedal feel (short vs long) |
+| bass-yamaha-groove | 2026-12-15 | https://hub.yamaha.com/guitars/bass/getting-your-bass-into-the-groove | Yamaha Hub: getting your bass into the groove, staccato verse legato chorus |
+| bass-lorincohen-long-fat | 2026-12-15 | https://lorin-cohen.squarespace.com/blog/226222018 | Lorin Cohen: groove rule of thumb 3, long and fat notes |
+| bass-thomann-techniques | 2026-12-15 | https://www.thomann.de/ie/onlineexpert_page_bass_guitars_the_most_important_bass_playing_techniques.html | Thomann: bass techniques, legato in ballads, staccato in funk and heavy rock |

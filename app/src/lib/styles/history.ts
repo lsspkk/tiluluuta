@@ -19,6 +19,7 @@ export const HISTORY_CODES = {
   // What was done to it later.
   'rewrite-web-book': { kind: 'work', say: "Rewritten from new web research (saved in docs/web) together with the theory book's rules (docs/theory-book)." },
   'rewrite-book': { kind: 'work', say: "Rewritten from the theory book's rules alone, without new web research." },
+  'real-playing': { kind: 'work', say: "Phrases real musicians played, kept whole and held through the part: one drummer's groove (Groove MIDI Dataset) or one pianist's rhythm (POP909) per part, picked by the style's spec (the M19 method, docs/patterns/style-method.md)." },
   'measured': { kind: 'work', say: 'Patterns taken from measured data: real drummers (Groove MIDI Dataset), real pianists (POP909) or bass players, as the theory book lists them.' },
   'compared': { kind: 'work', say: "Compared with good sources (a transcription, a teacher's lesson, another program's style of the genre) and corrected where it differed." },
   'variations': { kind: 'work', say: 'Alternatives and moves into the chord changes added, so a repeated part varies (lib/styles/moves.ts, pick.ts).' },
@@ -62,3 +63,21 @@ export const TASK100_REWRITE: HistoryStep[] = [
   { code: 'variations', date: '2026-12-13', task: 'Task 100', note: 'alternatives per lane, moves and voice-leading leads into each change' },
   { code: 'mix', date: '2026-12-13', task: 'Task 100', note: 'now on the lane band; new tuba, accordion, clarinet, nylon and drive guitars where the genre needs them' },
 ]
+
+/** Task 106: the pop family's drums are real drummers' held grooves (lib/styles/popDrums.gen.ts). */
+export const TASK106_DRUMS: HistoryStep = {
+  code: 'real-playing', date: '2026-12-15', task: 'Task 106', note: "verse and chorus drums are one drummer's held 2-bar grooves",
+  sources: ['docs/research/styles/pop.yaml', 'scripts/gmd-phrases.mjs'],
+}
+
+/** Task 107: the pop family's piano is a real pianist's held phrases (lib/styles/popPiano.gen.ts). */
+export const TASK107_PIANO: HistoryStep = {
+  code: 'real-playing', date: '2026-12-15', task: 'Task 107', note: "the piano plays one POP909 pianist's held 2-bar rhythms, verse and chorus",
+  sources: ['scripts/pop909-phrases.mjs'],
+}
+
+/** Task 108: the pop family's bass is the pianist's left hand locked with the drummer's kick. */
+export const TASK108_BASS: HistoryStep = {
+  code: 'real-playing', date: '2026-12-15', task: 'Task 108', note: "the bass plays the POP909 pianist's left hand, locked with the drummer's kick",
+  sources: ['scripts/pop909-phrases.mjs', 'docs/research/styles/pop.yaml'],
+}

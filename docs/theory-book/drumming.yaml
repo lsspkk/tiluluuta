@@ -1,0 +1,225 @@
+# Drumming: what drummers and drum teachers say makes a backing groove lively, kept to the few moves
+# our player can play and a listener can hear (Task 79). Each rule has a say, a weight or strength, its
+# sources (web:<name> a saved page, data:gmd-moves a measurement in drum-moves.yaml), the measured
+# numbers that test it, and a verdict: agrees, partly, or disagrees (written down, not forced).
+# check: how Task 106's automated checks (lib/styles/styleCheck.ts) can test a style against the rule.
+# Families: the 4/4 families on Tyyli (lib/styles/families.ts): pop, jazz (swing, bossa), folk,
+# chill. Tanssi keeps its programmed beats. Conventions: README.md.
+# Out of scope: per-hit timing off the grid and loudness curves; swing is the style's one swing
+# setting (feel.yaml). The player has one sample per drum, so loudness is the only difference
+# between a ghost note and a hit.
+source: [data:gmd-moves, data:groove-midi]
+
+levels:
+  say: three loudness levels for every hit; the backbeat cuts through, ghosts are felt, not heard
+  source: [web:drum-musicradar-dynamics, web:drum-soundbrenner-ghost-notes, web:drum-musicradar-ghost-notes, web:drum-ni-programming-101, data:gmd-moves]
+  # MIDI velocities from the measured medians (drum-moves.yaml all: backbeat 121, hat on the beat
+  # 85, ghost 34); the teachers' "accents near full, ghosts well below half".
+  accent: 118    # the backbeat, the crash, the fill's last hit
+  normal: 85     # hats and ride on the beat, kick
+  ghost: 34      # ghost snares, hats off the beat in quiet parts
+  hat-offbeat: 55  # the hat's off-beat 8th: between normal and ghost (pop 97 / 59, chill 90 / 43)
+  measured: 'all: snare backbeat 121, other snares 43, ghosts 34; hat on the beat 85, off 50'
+  verdict: agrees
+  check: { ghost-below: 0.5, say: "every ghost under half the backbeat's velocity" }
+
+groove:
+  backbeat:
+    say: the snare on 2 and 4 is the loudest hit of the bar; the song's clock
+    families: [pop, chill, folk]
+    not: [jazz, bossa]   # swing comps on the snare; bossa plays the clave on the rim
+    source: [web:drums-oak-pop-contrast, web:drum-soundbrenner-ghost-notes, web:drum-wiki-drumbeat, data:gmd-moves]
+    measured: 'snare on 2 and 4 against other snares: pop 127 / 45, chill 127 / 37; jazz 73 / 44, bossa 42 / 46 (no backbeat)'
+    verdict: agrees
+    strength: 1.0
+  time-keeper:
+    say: hats (or ride) in 8ths, the beat louder than the off-beat
+    source: [web:drum-musicradar-dynamics, web:drum-musicradar-lofi, data:gmd-moves]
+    measured: 'hat on / off the beat: pop 97 / 59, chill 90 / 43; jazz 61 / 64 (the ride is even), folk 55 / 51'
+    verdict: agrees (not jazz)
+    strength: 0.8
+  hold:
+    say: one groove through a section, varied little; a fill or a change marks the next section
+    source: [web:drum-worship-drumming-guide, web:drum-musicradar-brent-fitz, web:drum-onlinedrummer-what-is-fill, web:drum-musicradar-lofi, data:gmd-moves]
+    measured: 'bars playing the bar before (kick and loud snare, 3/4 shared): all 36 %, one of the two before: 55 %; chill 30 / 61 %, pop 42 / 58 %, folk 55 / 64 %'
+    verdict: partly. GMD's long takes are improvisations with no song and no singer, so the drummers vary more than a backing drummer would. Keep the rule from the teachers. Take one groove from the data and repeat it; do not play a performance's bars in order.
+    strength: 0.9
+    check: { same-groove-in-section: 0.75, say: "75 % of a section's non-fill bars repeat its groove" }
+  two-bar:
+    say: a groove is often two bars, the second one varying the first (one kick moved, a ghost added)
+    families: [chill, pop]
+    source: [web:drum-musicradar-lofi, web:drum-musicradar-ghost-notes, data:gmd-moves]
+    measured: 'checking two bars back instead of one adds: chill +31 points (30 → 61 %), pop +16, all +18'
+    verdict: agrees (found in the data; MusicRadar lofi builds the beat over a 2- and 4-bar cycle)
+    weight: { one-bar: 4, two-bar: 5 }
+  add-dont-change:
+    say: later verses and choruses keep the groove and add to it (a ghost note, the hat foot, more kick), so the song grows
+    source: [web:drum-pas-country-grooves, web:drum-worship-drumming-guide]
+    verdict: not measurable in GMD (no song form)
+    strength: 0.6
+
+ghosts:
+  say: soft snare hits between the hats, around the backbeat; one or two a bar, never three in a row
+  families: [pop, chill]
+  source: [web:drum-musicradar-ghost-notes, web:drum-soundbrenner-ghost-notes, web:drum-ni-programming-101, web:drum-ujam-lofi, data:gmd-moves]
+  steps:
+    # 16th steps 0–15. The teachers' places: 1a, 2e, 3e, 4a (Soundbrenner); a skip on the last 16th
+    # into the next bar (MusicRadar). Measured share of ghosts per step (pop): 15: 12 %, 7: 11 %,
+    # 9: 10 %, 1: 9 %, 10: 8 %.
+    '15': 5     # 4a: the skip into the next bar
+    '7': 4      # 2a: before beat 3
+    '9': 3      # 3e: after beat 3
+    '3': 3      # 1a: into the backbeat
+    '1': 2      # 1e
+  max-in-a-row: 2
+  per-bar: [1, 2]
+  measured: 'off-backbeat snares that are ghosts: chill 74 %, pop 65 %, jazz 34 %, folk 25 %, bossa 12 %'
+  verdict: partly
+  # Task 106 (2026-12-15): the drummer picked for Pop (GMD drummer8, soul-groove10) plays a drag of
+  # three ghost 16ths before beat 4 in a held groove; real playing wins, so max-in-a-row is advice
+  # for rule-made ghosts, not a check on real grooves.
+  check: { ghost-on-backbeat: 0, say: "a ghost never on 2 or 4 (max-in-a-row only for rule-made ghosts)" }
+
+fills:
+  where:
+    say: a fill sits on the last bar of a phrase, 4 or 8 bars, and leads into what comes next
+    source: [web:fill-musicradar-5-steps, web:drum-wiki-drumbeat, web:fill-drumeo-beginner, web:fill-ni-drum-fills, data:gmd-moves]
+    measured: 'gap between fills: 4 bars 23 %, 8 bars 14 %, against 2–3 % for 5, 6 or 7; on bar 4 of 4: 37 % (chance 25), bar 8 of 8: 20 % (chance 12.5); chill 45 / 27 %'
+    verdict: agrees
+    check: { fills-on-phrase-ends: 1.0, say: "every fill on the last bar of a 4- or 8-bar phrase" }
+  how-often:
+    say: a section change gets a fill; inside a section, a short one or none ("the fill you don't play is often the most musical")
+    source: [web:drum-worship-drumming-guide, web:drum-musicradar-brent-fitz, web:fill-drumeo-beginner, data:gmd-moves]
+    measured: 'fills per 100 bars: all 9, pop 11, chill 8, jazz 8, bossa 8.5 (about one every 11 bars; GMD takes are busier than songs)'
+    verdict: agrees
+    weight: { section-change: 9, mid-section-every-8: 4, mid-section-every-4: 2 }
+    check: { per-8-bars-max: 1.5, say: "at most 1.5 fills per 8 bars, one at each section change" }
+  length:
+    say: a full bar, half a bar (from beat 3) or one beat (beat 4); the shorter, the quieter the change
+    source: [web:fill-drumeo-beginner, web:drum-drumeo-fill-types, web:drum-gear4music-fills, data:gmd-moves]
+    measured: 'in performances: half 33 %, bar 28, three beats 25, beat 14; chill evenly 22–28 each; asked-for clips: bar 74 %'
+    verdict: agrees
+    weight: { bar: 3, half: 4, beat: 2 }
+    by-change: { into-chorus: [bar, half], into-verse: [half, beat], mid-section: [beat] }
+  energy:
+    say: the fill matches where the song goes, not where it was; a big fill into a quiet part is jarring
+    source: [web:drum-worship-drumming-guide, web:drum-onlinedrummer-what-is-fill]
+    verdict: not measurable in GMD
+    strength: 0.8
+  ends-on-time:
+    say: the fill ends on time and the groove (or the landing) comes back on 1
+    source: [web:drum-drumeo-fill-types, web:fill-ni-drum-fills]
+    strength: 1.0
+
+fill-kinds:
+  say: a few kinds, chosen by a rule (fill-choice below), each made from the style's own kit
+  snare-run:
+    say: 8ths or 16ths on the snare; the shortest and lightest
+    source: [web:fill-musicradar-5-steps, web:drum-drumeo-fill-types, web:drum-ujam-lofi, data:gmd-moves]
+    steps: { beat: '............xxxx', half: '........x.x.xxxx' }
+  around-the-kit:
+    say: snare then toms high to low (the "dugga-dugga"), 16ths or 8ths, the kick on the landing
+    source: [web:fill-musicradar-5-steps, web:drum-gear4music-fills, web:drum-drumeo-fill-types, data:gmd-moves]
+    order: [snare, tomHigh, tomMid, tomLow]
+    steps: { bar: 'xxxxxxxxxxxxxxxx', half: '........xxxxxxxx' }
+  build:
+    say: 8ths on snare and floor tom getting louder, kick on the quarters (into a bigger section)
+    source: [web:fill-drumeo-beginner, web:drum-drumeo-fill-types, web:drum-gear4music-fills, web:drum-musicradar-snare-build, data:gmd-moves]
+    steps: { bar: 'x.x.x.x.x.x.x.x.' }
+    loudness: { from: ghost, to: accent }
+  push:
+    say: kick and snare (a flam) alternating, the "splat-boom", a punchy short fill
+    source: [web:fill-drumeo-beginner, web:drum-gear4music-fills, data:gmd-moves]
+    steps: { half: '........s.k.s.kk' }
+  stop:
+    say: the drums stop for a beat or a bar and come back on 1 ("nothing" is a fill)
+    source: [web:drum-drumeo-fill-types, web:drum-onlinedrummer-what-is-fill, web:drum-soundfly-chorus-impact, web:drum-splice-buildups]
+    steps: { beat: '............----', half: '........--------' }
+    verdict: not measurable in GMD (drummers were asked to play)
+  measured: 'kinds of the asked-for clips: snare then toms 73 %, snare only 15, toms only 8, kick-snare 5'
+  crescendo:
+    say: a fill rises toward its end
+    measured: 'asked-for clips 63 %, fills inside performances 38 %'
+    verdict: partly. The build kind always rises; the others rise as often as not.
+
+fill-choice:
+  say: which kind of fill, by the change it leads into; weights per family
+  source: [web:drum-worship-drumming-guide, web:drum-musicradar-brent-fitz, web:drum-ujam-lofi, web:drum-musicradar-brushed, data:gmd-moves]
+  into-chorus:  { around-the-kit: 5, build: 3, stop: 2, push: 2 }
+  into-verse:   { snare-run: 4, around-the-kit: 3, push: 1 }
+  mid-section:  { snare-run: 5, push: 2, none: 6 }
+  families:
+    pop:   { scale: 1.0 }
+    chill: { scale: 0.6, prefer: [snare-run, stop], say: "restrained: a short snare roll or a drop-out" }
+    folk:  { scale: 0.5, prefer: [snare-run], say: "drums take a back seat; brushes or rods" }
+    jazz:  { scale: 0.7, prefer: [snare-run, around-the-kit], say: "triplet-based, ends on the beat before the band" }
+    bossa: { scale: 0.3, prefer: [snare-run, stop], say: "almost no fills; the clave keeps going" }
+
+landing:
+  crash-on-one:
+    say: after a fill, a crash with the kick on the next 1, then straight back to the groove
+    source: [web:fill-drumeo-beginner, web:drum-gear4music-fills, web:fill-ni-drum-fills, web:fill-musicradar-5-steps, data:gmd-moves]
+    measured: 'crash on the 1 after a fill: all 28 % against 10 % on any downbeat; chill 42, pop 34, jazz 21, bossa 12, folk 9. With the kick: 26 of the 28'
+    verdict: agrees as a strong tendency, not always; strongest into a chorus
+    weight: { into-chorus: 8, into-verse: 4, mid-section: 1 }
+    with-kick: true
+    check: { crash-after-fill-into-chorus: 1.0, crash-not-after-fill-max: 0.1 }
+  crash-without-fill:
+    say: a crash on the chorus's first 1 can mark it alone, no fill needed
+    source: [web:drum-worship-drumming-guide, web:drum-musicradar-brent-fitz]
+    weight: 2
+  pushed-crash:
+    say: the crash comes an 8th early (the and of 4), pushing into the section
+    source: [web:drum-musicradar-anticipated-crash]
+    verdict: one source; an option for pop only
+    weight: 1
+
+form:
+  ladder:
+    say: four levels of energy; the verse lowest, the chorus higher, the last chorus highest
+    source: [web:drum-worship-drumming-guide, web:drums-oak-pop-contrast, web:fun-musicradar-max-martin]
+    '1': { say: "cross-stick or rim on 2 and 4, kick on 1 and 3, hats closed and soft", parts: [intro, verse] }
+    '2': { say: "snare on 2 and 4 (normal), hats steady", parts: [verse-2] }
+    '3': { say: "snare accented, open hat on the and of 4, kick busier", parts: [chorus] }
+    '4': { say: "ride or crashes, the whole kit", parts: [last-chorus] }
+  cymbal-change:
+    say: the time-keeper changes (hat to ride, closed to open) at a section change, after a fill
+    source: [web:drum-worship-drumming-guide, data:gmd-moves]
+    measured: 'hat/ride changes right after a fill bar: all 25 % (fill bars are 9 % of all bars), pop 30 %'
+    verdict: agrees
+    check: { cymbal-changes-on-section-start: 1.0 }
+  build:
+    say: into a chorus, 8ths on the floor tom or a snare roll getting louder; the crash on the chorus's 1
+    source: [web:drum-worship-drumming-guide, web:drum-musicradar-snare-build, web:fill-drumeo-beginner]
+    families: [pop, chill]
+  drop:
+    say: before a chorus the band, or just the drums, stop for half a bar or a bar
+    source: [web:drum-soundfly-chorus-impact, web:drum-splice-buildups, web:drum-drumeo-fill-types]
+    weight: 2
+  ending:
+    say: a fill into the last 1, crash and kick together, then nothing; a ballad may slow down first
+    source: [web:drum-drumeo-endings, web:drum-izotope-song-endings, web:drum-gear4music-fills]
+    kinds: { hard-out: 6, slow-down: 2, roll-out: 1 }   # roll-out: the rock "trash-can" roll before the last hit
+    check: { last-hit: crash+kick, say: "the song's last 1 has crash and kick, nothing after" }
+
+families:
+  say: what changes per family; every rule above holds unless named here
+  pop:
+    say: backbeat, 8th hats louder on the beat, cross-stick verse to snare chorus, fills around the kit, crash and kick on landing
+    source: [web:drum-worship-drumming-guide, web:drums-oak-pop-contrast, web:fill-drumeo-beginner, data:gmd-moves]
+  chill:
+    say: 2-bar boom-bap groove, ghosts around the backbeat, swing on the 16ths, fills short and few
+    source: [web:drum-musicradar-lofi, web:drum-ni-hiphop-101, web:drum-ujam-lofi, data:gmd-moves]
+    measured: 'two-bar grooves (61 %), ghosts 74 % of off-backbeat snares, crash after 42 % of fills'
+  jazz:
+    say: the ride carries the time, the hat foot on 2 and 4, a feathered kick, the snare comps (no backbeat), fills short and triplet-based
+    source: [web:swing-instrumentalist-drumset, web:fill-ni-drum-fills, data:gmd-moves]
+    measured: 'snare on 2 and 4 73 against 44 elsewhere (comping, not a backbeat); ride even (61 / 64); fills half a bar 38 %'
+  bossa:
+    say: the clave on the rim, the kick in the surdo's pairs (1 and 3, each with a softer 8th before), hats or ride in 8ths, soft all through, almost no fills
+    source: [web:drum-musicradar-bossa, web:drum-freedrumlessons-bossa, web:bossa-soundbrenner-rhythm, data:gmd-moves]
+    measured: 'no backbeat (42 / 46), few ghosts (12 %), crash after only 12 % of fills'
+  folk:
+    say: brushes or soft sticks, the drums in the back; the train beat (snare 8ths, 2 and 4 accented) for country; add as the song builds
+    source: [web:drum-musicradar-brushed, web:drum-pas-country-grooves, data:gmd-moves]
+    measured: 'weak data: 6 GMD performances (country, reggae)'

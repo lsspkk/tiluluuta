@@ -17,6 +17,13 @@ Setup (once; tinysoundfont is installed without its pyaudio dependency, which on
     https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/main/GeneralUser-GS.sf2
 Run:
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --acoustic   # only the M14 bands' sounds
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --xmas        # only the Christmas bells, pad, jingle, tambourine
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --xmas glockhall  # only the named Christmas sounds
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --classic    # only Task 100's tuba, accordion, clarinet, nylon and drive guitars
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --hats       # only the dance hats
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --kits       # only the four labs' drum kits (Task 109)
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --kits pop   # only the named labs' kits
 Needs ffmpeg (AAC encoding). Writes <instrument>/<midi>.m4a, drums/<name>.m4a and manifest.json.
 """
 import json
@@ -27,8 +34,8 @@ from pathlib import Path
 import numpy as np
 import tinysoundfont
 from pedalboard import (
-    Chorus, Compressor, Distortion, Gain, HighpassFilter, HighShelfFilter, Limiter,
-    LowpassFilter, LowShelfFilter, PeakFilter, Pedalboard, Reverb,
+    Bitcrush, Chain, Chorus, Compressor, Distortion, Gain, HighpassFilter, HighShelfFilter, Limiter,
+    LowpassFilter, LowShelfFilter, Mix, PeakFilter, Pedalboard, Resample, Reverb,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -86,8 +93,8 @@ synth = tinysoundfont.Synth(samplerate=SR, gain=-6)
 sfid = synth.sfload(str(SF2))
 
 
-def render_sf(program: int, note: int, hold: float, tail: float, vel: int = 100) -> np.ndarray:
-    synth.program_select(0, sfid, 0, program)
+def render_sf(program: int, note: int, hold: float, tail: float, vel: int = 100, bank: int = 0, drums: bool = False) -> np.ndarray:
+    synth.program_select(0, sfid, bank, program, drums)
     synth.noteon(0, note, vel)
     a = np.frombuffer(synth.generate(int(hold * SR)), dtype=np.float32)
     synth.noteoff(0, note)
@@ -211,6 +218,93 @@ INSTRUMENTS = {
                 -5.0, False, 80),
 }
 
+# The acoustic bands of M14 (Tasks 60, 67, 68, 69): pop ballad, swing, folk, chillhop. All from
+# GeneralUser GS. Mandolin is its bank 16 preset 25; the flute is the GM flute darkened toward a
+# wooden flute (a first take: Task 67 lists the open questions).
+SOFT_TAPE = [LowpassFilter(4200), Distortion(drive_db=3), LowShelfFilter(200, 2)]
+INSTRUMENTS_ACOUSTIC = {
+    'piano': (range(36, 88, 3), lambda m: render_sf(0, m, 1.6, 0.6, 90),
+              [HighpassFilter(60), GLUE, ROOM], -3.0, True, 96),
+    'upright': (range(28, 56, 3), lambda m: render_sf(32, m, 1.2, 0.3),
+                [HighpassFilter(35), LowShelfFilter(120, 2), PeakFilter(700, 2, 1.0),
+                 Compressor(threshold_db=-20, ratio=3, attack_ms=10, release_ms=100)], -3.0, False, 80),
+    'steelgtr': (range(40, 79, 3), lambda m: render_sf(25, m, 0.9, 0.5),
+                 [HighpassFilter(90), HighShelfFilter(4000, 2), GLUE, ROOM], -3.0, True, 96),
+    'mandolin': (range(55, 86, 3), lambda m: render_sf(25, m, 0.25, 0.15, 100, bank=16),
+                 [HighpassFilter(300), HighShelfFilter(5000, 2), GLUE, ROOM], -3.0, True, 80),
+    'flute': (range(60, 94, 3), lambda m: render_sf(73, m, 1.0, 0.4, 90),
+              [HighpassFilter(250), LowpassFilter(5000), PeakFilter(1200, 2, 1.0), HALL], -3.0, True, 80),
+    'epwarm': (range(48, 86, 3), lambda m: render_sf(4, m, 1.4, 0.6, 85),
+               [HighpassFilter(90)] + SOFT_TAPE + [Chorus(rate_hz=0.6, depth=0.25, mix=0.4), GLUE, ROOM], -3.0, True, 96),
+}
+
+# IndieTrip's Christmas styles (2026-12-13): bells for sparkle, a warm pad for the soft synth
+# (docs/research/christmas-indie.md). GeneralUser GS programs: celesta 8, glockenspiel 9, Pad 2 warm 89.
+INSTRUMENTS_XMAS = {
+    'celesta': (range(60, 97, 3), lambda m: render_sf(8, m, 0.8, 1.2, 90),
+                [HighpassFilter(250), HALL], -4.0, True, 80),
+    'glock': (range(67, 100, 3), lambda m: render_sf(9, m, 0.5, 1.2, 85),
+              [HighpassFilter(400), LowpassFilter(9000), HALL], -5.0, True, 80),
+    # A general instrument: the glockenspiel in a big wet hall with a long tail, for bell chords that
+    # ring on (first used in Maa on niin kaunis's intro and ending; the user 2026-12-13).
+    'glockhall': (range(67, 100, 3), lambda m: render_sf(9, m, 0.5, 3.0, 80),
+                  [HighpassFilter(400), LowpassFilter(8000),
+                   Reverb(room_size=0.88, damping=0.45, wet_level=0.5, dry_level=0.65, width=1.0)], -5.0, True, 80),
+    'warmpad': (range(40, 85, 3), lambda m: render_sf(89, m, 2.4, 1.0, 85),
+                [HighpassFilter(80), LowpassFilter(6000), Chorus(rate_hz=0.4, depth=0.3, mix=0.4), ROOM], -4.0, True, 96),
+}
+# The styles rewritten from MMA and the Nordic cards (Task 100, docs/theory-book/genres.yaml): the
+# instruments a march, polka, Nordic dance, Dixieland, bossa and rock can't sound right without.
+# GeneralUser GS programs: tuba 58, accordion 21, clarinet 71, nylon guitar 24, overdriven guitar 29.
+# Effects as the mixing research says (docs/research/mixing.md): no reverb on the bass instruments,
+# a room on the melodic ones.
+INSTRUMENTS_CLASSIC = {
+    'tuba': (range(28, 56, 3), lambda m: render_sf(58, m, 0.9, 0.3, 100),
+             [HighpassFilter(30), LowShelfFilter(120, 2), Compressor(threshold_db=-18, ratio=3, attack_ms=10, release_ms=100)],
+             -3.0, False, 80),
+    'accordion': (range(48, 84, 3), lambda m: render_sf(21, m, 1.0, 0.3, 95),
+                  [HighpassFilter(150), GLUE, ROOM], -3.0, True, 80),
+    'clarinet': (range(52, 89, 3), lambda m: render_sf(71, m, 1.0, 0.3, 95),
+                 [HighpassFilter(180), GLUE, ROOM], -3.0, True, 80),
+    'nylon': (range(40, 79, 3), lambda m: render_sf(24, m, 1.0, 0.6, 95),
+              [HighpassFilter(90), GLUE, ROOM], -3.0, True, 96),
+    'drivegtr': (range(40, 72, 3), lambda m: render_sf(29, m, 0.6, 0.25, 100),
+                 [HighpassFilter(100), LowpassFilter(6000), GLUE, ROOM], -3.0, True, 80),
+}
+
+# Sleigh bells (GS jingle bell, kit note 83) and tambourine (54).
+KIT_XMAS = {
+    'jingle': (0, 83, [HighpassFilter(1500), ROOM], -7.0, True),
+    'tamb': (0, 54, [HighpassFilter(800), ROOM], -7.0, True),
+}
+
+def ambience(wet: float, highpass: float):
+    """The near plane of one shared room (Task 100, docs/research/mixing.md): the dry hit plus a short
+    room fed from above `highpass` only, so a kick's low end stays dry and clear (SOS: one reverb,
+    the near plane mostly early reflections, high cut 10 kHz; Yamaha, reverb.com: no low-end wash)."""
+    return Mix([Gain(0.0), Chain([HighpassFilter(highpass), Reverb(room_size=0.3, damping=0.6, wet_level=wet, dry_level=0.0, width=1.0), LowpassFilter(10000)])])
+
+
+# Kit hits rendered from the GM kits: (bank 128 kit preset, MIDI note, effects, peak dB, stereo).
+# The kick and hats were dry while every other instrument had a room; since Task 100 they sit in
+# the same short room, lightly (the mixing research: a shared space glues the band).
+KIT_ACOUSTIC = {
+    'akick': (0, 36, [HighpassFilter(35), LowShelfFilter(80, 2), Compressor(threshold_db=-14, ratio=3), ambience(0.12, 400)], -2.0, True),
+    'asnare': (0, 38, [HighpassFilter(120), ROOM], -4.0, True),
+    'ahat': (0, 42, [HighpassFilter(3000), ambience(0.16, 2000)], -7.0, True),
+    'ahatOpen': (0, 46, [HighpassFilter(2500), ambience(0.16, 2000)], -7.0, True),
+    'hatPedal': (0, 44, [HighpassFilter(2500), ambience(0.16, 2000)], -8.0, True),
+    'ride': (32, 51, [HighpassFilter(400), ROOM], -6.0, True),
+    'rim': (0, 37, [HighpassFilter(300), ROOM], -6.0, False),
+    'brush': (40, 38, [HighpassFilter(200), ROOM], -5.0, True),
+    'kickSoft': (32, 36, [HighpassFilter(35), LowpassFilter(3000), ambience(0.12, 400)], -3.0, True),
+    'acrash': (0, 49, [HighpassFilter(400), HALL], -5.0, True),
+    # Lo-fi (chillhop): dark, a little saturated, as if from a tape.
+    'lkick': (8, 36, [HighpassFilter(40)] + SOFT_TAPE + [Compressor(threshold_db=-16, ratio=4)], -2.0, False),
+    'lsnare': (8, 38, [HighpassFilter(180)] + SOFT_TAPE + [ROOM], -4.0, True),
+    'lhat': (8, 42, [HighpassFilter(2500), LowpassFilter(7000), Distortion(drive_db=2)], -8.0, False),
+}
+
 DRUMS = {
     # name: (source file, effects, peak dB)
     'kick': ('808_Kick_Short.m4a', [Distortion(drive_db=6), LowShelfFilter(70, 4), PeakFilter(3500, 4, 1.2),
@@ -222,11 +316,29 @@ DRUMS = {
                               Reverb(room_size=0.45, damping=0.4, wet_level=0.35, dry_level=0.8, width=1.0)], -4.0),
     'snare': ('808_Snare_1.m4a', [HighpassFilter(150), Distortion(drive_db=5), HighShelfFilter(5000, 3),
                                   Reverb(room_size=0.3, damping=0.5, wet_level=0.18, dry_level=0.9)], -4.0),
-    'hat': ('808_Hat_Closed.m4a', [HighpassFilter(5000), HighShelfFilter(9000, 3)], -6.0),
-    'hatOpen': ('808_Hat_Open.m4a', [HighpassFilter(4000), HighShelfFilter(9000, 3)], -6.0),
     'shaker': ('808_Shaker.m4a', [HighpassFilter(3000), HighShelfFilter(9000, 2)], -9.0),
     'crash': ('808_Cymbal.m4a', [HighpassFilter(500), HALL], -4.0),
 }
+
+
+# The dance hats from GeneralUser GS's TR-808 kit (program 25): Hydrogen's 808 hats had 97 % of
+# their energy above 10 kHz, which phone and laptop speakers hardly play (2026-12-12: not heard
+# even alone). These sit at 6-14 kHz. (kit, note, chain, peak dB)
+HATS = {
+    'hat': (25, 42, [HighpassFilter(2500)], -6.0),
+    'hatOpen': (25, 46, [HighpassFilter(2500)], -6.0),
+}
+
+
+def render_hats(manifest: dict) -> int:
+    total = 0
+    for name, (kit, note, chain, peak) in HATS.items():
+        raw = render_sf(kit, note, 0.8 if name == 'hatOpen' else 0.2, 0.8, 110, bank=128, drums=True)
+        x = normalize(trim(fx(chain + [Limiter(threshold_db=-1)], raw)), peak)
+        total += write(x, OUT / 'drums' / f'{name}.m4a', False, 96)
+        manifest['drums'][name] = f'drums/{name}.m4a'
+        print(f'kit {name}')
+    return total
 
 
 def decode(path: Path) -> np.ndarray:
@@ -235,12 +347,226 @@ def decode(path: Path) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).T.copy()
 
 
+def render_acoustic(manifest: dict, instruments: dict | None = None, kit: dict | None = None) -> int:
+    """The M14 bands' instruments and kit hits (or the given ones), added to the manifest (`--acoustic`, `--xmas`)."""
+    total = 0
+    instruments = INSTRUMENTS_ACOUSTIC if instruments is None else instruments
+    kit = KIT_ACOUSTIC if kit is None else kit
+    for name, (notes, make, chain, peak, st, kbps) in instruments.items():
+        for old in (OUT / name).glob('*.m4a'):
+            old.unlink()
+        files = []
+        for m in notes:
+            x = normalize(trim(fx(chain + [Limiter(threshold_db=-1)], stereo(make(m)))), peak)
+            total += write(x, OUT / name / f'{m}.m4a', st, kbps)
+            files.append(m)
+        manifest['instruments'][name] = files
+        print(f'{name}: {len(files)} notes')
+    for name, (bank_kit, note, chain, peak, st) in kit.items():
+        raw = render_sf(bank_kit, note, 0.8, 1.2, 110, bank=128, drums=True)
+        x = normalize(trim(fx(chain + [Limiter(threshold_db=-1)], raw)), peak)
+        total += write(x, OUT / 'drums' / f'{name}.m4a', st, 96)
+        manifest['drums'][name] = f'drums/{name}.m4a'
+        print(f'kit {name}')
+    return total
+
+
+
+# ---------- the labs' drum kits (Task 109, docs/theory-book/drum-sound.yaml) ----------
+# One kit per lab family (lib/styles/families.ts): pop = HitStudio, jazz = VintageWorld (swing,
+# bossa), folk = EtnoJourney, chill = IndieTrip. Each is a GeneralUser GS kit (bank 128) rendered
+# hit by hit, then a hit chain and the lab's own bus chain (a drum bus can't run across separate
+# one-shots, so every hit goes through the same bus settings). DanceLaboratory keeps its 808 kit.
+# GM notes: 36 kick, 38 snare, 37 side stick, 42/44/46 hats, 49 crash, 51 ride, 43/47/50 toms.
+
+def parallel(threshold: float, ratio: float, blend_db: float):
+    """Parallel ("New York") compression: the dry hit plus a crushed copy under it (LANDR, Sonarworks)."""
+    return Mix([Gain(0.0), Chain([Compressor(threshold_db=threshold, ratio=ratio, attack_ms=1, release_ms=60), Gain(blend_db)])])
+
+
+def room(size: float, wet: float, width: float = 1.0, highpass: float = 300, highcut: float = 9000):
+    """A room fed from above `highpass` (the kick's lows stay dry), its top cut (Mix Online: room mics dark)."""
+    return Mix([Gain(0.0), Chain([HighpassFilter(highpass), Reverb(room_size=size, damping=0.6, wet_level=wet, dry_level=0.0, width=width), LowpassFilter(highcut)])])
+
+
+def damped(seconds: float):
+    """A cymbal with tape under it (Produce Like A Pro): the decay shortened to about `seconds`."""
+    def apply(x: np.ndarray) -> np.ndarray:
+        t = np.arange(x.shape[1]) / SR
+        return x * np.exp(-t / seconds)
+    return apply
+
+
+# Pop: tight and punchy. Kick: high-pass 40 Hz, the box (400 Hz) down, the click (3.5 kHz) up
+# (Splice); 4:1, 25 ms attack (Bonedo via the search, Sonarworks: 3-6 dB in your face); parallel
+# crush under it (LANDR). Bus: a little saturation (LANDR) and 2:1 glue; a short bright room.
+POP_BUS = [Distortion(drive_db=2), Compressor(threshold_db=-14, ratio=2, attack_ms=20, release_ms=120)]
+# Jazz: the room is the sound (eMastered: "replicate the feel of being in the room"), compression
+# gentle (eMastered: "go easy"); vintage: a slight tape colour, the top rolled off, a narrow image.
+JAZZ_BUS = [Distortion(drive_db=1.5), LowpassFilter(9500), Compressor(threshold_db=-20, ratio=1.6, attack_ms=15, release_ms=150)]
+# Folk: natural, more room than close sound (Sounds Heavy), warm and controlled with a short
+# room, cymbals damped (Produce Like A Pro).
+FOLK_BUS = [LowpassFilter(11000), Compressor(threshold_db=-20, ratio=2, attack_ms=20, release_ms=150)]
+# Chill: lo-fi. Tape saturation, a 12-bit crush mixed in, the sample rate down near 13 kHz, a
+# gentle low-pass (Yamaha, MusicRadar 9 ways, the lo-fi search); compressed so it sits.
+LOFI = [Distortion(drive_db=4), Mix([Gain(-3.0), Chain([Bitcrush(bit_depth=12), Gain(-6.0)])]), Resample(target_sample_rate=13000),
+        LowpassFilter(6500), Compressor(threshold_db=-18, ratio=4, attack_ms=10, release_ms=100)]
+WARM_TAPE = [Distortion(drive_db=2.5), LowpassFilter(8000), LowShelfFilter(200, 1.5)]
+
+# piece: (GS kit program, note, velocity, hit chain, peak dB, stereo, length s or None, post)
+KITS = {
+    'pop': {
+        'akick': (16, 36, 112, [HighpassFilter(40), PeakFilter(400, -3, 1.0), PeakFilter(3500, 3, 1.2), Compressor(threshold_db=-18, ratio=4, attack_ms=25, release_ms=80), parallel(-32, 8, -8), room(0.2, 0.08, 1.0, 500)], -1.5, True, 0.6, None),
+        'asnare': (16, 38, 112, [HighpassFilter(100), PeakFilter(200, 2, 1.0), PeakFilter(5000, 2, 1.0), Compressor(threshold_db=-18, ratio=4, attack_ms=20, release_ms=90), parallel(-32, 8, -9), room(0.3, 0.14)], -3.0, True, 0.8, None),
+        'ahat': (0, 42, 100, [HighpassFilter(400), HighShelfFilter(7000, 2), room(0.2, 0.06, 1.0, 2000)], -7.0, True, 0.3, None),
+        'ahatOpen': (0, 46, 100, [HighpassFilter(400), HighShelfFilter(7000, 2), room(0.2, 0.06, 1.0, 2000)], -7.0, True, 1.0, None),
+        'acrash': (16, 49, 105, [HighpassFilter(300), room(0.4, 0.12)], -5.0, True, 2.2, None),
+        'ride': (0, 51, 100, [HighpassFilter(300), room(0.3, 0.1)], -6.0, True, 1.8, None),
+        'rim': (16, 37, 105, [HighpassFilter(250), PeakFilter(1800, 2, 1.2), room(0.3, 0.12)], -6.0, False, 0.4, None),
+        'brush': (40, 38, 105, [HighpassFilter(200), room(0.3, 0.12)], -5.0, True, 0.6, None),
+        'kickSoft': (16, 36, 80, [HighpassFilter(40), LowpassFilter(4000), Compressor(threshold_db=-20, ratio=3, attack_ms=25)], -3.0, True, 0.6, None),
+        'tomHi': (16, 50, 105, [HighpassFilter(80), Compressor(threshold_db=-18, ratio=3, attack_ms=20), parallel(-32, 8, -10), room(0.3, 0.14)], -4.0, True, 0.9, None),
+        'tomMid': (16, 47, 105, [HighpassFilter(70), Compressor(threshold_db=-18, ratio=3, attack_ms=20), parallel(-32, 8, -10), room(0.3, 0.14)], -4.0, True, 1.0, None),
+        'tomLow': (16, 43, 105, [HighpassFilter(55), Compressor(threshold_db=-18, ratio=3, attack_ms=20), parallel(-32, 8, -10), room(0.3, 0.14)], -4.0, True, 1.1, None),
+    },
+    'jazz': {
+        'akick': (32, 36, 95, [HighpassFilter(50), room(0.45, 0.18, 0.5, 250)], -3.0, True, 0.7, None),
+        'kickSoft': (32, 36, 70, [HighpassFilter(50), LowpassFilter(3500), room(0.45, 0.18, 0.5, 250)], -4.0, True, 0.6, None),
+        'asnare': (32, 38, 100, [HighpassFilter(120), room(0.45, 0.22, 0.5)], -4.0, True, 0.8, None),
+        'ahat': (32, 42, 95, [HighpassFilter(500), room(0.45, 0.15, 0.5, 2000)], -8.0, True, 0.3, None),
+        'hatPedal': (32, 44, 95, [HighpassFilter(500), room(0.45, 0.15, 0.5, 2000)], -8.0, True, 0.3, None),
+        'ride': (32, 51, 100, [HighpassFilter(250), room(0.45, 0.16, 0.5)], -5.0, True, 2.4, None),
+        'acrash': (32, 49, 95, [HighpassFilter(300), room(0.5, 0.2, 0.5)], -6.0, True, 2.4, None),
+        'rim': (32, 37, 100, [HighpassFilter(250), room(0.45, 0.2, 0.5)], -6.0, False, 0.4, None),
+        'brush': (40, 38, 105, [HighpassFilter(150), PeakFilter(3500, 2, 1.0), room(0.45, 0.2, 0.5)], -5.0, True, 0.7, None),
+        'tomHi': (32, 50, 95, [HighpassFilter(80), room(0.45, 0.22, 0.5)], -5.0, True, 1.0, None),
+        'tomMid': (32, 47, 95, [HighpassFilter(70), room(0.45, 0.22, 0.5)], -5.0, True, 1.1, None),
+        'tomLow': (32, 43, 95, [HighpassFilter(55), room(0.45, 0.22, 0.5)], -5.0, True, 1.2, None),
+    },
+    'folk': {
+        'akick': (8, 36, 95, [HighpassFilter(45), LowShelfFilter(120, 1.5), room(0.55, 0.22, 0.8, 250)], -3.0, True, 0.7, None),
+        'kickSoft': (8, 36, 75, [HighpassFilter(45), LowpassFilter(3500), room(0.55, 0.22, 0.8, 250)], -4.0, True, 0.7, None),
+        'asnare': (8, 38, 95, [HighpassFilter(110), PeakFilter(220, 2, 1.0), PeakFilter(3500, -2, 1.0), room(0.55, 0.26, 0.8)], -4.0, True, 0.9, None),
+        'ahat': (8, 42, 90, [HighpassFilter(500), room(0.55, 0.16, 0.8, 2000)], -8.0, True, 0.3, None),
+        'hatPedal': (8, 44, 90, [HighpassFilter(500), room(0.55, 0.16, 0.8, 2000)], -8.0, True, 0.3, None),
+        'acrash': (8, 49, 90, [HighpassFilter(300), room(0.55, 0.2, 0.8)], -7.0, True, 1.4, damped(0.55)),
+        'rim': (8, 37, 100, [HighpassFilter(250), room(0.55, 0.24, 0.8)], -6.0, False, 0.5, None),
+        'brush': (40, 38, 105, [HighpassFilter(150), PeakFilter(3500, 2, 1.0), room(0.55, 0.24, 0.8)], -5.0, True, 0.8, None),
+        'tomHi': (8, 50, 95, [HighpassFilter(80), room(0.55, 0.24, 0.8)], -5.0, True, 1.0, None),
+        'tomMid': (8, 47, 95, [HighpassFilter(70), room(0.55, 0.24, 0.8)], -5.0, True, 1.1, None),
+        'tomLow': (8, 43, 95, [HighpassFilter(55), room(0.55, 0.24, 0.8)], -5.0, True, 1.2, None),
+    },
+    'chill': {
+        'lkick': (0, 36, 105, [HighpassFilter(45), LowShelfFilter(90, 2)] + LOFI + [room(0.25, 0.08, 0.6, 400)], -2.0, False, 0.6, None),
+        'lsnare': (0, 38, 100, [HighpassFilter(150)] + LOFI + [room(0.3, 0.16, 0.6)], -4.0, True, 0.7, None),
+        'lhat': (0, 42, 90, [HighpassFilter(1500)] + LOFI + [], -9.0, False, 0.25, None),
+        'kickSoft': (8, 36, 75, [HighpassFilter(45)] + WARM_TAPE + [room(0.35, 0.16, 0.7, 250)], -4.0, True, 0.7, None),
+        'rim': (8, 37, 100, [HighpassFilter(250)] + WARM_TAPE + [room(0.35, 0.18, 0.7)], -6.0, False, 0.5, None),
+        'brush': (40, 38, 100, [HighpassFilter(150)] + WARM_TAPE + [room(0.35, 0.2, 0.7)], -5.0, True, 0.7, None),
+        'acrash': (8, 49, 85, [HighpassFilter(300)] + LOFI + [room(0.4, 0.15, 0.7)], -8.0, True, 1.4, damped(0.6)),
+        'tomHi': (8, 50, 95, [HighpassFilter(90)] + LOFI + [room(0.3, 0.14, 0.6)], -5.0, True, 0.9, None),
+        'tomMid': (8, 47, 95, [HighpassFilter(80)] + LOFI + [room(0.3, 0.14, 0.6)], -5.0, True, 1.0, None),
+        'tomLow': (8, 43, 95, [HighpassFilter(60)] + LOFI + [room(0.3, 0.14, 0.6)], -5.0, True, 1.1, None),
+    },
+}
+BUS = {'pop': POP_BUS, 'jazz': JAZZ_BUS, 'folk': FOLK_BUS, 'chill': []}
+
+
+LOUD_AS = {'tomHi': 'asnare', 'tomMid': 'asnare', 'tomLow': 'asnare'}
+
+
+def hit_loudness(x: np.ndarray) -> float:
+    """A hit's loudness: the RMS (dB) of its first 150 ms, where the ear judges a drum hit."""
+    head = x[:, : int(0.15 * SR)]
+    return 20 * np.log10(np.sqrt(np.mean(head ** 2)) + 1e-9)
+
+
+def render_kits(manifest: dict, labs: list[str]) -> int:
+    """The labs' kits (`--kits`): drums/<lab>/<piece>.m4a, manifest key `<lab>.<piece>`."""
+    total = 0
+    for lab in labs:
+        for old in (OUT / 'drums' / lab).glob('*.m4a'):
+            old.unlink()
+        for piece, (prog, note, vel, chain, peak, st, length, post) in KITS[lab].items():
+            raw = render_sf(prog, note, 0.8, max(1.2, length), vel, bank=128, drums=True)
+            x = fx(chain + BUS[lab] + [Limiter(threshold_db=-1)], raw)
+            if post:
+                x = post(x)
+            x = x[:, : int(length * SR)]
+            x = trim(x)
+            # Loud as the shared hit it replaces (lib/audio/funBand.ts DRUM_LEVEL is tuned for those),
+            # toms 3 dB under the snare; the peak never over `peak` dB.
+            ref = OUT / 'drums' / f"{LOUD_AS.get(piece, piece)}.m4a"
+            x = x * (10 ** ((hit_loudness(decode(ref)) - hit_loudness(x) - (3 if piece.startswith('tom') else 0)) / 20))
+            if np.abs(x).max() > 10 ** (peak / 20):
+                x = normalize(x, peak)
+            total += write(x, OUT / 'drums' / lab / f'{piece}.m4a', st, 96)
+            manifest['drums'][f'{lab}.{piece}'] = f'drums/{lab}/{piece}.m4a'
+        print(f'kit {lab}: {len(KITS[lab])} hits')
+    return total
+
+
 def main() -> None:
+    import sys
+    if '--hats' in sys.argv:
+        # Only the dance hats; every other file stays as it is.
+        manifest = json.loads((OUT / 'manifest.json').read_text())
+        render_hats(manifest)
+        manifest['bytes'] = sum(f.stat().st_size for f in OUT.rglob('*.m4a'))
+        (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
+        subprocess.run(['node', str(ROOT / 'scripts' / 'sound-files.mjs')], check=True)
+        return
+    if '--kits' in sys.argv:
+        # Only the labs' drum kits; every other file stays as it is.
+        manifest = json.loads((OUT / 'manifest.json').read_text())
+        render_kits(manifest, [a for a in sys.argv[1:] if not a.startswith('--')] or list(KITS))
+        manifest['bytes'] = sum(f.stat().st_size for f in OUT.rglob('*.m4a'))
+        (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
+        print(f"{manifest['bytes'] / 1e6:.2f} MB in {OUT.relative_to(ROOT)}")
+        subprocess.run(['node', str(ROOT / 'scripts' / 'sound-files.mjs')], check=True)
+        return
+    if '--xmas' in sys.argv:
+        # Only the Christmas bells, pad and kit hits; every other file stays as it is.
+        manifest = json.loads((OUT / 'manifest.json').read_text())
+        # `--xmas glockhall` renders only the named sounds.
+        only = [a for a in sys.argv[1:] if not a.startswith('--')]
+        if only:
+            render_acoustic(manifest, {k: v for k, v in INSTRUMENTS_XMAS.items() if k in only}, {k: v for k, v in KIT_XMAS.items() if k in only})
+        else:
+            render_acoustic(manifest, INSTRUMENTS_XMAS, KIT_XMAS)
+        manifest['bytes'] = sum(f.stat().st_size for f in OUT.rglob('*.m4a'))
+        (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
+        subprocess.run(['node', str(ROOT / 'scripts' / 'sound-files.mjs')], check=True)
+        return
+    if '--classic' in sys.argv:
+        # Only Task 100's instruments; every other file stays as it is.
+        manifest = json.loads((OUT / 'manifest.json').read_text())
+        render_acoustic(manifest, INSTRUMENTS_CLASSIC, {})
+        manifest['bytes'] = sum(f.stat().st_size for f in OUT.rglob('*.m4a'))
+        (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
+        print(f"{manifest['bytes'] / 1e6:.2f} MB in {OUT.relative_to(ROOT)}")
+        subprocess.run(['node', str(ROOT / 'scripts' / 'sound-files.mjs')], check=True)
+        return
+    if '--acoustic' in sys.argv:
+        # Only the acoustic bands' sounds; the dance band's files stay as they are.
+        # `--acoustic akick ahat` renders only the named sounds.
+        manifest = json.loads((OUT / 'manifest.json').read_text())
+        only = [a for a in sys.argv[1:] if not a.startswith('--')]
+        if only:
+            render_acoustic(manifest, {k: v for k, v in INSTRUMENTS_ACOUSTIC.items() if k in only}, {k: v for k, v in KIT_ACOUSTIC.items() if k in only})
+        else:
+            render_acoustic(manifest)
+        manifest['bytes'] = sum(f.stat().st_size for f in OUT.rglob('*.m4a'))
+        (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
+        print(f"{manifest['bytes'] / 1e6:.2f} MB in {OUT.relative_to(ROOT)}")
+        subprocess.run(['node', str(ROOT / 'scripts' / 'sound-files.mjs')], check=True)
+        return
     # Only the rendered audio goes; README.md and the LICENSE files in the folder stay.
     for old in OUT.rglob('*.m4a'):
         old.unlink()
     manifest: dict = {'instruments': {}, 'drums': {}, 'bytes': 0}
-    total = 0
+    total = render_acoustic(manifest) + render_acoustic(manifest, INSTRUMENTS_XMAS, KIT_XMAS) + render_acoustic(manifest, INSTRUMENTS_CLASSIC, {})
+    total += render_hats(manifest)
     for name, (notes, make, chain, peak, st, kbps) in INSTRUMENTS.items():
         files = []
         for m in notes:

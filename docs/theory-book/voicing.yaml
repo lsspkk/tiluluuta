@@ -1,0 +1,82 @@
+# Voicing and voice leading: how the chord instrument plays each chord and moves to the next.
+# Conventions: README.md.
+
+shapes:
+  close:   { order: [R, 3, 5], say: "the three tones inside one octave; three inversions, chosen by top" }
+  open:    { order: [R, 5, 10], say: "spread, 10 = the 3rd an octave up; piano ballad, strings" }
+  shell:   { tones: [R, 3, 7], say: "jazz comping; root with 3rd and 7th, or 3rd and 7th alone" }
+  rootless: { tones: [3, 5, 7, 9], say: "jazz piano when a bass plays the root" }
+  power:   { tones: [R, 5], say: "rock guitar; no 3rd" }
+  cluster: { tones: [7, 9, 3, 5], say: "neo-soul and lo-fi; colour tones close together above the triad" }
+  source: [web:comp-pianowithjonny-guide, web:harm-ni-lofi-chords, web:pat-attack-disco-chords]
+
+# Choosing the next voicing. The top tone is what the ear follows as a melody, so the top tone is
+# the choice that always gives different options. motion picks among voicings with that top tone.
+leads:
+  source: [web:pat-attack-disco-chords, web:vl-berklee-voice-leading]
+  say: the ear hears the top notes as a melody; keep the top line smooth or make it sing on purpose
+  top.keep:   { top: common-tone, else: nearest, weight: 4, say: "hold the shared note on top; calmest" }
+  top.R:      { top: R, say: "the new root on top; plain, strong" }
+  top.3:      { top: '3', say: "the 3rd on top; sweet, the pop ballad sound" }
+  top.5:      { top: '5', say: "the 5th on top; open, hollow" }
+  top.step:   { top: nearest-by-step, say: "the top moves one step; a small melody" }
+  top.contra: { top: nearest, motion: contrary-to-bass, say: "the top goes the other way from the bass" }
+  rule: two options of one choice must give different notes on C → G, Am → F and G → C
+
+# Tendency tones: notes that want to go somewhere. Honoured before the top-tone choice.
+tendency:
+  source: [web:harm-omt-tendency-tones, web:harm-milne-dominant-seventh]
+  leading-tone:   { tone: key.7, goes: key.1, step: +1, when: { change: [V-I, vii-I] }, strength: 0.8, say: "B goes up to C" }
+  dominant-7th:   { tone: V.b7, goes: I.3, step: -1, when: { change: V-I }, strength: 0.9, say: "F in G7 goes down to E" }
+  seventh-down:   { tone: chord.7, goes: step-down, when: { chord-changes: true }, strength: 0.7, say: "any chord's 7th falls by step" }
+  exception: in a stepwise descent, or in an inner voice, the leading tone may fall instead (frustrated leading tone)
+
+# Suspensions: the 3rd is replaced by the 4th (or 2nd) and resolves inside the bar. They give a held
+# chord movement without changing the harmony.
+suspensions:
+  measured:
+    share-of-chords: 8.6
+    resolve-on-same-root: 38.9
+    move-on-unresolved: 56.6
+    top: { Isus2-I: 7.5, VIsus2-vi: 5.3, Vsus2-V: 3.9, Vsus4-V: 2.9, Vsus4-I: 2.8, Isus4-I: 2.5 }
+  measured_by: data:pop909-harmony
+  source: [web:harm-hooktheory-suspended, web:harm-musicradar-suspensions]
+  say: pop uses sus2 more than sus4; Vsus4 → V → I is the classic cadence; a sus may also just move on
+  rules:
+    sus4-3:      { on: held-bar, from: [R, 4, 5], to: [R, 3, 5], at: beat-3, weight: 3, say: "Csus4 → C" }
+    sus2-R:      { on: held-bar, from: [R, 2, 5], to: [R, 3, 5], at: beat-3, weight: 4, say: "Csus2 → C" }
+    sus-before-V-I: { when: { change: V-I }, play: { chord: V, kind: sus4, at: first-half }, weight: 3, say: "Gsus4 G → C" }
+    sus-colour:  { on: any, replace: { kind: sus2 }, resolve: false, weight: 2, say: "sus2 as a colour, no resolution" }
+
+# Line clichés: one voice moves by half steps while the chord stays. The answer to "what do the
+# chords do while the harmony stays put" for chords held two bars or more.
+line-cliches:
+  source: [web:harm-jazzpianosite-line-cliches]
+  say: mostly on minor chords; descending from the root is the commonest; by half steps, sometimes whole
+  rules:
+    minor-down:  { on: { kind: min, bars: '>=2' }, voice: R, path: [0, -1, -2, -3], kinds: [min, mmaj7, m7, m6], say: "Am AmMaj7 Am7 Am6" }
+    minor-up:    { on: { kind: min, bars: '>=2' }, voice: '5', path: [0, 1, 2, 1], say: "Am Am+ Am6 Am+ (the 5th rises)" }
+    major-up:    { on: { kind: maj, bars: '>=2' }, voice: '5', path: [0, 1, 2, 1], kinds: [maj, aug, '6', aug], say: "C C+ C6 C+" }
+    major-down:  { on: { kind: maj, bars: '>=2' }, voice: R, path: [0, -1, -2, -1], kinds: [maj, maj7, '7', maj7], say: "C Cmaj7 C7 Cmaj7" }
+  bass: stays on the root; the moving voice is on top or inside
+
+# Spacing and register limits.
+spacing:
+  source: [web:theory-omt-chords-satb, general]
+  upper-neighbours-max: 12          # semitones between neighbouring upper voices
+  low-interval-limit:               # below these, intervals sound muddy
+    third: 48                       # C3: no close 3rds below
+    fifth: 40                       # E2: fifths are fine lower
+  no-double: [leading-tone, chord.7]
+  range: { chords: [52, 84], bass: [28, 55] }
+  parallel-5-8: { avoid: true, strength: 0.6, say: "classical rule; pop power chords ignore it" }
+
+# Which chord colours each style family adds to the child's plain chords.
+colour-by-style:
+  source: [web:harm-splice-lofi-chords, web:harm-ni-lofi-chords, web:comp-pianowithjonny-guide]
+  pop:      { maj: maj, min: min, extra: { sus2: 2, sus4: 1 } }
+  ballad:   { maj: maj, min: min, extra: { add9: 2, sus2: 2, maj7: 1 } }
+  chillhop: { maj: maj7, min: m7, '7': '9', extra: { maj9: 2, m9: 2 } }
+  swing:    { maj: '6', min: m7, '7': '7', extra: { maj7: 2 } }
+  folk:     { maj: maj, min: min, extra: { sus4: 2, sus2: 2 } }
+  disco:    { maj: maj, min: m7, extra: { '7': 1 } }

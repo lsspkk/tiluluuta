@@ -1,0 +1,27 @@
+# Form: phrases, hooks and energy across a song. Conventions: README.md.
+
+phrases:
+  source: [web:bass-notreble-connecting-chords, general]
+  say: a motif plays in a 4-bar shape; the last bar varies (fill, ending, or one note changed)
+  AAAB: { bars: [A, A, A, B], weight: 5 }
+  AABA: { bars: [A, A, B, A], weight: 2 }
+  ABAB: { bars: [A, B, A, B], weight: 3 }
+  AABC: { bars: [A, A, B, C], weight: 1 }
+  B-varies: [last-beat, register, one-note, rhythm-thinned, fill]
+
+hooks:
+  source: [web:fun-musicradar-max-martin, web:fun-americansongwriter-melodic-math]
+  say: a short motif (riff, arpeggio figure, bass fill) repeated; change one element at a time
+  rules:
+    repeat-then-vary: { motif-bars: 1, repeats: 3, then: vary-one }
+    sweet-and-salt: { say: "a busy part pairs with a plain one; never two busy parts together", strength: 0.7 }
+    one-new-element: { say: "each new section adds one new sound or figure", strength: 0.6 }
+    same-melody-more-energy: { say: "the chorus may reuse the verse motif with more energy" }
+
+energy:
+  source: [web:fun-musicradar-max-martin, web:fun-osborn-top40-edm]
+  intro:  { density: 0.3, register: 0, drums: light }
+  verse:  { density: 0.5, register: 0, drums: half }
+  build:  { density: 0.7, register: 0, drums: rising, pedal: dominant }
+  chorus: { density: 1.0, register: +12, drums: full }
+  ending: { density: 0.4, cadence: authentic }

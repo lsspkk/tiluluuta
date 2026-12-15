@@ -1,0 +1,35 @@
+# Rhythm: comping figures and transforms of any rhythm. Conventions: README.md.
+# A transform changes an existing rhythm, so one groove gives several variations that still fit.
+
+comping:
+  source: [web:comp-pianowithjonny-guide, data:pop909-measure]
+  block.quarters:  { onsets: [0, 4, 8, 12], say: "plain pop piano or guitar" }
+  block.halves:    { onsets: [0, 8], say: "ballad" }
+  offbeat8:        { onsets: [2, 6, 10, 14], say: "disco guitar, reggae skank, house organ" }
+  charleston:      { onsets: [0, 6], style: swing, say: "the jazz comping figure, dotted quarter then an 8th" }
+  push-and:        { onsets: [0, 14], tie-to-next: true, say: "hit 1, then the next chord anticipated on '4 and'" }
+  broken.8ths:     { onsets: [0, 2, 4, 6, 8, 10, 12, 14], roles: [R, 5, 3, 5, R, 5, 3, 5], say: "POP909 right hand is mostly single notes on 8ths" }
+  pop-syncopated:  { onsets: [0, 3, 6, 10, 12], say: "the 2020s pop stab rhythm" }
+
+transforms:
+  anticipate:
+    say: move an onset an 8th (or 16th) early and tie it over; the change arrives early
+    move: [beat-1-of-next, beat-3]
+    by: -2
+    tie: true
+    measured: { next-root-early: 16.5 }
+    source: [data:pop909-lines]
+  delay:   { by: +1, say: "lay back a 16th; rare, for a lazy feel" }
+  thin:    { drop: weakest-metric, keep: [0, 8], say: "fewer notes, same shape; verse or intro" }
+  double:  { split: each, into: 2, say: "twice the notes; chorus energy" }
+  tresillo: { onsets: [0, 6, 12], say: "3-3-2 over the bar; reggaeton, dancehall, some pop" }
+  endcut:
+    say: the last bar of a phrase loses its fourth beat (hats, bass); one small change that keeps the loop
+    cut: [12, 13, 14, 15]
+    where: phrase-last
+    source: [web:var-musicradar-end-bar-cuts, web:var-soundfly-theme-variation-hiphop]
+  ghost:   { add: [weak-16ths], velocity: 0.35, say: "quiet extra notes between the main hits (funk, disco)" }
+
+# Metric weight per 16th of a 4/4 bar: higher = stronger. thin and ghost read it.
+metric-weight: [4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0]
+source: [general]

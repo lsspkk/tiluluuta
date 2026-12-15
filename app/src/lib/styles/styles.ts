@@ -42,6 +42,10 @@ export interface StyleDef {
   group?: 'dancepop'
   /** Where it comes from and what was done to it, oldest first (lib/styles/history.ts). */
   history: HistoryStep[]
+  /** Steps per beat when not 4: 3 is a triplet grid (12/8, 6/8); the drum fills go by it. */
+  grid?: 3
+  /** Swung 8ths (FunStyle.swing8): where the off-beat 8th lands; the drum fills swing with it. */
+  swing8?: number
 }
 
 /**
@@ -70,6 +74,8 @@ export function funStyleDef(style: FunStyle): StyleDef {
     time: style.time ?? '4/4',
     variants: funVariants(style),
     history: style.history,
+    ...(style.grid === 3 ? { grid: 3 as const } : {}),
+    ...(style.swing8 ? { swing8: style.swing8 } : {}),
     ...(style.dancepop ? { group: 'dancepop' as const } : {}),
   }
 }

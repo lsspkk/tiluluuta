@@ -30,7 +30,8 @@ kept for reference.
 | pluck/ | ours | 2 saws ±7 cents + an octave saw, a falling low-pass (6.5 kHz → 0.5 kHz), saturation, room | ours | 13 |
 | synthbass/ | ours | saw + square sub, 12 dB low-pass with a filter envelope, saturation 10 dB, 900 Hz lift | ours | 10, mono |
 | bass808/ | ours | sine with a fast pitch drop, saturated 14 dB so the phone hears its harmonics | ours | 8, mono |
-| drums/ | Hydrogen h2o808 ([lic-hydrogen-drums-license](../web/lic-hydrogen-drums-license.txt)) | kick (short, long) saturated, low shelf, click lift, compressed; clap brightened + room; snare saturated + short room; hats high-passed; crash in a hall | GPL-2.0 (modified: stays GPL; LICENSE copied) | 8 |
+| drums/ | Hydrogen h2o808 ([lic-hydrogen-drums-license](../web/lic-hydrogen-drums-license.txt)) | kick (short, long) saturated, low shelf, click lift, compressed; clap brightened + room; snare saturated + short room; crash in a hall. The closed and open hat: GeneralUser GS TR-808 kit (program 25, notes 42 and 46), high-passed at 2.5 kHz (2026-12-12, `--hats`) | GPL-2.0 (modified: stays GPL; LICENSE copied) | 8 |
+| drums/{pop,jazz,folk,chill}/ | GeneralUser GS kits Power 16, Standard 0, Room 8, Jazz 32, Brush 40 (2026-12-15, `--kits`, Task 109) | one kit per world, toms on notes 50, 47, 43; each world's chain (pop punchy, jazz room and gentle, folk natural with damped cymbals, chill lo-fi); every hit matched in RMS loudness to the shared hit it replaces. Why: `docs/theory-book/drum-sound.yaml` | GeneralUser GS License v2.0 | 45 |
 
 Every file is trimmed below −60 dB and normalised to −3 dB peak (−5 dB for the 808 bass, −6 dB for
 the pluck), because AAC adds up to 4 dB of overshoot (measured). Provenance for every folder:

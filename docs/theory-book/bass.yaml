@@ -1,0 +1,63 @@
+# Bass: lines as rhythm × roles, endings into the next chord, constraints. Conventions: README.md.
+# A line plays while a chord holds; an ending replaces only its last note(s) before a change. The
+# groove stays the same and the endings vary.
+
+lines:
+  measured_by: data:pop909-lines     # % of POP909 bars holding one chord, piano left hand
+  root.whole:   { rhythm: '1...............', roles: [R],             measured: 22.2 }
+  root.halves:  { rhythm: '1.......1.......', roles: [R, R],          measured: 9.7 }
+  root.fifth8:  { rhythm: '1.1.............', roles: [R, '5'],        measured: 7.9 }
+  root.fifth.2: { rhythm: '1.1.....1.1.....', roles: [R, '5', R, '5'], measured: 2.4 }
+  root.fifth.half: { rhythm: '1.......1.......', roles: [R, '5'],     measured: 1.2 }
+  root.quarters: { rhythm: '1...1...1...1...', roles: [R, R, R, R],   measured: 1.2 }
+  octave.disco: { rhythm: '1.1.1.1.1.1.1.1.', roles: [R, oct, R, oct, R, oct, R, oct], source: [web:pat-attack-daft-punk-basslines] }
+  dotted:       { rhythm: '1.....1.1.......', roles: [R, same, R], source: [user, web:pat-ni-write-bassline] }
+  walk.3-2:     { rhythm: '1.......1...1...', roles: [R, '3', '2'], source: [user] }
+  two-feel:     { rhythm: '1.......1.......', roles: [R, '5'], style: swing, source: [web:swing-pwj-two-feel] }
+  walking:      { rhythm: '1...1...1...1...', roles: [R, chord-or-scale, chord-or-scale, approach], style: swing, source: [repo:improvisor, web:bass-yamaha-walking] }
+  tresillo:     { rhythm: '1.....1.....1...', roles: [R, '5', R], source: [web:pat-splice-basslines], say: "3-3-2, cumbia, reggaeton, dancehall" }
+  pedal:        { roles: [pedal], see: harmony.yaml pedal }
+  colour:       { roles: ['5', '3'], say: "no roots, other instruments carry them; brighter", source: [web:bass-musicradar-root-notes] }
+
+# The last note before a change of root. measured = POP909 piano left hand (data:pop909-lines).
+endings:
+  own.root:   { at: last, role: R, measured: 28.9, say: "stay on the root, leap to the next" }
+  own.fifth:  { at: last, role: '5', measured: 28.4 }
+  step.turn:  { at: last, role: step-toward-next, measured: 17.7, say: "a step that turns into the next root" }
+  next.early: { at: last-eighth, role: next.R, tie: true, measured: 16.5, say: "the next root an 8th early, tied over" }
+  pass.scale: { at: last, role: passing, measured: 3.6, say: "the scale tone between the note before and the next root (C E → F → G)" }
+  pass.half:  { at: last, role: approach, style: swing, measured_swing: 31, source: [data:jjswing-bass-measure], say: "a half step into the next root" }
+  inversion:  { at: second-half, role: inversion-bass, see: harmony.yaml inversions, say: "the bass of a slash chord makes the walk" }
+  dead:       { at: last-16th, role: dead, style: [disco, funk], source: [web:pat-musicradar-program-bassline] }
+
+# Rules that check or change a line after it is made.
+constraints:
+  dotted-then-eighth-same:
+    say: a dotted quarter and the 8th after it are the same tone (C … C)
+    when: { durations: [6, 2] }
+    then: { second: same }
+    strength: 0.8
+    scope: [pop, disco, rock, ballad]
+    source: [user]
+    measured: { pop909-piano-lh: 24.1, note: a pianist's left hand; test on bass tracks (Task 83) }
+  held-chord-walk-3-2:
+    say: on a held chord starting on the root, the last two quarters are the 3rd and the 2nd (C … E D)
+    when: { chord: held-bar, first: R, durations: [8, 4, 4] }
+    then: { roles: [R, '3', '2'] }
+    strength: 0.5
+    source: [user]
+    measured: { pop909-piano-lh: practically 0, note: test on bass tracks (Task 83) }
+  root-on-change:
+    say: the bass plays the new root on the first beat of a chord
+    strength: 0.85
+    measured: { pop909-piano-lh: 82 }
+    source: [web:pat-musicradar-program-bassline]
+    except: [inversion, pedal, next.early]
+  lock-with-kick:
+    say: bass onsets fall on kick hits, or fill the gaps between them, never flam against them
+    strength: 0.7
+    source: [web:pat-musicradar-program-bassline]
+  fills-from-scale:
+    say: notes between roots come from the key's scale; chromatic only as an approach into a root
+    strength: 0.9
+    source: [web:pat-musicradar-program-bassline, web:bass-musicradar-root-notes]

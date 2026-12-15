@@ -1,0 +1,53 @@
+# The pop family's drum spec (Task 106; the M19 method, docs/patterns/style-method.md § 4): what a
+# pop, bubblegum, rock or ballad drummer must and must not play in a verse and a chorus, from saved
+# pages (web:<name> = docs/web/<name>.txt). scripts/gmd-phrases.mjs selects real drummers' grooves
+# by it; lib/styles/styleCheck.ts checks the arranged styles against it and drumming.yaml.
+# Status: built 2026-12-15. Written from what the sources say, not from our patterns.
+styles: [pop, purkkapop, rock, balladi]
+
+groove:
+  must:
+    kick-on-one: { say: the kick on 1 of every groove bar, source: [web:drum-worship-drumming-guide, web:drum-wiki-drumbeat] }
+    backbeat: { say: a snare or cross-stick on 2 and 4, never a ghost there, source: [web:drum-worship-drumming-guide, web:drums-oak-pop-contrast, web:drum-musicradar-ghost-notes] }
+    time-keeper: { say: 8ths on the hi-hat or the ride (quarters allowed in a ballad), source: [web:drum-worship-drumming-guide, web:drum-musicradar-dynamics, web:drums-drumlessons-half-time] }
+    straight: { say: straight 8ths, no shuffle or swing, source: [web:drum-wiki-drumbeat] }
+  must-not:
+    toms: { say: no toms inside the groove; they belong to fills, source: [web:drum-worship-drumming-guide, web:drum-gear4music-fills] }
+    crash: { say: no crash inside the groove; one on a section's first beat, source: [web:drum-onlinedrummer-crash-fill, web:drum-gear4music-fills] }
+    four-on-the-floor: { say: no kick on every beat in Pop and Balladi (it is disco's); Purkkapop and Rock may drive with it, source: [web:drum-worship-drumming-guide] }
+
+parts:
+  verse: { say: "level 1-2, closed hats (or a soft ride), cross-stick or a light snare, kick on 1 and 3 or the and of 2", source: [web:drum-worship-drumming-guide, web:drums-oak-pop-contrast] }
+  chorus: { say: "level 3-4, full snare, the open hat or the ride, the kick driving with the bass, a crash on the first beat", source: [web:drum-worship-drumming-guide, web:drums-oak-pop-contrast, web:drum-soundfly-chorus-impact] }
+  lift: { say: the chorus lifts over the verse by one change at least, the cymbal (hats to ride or open hats), more kick or louder, source: [web:drum-worship-drumming-guide, web:drum-musicradar-dynamics] }
+  hold: { say: one groove through a section, a fill only at its end, source: [web:drum-worship-drumming-guide, web:drum-musicradar-brent-fitz, web:drum-wiki-drumbeat] }
+
+tempo:
+  # The drummers' takes are chosen near the style's tempo (GMD's bpm, scripts/gmd-phrases.mjs STYLES).
+  pop: [98, 126]
+  purkkapop: [118, 145]
+  rock: [108, 135]
+  balladi: [58, 86]
+
+# What pop is for us (the user, 2026-12-15): modern, 2010s onward. The drums and piano come from
+# the data we have (GMD's pop, rock and soul drummers; POP909's pop songs); the bass and the
+# instruments follow modern pop's preferences below.
+bass:
+  # Task 108. The line: the POP909 pianist's left hand in the style's piano bars (its rhythm and
+  # each note's role on the chord), fitted by the preferences below. Not whole bass lines from the
+  # web: style preferences only (the user).
+  roots: { say: the root on every chord change; interest from octaves, passing notes and syncopation, source: [web:bass-oak-pop-rhythm-section, web:bass-ni-write-bassline, web:bass-musicradar-root-notes] }
+  kick: { say: the bass follows the kick, root notes lined up with it, source: [web:bass-musicradar-kick-bass, web:bass-ni-write-bassline, web:bass-landr-10-basslines, web:bass-soundfly-locking-in] }
+  instrument: { say: bass guitar or synth bass, often layered in modern pop; the double bass is not a pop sound, source: [web:bass-landr-10-basslines, web:bass-premierguitar-layering] }
+  length:
+    say: where a note stops is the groove; short notes make a pulse, long ones a pedal and weight
+    source: [web:bass-premierguitar-note-length, web:bass-notreble-pulse-pedal, web:bass-ni-write-bassline, web:bass-yamaha-groove, web:bass-thomann-techniques, web:bass-lorincohen-long-fat]
+    snare-gap: cut held notes on 2 and 4 so the snare speaks (Premier Guitar Ex. 2)
+    offbeat-longer: in steady 8ths, the notes on the beat shorter than those off it (Premier Guitar Ex. 5)
+    contrast: short in the verse and long in the chorus, or the other way (Yamaha)
+    ballad: 'long and connected (Thomann, legato in ballads; Lorin Cohen, long and fat)'
+  check: { root-on-change: 1.0, kick-lock: 0.75, snare-room: 1.0 }
+
+# Slakh2100 (checked 2026-12-15, Task 108): CC BY 4.0 on the compilation, but its MIDI is the Lakh
+# MIDI Dataset's, scraped from the web, "I did not transcribe any of the MIDI files" (web:lic-lakh-midi,
+# web:lic-slakh2100): transcriptions of copyrighted songs. Never shipped; measuring only, if ever.

@@ -32,6 +32,9 @@ import { BAND_PHRASE, chordSpans, drawBand, newPickState, patternBar } from '../
 import type { Groove, GrooveNote, GrooveTrack, Meter, TimeSig, Variant } from '../styles/groove'
 import type { StyleDef, StyleId } from '../styles/styles'
 import { countIn, countInBars, getStyle as libraryStyle } from '../styles/styles'
+import { lookOf } from '../styles/families'
+import type { Change, DrumHit, FillPlan } from './drumMoves'
+import { drumsOf, fillFamilyOf, planFill } from './drumMoves'
 
 export const PPQ = 480
 
@@ -303,6 +306,8 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
 
   /** Which groove bar a part's bar plays: from the start for verse / chorus; intro and ending are
    * aligned to the end of the part, so a 2-bar Väli plays the intro's last two (lead-in) bars. */
+  /** The crash each bar lands with after the bar before it filled (Task 109). */
+  const landing = new Map<number, DrumHit[]>()
   const grooveBar = (groove: Groove, partBar: number, partLen: number, fromEnd: boolean) =>
     fromEnd ? (((groove.bars - partLen + partBar) % groove.bars) + groove.bars) % groove.bars : partBar % groove.bars
 
@@ -314,12 +319,43 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
       track.patterns
         ? patternBar({ role: track.role, patterns: track.patterns }, { start: i * meter, meter, spans: spans[info.formIndex], phrase, rnd: random(i * 131 + t * 7 + 1), band }, picks)
         : (track.bars[bar] ?? [])
-    const play = (groove: Groove, bar: number) => {
+    const play = (groove: Groove, bar: number, fill: FillPlan | null = null) => {
       // One whole-band pattern per phrase of the part, the same draw for every lane (Task 86).
       const band = drawBand(groove.tracks, random(info.formIndex * 1009 + Math.floor(info.partBar / BAND_PHRASE) * 31 + 5))
+      let crashOnOne = false
       groove.tracks.forEach((track, t) => {
-        if (track.fun) addFunTrack(track, notesOf(track, bar, t, band), i, groove.pump ?? 0)
+        if (!track.fun) return
+        let notes = notesOf(track, bar, t, band)
+        if (track.role === 'drums') {
+          if (track.drum === 'crash' && notes.some((n) => n.beat < 1e-6)) crashOnOne = true
+          // A fill bar: the groove's drums stop where the fill starts (Task 109, lib/audio/drumMoves.ts).
+          if (fill) notes = notes.filter((n) => n.beat < fill.from - 1e-6)
+        }
+        addFunTrack(track, notes, i, groove.pump ?? 0)
       })
+      const hit = (h: DrumHit) => funLane(FUN_DRUMS).push({ note: h.sample, at: toTicks(i * meter + h.beat), velocity: h.vel })
+      // The last fill's crash lands on this bar's 1, unless the groove crashes there itself.
+      if (!crashOnOne) landing.get(i)?.forEach(hit)
+      fill?.hits.forEach(hit)
+      if (fill) landing.set(i + 1, fill.land)
+    }
+    /** The change this bar leads into, when it ends a part or an 8-bar phrase, the song's next-to-last bar. */
+    const leadsInto = (): Change | null => {
+      const next = out.bars[i + 1]
+      if (!next) return null
+      if (withEnding && i + 1 === out.bars.length - 1) return 'into-ending'
+      if (next.part === 'loppu') return 'into-ending'
+      if (info.partBar === partLen - 1) return styleSlotOf(next.part) === 'B' && styleSlotOf(info.part) !== 'B' ? 'into-chorus' : 'into-verse'
+      return info.partBar % 8 === 7 ? 'mid' : null
+    }
+    /** The fill this bar plays in its style, or null (lib/audio/drumMoves.ts). */
+    const fillIn = (style: StyleDef, groove: Groove): FillPlan | null => {
+      const change = leadsInto()
+      const kit = lookOf(style.id)
+      const fam = change ? fillFamilyOf(style.id, kit) : null
+      if (!change || !fam) return null
+      const { pieces, scale } = drumsOf(groove.tracks)
+      return planFill({ fam, kit, change, meter, grid: style.grid ?? 4, pieces, scale, rnd: random(i * 7919 + 17), swing8: style.swing8 })
     }
 
     if (info.part === 'loppu' || isLast) {
@@ -341,7 +377,7 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
     const variant: Variant = slot === 'A' ? 'verse' : slot === 'B' ? 'chorus' : 'intro'
     const own = info.part === 'C' ? style.variants.partC : info.part === 'D' ? style.variants.partD : undefined
     const groove = own ?? style.variants[variant] ?? style.variants.verse
-    play(groove, grooveBar(groove, info.partBar, partLen, variant === 'intro'))
+    play(groove, grooveBar(groove, info.partBar, partLen, variant === 'intro'), fillIn(style, groove))
   })
 
   out.totalTicks = toTicks(totalBeats)

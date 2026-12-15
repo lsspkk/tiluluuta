@@ -37,6 +37,16 @@ or `docs/dev/`, and those win.
 | [`fun-dance-pop.md`](fun-dance-pop.md) | Task 48: what makes 2020s disco-pop and Euro dance hits sound like them; step grids, energy per part, what to build first |
 | [`fun-patterns.md`](fun-patterns.md) | Task 49: open pattern sources checked (none fit), real disco drummers measured (GMD), our own Disko-pop and Euroviisu grids per part, the build bar; § 6 grooves from named hits; § 7 ten K-pop club grooves, voicing kinds and voice leading |
 | [`folk-patterns.md`](folk-patterns.md) | Task 57: backing under a fiddle in bluegrass and old-time, Swedish polska kinds, Irish reel and jig, stomp-clap folk; sources and their licences; what the engine needs |
+| [`backing-process-review.md`](backing-process-review.md) | 2026-12-13: why the theory-written and MMA styles sound bad, what others do (RealTracks, AccoMontage, JJSwing, metrics against human playing); led to the M19 method in ../patterns/style-method.md |
+| [`songbook-sources.md`](songbook-sources.md) | Task 91: where chord charts come from (ChordPro, iReal, Impro-Visor, datasets, tab sites, scores), what each gives and what we may take; the sources of the four Christmas charts |
+| [`variation-studio.md`](variation-studio.md) | Task 85–86: what producers vary per genre, the first set of generated options, how many to offer (four a round, best–worst), the studio's interaction from XO, Drummer, Ableton, Scaler |
+| [`theory-variations.md`](theory-variations.md) | Task 59: how a band varies Disko-pop, pop ballad and swing (per chord length, moves into the next chord, fills), the simplified theory as rules, what the pattern library must hold |
+| [`theory-libraries.md`](theory-libraries.md) | Task 70: ready-made theory and voicing libraries compared (tonal, Strudel, music21, Open Music Theory); tonal recommended as a dependency |
+| [`theory-bank.md`](theory-bank.md) | Task 82: the theory by topic (bass, voicings, changes, hooks, swing), POP909 bass-line measurements, how programs represent theory; chooses YAML in three layers |
+| [`accompaniment-generators.md`](accompaniment-generators.md) | Task 71: how MMA, Impro-Visor, JJazzLab JJSwing and AccoMontage generate bass, comping, drums; the pattern format Task 55 takes over |
+| [`christmas-indie.md`](christmas-indie.md) | Task 102: the lanes of the Christmas styles Varpunen and Taivassyli and their sources (the first four keep theirs in `christmas.ts`) |
+| [`mixing.md`](mixing.md) | Task 100: mixing the lane band, the sources on levels and reverb, the shared room for the kit, the levels set from measured loudness |
+| [`accompaniment-data.md`](accompaniment-data.md) | Task 72: open datasets of real playing (POP909, Groove MIDI, JJSwing) with licences, measured for pop piano, swing bass and drums |
 | `repos/<name>.md` | One notes file per studied repo (template below) |
 
 ## The tools

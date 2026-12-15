@@ -7,73 +7,63 @@
  * varies has alternatives and moves into each chord change (lib/styles/moves.ts). Written by us,
  * GPL-3.0-or-later; same ids as the MMA styles they replace, so songs keep their style.
  */
-import type { FunStyle, LanePattern, PartLanes } from './fun'
+import type { Articulation, FunStyle, LanePattern, PartLanes } from './fun'
 import { LEADS, endingPart, introOf, lane, withAlts } from './laneKit'
-import { FROM_MMA_V1, TASK100_REWRITE } from './history'
+import { FROM_MMA_V1, TASK100_REWRITE, TASK106_DRUMS, TASK107_PIANO, TASK108_BASS } from './history'
+import { POP_DRUMS } from './popDrums.gen'
+import { POP_PIANO } from './popPiano.gen'
+import { realBass, realComp, realDrums, type DrumTop } from './realPlaying'
+
+// The pop family's drums (Task 106): each part's whole kit is one real drummer's held 2-bar groove
+// (popDrums.gen.ts, picked by scripts/gmd-phrases.mjs against docs/research/styles/pop.yaml); the
+// verse and the chorus are the same drummer, the chorus the lift (the ride or open hats, more kick,
+// louder). The style sets only each drum's overall loudness (its accent), as the mix had it; the
+// crash on the chorus's first bar and the fills at part ends (lib/audio/drumMoves.ts) are added.
+const VERSE_TOP: DrumTop = { akick: 84, asnare: 86, rim: 70, ahat: 56, ahatOpen: 44, ride: 58, hatPedal: 40, other: 60 }
+const CHORUS_TOP: DrumTop = { akick: 96, asnare: 96, rim: 74, ahat: 62, ahatOpen: 48, ride: 66, hatPedal: 44, other: 66 }
+const louder = (t: DrumTop, by: number): DrumTop => Object.fromEntries(Object.entries(t).map(([k, v]) => [k, Math.round((v ?? 0) * by)])) as DrumTop
+const real = (id: string, part: 'verse' | 'chorus', top: DrumTop) => realDrums(POP_DRUMS[id][part], top)
+// The pianos (Task 107): one POP909 pianist's held 2-bar rhythm per part, verse and chorus from one
+// song, the chorus the fuller (popPiano.gen.ts, picked by scripts/pop909-phrases.mjs); our voicing
+// fits it to the chords. The style sets the loudness of the struck chord.
+const piano = (id: string, part: 'verse' | 'chorus', top: number) => realComp(POP_PIANO[id][part], top)
+// The basses (Task 108): the same pianist's left hand in the same bars, locked with the drummer's
+// kick (realPlaying.ts realBass); an electric bass, as modern pop plays it (docs/research/styles/pop.yaml).
+// Note lengths (pop.yaml bass.length): Pop short in the verse (a pulse, room for the voice) and
+// long in the chorus (weight), cut for the snare on 2 and 4; Purkkapop driving 8ths, the off-beats
+// longer; Balladi long and connected, as ballads are played.
+const SHORT: Articulation = { long: false, snareGap: true }
+const LONG: Articulation = { long: true, snareGap: true }
+const DRIVE: Articulation = { long: false, snareGap: true, offbeatLonger: true }
+const LEGATO: Articulation = { long: true }
+const bassOf = (id: string, part: 'verse' | 'chorus', drums: PartLanes['drums'], top: number, art: Articulation) =>
+  realBass(POP_PIANO[id][part].bass, drums.akick, top, art)
 import { leadAlts, lineAlts, moveAlts } from './moves'
 
 // ---------- Pop: 8-beat pop-rock (genres.yaml pop) ----------
-// Verse: closed 8th hats with the beat louder, the kick of the rock family's commonest bars, a
-// cross-stick backbeat; the bass in quarters with a push into the change; piano on 2 and 4
-// (POP909 mid: ....6.......7... is the commonest struck bar). Chorus: snare, open hats, the bass in
-// 8ths, the piano in 8ths with an acoustic guitar strumming D-DU-UDU, strings held.
+// Drums: a soul drummer's groove, the kick on 1, the "and" of 3 and the last 16th, the chorus with
+// the kick doubled and ghost-snare drags (popDrums.gen.ts). The piano a POP909 pianist's: half-note
+// chords in the verse, a broken-chord 8ths figure in the chorus (popPiano.gen.ts). The bass the same
+// pianist's left hand locked with the kick; an acoustic guitar strumming D-DU-UDU
+// and strings held in the chorus.
 
-const POP_KICK = (v: number) =>
-  withAlts(lane({ x: v }, 'x.......x.x.....'), [
-    { id: 'four', steps: 'x...x...x...x...', weight: 2 },
-    { id: 'push', steps: 'x......xx.x.....', weight: 2 },
-    { id: 'and3', steps: 'x.....x.x.......', weight: 2 },
-  ])
-const POP_BASS_VERSE = withAlts(lane({ 1: 92, 5: 82, 8: 80 }, '1...1...1...1.1.'), [
-  { id: 'half', steps: '1.......1.......', weight: 3 },
-  { id: 'r5', steps: '1...1...5...1...', weight: 3 },
-  ...moveAlts('1...1...1...1.?.', { 1: 3, 5: 2, p: 2 }),
-  ...moveAlts('1...1...1.....?.', { T: 1 }),
-  ...lineAlts('1...1...#...?...', ['5', '8'], { P: 2, H: 1 }),
-])
-const POP_BASS_CHORUS = withAlts(lane({ 1: 100, 8: 88, 5: 90 }, '1.1.1.1.1.1.1.1.'), [
-  { id: 'oct', steps: '1.1.8.1.1.1.8.1.', weight: 2 },
-  { id: 'q2', steps: '1.1.1.1.', weight: 5 },
-  ...moveAlts('1.1.1.1.1.1.1.?.', { 1: 3, 5: 2, p: 2 }),
-  ...lineAlts('1.1.1.1.#.1.?...', ['5', '8'], { P: 1, H: 1 }),
-])
-const POP_PIANO_VERSE = withAlts(lane({ x: 62 }, '....x.......x...'), [
-  { id: 'push332', steps: 'x..x..x.....x...', weight: 3 },
-  { id: 'halves', steps: 'x.......x.......', weight: 3 },
-  { id: 'q2', steps: '....x...', weight: 4 },
-  ...leadAlts('....x.......x.n.', LEADS),
-])
-const POP_PIANO_CHORUS = withAlts(lane({ x: 72, g: 58 }, 'x.g.x.g.x.g.x.g.'), [
-  { id: 'pop332', steps: 'x..x..x.x..x..x.', weight: 3 },
-  { id: 'q2', steps: 'x.g.x.g.', weight: 5 },
-  ...leadAlts('x.g.x.g.x.g.x.n.', LEADS),
-  ...leadAlts('x.g.x.g.x.g.x.N.', { near: 2, contrary: 2 }, 'synk'),
-])
 const STRUM: LanePattern[] = [
   { id: 'dduudu', steps: 'x...x.x...x.x.x.', weight: 3 },
   { id: 'q2', steps: 'x..x..x.', weight: 4 },
 ]
+const POP_DRUMS_VERSE = real('pop', 'verse', VERSE_TOP)
+const POP_DRUMS_CHORUS = real('pop', 'chorus', CHORUS_TOP)
 const POP_VERSE: PartLanes = {
-  drums: {
-    akick: POP_KICK(84),
-    rim: lane({ x: 70 }, '....x.......x...'),
-    ahat: lane({ x: 56, g: 36 }, 'x.g.x.g.x.g.x.g.'),
-  },
-  bass: { inst: 'bass', lane: POP_BASS_VERSE, len: 0.9 },
-  chords: [{ inst: 'piano', lane: POP_PIANO_VERSE, len: 0.5 }],
+  drums: POP_DRUMS_VERSE,
+  bass: bassOf('pop', 'verse', POP_DRUMS_VERSE, 92, SHORT),
+  chords: [piano('pop', 'verse', 62)],
   pump: 0,
 }
 const POP_CHORUS: PartLanes = {
-  drums: {
-    akick: POP_KICK(96),
-    asnare: lane({ x: 94, g: 38 }, '....x.......x...', '....x.......x.g.'),
-    ahatOpen: lane({ x: 40 }, '..x...x...x...x.'),
-    ahat: lane({ x: 60, g: 42 }, 'x.g.x.g.x.g.x.g.'),
-    acrash: lane({ c: 78 }, 'c', '.', '.', '.'),
-  },
-  bass: { inst: 'bass', lane: POP_BASS_CHORUS, len: 0.45 },
+  drums: { ...POP_DRUMS_CHORUS, acrash: lane({ c: 78 }, 'c', '.', '.', '.') },
+  bass: bassOf('pop', 'chorus', POP_DRUMS_CHORUS, 100, LONG),
   chords: [
-    { inst: 'piano', lane: POP_PIANO_CHORUS, len: 0.4 },
+    piano('pop', 'chorus', 72),
     { inst: 'steelgtr', lane: withAlts(lane({ x: 62 }, 'x..x..x.x.x.x.x.'), STRUM), len: 0.3, strum: 0.012 },
     { inst: 'strings', lane: lane({ h: 36 }, 'h'), len: 3.9 },
   ],
@@ -81,11 +71,11 @@ const POP_CHORUS: PartLanes = {
 }
 const POP: FunStyle = {
   id: 'pop',
-  history: [FROM_MMA_V1, ...TASK100_REWRITE],
+  history: [FROM_MMA_V1, ...TASK100_REWRITE, TASK106_DRUMS, TASK107_PIANO, TASK108_BASS],
   bpm: 112,
   voicing: 'triad',
   parts: {
-    intro: introOf(POP_VERSE, ['rim'], false),
+    intro: introOf(POP_VERSE, ['asnare'], false),
     verse: POP_VERSE,
     chorus: POP_CHORUS,
     ending: endingPart('akick', 'acrash', POP_VERSE.bass, [{ inst: 'piano', lane: lane({ x: 80 }, 'x'), len: 3 }, { inst: 'strings', lane: lane({ h: 50 }, 'h'), len: 3 }]),
@@ -93,44 +83,27 @@ const POP: FunStyle = {
 }
 
 // ---------- Purkkapop: bubblegum pop-rock (genres.yaml pop) ----------
-// Brighter and busier than Pop: pounding piano 8ths, a tambourine on the off-beats and the
-// backbeat, the bass in octaves, and a glockenspiel doubling the chord's top note in the chorus
+// Brighter and busier than Pop: a driving rock drummer (hats in the verse, the ride in the chorus),
+// a POP909 pianist's syncopated chords and broken notes, a tambourine on the off-beats and the backbeat, the bass in octaves, and a glockenspiel doubling the chord's top note in the chorus
 // (the "one new element" of form.yaml's hooks).
 
-const BUBBLE_DRUMS = (k: number, chorus: boolean): PartLanes['drums'] => ({
-  akick: withAlts(lane({ x: k }, 'x.....x.x.......'), [
-    { id: 'four', steps: 'x...x...x...x...', weight: 3 },
-    { id: 'rock', steps: 'x.......x.x.....', weight: 2 },
-  ]),
-  asnare: lane({ x: chorus ? 96 : 84 }, '....x.......x...'),
-  ahat: lane({ x: 58, g: 40 }, 'x.g.x.g.x.g.x.g.'),
+const BUBBLE_DRUMS = (chorus: boolean): PartLanes['drums'] => ({
+  ...(chorus ? real('purkkapop', 'chorus', CHORUS_TOP) : real('purkkapop', 'verse', VERSE_TOP)),
+  // The tambourine is a second player's, over the drummer (the bubblegum sound).
   tamb: lane({ x: chorus ? 64 : 48, g: 36 }, '..g.x.g...g.x.g.'),
   ...(chorus ? { acrash: lane({ c: 80 }, 'c', '.', '.', '.') } : {}),
 })
-const BUBBLE_BASS = (v: number) =>
-  withAlts(lane({ 1: v, 8: v - 10 }, '1.8.1.8.1.8.1.8.'), [
-    { id: 'roots', steps: '1.1.1.1.1.1.1.1.', weight: 3 },
-    { id: 'q2', steps: '1.8.1.8.', weight: 5 },
-    ...moveAlts('1.8.1.8.1.8.1.?.', { 8: 2, 5: 2, p: 2 }),
-    ...lineAlts('1.8.1.8.#...?...', ['5', '3'], { P: 2, H: 1 }),
-  ])
-const BUBBLE_PIANO = (v: number) =>
-  withAlts(lane({ x: v, g: v - 14 }, 'x.g.x.g.x.g.x.g.'), [
-    { id: 'pound', steps: 'x.x.x.x.x.x.x.x.', weight: 3 },
-    { id: 'q2', steps: 'x.g.x.g.', weight: 5 },
-    ...leadAlts('x.g.x.g.x.g.x.n.', LEADS),
-  ])
 const BUBBLE_VERSE: PartLanes = {
-  drums: BUBBLE_DRUMS(84, false),
-  bass: { inst: 'bass', lane: BUBBLE_BASS(94), len: 0.4 },
-  chords: [{ inst: 'piano', lane: BUBBLE_PIANO(66), len: 0.35 }],
+  drums: BUBBLE_DRUMS(false),
+  bass: bassOf('purkkapop', 'verse', real('purkkapop', 'verse', VERSE_TOP), 94, DRIVE),
+  chords: [piano('purkkapop', 'verse', 66)],
   pump: 0,
 }
 const BUBBLE_CHORUS: PartLanes = {
-  drums: BUBBLE_DRUMS(96, true),
-  bass: { inst: 'bass', lane: BUBBLE_BASS(102), len: 0.4 },
+  drums: BUBBLE_DRUMS(true),
+  bass: bassOf('purkkapop', 'chorus', real('purkkapop', 'chorus', CHORUS_TOP), 102, LONG),
   chords: [
-    { inst: 'piano', lane: BUBBLE_PIANO(76), len: 0.35 },
+    piano('purkkapop', 'chorus', 76),
     { inst: 'glock', lane: lane({ t: 56 }, 't.....t.t.......'), len: 0.5, octave: 12 },
     { inst: 'steelgtr', lane: withAlts(lane({ x: 60 }, 'x..x..x.x.x.x.x.'), STRUM), len: 0.3, strum: 0.012 },
   ],
@@ -138,7 +111,7 @@ const BUBBLE_CHORUS: PartLanes = {
 }
 const PURKKAPOP: FunStyle = {
   id: 'purkkapop',
-  history: [FROM_MMA_V1, ...TASK100_REWRITE],
+  history: [FROM_MMA_V1, ...TASK100_REWRITE, TASK106_DRUMS, TASK107_PIANO, TASK108_BASS],
   bpm: 128,
   voicing: 'triad',
   parts: {
@@ -150,17 +123,11 @@ const PURKKAPOP: FunStyle = {
 }
 
 // ---------- Rock: straight-8th rock (genres.yaml rock) ----------
-// The drummers' rock bars (drums.yaml rock: the backbeat in 26 % of bars, kick on 1 and the
-// "and" of 3), 8th hats in the verse and the ride in the chorus; the bass in straight 8ths on the
+// A rock drummer's grooves: 8th hats with an open hat in the verse, the ride with snare ghosts in the
+// chorus; the bass in straight 8ths on the
 // root; an overdriven guitar's power chords, palm-muted short 8ths in the verse, ringing in the
 // chorus; the piano hammers 8ths in the chorus.
 
-const ROCK_KICK = (v: number) =>
-  withAlts(lane({ x: v }, 'x.......x.x.....'), [
-    { id: 'drive', steps: 'x.x.....x.x.....', weight: 3 },
-    { id: 'four', steps: 'x...x...x...x...', weight: 2 },
-    { id: 'push', steps: 'x.......x.x....x', weight: 1 },
-  ])
 const ROCK_BASS = (v: number) =>
   withAlts(lane({ 1: v, 8: v - 8, 5: v - 8 }, '1.1.1.1.1.1.1.1.'), [
     { id: 'q2', steps: '1.1.1.1.', weight: 5 },
@@ -179,22 +146,13 @@ const ROCK_GTR_CHORUS = withAlts(lane({ x: 80 }, 'x.....x.....x...'), [
   { id: 'push', steps: 'x.....x.......x.', weight: 2 },
 ])
 const ROCK_VERSE: PartLanes = {
-  drums: {
-    akick: ROCK_KICK(90),
-    asnare: lane({ x: 92, g: 34 }, '....x.......x...', '....x.......x..g'),
-    ahat: lane({ x: 62, g: 44 }, 'x.g.x.g.x.g.x.g.'),
-  },
+  drums: real('rock', 'verse', louder(VERSE_TOP, 1.08)),
   bass: { inst: 'bass', lane: ROCK_BASS(96), len: 0.42 },
   chords: [{ inst: 'drivegtr', lane: ROCK_GTR_VERSE, len: 0.14, voicing: 'power' }],
   pump: 0,
 }
 const ROCK_CHORUS: PartLanes = {
-  drums: {
-    akick: ROCK_KICK(102),
-    asnare: lane({ x: 106 }, '....x.......x...'),
-    ride: lane({ x: 66, g: 48 }, 'x.g.x.g.x.g.x.g.'),
-    acrash: lane({ c: 84 }, 'c', '.'),
-  },
+  drums: { ...real('rock', 'chorus', louder(CHORUS_TOP, 1.08)), acrash: lane({ c: 84 }, 'c', '.') },
   bass: { inst: 'bass', lane: ROCK_BASS(104), len: 0.42 },
   chords: [
     { inst: 'drivegtr', lane: ROCK_GTR_CHORUS, len: 1.4, voicing: 'power' },
@@ -204,7 +162,7 @@ const ROCK_CHORUS: PartLanes = {
 }
 const ROCK: FunStyle = {
   id: 'rock',
-  history: [FROM_MMA_V1, ...TASK100_REWRITE],
+  history: [FROM_MMA_V1, ...TASK100_REWRITE, TASK106_DRUMS],
   bpm: 120,
   voicing: 'triad',
   parts: {
@@ -217,26 +175,13 @@ const ROCK: FunStyle = {
 
 // ---------- Balladi: the band ballad (genres.yaml ballad) ----------
 // Beside Popballadi's piano trio, a band: an acoustic guitar picks the chord in 8ths (POP909's
-// slow broken chords), an electric piano holds, cross-stick on 2 and 4; the chorus brings the
-// snare with a big room, the piano's block chords and the strings. The bass holds in the verse and
-// pushes 8ths in the chorus, stepping into the change (bass.yaml pass.scale).
+// slow broken chords), an electric piano holds, a soft drummer on the ride with the pedal hat; the
+// chorus brings 16th hats, the kick on 1 and 3, a POP909 pianist's quarter chords with broken 8ths
+// and the strings. The bass is that pianist's left hand (root and fifth), locked with the kick.
 
 const BALLADI_VERSE: PartLanes = {
-  drums: {
-    akick: withAlts(lane({ x: 72 }, 'x......x........'), [{ id: 'one', steps: 'x...............', weight: 2 }, { id: 'k3', steps: 'x.........x.....', weight: 3 }]),
-    rim: lane({ x: 64 }, '....x.......x...'),
-    ahat: lane({ x: 38, g: 24 }, 'x.g.x.g.x.g.x.g.'),
-  },
-  bass: {
-    inst: 'bass',
-    lane: withAlts(lane({ 1: 88, 5: 78 }, '1.......5.......'), [
-      { id: 'whole', steps: '1...............', weight: 3 },
-      { id: 'h2', steps: '1.......', weight: 5 },
-      ...moveAlts('1.......1...?...', { 5: 3, 1: 2 }),
-      ...lineAlts('1.......#...?...', ['3', '5'], { P: 2, H: 1 }),
-    ]),
-    len: 1.9,
-  },
+  drums: real('balladi', 'verse', louder(VERSE_TOP, 0.82)),
+  bass: bassOf('balladi', 'verse', real('balladi', 'verse', louder(VERSE_TOP, 0.82)), 88, LEGATO),
   chords: [
     {
       inst: 'steelgtr',
@@ -252,23 +197,10 @@ const BALLADI_VERSE: PartLanes = {
   pump: 0,
 }
 const BALLADI_CHORUS: PartLanes = {
-  drums: {
-    akick: withAlts(lane({ x: 90 }, 'x......xx.x.....'), [{ id: 'k3', steps: 'x.........x.....', weight: 3 }]),
-    asnare: lane({ x: 92 }, '....x.......x...'),
-    ahat: lane({ x: 50, g: 32 }, 'x.g.x.g.x.g.x.g.'),
-    acrash: lane({ c: 80 }, 'c', '.', '.', '.'),
-  },
-  bass: {
-    inst: 'bass',
-    lane: withAlts(lane({ 1: 98, 5: 88 }, '1.1.1.1.1.1.5.1.'), [
-      { id: 'q2', steps: '1.1.1.1.', weight: 5 },
-      ...moveAlts('1.1.1.1.1.1.1.?.', { 1: 2, 5: 2, p: 2 }),
-      ...lineAlts('1.1.1.1.#...?...', ['3', '5'], { P: 2, H: 1 }),
-    ]),
-    len: 0.45,
-  },
+  drums: { ...real('balladi', 'chorus', louder(CHORUS_TOP, 0.9)), acrash: lane({ c: 80 }, 'c', '.', '.', '.') },
+  bass: bassOf('balladi', 'chorus', real('balladi', 'chorus', louder(CHORUS_TOP, 0.9)), 98, LEGATO),
   chords: [
-    { inst: 'piano', lane: withAlts(lane({ x: 74 }, 'x...x...x...x...'), [{ id: 'q2', steps: 'x...x...', weight: 5 }, ...leadAlts('x...x...x.....n.', LEADS)]), len: 0.95 },
+    piano('balladi', 'chorus', 74),
     { inst: 'steelgtr', lane: lane({ a: 52 }, 'a.a.a.a.a.a.a.a.'), len: 0.9 },
     { inst: 'strings', lane: lane({ h: 46 }, 'h'), len: 3.9 },
   ],
@@ -276,7 +208,7 @@ const BALLADI_CHORUS: PartLanes = {
 }
 const BALLADI: FunStyle = {
   id: 'balladi',
-  history: [FROM_MMA_V1, ...TASK100_REWRITE],
+  history: [FROM_MMA_V1, ...TASK100_REWRITE, TASK106_DRUMS, TASK107_PIANO, TASK108_BASS],
   bpm: 70,
   voicing: 'seventh',
   parts: {

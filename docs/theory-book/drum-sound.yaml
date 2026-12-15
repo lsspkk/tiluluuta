@@ -1,0 +1,42 @@
+# Drum sound: how each lab's drum kit is produced (Task 109). The producers' rules per world, the
+# sources, and what scripts/render-fun-sounds.py --kits does with them. Each world takes one
+# GeneralUser GS kit (bank 128), renders it hit by hit and runs it through the world's own chain.
+# Status: built 2026-12-15. DanceLaboratory (tanssi) keeps its 808 and 909 kit, which was made
+# earlier from its own research (docs/audio/fun-sounds.md).
+# Listening target: a normal speaker, most often a Bluetooth speaker that may boost the bass. The
+# mix is balanced for normal speakers. It is not tuned for phone speakers or for studio monitors.
+# Each hit is matched in loudness to the shared hit it replaces (its RMS over the first 150 ms),
+# so the band's mix (lib/audio/funBand.ts DRUM_LEVEL) stays as it was. Only the colour changes.
+source: [web:mix-landr-drums, web:mix-splice-punch, web:mix-sonarworks-drum-comp, web:mix-emastered-jazz, web:mix-soundsheavy-natural, web:mix-plap-empty-sky, web:mix-musicradar-lofi-9, web:mix-ni-lofi, web:mix-yamaha-lofi]
+
+shared:
+  loudness-match:
+    say: a new kit changes colour, not balance; every hit plays as loud as the one it replaces
+    how: RMS of the first 150 ms, scaled, limited to the hit's peak; toms 3 dB under the snare
+  toms:
+    say: three toms (high 50, mid 47, low 43) for fills only, panned a little like a kit seen from the front
+  room:
+    say: the room is fed from above the kick's lows, so the lows stay dry and tight; its top is darker than the dry hit
+    source: [web:mix-soundsheavy-natural, web:mix-plap-empty-sky]
+
+worlds:
+  pop:     # HitStudio
+    kit: Power (16); hats and ride from Standard (0)
+    say: tight and punchy. The kick's box cut and its click lifted, parallel compression under the hits, a little saturation and 2:1 glue on the bus, a short bright room
+    source: [web:mix-splice-punch, web:mix-landr-drums, web:mix-sonarworks-drum-comp]
+    numbers: 'kick high-pass 40 Hz, -3 dB at 400 Hz, +3 dB at 3.5 kHz; 4:1 with a 25 ms attack; bus 2:1'
+  jazz:    # VintageWorld: swing, swingband, bossa
+    kit: Jazz (32); the brush from Brush (40)
+    say: the room is the sound and the compression is gentle. Slight tape colour, the top rolled off near 9.5 kHz, a narrow image
+    source: [web:mix-emastered-jazz, web:mix-soundsheavy-natural]
+    numbers: 'bus 1.6:1, threshold -20 dB; low-pass 9.5 kHz; room wet about 0.2'
+  folk:    # EtnoJourney
+    kit: Room (8)
+    say: natural. More room than close sound, warm and controlled, cymbals damped so they don't wash over the guitars
+    source: [web:mix-soundsheavy-natural, web:mix-plap-empty-sky]
+    numbers: 'bus 2:1; low-pass 11 kHz; room wet about 0.25; crash cut to 1.4 s with a 0.55 s decay'
+  chill:   # IndieTrip
+    kit: Standard (0) and Room (8), then the lo-fi chain
+    say: lo-fi. Tape saturation, a 12-bit crush mixed in, the sample rate down near 13 kHz, a gentle low-pass, compressed so the drums sit behind the keys
+    source: [web:mix-musicradar-lofi-9, web:mix-ni-lofi, web:mix-yamaha-lofi]
+    numbers: 'drive 4 dB; bit crush 12 bits at -6 dB; 13 kHz; low-pass 6.5 kHz; 4:1'
