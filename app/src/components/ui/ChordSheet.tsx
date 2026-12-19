@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Arrangement } from '../../lib/audio/arrange'
+import { chordSymbol } from '../../lib/theory/chords'
 import type { Key } from '../../lib/theory/key'
 import type { MarkerLook } from '../../stores/markerStore'
 import { PlayCursor } from '../soitto/PlayCursor'
@@ -16,7 +17,13 @@ interface ChordSheetProps {
   beatSeconds?: number
   /** Playing: a window of at most 12 rows that glides along, with the cursor (ux-patterns §4 Soitto). */
   playing?: boolean
+  /** A chord tapped: the song beat where that chord starts in its bar (Task 116). */
+  onChordTap?: (beat: number) => void
+  /** Stopped: the beat Play starts from; the play cursor rests there (Task 116). */
+  startBeat?: number
 }
+
+const noRow = () => {}
 
 /** Rows in the playing window at most, and rows kept in view below the playing row. */
 const WINDOW_ROWS = 12
@@ -37,6 +44,17 @@ function layoutRows(arrangement: Arrangement): Row[] {
   return rows
 }
 
+/** The beat where the chord sounding on `beat` starts, within its bar (a tap on an empty beat
+ * cell goes back to the chord's symbol). */
+export function chordStart(arrangement: Arrangement, beat: number): number {
+  const { meter, beatChords } = arrangement
+  const barStart = beat - (beat % meter)
+  const sym = (b: number) => (beatChords[b] ? chordSymbol(beatChords[b]!) : '')
+  let b = beat
+  while (b > barStart && sym(b - 1) === sym(beat)) b--
+  return b
+}
+
 /**
  * The first row shown in a window of `visible` rows: the playing row keeps AHEAD_ROWS rows below
  * it; near the end the window stops at the last row.
@@ -53,8 +71,15 @@ export function windowTop(currentRow: number, visible: number, total: number): n
  * Playing, at most 12 rows that glide up with a transform; the rows render only when the
  * arrangement changes and PlayCursor draws the beat (docs/dev/player-performance.md).
  */
-export function ChordSheet({ arrangement, songKey, marker = 'tint', beatSeconds = 0.5, playing = false }: ChordSheetProps) {
+export function ChordSheet({ arrangement, songKey, marker = 'tint', beatSeconds = 0.5, playing = false, onChordTap, startBeat }: ChordSheetProps) {
   const rows = useMemo(() => layoutRows(arrangement), [arrangement])
+  // One handler for the whole sheet: the tapped beat cell (data-beat) names the beat; the rows stay
+  // static while playing (docs/dev/player-performance.md).
+  const tap = (e: React.MouseEvent) => {
+    const cell = (e.target as HTMLElement).closest<HTMLElement>('[data-beat]')
+    if (!cell || !onChordTap) return
+    onChordTap(chordStart(arrangement, Number(cell.dataset.beat)))
+  }
   const rowList = (slotClass: string) =>
     rows.map((row, r) => (
       <div key={r} data-row={r} className={slotClass}>
@@ -76,7 +101,13 @@ export function ChordSheet({ arrangement, songKey, marker = 'tint', beatSeconds 
   // A new row: the only render while playing (the window moves).
   const onRow = useCallback((r: number) => setCurrentRow(r), [])
 
-  if (!playing) return <div className="flex flex-col gap-2.5">{rowList('')}</div>
+  if (!playing)
+    return (
+      <div ref={list} onClick={tap} className={`relative flex flex-col gap-2.5 pt-6 ${onChordTap ? 'cursor-pointer' : ''}`}>
+        {rowList('')}
+        {startBeat !== undefined && <PlayCursor list={list} meter={arrangement.meter} marker={marker} beatSeconds={beatSeconds} onRow={noRow} rest={startBeat} />}
+      </div>
+    )
 
   // The stopped spacing, not stretched: on a tall screen the height left over stays empty below.
   const visible = Math.max(1, Math.min(WINDOW_ROWS, Math.floor(height / SLOT)))
@@ -85,7 +116,7 @@ export function ChordSheet({ arrangement, songKey, marker = 'tint', beatSeconds 
   return (
     // pt-6: room for the ball's hop over the first row (it rises 24 px over its bar); the
     // measured height leaves the padding out, so the 12 rows still fit.
-    <div ref={viewport} className="h-full overflow-hidden pt-6">
+    <div ref={viewport} onClick={tap} className={`h-full overflow-hidden pt-6 ${onChordTap ? 'cursor-pointer' : ''}`}>
       <div
         ref={list}
         className="relative -translate-y-[calc(var(--top)*var(--slot))] transition-transform duration-500 ease-out will-change-transform motion-reduce:transition-none"

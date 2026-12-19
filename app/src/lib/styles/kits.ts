@@ -8,7 +8,7 @@ import type { FamilyId } from './families'
 
 /** The pieces each lab's kit has (app/public/sounds/fun/drums/<family>/<piece>.m4a). */
 export const KIT_PIECES: Partial<Record<FamilyId, readonly string[]>> = {
-  pop: ['akick', 'asnare', 'ahat', 'ahatOpen', 'acrash', 'ride', 'rim', 'brush', 'kickSoft', 'tomHi', 'tomMid', 'tomLow'],
+  pop: ['akick', 'asnare', 'ahat', 'ahatOpen', 'acrash', 'ride', 'rim', 'brush', 'kickSoft', 'kickRound', 'tomHi', 'tomMid', 'tomLow'],
   jazz: ['akick', 'kickSoft', 'asnare', 'ahat', 'hatPedal', 'ride', 'acrash', 'rim', 'brush', 'tomHi', 'tomMid', 'tomLow'],
   folk: ['akick', 'kickSoft', 'asnare', 'ahat', 'hatPedal', 'acrash', 'rim', 'brush', 'tomHi', 'tomMid', 'tomLow'],
   chill: ['lkick', 'lsnare', 'lhat', 'kickSoft', 'rim', 'brush', 'acrash', 'tomHi', 'tomMid', 'tomLow'],

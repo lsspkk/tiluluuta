@@ -15,7 +15,8 @@ export const withAlts = (l: Lane, alts: LanePattern[], weight?: number): Lane =>
 export function endingPart(kick: FunDrum | null, crash: FunDrum | null, bass: BassLane | undefined, chords: ChordLane[], len = 3, extra: PartLanes['drums'] = {}): PartLanes {
   return {
     drums: { ...(kick ? { [kick]: lane({ x: 100 }, 'x') } : {}), ...(crash ? { [crash]: lane({ c: 90 }, 'c') } : {}), ...extra },
-    bass: bass ? { ...bass, lane: lane({ 1: 100 }, '1'), len } : undefined,
+    // The held root alone: no articulation or accents of the part it came from.
+    bass: bass ? { inst: bass.inst, lane: lane({ 1: 100 }, '1'), len } : undefined,
     chords: chords.map((c) => ({ ...c, lane: lane({ x: 80 }, 'x'), len })),
     pump: 0,
   }

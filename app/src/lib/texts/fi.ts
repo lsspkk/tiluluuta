@@ -123,7 +123,6 @@ export const T = {
     prevGroup: 'Edelliset tyylit', // new · EN: Previous styles (screen reader label of the banner's left arrow: the previous group of styles)
     nextGroup: 'Seuraavat tyylit', // new · EN: Next styles (screen reader label of the banner's right arrow: the next group of styles)
     groupOf: '{n} / {total}', // new · EN: 2 / 5 (the banner's counter: which group of styles of how many)
-    mixerToggle: 'Soittimien voimakkuus', // new · EN: Instrument volumes (opens the mixer)
     title: 'Tyyli', // EN: Style (screen title: time signature and band styles)
     styleA: 'A- ja C-osan tyyli', // EN: Style of parts A and C (C plays like A)
     styleB: 'B- ja D-osan tyyli', // EN: Style of parts B and D (D plays like B)
@@ -246,6 +245,19 @@ export const T = {
     drums: 'Rummut', // EN: Drums
     bass: 'Basso', // EN: Bass
     piano: 'Piano', // EN: Piano (plays the chords)
+    /** The fader's short name: the main word of a long instrument name (Task 118, the user's examples Kontrabasso → Basso, Akustinen kitara → Kitara). */
+    short: {
+      upright: 'Basso', // new · EN: Bass (the double bass, short)
+      synthbass: 'Basso', // new · EN: Bass (the synth bass, short)
+      bass808: 'Basso', // new · EN: Bass (the 808 bass, short)
+      epiano: 'Piano', // new · EN: Piano (the electric piano, short)
+      epwarm: 'Piano', // new · EN: Piano (the warm electric piano, short)
+      steelgtr: 'Kitara', // new · EN: Guitar (the acoustic guitar, short)
+      nylon: 'Kitara', // new · EN: Guitar (the nylon-string guitar, short)
+      drivegtr: 'Kitara', // new · EN: Guitar (the overdriven guitar, short)
+      glockhall: 'Kellopeli', // new · EN: Glockenspiel (with echo, short)
+      warmpad: 'Syntikka', // new · EN: Synth (the warm pad, short)
+    },
   },
   soitto: {
     marker: 'Vaihda soittokohdan merkki', // EN: Change the where-are-we marker (aria-label of the look button)
@@ -311,10 +323,10 @@ export const T = {
     privacyHead: 'Yksityisyys', // EN: Privacy
     privacy: 'Ei evästeitä, ei mainoksia eikä seurantaa. Kappaleet tallennetaan laitteeseen, jolla käytät selainta.', // EN: No cookies, no ads, no tracking. Songs are saved on the device whose browser you use.
     soundsHead: 'Äänet', // EN: Sounds
-    sounds: 'GeneralUser GS by S. Christian Collins (GeneralUser GS License) · Hydrogen TR-808 drum samples (GPL-2.0) · Dancepop-syntikat: omat', // new · EN: sound credits (licences as each set's repository states them); Task 105: only the lane band's sources are left (GeneralUser GS instruments and kit pieces, Hydrogen's 808 kit, our own synths)
+    sounds: 'GeneralUser GS by S. Christian Collins (GeneralUser GS License) · Hydrogen TR-808 drum samples (GPL-2.0) · Meta Open Sound -teräskielinen kitara (CC0) · FreePats Hohner -haitari, näytteet Jeff Stauffer (CC0) · Dancepop-syntikat: omat', // new · EN: sound credits (licences as each set's repository states them); Task 105: GeneralUser GS, Hydrogen's 808 kit, our own synths; Task 120: the Meta steel-string guitar and the FreePats Hohner accordion, samples by Jeff Stauffer (CC0, credited as thanks)
     soundsLink: 'Äänten lähteet ja lisenssit', // EN: Sound sources and licences (link)
     stylesHead: 'Tyylit', // EN: Styles (heading of the style credits)
-    styles: 'Tyylit on kirjoitettu musiikin teorian ja internetistä haettujen kuvausten perusteella. Monen tyylin ensimmäinen versio oli Bob van der Poelin MMA-ohjelmasta (Musical MIDI Accompaniment, GPL-2.0-or-later). Rumpukuviot ja -fillit ovat oikeiden rumpaleiden soittamia Googlen Groove MIDI Datasetista (CC BY 4.0). Pop-tyylien piano- ja bassokuviot perustuvat oikeiden pianistien soittoon POP909-aineistossa (Music X Lab, MIT).', // new · EN: The styles were written from music theory and descriptions found on the internet. Many styles' first version was from Bob van der Poel's MMA (GPL-2.0-or-later). The drum patterns and fills are played by real drummers, from Google's Groove MIDI Dataset (CC BY 4.0). The pop styles' piano and bass patterns are based on real pianists' playing in the POP909 dataset (Music X Lab, MIT).
+    styles: 'Tyylit on kirjoitettu musiikin teorian ja internetistä haettujen kuvausten perusteella. Monen tyylin ensimmäinen versio oli Bob van der Poelin MMA-ohjelmasta (Musical MIDI Accompaniment, GPL-2.0-or-later). Rumpukuviot ja -fillit ovat oikeiden rumpaleiden soittamia Googlen Groove MIDI Datasetista (CC BY 4.0). Pop-tyylien piano- ja bassokuviot perustuvat oikeiden pianistien soittoon POP909-aineistossa (Music X Lab, MIT). Kitaran rämpytys on mitattu oikeiden kitaristien soitosta GuitarSet-aineistossa (Xi ym., CC BY 4.0).', // new · EN: The styles were written from music theory and descriptions found on the internet. Many styles' first version was from Bob van der Poel's MMA (GPL-2.0-or-later). The drum patterns and fills are played by real drummers, from Google's Groove MIDI Dataset (CC BY 4.0). The pop styles' piano and bass patterns are based on real pianists' playing in the POP909 dataset (Music X Lab, MIT). The guitar's strumming is measured from real guitarists' playing in the GuitarSet dataset (Xi et al., CC BY 4.0; Task 125).
     stylesLink: 'Tyylien lähteet', // EN: Style sources (link)
     studio: 'Tyylistudio', // EN: Style studio (a quiet link at the bottom of About, next to Kuviopaja)
     workbench: 'Kuviopaja', // EN: Pattern workbench (a quiet link at the bottom of About, to the tool for the adult who works the styles)
@@ -494,6 +506,7 @@ export const T = {
       rim: 'Kehälyönti', // EN: Rim click (side stick)
       brush: 'Harja', // EN: Brush (snare played with brushes)
       kickSoft: 'Pehmeä bassorumpu', // EN: Soft kick drum
+      kickRound: 'Pyöreä bassorumpu', // new · EN: Round kick drum (Pop's soft-pop kick: warm, little click)
       acrash: 'Symbaali', // EN: Crash cymbal (acoustic kit)
       lkick: 'Bassorumpu', // EN: Kick drum (lo-fi)
       lsnare: 'Virveli', // EN: Snare (lo-fi)

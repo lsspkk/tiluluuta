@@ -10,7 +10,7 @@ import { previewSong } from '../song/preview'
 import { arrange, FUN_DRUMS, PPQ } from './arrange'
 import type { Arrangement, ArrangeOptions } from './arrange'
 import { closeAudioContext, peekAudioContext, unlockAudio } from './context'
-import { forgetFun, funInstrument, isFunReady, loadFun, setFunMix, silenceFun } from './funBand'
+import { forgetFun, funInstrument, isFunReady, loadFun, silenceFun } from './funBand'
 import { emptySoundStore, startSoundSync } from './sampleCache'
 import { preloadTapSounds } from './tapSounds'
 
@@ -184,9 +184,10 @@ function blockStartBeat(arrangement: Arrangement, formIndex: number): number {
 
 /**
  * Builds the arrangement, waits for the samples, and starts playing from the count-in.
- * `fromForm` starts at that block of the form (Kappale's "Soita").
+ * `fromForm` starts at that block of the form (Kappale's "Soita"); `fromBeat`, when given, at that
+ * song beat instead (a chord tapped on Soitto's sheet, Task 116).
  */
-export async function play(song: Song, fromForm = 0): Promise<void> {
+export async function play(song: Song, fromForm = 0, fromBeat?: number): Promise<void> {
   stop()
   const mySession = session
   const arrangement = arrange(song)
@@ -199,9 +200,24 @@ export async function play(song: Song, fromForm = 0): Promise<void> {
     await loadSound(arrangement)
     if (mySession !== session) return
   } else setState({ arrangement, preview: false })
-  setFunMix(song.mix)
-  startBeat = blockStartBeat(arrangement, fromForm)
+  startBeat = fromBeat !== undefined && fromBeat < arrangement.beatChords.length ? fromBeat : blockStartBeat(arrangement, fromForm)
   startAt(song, arrangement, startBeat, true)
+}
+
+/**
+ * While the song plays: carry on from song beat `beat` at once, no count-in (a chord tapped on
+ * Soitto's sheet, Task 116). False when the song isn't playing (stopped, loading, a style preview).
+ */
+export function jumpTo(song: Song, beat: number): boolean {
+  if (state.status !== 'playing' || !state.arrangement || state.preview) return false
+  const arrangement = state.arrangement
+  if (beat < 0 || beat >= arrangement.beatChords.length) return true
+  session++
+  clearTimers()
+  seq?.stop()
+  silenceFun()
+  startAt(song, arrangement, beat, false)
+  return true
 }
 
 /**
@@ -221,7 +237,6 @@ export async function preview(song: Song, slot: PreviewSlot = 'A'): Promise<void
     await loadSound(arrangement)
     if (mySession !== session) return
   } else setState({ arrangement, preview: true })
-  setFunMix(song.mix)
   startAt(short, arrangement, 0, false)
 }
 
@@ -239,7 +254,6 @@ export async function loop(song: Song, styleOf: ArrangeOptions['styleOf'], filte
     await loadSound(arrangement)
     if (mySession !== session) return
   } else setState({ arrangement, preview: true })
-  setFunMix(song.mix)
   startAt(song, arrangement, 0, false, true)
 }
 

@@ -65,7 +65,7 @@ const DRUM_FAMILY: Record<FunStyleId, string> = {
 }
 /** Our lane drums → the drum measured in the dataset. */
 const DRUM_OF: Record<string, string> = {
-  kick: 'kick', akick: 'kick', lkick: 'kick', kickSoft: 'kick', snare: 'snare', asnare: 'snare', lsnare: 'snare',
+  kick: 'kick', akick: 'kick', lkick: 'kick', kickSoft: 'kick', kickRound: 'kick', snare: 'snare', asnare: 'snare', lsnare: 'snare',
   clap: 'snare', brush: 'snare', hat: 'hat', ahat: 'hat', lhat: 'hat', shaker: 'hat', hatOpen: 'hatOpen',
   ahatOpen: 'hatOpen', hatPedal: 'hatPedal', ride: 'ride', rim: 'rim', jingle: 'hat', tamb: 'hat',
 }

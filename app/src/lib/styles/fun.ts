@@ -6,15 +6,21 @@
  *
  * Lanes are written as one string per bar, a character per 16th: '.' is a rest, every other letter
  * looks up its velocity in the lane's table. A lane with fewer bars repeats.
- * Bass letters: 1 root, 8 octave, 7 the minor 7th under the octave, 5 fifth, 3 third, 2 4 6 the
- * chord's scale steps (a walking line), d a dead
+ * Bass letters: 1 root, 8 octave, 9 the ninth (an octave and a step up), 7 the minor 7th under the
+ * octave, 5 fifth, f the fifth in the octave nearest the next root (a passing note into it, Task 113),
+ * 3 third, 2 4 6 the chord's scale steps (a walking line), d a dead
  * note (very short, quiet octave), p the next chord's root pushed in early; approaches into the next
  * root (lib/theory/approach.ts): P the scale tone and H the half step between the note played
- * before and the next root (a passing note, lib/theory/passing.ts), A the nearer half step, < a half step below, > above, v the scale
+ * before and the next root (a passing note, lib/theory/passing.ts), Q the scale tone two steps from
+ * the next root on the side the line comes from (so `Q.P.` walks into it, Task 113), A the nearer half step, < a half step below, > above, v the scale
  * step below, ^ the scale step above, D its fifth above.
  * T (bass) and N (chords): the next chord anticipated and tied over the change (not struck again).
  * Chord letters: x the chord, n the next chord pushed in early, h the chord held, a one note of the
- * voicing (cycling up), t the top note only.
+ * voicing (cycling up), t the top note only, 2 the top two notes (a double stop, Task 119).
+ * Drone letters (Task 119, docs/theory-book/harmony.yaml drone): o the key's drone alone (its 1 and
+ * 5, low, as open strings), O the drone with the chord's top two notes over it. A pattern holding o
+ * or O is a drone pattern: it plays only in a drone section (an A or B part drawn as one, about one
+ * in five) and only over chords that fit the drone; elsewhere the lane's plain patterns play.
  *
  * A lane may hold alternatives (`alts`, Task 55): patterns as long as a chord lasts (a string of
  * 16ths, 8 characters = 2 beats) or a bar for drums, with a weight and a mask; the arranger picks one
@@ -22,7 +28,7 @@
  * patterns of weight `weight` (5 if unset).
  */
 import type { AnyLead, VoicingKind } from '../theory/voicing'
-import type { DrumName, Groove, GrooveNote, GrooveTrack, Variants } from './groove'
+import type { BassRegister, DrumName, Groove, GrooveNote, GrooveTrack, Humanize, Variants } from './groove'
 import type { Mask, Pattern } from './pick'
 import { ACOUSTIC_STYLES } from './acoustic'
 import { CHRISTMAS_STYLES } from './christmas'
@@ -49,6 +55,9 @@ export interface LanePattern {
   band?: string
   /** How often the band pattern is drawn, 0–9 (the same on every lane of it). */
   bandWeight?: number
+  /** A drone pattern (Task 122): it plays only in a drone section, over the bass's drone. A pattern
+   * holding the drone letters o or O is one without this label. */
+  drone?: boolean
 }
 /** `gain`: the lane's volume in dB (the style studio, 0 or missing = as the style has it). */
 export interface Lane {
@@ -59,6 +68,8 @@ export interface Lane {
   gain?: number
   /** A real player's phrase (lib/styles/realPlaying.ts, M19): played as it is, never varied by rule. */
   real?: boolean
+  /** Written whole with its own alternatives (Task 113): no rule-made syncopations added. */
+  fixed?: boolean
 }
 /**
  * A lane's velocity with its volume: the band plays velocity to the power 1.5 (instruments) or 1.6
@@ -75,21 +86,42 @@ export interface BassLane {
   inst: string
   lane: Lane
   len: number
-  /** How long a real line's notes ring (Lane.real; docs/research/styles/pop.yaml bass.length). */
+  /** How long the line's notes ring, by the bassists' rules (docs/research/styles/pop.yaml bass.length). */
   articulation?: Articulation
+  /** Kick lock as accents (Task 113): a bass note on one of the part's loud kicks is this much louder. */
+  kickAccent?: number
+  /** Where the line sits (Task 113): the lowest root and the highest note (lib/styles/groove.ts). */
+  register?: BassRegister
 }
 /**
  * A bassist's note lengths (Task 108): `long` holds each note into the next (legato, the pedal feel
  * that gives weight), else short (staccato, a pulse); `snareGap` cuts a held note on beats 2 and 4
- * so the snare speaks; `offbeatLonger` plays 8ths on the beat shorter than those off it.
+ * so the snare speaks; `offbeatLonger` plays 8ths on the beat shorter than those off it; `share`
+ * sets how much of the gap to the next note every note rings (Task 113: 0.85, a flowing line).
  */
-export interface Articulation { long: boolean; snareGap?: boolean; offbeatLonger?: boolean }
-export interface ChordLane { inst: string; lane: Lane; len: number; voicing?: VoicingKind; top?: number; octave?: number; strum?: number }
+export interface Articulation { long: boolean; snareGap?: boolean; offbeatLonger?: boolean; share?: number }
+export interface ChordLane {
+  inst: string; lane: Lane; len: number; voicing?: VoicingKind; top?: number; octave?: number; strum?: number
+  /** A guitar: guitar chord shapes, a hand's strum, choked strings (GrooveTrack.guitar, Task 123). */
+  guitar?: boolean
+  /** The drone letters' length in beats (o, O; Task 119): open strings ring, a bellows holds. Else `len`. */
+  droneLen?: number
+  /** Semitones added to the drone notes only (an accordion's samples start at B3, Task 120). */
+  droneOctave?: number
+  /**
+   * Ringing chords (Task 121): a main hit (x, n, h, a, t, 2) rings for this share of the gap to the
+   * next hit, so a strong beat with room after it rings long and one before a quick hit is short;
+   * a light decoration (g) keeps `len`. Without it every hit lasts `len`.
+   */
+  ring?: number
+}
 export interface PartLanes {
   drums: Partial<Record<FunDrum, Lane>>
   bass?: BassLane
   chords: ChordLane[]
   pump: number
+  /** `always`: the part drones throughout, whatever the odds (a drone intro, Task 120). */
+  drone?: 'always'
 }
 
 /**
@@ -98,14 +130,14 @@ export interface PartLanes {
  */
 export type FunDrum =
   | 'kick' | 'clap' | 'snare' | 'hat' | 'hatOpen' | 'shaker' | 'crash'
-  | 'akick' | 'asnare' | 'ahat' | 'ahatOpen' | 'hatPedal' | 'ride' | 'rim' | 'brush' | 'kickSoft' | 'acrash'
+  | 'akick' | 'asnare' | 'ahat' | 'ahatOpen' | 'hatPedal' | 'ride' | 'rim' | 'brush' | 'kickSoft' | 'kickRound' | 'acrash'
   | 'lkick' | 'lsnare' | 'lhat'
   | 'jingle' | 'tamb'
   | 'tomHi' | 'tomMid' | 'tomLow' // only in the labs' kits (lib/styles/kits.ts)
 
 /** The groove-format drum a kit sample stands for (the pump ducks on every `kick`). */
 const DRUM_OF: Partial<Record<FunDrum, DrumName>> = {
-  akick: 'kick', kickSoft: 'kick', lkick: 'kick', asnare: 'snare', lsnare: 'snare', brush: 'snare', rim: 'stick',
+  akick: 'kick', kickSoft: 'kick', kickRound: 'kick', lkick: 'kick', asnare: 'snare', lsnare: 'snare', brush: 'snare', rim: 'stick',
   ahat: 'hat', lhat: 'hat', ahatOpen: 'hatOpen', acrash: 'crash', jingle: 'shaker', tamb: 'shaker',
 }
 
@@ -136,6 +168,12 @@ export interface FunStyle {
    * polka or waltz keeps its beats where they are (docs/theory-book/genres.yaml).
    */
   syncopate?: boolean
+  /** Drone sections (Task 119): an A or B part may play its drone patterns (letters o, O). */
+  drone?: boolean
+  /** Uneven beats (Task 120, lib/styles/groove.ts Groove.beatMap). */
+  beatMap?: number[]
+  /** A player's small unevenness on the bass and chord lanes (Task 120): late by up to `time` beats, louder or softer by `vol`. */
+  human?: Humanize
   /** The tempo the style was made for (the bench's tempo; not set on the song yet). */
   bpm: number
   voicing: VoicingKind
@@ -414,7 +452,7 @@ const withFourParts = (style: FunStyle): FunStyle => ({
 
 /** A lane with its first bar's syncopations as rare alternatives (lib/theory/rhythm.ts). */
 function syncopated(l: Lane): Lane {
-  if (l.real) return l
+  if (l.real || l.fixed) return l
   const extra = syncopations(l.bars[0]).filter((s) => !l.alts?.some((a) => a.id === s.id)).map((s) => ({ ...s, weight: 1 }))
   return extra.length ? { ...l, alts: [...(l.alts ?? []), ...extra] } : l
 }
@@ -438,7 +476,7 @@ export const FUN_STYLES: FunStyle[] = [
 // ---------- lanes → grooves ----------
 
 const BASS_DEG: Record<string, string> = {
-  1: '1', 2: '2', 4: '4', 6: '6', 8: '1+', P: 'P', H: 'H', T: 'p', 7: 'm7', 5: '5', 3: '3', d: '1+', p: 'p', A: 'A', '<': 'A<', '>': 'A>', v: 'Av', '^': 'A^', D: 'AD',
+  1: '1', 2: '2', 4: '4', 6: '6', 8: '1+', 9: '2+', f: 'F', Q: 'Q', P: 'P', H: 'H', T: 'p', 7: 'm7', 5: '5', 3: '3', d: '1+', p: 'p', A: 'A', '<': 'A<', '>': 'A>', v: 'Av', '^': 'A^', D: 'AD',
 }
 const DEAD_NOTE_LEN = 0.06
 
@@ -476,29 +514,46 @@ function laneBars(l: Lane, bars: number, note: (ch: string, beat: number, vel: n
 }
 
 /**
- * A real line's note lengths by the bassists' rules (Articulation; pop.yaml bass.length): each note
+ * A line's note lengths by the bassists' rules (Articulation; pop.yaml bass.length): each note
  * against the gap to the next one (across the bar line too): long 95 % of it, short 45 % (an 8th
- * on the beat 35 %, off it 70 % with offbeatLonger); a held note cut just before beat 2 or 4.
+ * on the beat 35 %, off it 70 % with offbeatLonger), or `share`; a held note cut just before beat 2
+ * or 4. A dead note stays as short as it is.
  */
+function ringLengths(notes: GrooveNote[], art: Articulation, total: number): GrooveNote[] {
+  const all = notes.map((n) => n.beat)
+  return notes.map((n) => {
+    if (n.len <= DEAD_NOTE_LEN) return n
+    const next = all.find((x) => x > n.beat + 1e-6) ?? (all.length ? all[0] + total : n.beat + total)
+    const gap = next - n.beat
+    // The next root tied over the change: it rings on into the next chord, whose first hit is not struck.
+    if (n.tie) return { ...n, len: gap + 1 }
+    const inBeat = n.beat - Math.floor(n.beat)
+    const share = art.share ?? (art.long ? 0.95 : art.offbeatLonger ? (inBeat < 1e-6 ? 0.35 : Math.abs(inBeat - 0.5) < 1e-6 ? 0.7 : 0.45) : 0.45)
+    let len = gap * share
+    if (art.snareGap) {
+      // Beats 2 and 4 of the bar (1 and 3 counted from 0) that the note would ring over.
+      const inBar = n.beat % 4
+      const snare = [1, 3].map((x) => x - inBar).find((d) => d > 0.05 && d < len)
+      if (snare !== undefined) len = snare - 0.05
+    }
+    return { ...n, len: Math.max(0.1, len) }
+  })
+}
+
+/** A lane's bars with their note lengths (ringLengths over the bars as one loop). */
 function articulate(bars: GrooveNote[][], art: Articulation, beats: number): GrooveNote[][] {
-  const all = bars.flatMap((notes, b) => notes.map((n) => b * beats + n.beat))
-  const total = bars.length * beats
-  return bars.map((notes, b) =>
-    notes.map((n) => {
-      const at = b * beats + n.beat
-      const next = all.find((x) => x > at + 1e-6) ?? (all.length ? all[0] + total : at + beats)
-      const gap = next - at
-      const inBeat = n.beat - Math.floor(n.beat)
-      const share = art.long ? 0.95 : art.offbeatLonger ? (inBeat < 1e-6 ? 0.35 : Math.abs(inBeat - 0.5) < 1e-6 ? 0.7 : 0.45) : 0.45
-      let len = gap * share
-      if (art.snareGap) {
-        // Beats 2 and 4 of the bar (1 and 3 counted from 0) that the note would ring over.
-        const snare = [1, 3].map((x) => x - n.beat).find((d) => d > 0.05 && d < len)
-        if (snare !== undefined) len = snare - 0.05
-      }
-      return { ...n, len: Math.max(0.1, len) }
-    }),
-  )
+  const flat = ringLengths(bars.flatMap((notes, b) => notes.map((n) => ({ ...n, beat: b * beats + n.beat }))), art, bars.length * beats)
+  let k = 0
+  return bars.map((notes) => notes.map((n) => ({ ...n, len: flat[k++].len })))
+}
+
+/** The beats of a bar where the part's kick hits loud (not a ghost), in any of its bars. */
+function kickBeats(part: PartLanes, beats: number): number[] {
+  const kick = part.drums.akick ?? part.drums.kickRound ?? part.drums.kick ?? part.drums.lkick
+  if (!kick) return []
+  const at = new Set<number>()
+  for (const bar of kick.bars) for (let k = 0; k < bar.length; k++) if (bar[k] !== '.' && bar[k] !== 'g') at.add((k * beats) / bar.length)
+  return [...at]
 }
 
 /** A lane's patterns when it has alternatives: its own bars (a whole bar: `beats`) and the alts. */
@@ -509,14 +564,17 @@ function lanePatterns(l: Lane, note: (ch: string, beat: number, vel: number) => 
     for (let k = 0; k < steps.length; k++) {
       // A letter the lane's table lacks (an approach in a bass pattern) plays at its first velocity.
       const vel = velOf(l, steps[k])
-      const n = vel ? note(steps[k], feel((k * beats) / Math.max(steps.length, beats * grid)), vel) : null
+      // A pattern longer than a bar (a two-bar riff, Task 113) is 16ths like the rest, not squeezed into one bar.
+      const n = vel ? note(steps[k], feel(steps.length > beats * grid ? k / grid : (k * beats) / Math.max(steps.length, beats * grid)), vel) : null
       if (n) out.push(n)
     }
     return out
   }
-  const own = l.bars.map((steps, b) => ({ id: `bar${b}`, beats, weight: l.weight ?? 5, notes: notes(steps) }))
+  // A pattern holding a drone letter (o, O) is a drone pattern: it plays only in a drone section (Task 119).
+  const drone = (steps: string, label?: boolean) => (label || /[oO]/.test(steps) ? { drone: true } : {})
+  const own = l.bars.map((steps, b) => ({ id: `bar${b}`, beats, weight: l.weight ?? 5, notes: notes(steps), ...drone(steps) }))
   return [...own, ...l.alts.map((a) => ({
-    id: a.id, beats: a.steps.length / grid, weight: a.weight, mask: a.mask, band: a.band, bandWeight: a.bandWeight,
+    id: a.id, beats: a.steps.length / grid, weight: a.weight, mask: a.mask, band: a.band, bandWeight: a.bandWeight, ...drone(a.steps, a.drone),
     notes: a.lead ? notes(a.steps).map((n) => ({ ...n, lead: a.lead })) : notes(a.steps),
   }))]
 }
@@ -547,17 +605,58 @@ export function partGroove(style: FunStyle, part: PartLanes): Groove {
     const note = (ch: string, beat: number, vel: number) => ({ beat, vel: Math.round(vel * level), len: ch === 'd' ? DEAD_NOTE_LEN : len, deg: BASS_DEG[ch] ?? '1', ...(ch === 'T' ? { tie: true } : {}) })
     const lines = laneBars(part.bass.lane, bars, note, feel, B)
     const art = part.bass.articulation
-    tracks.push({ role: 'bass', fun: inst, human: STILL, bars: part.bass.lane.real && art ? articulate(lines, art, B) : lines, patterns: lanePatterns(part.bass.lane, note, feel, B, G) })
+    const patterns = lanePatterns(part.bass.lane, note, feel, B, G)
+    const accent = part.bass.kickAccent ? { beats: kickBeats(part, B), by: part.bass.kickAccent } : undefined
+    tracks.push({
+      role: 'bass', fun: inst, human: STILL,
+      bars: art ? articulate(lines, art, B) : lines,
+      patterns: art && patterns ? patterns.map((p) => ({ ...p, notes: ringLengths(p.notes, art, p.beats) })) : patterns,
+      ...(accent?.beats.length ? { accent } : {}),
+      ...(part.bass.register ? { register: part.bass.register } : {}),
+    })
   }
   for (const c of part.chords) {
     const note = (ch: string, beat: number, vel: number) => ({
-      beat, vel, len: c.len,
+      beat, vel, len: ch === 'o' || ch === 'O' ? (c.droneLen ?? c.len) : c.ring && ch !== 'g' ? RING : c.len,
       ...(c.top ? { top: c.top } : {}),
       ...(ch === 'n' ? { next: true } : ch === 'N' ? { next: true, tie: true } : ch === 'a' ? { arp: true } : ch === 'h' ? { held: true } : ch === 't' ? { top: 1 } : {}),
+      ...(ch === '2' ? { top: 2 } : ch === 'o' ? { drone: 'alone' as const } : ch === 'O' ? { drone: 'under' as const } : {}),
     })
-    tracks.push({ role: 'piano', fun: c.inst, voicing: c.voicing ?? style.voicing, octave: c.octave, strum: c.strum, human: STILL, bars: laneBars(c.lane, bars, note, feel, B), patterns: lanePatterns(c.lane, note, feel, B, G) })
+    const chordBars = laneBars(c.lane, bars, note, feel, B)
+    const chordPatterns = lanePatterns(c.lane, note, feel, B, G)
+    tracks.push({
+      role: 'piano', fun: c.inst, voicing: c.voicing ?? style.voicing, octave: c.octave, strum: c.strum, human: STILL, ...(c.guitar ? { guitar: true } : {}),
+      ...(c.droneOctave ? { droneOctave: c.droneOctave } : {}),
+      bars: c.ring ? chordBars.map((b) => ringChords(b, B, c.ring!)) : chordBars,
+      patterns: c.ring && chordPatterns ? chordPatterns.map((p) => ({ ...p, notes: ringChords(p.notes, p.beats, c.ring!) })) : chordPatterns,
+    })
   }
-  return { source: `ours: lib/styles/fun.ts ${style.id}`, bars, tracks, pump: part.pump }
+  const human = style.human
+  return {
+    source: `ours: lib/styles/fun.ts ${style.id}`, bars,
+    tracks: human ? tracks.map((t) => (t.role === 'drums' ? t : { ...t, human })) : tracks,
+    pump: part.pump,
+    ...(style.drone ? { drone: part.drone ?? true } : {}),
+    ...(style.beatMap ? { beatMap: style.beatMap } : {}),
+  }
+}
+
+/** The mark of a chord hit that rings (ChordLane.ring), replaced by ringChords. */
+const RING = -1
+
+/**
+ * Ringing chords (Task 121): each marked hit lasts `share` of the gap to the next hit (the last
+ * one, to the next bar's or pattern's first hit), so the lengths follow the rhythm: in a polska's
+ * 1 and 3 the first rings two beats, the second one.
+ */
+function ringChords(notes: GrooveNote[], beats: number, share: number): GrooveNote[] {
+  const starts = [...new Set(notes.map((n) => n.beat))].sort((a, b) => a - b)
+  return notes.map((n) => {
+    if (n.len !== RING) return n
+    const next = starts.find((s) => s > n.beat + 1e-6) ?? beats + (starts[0] ?? 0)
+    // A held chord (h) lasts the whole gap: the bellows hold it to the next chord (Task 122).
+    return { ...n, len: Math.max(0.1, (next - n.beat) * (n.held ? 0.98 : share)) }
+  })
 }
 
 /** A style's variations for the arranger. */

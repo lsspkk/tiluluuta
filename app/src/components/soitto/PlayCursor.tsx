@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { subscribePosition } from '../../lib/audio/player'
+import { getPosition, subscribePosition } from '../../lib/audio/player'
 import type { MarkerLook } from '../../stores/markerStore'
 import { BEAT_COLS } from '../ui/sheetLook'
 
@@ -12,6 +12,8 @@ interface PlayCursorProps {
   beatSeconds: number
   /** A new row starts playing (the sheet window moves). */
   onRow: (row: number) => void
+  /** Stopped: the song beat Play will start from; the cursor rests there, not moving (Task 116). */
+  rest?: number
 }
 
 /** The ball's hop, from the earlier CSS keyframes: up 10 px at half a beat, land on the next beat. */
@@ -26,7 +28,7 @@ const HOP: Keyframe[] = [
  * SVG ball and one beat light, made once and moved with transform by the player's beat callback.
  * No React render per beat; the ball's hop runs on the compositor (Web Animations API).
  */
-export function PlayCursor({ list, meter, marker, beatSeconds, onRow }: PlayCursorProps) {
+export function PlayCursor({ list, meter, marker, beatSeconds, onRow, rest }: PlayCursorProps) {
   const tint = useRef<HTMLDivElement>(null)
   const ball = useRef<HTMLDivElement>(null)
   const hop = useRef<SVGSVGElement>(null)
@@ -34,6 +36,8 @@ export function PlayCursor({ list, meter, marker, beatSeconds, onRow }: PlayCurs
   // Read on each beat without re-subscribing.
   const live = useRef({ beatSeconds, onRow, marker })
   live.current = { beatSeconds, onRow, marker }
+  /** Draws the cursor on a song beat (set by the effect below); `still`: no ball travel or hop. */
+  const drawAt = useRef<(beat: number | null, still: boolean) => void>(() => {})
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -45,10 +49,10 @@ export function PlayCursor({ list, meter, marker, beatSeconds, onRow }: PlayCurs
       lit = null
     }
     hide()
-    return subscribePosition((p) => {
+    const draw = (songBeat: number | null, still: boolean) => {
       const root = list.current
-      if (!p || p.bar < 0 || !root) return hide()
-      const cell = root.querySelector<HTMLElement>(`[data-beat="${p.bar * meter + p.beat}"]`)
+      if (songBeat === null || !root) return hide()
+      const cell = root.querySelector<HTMLElement>(`[data-beat="${songBeat}"]`)
       const bar = cell?.parentElement
       if (!cell || !bar) return hide()
       const { marker: look, beatSeconds: beat, onRow: rowChanged } = live.current
@@ -79,7 +83,7 @@ export function PlayCursor({ list, meter, marker, beatSeconds, onRow }: PlayCurs
           // The 18 px ball sits over the beat's chord (its centre 13 px in, 5 px above the bar).
           const from = `translate(${cx + 4}px, ${by - 14}px)`
           const to = `translate(${cx + c.width + 4}px, ${by - 14}px)`
-          if (reduce) ballEl.style.transform = from
+          if (reduce || still) ballEl.style.transform = from
           else {
             ballEl.animate([{ transform: from }, { transform: to }], { duration: beat * 1000, easing: 'linear', fill: 'forwards' })
             hop.current?.animate(HOP, { duration: beat * 1000 })
@@ -99,8 +103,15 @@ export function PlayCursor({ list, meter, marker, beatSeconds, onRow }: PlayCurs
         row = r
         rowChanged(r)
       }
-    })
+    }
+    drawAt.current = draw
+    return subscribePosition((p) => draw(p && p.bar >= 0 ? p.bar * meter + p.beat : null, false))
   }, [list, meter])
+
+  // Stopped with a start chosen: the cursor rests on it (redrawn when it or the look changes).
+  useEffect(() => {
+    if (rest !== undefined && !getPosition()) drawAt.current(rest, true)
+  }, [rest, marker])
 
   return (
     <>

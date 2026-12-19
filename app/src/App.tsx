@@ -3,6 +3,8 @@ import { useNavStore } from './stores/navStore'
 import { useCurrentSong } from './stores/songStore'
 // This device's pattern workbench edits go into the dance styles before anything plays (Task 61).
 import './stores/workbenchStore'
+// The device's mix reaches the band before anything plays, from any screen (Task 118).
+import './stores/mixStore'
 
 /** Shown while a lazy screen chunk loads. */
 function LoadingSpinner() {

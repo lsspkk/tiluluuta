@@ -58,6 +58,8 @@ interface Book {
     inversions: { rules: Record<string, HarmonyRule> }
     'passing-chords': { rules: Record<string, HarmonyRule> }
     borrowed: { rules: Record<string, HarmonyRule> }
+    /** Drone sections (Task 119): the odds per A or B part, the weight in one, the stay, and the fit per root distance from the key's 1. */
+    drone: { odds: number; weight: number; stay: number; fit: Record<string, number> }
   }
 }
 

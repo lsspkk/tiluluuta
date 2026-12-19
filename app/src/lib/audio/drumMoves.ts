@@ -69,7 +69,7 @@ export function fillFamilyOf(styleId: string, family: FamilyId): FillFamily | nu
 }
 
 const SNARES = ['asnare', 'lsnare', 'brush', 'rim']
-const KICKS = ['akick', 'lkick', 'kickSoft']
+const KICKS = ['akick', 'lkick', 'kickSoft', 'kickRound']
 
 /** The style piece a fill's piece plays on: the style's own snare and kick, the kit's toms. */
 function pieceFor(p: FillPiece, pieces: string[], kit: FamilyId): string | null {

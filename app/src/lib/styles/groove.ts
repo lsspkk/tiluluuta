@@ -57,6 +57,11 @@ export interface GrooveNote {
   tie?: boolean
   /** Dance band chords: how the voices move into the next chord (lib/theory/voicing.ts Lead, or a book top-tone lead). */
   lead?: AnyLead
+  /**
+   * Chords: the key's drone (its 1 and 5, low, Task 119): `alone` the drone only (letter o),
+   * `under` the drone with the chord's top two notes over it (letter O).
+   */
+  drone?: 'alone' | 'under'
 }
 
 export interface Humanize {
@@ -95,17 +100,33 @@ export interface GrooveTrack {
   fun?: string
   /** Dance band chords: how the style colours and stacks the chord (lib/theory/voicing.ts). */
   voicing?: VoicingKind
+  /** Chords: semitones added to the drone notes only (Task 120). */
+  droneOctave?: number
   /**
    * Dance band chords: a strum, beats between one string and the next; down from the low note on
    * the beat, up from the top note off the beat.
    */
   strum?: number
   /**
+   * A guitar (Task 123): chords in guitar shapes (lib/theory/guitar.ts), strummed as a hand does it
+   * (a downstroke sweeps every string, an upstroke the top four, softer; a soft strum sweeps slower)
+   * and choked: the next strum stops the strings it hits. `strum` is then not used.
+   */
+  guitar?: boolean
+  /**
    * Alternatives to `bars` (Task 55, lib/styles/pick.ts): the arranger picks one per chord span
    * (per bar for drums) by length, mask and weight. Without them the track plays `bars`.
    */
   patterns?: Pattern[]
+  /** Bass: notes on these beats of the bar (the part's loud kicks) play `by` louder (Task 113). */
+  accent?: { beats: number[]; by: number }
+  /** Bass: the register (Task 113): roots from `low` up an octave, and a note above `top` an octave
+   * down, so the line supports the soloist and never climbs into a solo register. */
+  register?: BassRegister
 }
+
+/** Bass register in MIDI notes: the lowest root and the highest note. Default: roots C2..B2, no top. */
+export interface BassRegister { low: number; top: number }
 
 export interface Groove {
   /** Where it came from (file and groove name), for docs/patterns/sources.md. */
@@ -117,6 +138,14 @@ export interface Groove {
   dropped?: string[]
   /** Dance band: how deep the chords duck on each kick (the pump), 0..1. */
   pump?: number
+  /** The style plays drone sections (Task 119, docs/theory-book/harmony.yaml drone); `always`: the whole part drones (Polska's intro). */
+  drone?: boolean | 'always'
+  /**
+   * Uneven beats (Task 120): where each beat of the bar starts, as a share of the bar, e.g. a
+   * polska's [0, 0.31, 0.66] (docs/theory-book/feel.yaml polska-beats). The arranger warps the
+   * tick times by it; the music (which chord plays) stays on the even grid.
+   */
+  beatMap?: number[]
 }
 
 /**

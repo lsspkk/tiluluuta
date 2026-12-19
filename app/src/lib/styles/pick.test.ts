@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Chord } from '../theory/chords'
 import type { Pattern } from './pick'
-import { chordSpans, moveTo, newPickState, patternBar, pickPattern, placePattern } from './pick'
+import { chordSpans, droneFit, moveTo, newPickState, patternBar, pickPattern, placePattern } from './pick'
 
 const C: Chord = { root: 0, quality: 'maj' }
 const F: Chord = { root: 5, quality: 'maj' }
@@ -100,5 +100,41 @@ describe('patternBar (a test style with two masked bass patterns)', () => {
     const s = newPickState()
     patternBar(drums, { start: 8, meter: 4, spans, phrase: 'last', rnd: fixed(0.3) }, s)
     expect(s.prev.get(drums)).toBe('fill')
+  })
+})
+
+describe('drone sections (Task 119)', () => {
+  const amKey = { tonic: 9, mode: 'minor' as const }
+  const span = (chord: Chord, droneFit: number) => ({ beats: 3, chord, move: 'same' as const, phrase: 'middle' as const, droneFit })
+  const plain = pat('plain', 3, 5)
+  const drone = pat('drone', 3, 5, { drone: true })
+
+  it('scores a chord over the drone by its root above the key: I IV V fit, a half step or a sixth does not', () => {
+    expect(droneFit(9, amKey)).toBe(1) // Am, I
+    expect(droneFit(2, amKey)).toBe(1) // Dm, IV
+    expect(droneFit(4, amKey)).toBe(1) // E, V
+    expect(droneFit(0, amKey)).toBe(0.8) // C, a third
+    expect(droneFit(11, amKey)).toBe(0.25) // B, a second
+    expect(droneFit(5, amKey)).toBe(0) // F, a sixth
+    expect(droneFit(10, amKey)).toBe(0) // B♭, a half step
+  })
+
+  it('plays a drone pattern only in a drone section', () => {
+    expect(pickPattern([plain, drone], span(Am, 1), fixed(0.99))?.id).toBe('plain')
+    expect(pickPattern([plain, drone], span(Am, 1), fixed(0.99), undefined, { on: true, after: false })?.id).toBe('drone')
+  })
+
+  it('plays the plain chord where the chord clashes with the drone', () => {
+    for (const r of [0, 0.5, 0.99]) expect(pickPattern([plain, drone], span(F, 0), fixed(r), undefined, { on: true, after: true })?.id).toBe('plain')
+  })
+
+  it('keeps droning once a drone pattern played', () => {
+    // weight 5 x fit 1 x book weight 3 x stay 4 = 60 against the plain 5: only the last 1/13 draws plain.
+    expect(pickPattern([plain, drone], span(Am, 1), fixed(0.9), undefined, { on: true, after: true })?.id).toBe('drone')
+  })
+
+  it('gives every span its fit when the key is known', () => {
+    const spans = chordSpans([Am, Am, Am, F, F, F], 0, 6, amKey)
+    expect(spans.map((s) => s.droneFit)).toEqual([1, 0])
   })
 })

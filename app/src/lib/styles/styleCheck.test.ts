@@ -38,8 +38,10 @@ function measure(id: StyleId) {
     ...checkDrums(hits, info, { keeper: id === 'balladi' ? 4 : 6, fourOnFloor: id === 'purkkapop' || id === 'rock' }),
     // Rock's piano is Task 100's (only the drums changed); Balladi's verse has no piano.
     ...(id === 'rock' || id === 'balladi' ? [] : checkComping(onsets, info)),
-    // Rock's bass is Task 100's (heavy 8ths); the others play the pianist's left hand.
-    ...(id === 'rock' ? [] : checkBass(bass, hits, info, ROOTS, id !== 'balladi')),
+    // Rock's bass is Task 100's (heavy 8ths); the others play the pianist's left hand. Pop's verse
+    // plays rolled riffs since Task 113 (the user: no snare cut, the kick lock as accents, not as
+    // added notes), so only its root on every change is checked.
+    ...(id === 'rock' ? [] : checkBass(bass, hits, info, ROOTS, id !== 'balladi').filter((r) => id !== 'pop' || r.rule === 'bass.root-on-change')),
   ]
 }
 

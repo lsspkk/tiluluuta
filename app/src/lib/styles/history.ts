@@ -81,3 +81,20 @@ export const TASK108_BASS: HistoryStep = {
   code: 'real-playing', date: '2026-12-15', task: 'Task 108', note: "the bass plays the POP909 pianist's left hand, locked with the drummer's kick",
   sources: ['scripts/pop909-phrases.mjs', 'docs/research/styles/pop.yaml'],
 }
+export const TASK119_POLSKA_DRONE: HistoryStep = {
+  code: 'human-edit', date: '2026-12-19', task: 'Task 119',
+  note: "the user: the guitar should play like Roger Tallroth (Väsen); drone sections (the key's 1 and 5 under the chords, about one A or B part in five), the accordion's old-time komp (2 light, 3 strong), the mandolin's double stops instead of running 16ths",
+  sources: ['docs/research/folk-patterns.md', 'docs/theory-book/harmony.yaml', 'docs/web/polska-wmc-vasen-drone.txt', 'docs/web/polska-gupea-gammeldans-thesis.txt', 'docs/web/nfolk-centria-tune-to-togetherness.txt', 'docs/web/polska-mandozine-double-stops.txt'],
+}
+
+export const TASK120_POLSKA_SOUND: HistoryStep = {
+  code: 'human-edit', date: '2026-12-19', task: 'Task 120',
+  note: "the user: the guitar and accordion sounded mechanical; recorded samples (steel guitar, Hohner accordion), half the measured uneven polska beats, a player's small timing and loudness unevenness, a strummed ringing guitar, a drone intro with the bass on the drone root",
+  sources: ['docs/web/snd-meta-steel-guitar-readme.txt', 'docs/web/snd-freepats-accordion.txt', 'docs/web/nfolk-4tu-melodic-beat-data.txt', 'docs/web/snd-sos-mix-eastern-folk.txt', 'docs/web/snd-samplefocus-naturally-played.txt'],
+}
+
+export const TASK113_POP_BASS: HistoryStep = {
+  code: 'human-edit', date: '2026-12-19', task: 'Task 113',
+  note: "the user's listening notes: Pop's verse bass as rolled 2010s riffs (tresillo, shifted pulse, the fifth into the next chord), a long intro bass",
+  sources: ['docs/web/pop-omt-rhythm-meter.txt', 'docs/web/bass-attack-5-synth-tips.txt'],
+}

@@ -7,7 +7,6 @@ import { LabSwitcher } from '../components/tyyli/LabSwitcher'
 import type { FamilyId } from '../lib/styles/families'
 import { FAMILIES, familyOfStyle } from '../lib/styles/families'
 import { Button } from '../components/ui/Button'
-import { Mixer } from '../components/tyyli/Mixer'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
 import { SongNav } from '../components/ui/SongNav'
@@ -48,7 +47,6 @@ export function Tyyli() {
   const [split, setSplit] = useState(false)
   /** The family shown (4/4); null = the chosen style's. */
   const [familyPick, setFamilyPick] = useState<FamilyId | null>(null)
-  const [mixerOpen, setMixerOpen] = useState(false)
   if (!song) return null
 
   const time = timeOf(song)
@@ -149,11 +147,7 @@ export function Tyyli() {
             })}
           </ul>
         )}
-        <Button variant="text" icon={mixerOpen ? ChevronDown : ChevronRight} onClick={() => setMixerOpen(!mixerOpen)} className="px-1">
-          {T.tyyli.mixerToggle}
-        </Button>
       </section>
-      {mixerOpen && <Mixer />}
 
       <SongNav />
     </div>

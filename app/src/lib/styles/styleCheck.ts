@@ -23,7 +23,7 @@ const limit = (section: string, rule: string | null, key: string): number => {
 
 const SNARES = new Set(['asnare', 'rim', 'lsnare', 'brush'])
 const KEEPERS = new Set(['ahat', 'ahatOpen', 'ride', 'lhat'])
-const KICKS = new Set(['akick', 'lkick', 'kickSoft'])
+const KICKS = new Set(['akick', 'lkick', 'kickSoft', 'kickRound'])
 const TOMS = new Set(['tomHi', 'tomMid', 'tomLow'])
 const CRASH = 'acrash'
 
@@ -127,7 +127,9 @@ export const BASS_LIMITS = { rootOnChange: 1, kickLock: 0.75 }
  */
 export function checkBass(bass: { bar: number; step: number; pc: number; len: number }[], hits: Hit[], info: BarInfo[], roots: number[], snareGap: boolean): CheckResult[] {
   const groove = grooveBars(info)
-  const first = groove.filter((b) => bass.some((n) => n.bar === b && n.step === 0 && n.pc === roots[b]))
+  // The root struck on the one, or tied over from the bar before (bass.yaml next.early: the next
+  // root an 8th early, an exception of root-on-change).
+  const first = groove.filter((b) => bass.some((n) => n.pc === roots[b] && ((n.bar === b && n.step === 0) || (n.bar === b - 1 && n.step + n.len * 4 > 16.01))))
   const kicks = hits.filter((h) => KICKS.has(h.piece) && groove.includes(h.bar) && h.vel >= 40)
   const locked = kicks.filter((k) => bass.some((n) => n.bar === k.bar && n.step === k.step))
   const r = share(first.length, groove.length), l = share(locked.length, kicks.length)

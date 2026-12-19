@@ -5246,6 +5246,57 @@
     ],
     "say": "a pushed hat drives"
    }
+  },
+  "polska-beats": {
+   "source": [
+    "web:nfolk-4tu-melodic-beat-data",
+    "data:melodic-beat"
+   ],
+   "measured": {
+    "beat1": 0.287,
+    "beat2": 0.368,
+    "beat3": 0.344,
+    "sd": [
+     0.048,
+     0.046,
+     0.023
+    ]
+   },
+   "per-tune": {
+    "Pellar": [
+     0.256,
+     0.396,
+     0.348
+    ],
+    "Lorik": [
+     0.28,
+     0.37,
+     0.349
+    ],
+    "JamtOlle": [
+     0.291,
+     0.371,
+     0.337
+    ],
+    "Blecko": [
+     0.313,
+     0.346,
+     0.341
+    ],
+    "Storpolska": [
+     0.307,
+     0.351,
+     0.342
+    ]
+   },
+   "use": {
+    "beat-starts": [
+     0,
+     0.31,
+     0.66
+    ],
+    "say": "half way between even and measured: beat 2 and 3 a little early"
+   }
   }
  },
  "form": {
@@ -5848,9 +5899,14 @@
    ],
    "polska": {
     "meter": "3/4",
-    "say": "the 16th polska: beat 1 long, beat 3 early; the bass on 1 and 3, the chords on 2",
+    "say": "beats 1 and 3 are almost always the main beats (the foot taps 1 and 3: folk-norbeck-swedtrad; the user 2026-12-19); a part's last bar ends on 1 and 2; variations decorate (a light 2, a pickup before 1); the notes ring with the rhythm, 1 into 3, 3 into the next bar; the beats uneven (feel.yaml polska-beats)",
     "bass": "1.......5...",
-    "chords": "....x...x..."
+    "chords": "x.......x...",
+    "ending": "x...x.......",
+    "source": [
+     "user",
+     "web:folk-norbeck-swedtrad"
+    ]
    },
    "sottiisi": {
     "meter": "4/4",
@@ -6191,6 +6247,72 @@
      "voice": "top",
      "hold": "common-tone",
      "say": "the top voice holds one note through the changes"
+    }
+   }
+  },
+  "drone": {
+   "source": [
+    "web:polska-wmc-vasen-drone",
+    "web:pat-nordic-sfcv-cold-climates",
+    "web:nfolk-centria-tune-to-togetherness",
+    "web:polska-mandozine-double-stops",
+    "user"
+   ],
+   "say": "In a drone section a part plays as much as it can over the key's 1 and 5; a chord that clashes with the drone gets a plain chord instead, and the drone comes back with the next chord that fits. Whether a part is a drone section is drawn once, at the start of each A or B part.",
+   "notes": {
+    "tones": [
+     "key.1",
+     "key.5"
+    ],
+    "low": true,
+    "say": "the open strings: the key's 1 and 5, low; the chord's top two notes may ring over them (O)"
+   },
+   "odds": 0.2,
+   "weight": 3,
+   "stay": 4,
+   "fit": {
+    "0": 1,
+    "7": 1,
+    "5": 1,
+    "3": 0.8,
+    "4": 0.8,
+    "2": 0.25,
+    "10": 0,
+    "1": 0,
+    "11": 0,
+    "6": 0,
+    "8": 0,
+    "9": 0
+   },
+   "rules": {
+    "when-to-use": {
+     "where": [
+      "verse",
+      "chorus"
+     ],
+     "not": [
+      "intro",
+      "ending"
+     ],
+     "say": "a whole A or B part, from its start; the frame parts stay plain"
+    },
+    "plain-on-clash": {
+     "when": {
+      "fit": 0
+     },
+     "then": "plain-chords",
+     "say": "a really strange chord over the drone is converted into a normal chord"
+    },
+    "keep-going": {
+     "strength": 4,
+     "say": "a drone pattern follows a drone pattern (stay)"
+    },
+    "chords-over": {
+     "say": "over the bass's drone the chord instruments may play soft held chords, one a bar, voiced into each change with the least motion (keep the common notes, else the nearest); such patterns are labelled drone (Task 122)"
+    },
+    "two-note": {
+     "voice": "top-two",
+     "say": "the arranging book's two-note drone: the chord's top two notes, rhythmised (the mandolin's double stop, letter 2)"
     }
    }
   },
@@ -7185,7 +7307,34 @@
      "7": 1
     }
    }
+  },
+  "guitar": {
+   "say": "a strummed guitar plays 4-6 strings in a hand shape, open strings ringing, the root on the lowest string, spread over two octaves",
+   "open-first": {
+    "strength": 1,
+    "say": "frets 0-3, at most three fingers, no muted string between the bass and the top (C x32010, G 320003, Am x02210)"
+   },
+   "barre-else": {
+    "strength": 1,
+    "say": "no open shape: the CAGED E or A barre shape, the lower position of the two (F 133211, Bm x24432)"
+   },
+   "seventh-no-fifth": {
+    "say": "a seventh chord may leave out its fifth"
+   },
+   "strum-down": {
+    "say": "measured (GuitarSet singer-songwriter and rock comping, 3806 strums, Task 125): sweep median 24 ms, quartiles 16 and 35; 3 strings 42 %, 4 38 %, 5 14 %, 6 5 %; the downbeat from the bass, other strokes the top strings; uneven gaps (4-12 ms); a fast stroke harder"
+   },
+   "strum-up": {
+    "say": "off the beat: the top strings, high to low, a little softer, as slow as a downstroke (median 24 ms, quartiles 13 and 37); 3 strings 53 %, 4 26 %, 5 14 %, 6 6 %"
+   },
+   "choke": {
+    "say": "the next strum stops the strings it hits: a downstroke all, an upstroke those from its lowest note up"
+   },
+   "source": [
+    "user",
+    "data:guitarset"
+   ]
   }
  },
- "_hash": "70d851f0debf5d6317aa79e750bbf8832422761ebe59e3f27b93886da15ea7ab"
+ "_hash": "2541628f261a675727840552aa993cf54fbc90bedcb1257669226bdf50c27b52"
 }

@@ -1,6 +1,6 @@
 {
- "count": 356,
- "bytes": 6138835,
+ "count": 394,
+ "bytes": 8351552,
  "files": [
   {
    "path": "fun/piano/36.m4a",
@@ -428,6 +428,11 @@
    "sha1": "60297a9089b0fe49e0d0fd7e7a46a33bbcc69c84"
   },
   {
+   "path": "fun/drums/pop/kickRound.m4a",
+   "bytes": 5978,
+   "sha1": "3a6b0d27805ec3041b4112df80e28e8dc5eec4e7"
+  },
+  {
    "path": "fun/drums/pop/kickSoft.m4a",
    "bytes": 5540,
    "sha1": "45a48f43fa617f51ef4ca8d2ec0633a575e9be8a"
@@ -483,64 +488,89 @@
    "sha1": "8476a73a8dcb28d9ff19a11e38c5410d5bf1bee4"
   },
   {
-   "path": "fun/accordion/48.m4a",
-   "bytes": 14454,
-   "sha1": "a41b79bf80b56e2a224b0c9d7c28a2ccbd055d57"
+   "path": "fun/accordion/47.m4a",
+   "bytes": 38169,
+   "sha1": "12825ee7783277f561147e108400bd61053a4dca"
   },
   {
-   "path": "fun/accordion/51.m4a",
-   "bytes": 14426,
-   "sha1": "f9db935a68499ba74e16ebc9a7a1b72c46534464"
+   "path": "fun/accordion/50.m4a",
+   "bytes": 38490,
+   "sha1": "60745516afd46b5c845b5b126ab53464c3a05430"
   },
   {
    "path": "fun/accordion/54.m4a",
-   "bytes": 14540,
-   "sha1": "c281c748de78ce3fcbf64dda05d88faf2d3fa68a"
+   "bytes": 38140,
+   "sha1": "c8ccdd49d036bc16f93f621720c741175044e888"
+  },
+  {
+   "path": "fun/accordion/55.m4a",
+   "bytes": 38220,
+   "sha1": "a83285b42316e01b48c4f60194dfe49ebd92d11b"
   },
   {
    "path": "fun/accordion/57.m4a",
-   "bytes": 14361,
-   "sha1": "cbbb7ea65d8d2a2f70714b58f65ae350ce69c124"
+   "bytes": 38278,
+   "sha1": "3cae39934069a78091d440a20d4d43a3fdd8fc58"
+  },
+  {
+   "path": "fun/accordion/59.m4a",
+   "bytes": 37900,
+   "sha1": "99964782d5405e2ddcd6dacb21b4eb6768ced6d5"
   },
   {
    "path": "fun/accordion/60.m4a",
-   "bytes": 14237,
-   "sha1": "460641f3d7702547c89a73848010be8ff8e0c247"
+   "bytes": 38195,
+   "sha1": "81b95121b79613bfd0bdd7481285c271b9d0421a"
   },
   {
-   "path": "fun/accordion/63.m4a",
-   "bytes": 14046,
-   "sha1": "96a27988fde9d68b3aca9ad819c1cd3df3172240"
+   "path": "fun/accordion/62.m4a",
+   "bytes": 38143,
+   "sha1": "749ed8be0f1da30e2546ffa0618c4c2948559277"
+  },
+  {
+   "path": "fun/accordion/64.m4a",
+   "bytes": 38145,
+   "sha1": "297f7c792545f05c98c3815f86d8222ef3c1b781"
   },
   {
    "path": "fun/accordion/66.m4a",
-   "bytes": 14508,
-   "sha1": "b8eee4dac1de3f68494ed4bad36084d42031ed80"
+   "bytes": 38193,
+   "sha1": "31844290f44b4e4e85783f168886786effbf6d31"
+  },
+  {
+   "path": "fun/accordion/67.m4a",
+   "bytes": 38152,
+   "sha1": "0316459be63481b5d4e06f395ef33e6bb3e8dd71"
   },
   {
    "path": "fun/accordion/69.m4a",
-   "bytes": 14051,
-   "sha1": "e6809468611db865d198b2b63d8c0d777056b882"
+   "bytes": 37865,
+   "sha1": "dcffe1da75885d6c9969a4d3c8a4e20c86f13ed6"
+  },
+  {
+   "path": "fun/accordion/71.m4a",
+   "bytes": 37587,
+   "sha1": "5473853338236843a2aea0f5f758658f98853d1e"
   },
   {
    "path": "fun/accordion/72.m4a",
-   "bytes": 14084,
-   "sha1": "0c16771a64401d58c93bbd0d81559d106c79bfb9"
+   "bytes": 38220,
+   "sha1": "c0722a60a13377e716ae80d0e452c8db3718732a"
   },
   {
-   "path": "fun/accordion/75.m4a",
-   "bytes": 14012,
-   "sha1": "b73327f880080a2d1f0c7f73e3eafef37df977b5"
+   "path": "fun/accordion/74.m4a",
+   "bytes": 37871,
+   "sha1": "2c0899a060b4644ec56d8479f8163d868365c35e"
   },
   {
-   "path": "fun/accordion/78.m4a",
-   "bytes": 14062,
-   "sha1": "77b742729c61bc56e2c4bc1a0b7364fb64b136e2"
+   "path": "fun/accordion/76.m4a",
+   "bytes": 37914,
+   "sha1": "48299984bdd478bd3ac0747bf033260fb6d18953"
   },
   {
-   "path": "fun/accordion/81.m4a",
-   "bytes": 14073,
-   "sha1": "635f6cdb6e44d961bebc23e5aa3655d740a5cec0"
+   "path": "fun/accordion/79.m4a",
+   "bytes": 37645,
+   "sha1": "d752b0794f3fd6c0f9b7ed0b81049b3ebf03044c"
   },
   {
    "path": "fun/bass/28.m4a",
@@ -1279,8 +1309,8 @@
   },
   {
    "path": "fun/manifest.json",
-   "bytes": 5063,
-   "sha1": "72fdfc21f5ab3f8030c770db9cbc0cd859408484"
+   "bytes": 5368,
+   "sha1": "9ddafe7ae343876d0c4d51c0e4644da33628d99a"
   },
   {
    "path": "fun/nylon/40.m4a",
@@ -1414,68 +1444,228 @@
   },
   {
    "path": "fun/steelgtr/40.m4a",
-   "bytes": 16849,
-   "sha1": "df9dddcc7dc406a2108dbd55c836087a7ae304a5"
+   "bytes": 43889,
+   "sha1": "8baeab59acae9cc31454a8a16c99ecb7254a82e0"
+  },
+  {
+   "path": "fun/steelgtr/41.m4a",
+   "bytes": 43825,
+   "sha1": "5fb3644d1fe30e0c0b6fbd8e73227c066a567002"
+  },
+  {
+   "path": "fun/steelgtr/42.m4a",
+   "bytes": 43917,
+   "sha1": "881c2214cb814f785c8b8b631d3fca980bba3625"
   },
   {
    "path": "fun/steelgtr/43.m4a",
-   "bytes": 16314,
-   "sha1": "8e8fad47b1e7a132496f06c151199871f877c4c1"
+   "bytes": 43844,
+   "sha1": "9e21058ecc0542995e4c3854c4233c37f8ae70ad"
+  },
+  {
+   "path": "fun/steelgtr/44.m4a",
+   "bytes": 43867,
+   "sha1": "ec4c401846d31e91ddf5e0e60c940b1c610d313f"
+  },
+  {
+   "path": "fun/steelgtr/45.m4a",
+   "bytes": 43852,
+   "sha1": "4a493dbc53f9e0ec26f816059cf9433952d33c39"
   },
   {
    "path": "fun/steelgtr/46.m4a",
-   "bytes": 17277,
-   "sha1": "62e06a1375b9e6d3e4a5a2e6f81a0bd9cce64ee2"
+   "bytes": 43864,
+   "sha1": "7b9a8eaaaccf3bb6d61818c73b6478d2793b298b"
+  },
+  {
+   "path": "fun/steelgtr/47.m4a",
+   "bytes": 43849,
+   "sha1": "863c5f44db75ad97cbb9bb8aa60c31b097bde75f"
+  },
+  {
+   "path": "fun/steelgtr/48.m4a",
+   "bytes": 43910,
+   "sha1": "159647de8bfb9e8a012683c9374a933a691a2829"
   },
   {
    "path": "fun/steelgtr/49.m4a",
-   "bytes": 17355,
-   "sha1": "78efd710b1d27900db78e99108c71ec75d5b0f56"
+   "bytes": 43907,
+   "sha1": "42b1644d9d0fe947491bd50de05643adf7e6d524"
+  },
+  {
+   "path": "fun/steelgtr/50.m4a",
+   "bytes": 43847,
+   "sha1": "0306d4dba6a7dc9e9e9ea07a666baac34c02dd1c"
+  },
+  {
+   "path": "fun/steelgtr/51.m4a",
+   "bytes": 43824,
+   "sha1": "fd27f595cd35b1cf7338d1b7957b5bf1e7bb23d2"
   },
   {
    "path": "fun/steelgtr/52.m4a",
-   "bytes": 16420,
-   "sha1": "4e6aafc04365d09f94c099fd11354a707e17b9f7"
+   "bytes": 43768,
+   "sha1": "985a6ce19c18f663b72f82dfb8d4f27ec96331e7"
+  },
+  {
+   "path": "fun/steelgtr/53.m4a",
+   "bytes": 43857,
+   "sha1": "cca455b651a5d59090355a059eee6292157a7f52"
+  },
+  {
+   "path": "fun/steelgtr/54.m4a",
+   "bytes": 43830,
+   "sha1": "b8ba6c8caeca4145cfc502bca4da2c7ac1637448"
   },
   {
    "path": "fun/steelgtr/55.m4a",
-   "bytes": 14870,
-   "sha1": "0a70a2e718c93fd9d628aefd08fd2fdff4126d4e"
+   "bytes": 43825,
+   "sha1": "266da590e7c70916efe8c2dc6be49aeffbd1bdc8"
+  },
+  {
+   "path": "fun/steelgtr/56.m4a",
+   "bytes": 43892,
+   "sha1": "6fd60babf26de54122d45342e032c01e06c12d06"
+  },
+  {
+   "path": "fun/steelgtr/57.m4a",
+   "bytes": 43335,
+   "sha1": "4164201c110c249a17330b06b97bbca9a2802a87"
   },
   {
    "path": "fun/steelgtr/58.m4a",
-   "bytes": 17109,
-   "sha1": "0ef269c9f5295eaab5d889e72f18a95cd2e414b7"
+   "bytes": 43253,
+   "sha1": "0374f0bf8203fd5785c28bd18ccca0dfe3941236"
+  },
+  {
+   "path": "fun/steelgtr/59.m4a",
+   "bytes": 43935,
+   "sha1": "9d01307f7a989bc6ce79c7aba2c3a1495fefd2db"
+  },
+  {
+   "path": "fun/steelgtr/60.m4a",
+   "bytes": 43292,
+   "sha1": "8eb56e72693d7bff24f788394b743c27bbd9fa5a"
   },
   {
    "path": "fun/steelgtr/61.m4a",
-   "bytes": 16826,
-   "sha1": "8fa5d88f38a364c297ccee07fba4472bc1ea4ff6"
+   "bytes": 43961,
+   "sha1": "ce6c3b41b783c392d44a5ccad19dcb036094c92e"
+  },
+  {
+   "path": "fun/steelgtr/62.m4a",
+   "bytes": 43285,
+   "sha1": "9009d5f3988263806238c0f4d392ce99bdd812bf"
+  },
+  {
+   "path": "fun/steelgtr/63.m4a",
+   "bytes": 43895,
+   "sha1": "fa247c6444390fae936b10a28386332c35a66533"
   },
   {
    "path": "fun/steelgtr/64.m4a",
-   "bytes": 14402,
-   "sha1": "314d8a80d7b2364fb1b41d9960776efdaa054896"
+   "bytes": 43908,
+   "sha1": "f9a8a773758190a0700f5d2c58baa69fa9a5206c"
+  },
+  {
+   "path": "fun/steelgtr/65.m4a",
+   "bytes": 43875,
+   "sha1": "14bedf946fcf77471480c9a06127a1f2d1df576c"
+  },
+  {
+   "path": "fun/steelgtr/66.m4a",
+   "bytes": 43892,
+   "sha1": "72a69de6993baa66feaf010bc6949c9b72cc1cdf"
   },
   {
    "path": "fun/steelgtr/67.m4a",
-   "bytes": 15261,
-   "sha1": "87dae5e47cb4369e7318b2ce13524937df0fc31a"
+   "bytes": 43861,
+   "sha1": "dc7b019dc2987f0cc96ebb3b07e942f9c2f7f28c"
+  },
+  {
+   "path": "fun/steelgtr/68.m4a",
+   "bytes": 43813,
+   "sha1": "028b58c3bd39819abdad24b032c35b3c11d512e0"
+  },
+  {
+   "path": "fun/steelgtr/69.m4a",
+   "bytes": 43849,
+   "sha1": "f3fbd05905d3a11d83713ae66a5b7bda161b8814"
   },
   {
    "path": "fun/steelgtr/70.m4a",
-   "bytes": 14279,
-   "sha1": "590494d093dbd6c90bd165b9f9f23551c4c7b80b"
+   "bytes": 43859,
+   "sha1": "311c8595f41c9a6357507df8d79c72e08985b3db"
+  },
+  {
+   "path": "fun/steelgtr/71.m4a",
+   "bytes": 43850,
+   "sha1": "dd1ad223fff6691787c9b0b38a82b0a67b6af56b"
+  },
+  {
+   "path": "fun/steelgtr/72.m4a",
+   "bytes": 43843,
+   "sha1": "82684224d13b4b837f445a8ea577c16f707bcbfc"
   },
   {
    "path": "fun/steelgtr/73.m4a",
-   "bytes": 14179,
-   "sha1": "e62a75c708503a10066ce37865975b671c10d42f"
+   "bytes": 43820,
+   "sha1": "1ca38517a5ddf58f5e256f93ac4ee1e48c81973f"
+  },
+  {
+   "path": "fun/steelgtr/74.m4a",
+   "bytes": 40182,
+   "sha1": "a09a2a6339fdf15935dae7a962d26ee462fee6b9"
+  },
+  {
+   "path": "fun/steelgtr/75.m4a",
+   "bytes": 43844,
+   "sha1": "ff0ceb9eb93e5c47350dfff000e98b28f7b89b9f"
   },
   {
    "path": "fun/steelgtr/76.m4a",
-   "bytes": 12937,
-   "sha1": "54e5fe17763354b55169e2d8177719d50d07c67a"
+   "bytes": 43584,
+   "sha1": "71480cde386c26c8e111679df9672a5488dbf6fc"
+  },
+  {
+   "path": "fun/steelgtr/77.m4a",
+   "bytes": 43393,
+   "sha1": "757704c3a70622172793045036f210bd9d1e066c"
+  },
+  {
+   "path": "fun/steelgtr/78.m4a",
+   "bytes": 42753,
+   "sha1": "f66cad75d4ce9b16eff713cb508b658dc24bf639"
+  },
+  {
+   "path": "fun/steelgtr/79.m4a",
+   "bytes": 43564,
+   "sha1": "5e9c81e375ba526a15ad8f6da5da281f521f75a0"
+  },
+  {
+   "path": "fun/steelgtr/80.m4a",
+   "bytes": 43213,
+   "sha1": "521e14bbe1583a2c979fdac797256954b50e7bed"
+  },
+  {
+   "path": "fun/steelgtr/81.m4a",
+   "bytes": 40747,
+   "sha1": "38030cc4d05556233a09a37e169903da58ed4d5d"
+  },
+  {
+   "path": "fun/steelgtr/82.m4a",
+   "bytes": 40470,
+   "sha1": "bedfd7e8771e5d683827ce33d8e009a47c8e916f"
+  },
+  {
+   "path": "fun/steelgtr/83.m4a",
+   "bytes": 32854,
+   "sha1": "a87957739471f2efddc9cd28b5084acdedc163d1"
+  },
+  {
+   "path": "fun/steelgtr/84.m4a",
+   "bytes": 30542,
+   "sha1": "863e49959bd6d0f162edd875050201e36347db94"
   },
   {
    "path": "fun/strings/48.m4a",

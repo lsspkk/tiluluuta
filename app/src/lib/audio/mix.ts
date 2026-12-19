@@ -28,8 +28,16 @@ export function levelGain(level: number): number {
   return db === -Infinity ? 0 : 10 ** (db / 20)
 }
 
+/**
+ * The device's mix (Task 118): a level per channel for every song and style: `drums` the kit, and
+ * each instrument by its name (bass, piano, strings …), so a style with strings sets the strings.
+ */
+export type Levels = Record<string, number>
+/** The kit's channel in Levels. */
+export const DRUMS_CHANNEL = 'drums'
+
 /** A saved level, or normal when missing or not a number (older saves). */
-export function levelOf(mix: Partial<Mix> | undefined, role: MixRole): number {
+export function levelOf(mix: Partial<Record<string, number>> | undefined, role: string): number {
   const v = mix?.[role]
   return typeof v === 'number' ? Math.max(0, Math.min(MIX_MAX, v)) : MIX_NORMAL
 }

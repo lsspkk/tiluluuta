@@ -1,26 +1,18 @@
 import type { Song } from '../../lib/song/song'
 import { timeOf } from '../../lib/song/song'
-import type { StyleFamily, StyleId } from '../../lib/styles/styles'
+import type { StyleId } from '../../lib/styles/styles'
 import { familyOf, getStyle, stylesFor } from '../../lib/styles/styles'
 import { lookOf } from '../../lib/styles/families'
 import { T } from '../../lib/texts/fi'
 import { PAD_SELECTED } from '../ui/sheetLook'
 import { Art } from '../tyyli/Art'
+import { FAMILY_PAD } from './familyPad'
+import { MixerFaders } from './MixerFaders'
 
 interface StylePanelProps {
   song: Song
   /** Sets one style for the whole song (A, B and the frame). */
   onPick: (id: StyleId) => void
-}
-
-/**
- * Pad colours per family, under the style's art: they show through the dimmed picture of an
- * unchosen pad, and fill in while a picture loads. The chosen pad has the white ring.
- */
-const FAMILY_PAD: Record<StyleFamily, { off: string; on: string }> = {
-  dancepop: { off: 'bg-highlight/40', on: 'bg-highlight' },
-  nordic: { off: 'bg-emerald-500/40', on: 'bg-emerald-600' },
-  band: { off: 'bg-primary/40', on: 'bg-primary' },
 }
 
 /**
@@ -35,6 +27,8 @@ export function StylePanel({ song, onPick }: StylePanelProps) {
 
   return (
     <div className="border-t border-ink/10 pt-1.5">
+      {/* The device's mix on top (Task 118): it plays every style. */}
+      <MixerFaders song={song} />
       <div role="radiogroup" aria-label={T.tyyli.styles} className="mx-2 mb-1.5 grid grid-cols-4 gap-1.5 rounded-2xl bg-slate-900 p-1.5">
         {stylesFor(time).map((style) => {
           const on = style.id === chosen?.id

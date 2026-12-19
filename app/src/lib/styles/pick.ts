@@ -9,6 +9,7 @@
 import type { Chord, Quality } from '../theory/chords'
 import type { Key } from '../theory/key'
 import type { GrooveNote } from './groove'
+import { BOOK } from '../theory/book/book'
 
 /** The bass's move to the next chord's root, as an interval class; `end` when none follows. */
 export type Move = 'same' | 'up2' | 'down2' | 'up3' | 'down3' | 'up4' | 'up5' | 'tritone' | 'end'
@@ -44,6 +45,8 @@ export interface Mask {
   steps?: Step[]
   kinds?: Quality[]
   phrase?: Phrase[]
+  /** true: only where the chord goes on after the span (no change); false: only before a change (Task 113). */
+  held?: boolean
 }
 
 export interface Pattern {
@@ -58,7 +61,21 @@ export interface Pattern {
   /** The whole-band pattern it belongs to, and how often that is drawn (lib/styles/fun.ts LanePattern). */
   band?: string
   bandWeight?: number
+  /** A drone pattern (the letters o or O, Task 119, or labelled drone, Task 122): it plays only in a drone section. */
+  drone?: boolean
 }
+
+/**
+ * How well a chord sits over the key's drone (1 and 5), 0..1, by its root's distance above the
+ * key's 1 (docs/theory-book/harmony.yaml drone.fit): I, IV, V 1, thirds 0.8, seconds 0.25, a half
+ * step, the tritone or a sixth 0 (the chord is then played plain).
+ */
+export function droneFit(root: number, key: Key): number {
+  return BOOK.harmony.drone.fit[String((((root - key.tonic) % 12) + 12) % 12)] ?? 0
+}
+
+/** Is a drone section on, and did the track's last pick drone (Task 119)? */
+export interface DroneState { on: boolean; after: boolean }
 
 /** A stretch of one chord inside one part, at most `MAX_SPAN` beats. Beats are song beats. */
 export interface Span {
@@ -69,6 +86,10 @@ export interface Span {
   phrase: Phrase
   /** The change to the next chord by degrees; none without a key or a next chord. */
   step?: Step
+  /** The same chord goes on right after the span (a long chord cut into spans, or into the next part). */
+  held?: boolean
+  /** How well the chord sits over the key's drone (droneFit); none without a key. */
+  droneFit?: number
 }
 
 /** The longest pattern span: Band-in-a-Box's longest row (8 beats); a longer chord is split. */
@@ -100,7 +121,11 @@ export function chordSpans(chords: (Chord | undefined)[], from: number, to: numb
       while (next < chords.length && same(chords[next], chord)) next++
       const after = chords[next]
       const step = key && after && after.root !== chord.root ? `${degreeOf(chord.root, key)}-${degreeOf(after.root, key)}` : undefined
-      spans.push({ start: b, beats: end - b, chord, move: moveTo(chord, after), phrase: 'middle', ...(step ? { step } : {}) })
+      const held = next > end
+      spans.push({
+        start: b, beats: end - b, chord, move: moveTo(chord, after), phrase: 'middle',
+        ...(step ? { step } : {}), ...(held ? { held } : {}), ...(key ? { droneFit: droneFit(chord.root, key) } : {}),
+      })
     }
     b = end
   }
@@ -110,8 +135,9 @@ export function chordSpans(chords: (Chord | undefined)[], from: number, to: numb
   return spans
 }
 
-function fits(mask: Mask | undefined, span: Pick<Span, 'chord' | 'move' | 'phrase' | 'step'>): boolean {
+function fits(mask: Mask | undefined, span: Pick<Span, 'chord' | 'move' | 'phrase' | 'step' | 'held'>): boolean {
   if (!mask) return true
+  if (mask.held !== undefined && mask.held !== !!span.held) return false
   if (mask.next && !mask.next.includes(span.move)) return false
   if (mask.steps && !(span.step && mask.steps.includes(span.step))) return false
   if (mask.kinds && !mask.kinds.includes(span.chord.quality)) return false
@@ -122,15 +148,20 @@ function fits(mask: Mask | undefined, span: Pick<Span, 'chord' | 'move' | 'phras
 /**
  * One pattern for a span: those that fit its mask and have its length (else the shortest longer
  * one, cut; else the longest shorter one, repeated); weight 9 wins; never `prevId` when another
- * fits; then a draw by weight with `rnd` (0..1).
+ * fits; then a draw by weight with `rnd` (0..1). A drone pattern plays only in a drone section,
+ * its weight scaled by the chord's fit over the drone and raised after a drone pick (Task 119).
  */
 export function pickPattern(
   patterns: Pattern[],
-  span: Pick<Span, 'beats' | 'chord' | 'move' | 'phrase' | 'step'>,
+  span: Pick<Span, 'beats' | 'chord' | 'move' | 'phrase' | 'step' | 'held' | 'droneFit'>,
   rnd: () => number,
   prevId?: string,
+  drone: DroneState = { on: false, after: false },
 ): Pattern | undefined {
-  const fitting = patterns.filter((p) => p.weight > 0 && fits(p.mask, span))
+  const book = BOOK.harmony.drone
+  const weightOf = (p: Pattern) =>
+    !p.drone ? p.weight : drone.on ? p.weight * (span.droneFit ?? 0) * book.weight * (drone.after ? book.stay : 1) : 0
+  const fitting = patterns.filter((p) => weightOf(p) > 0 && fits(p.mask, span))
   if (!fitting.length) return undefined
   const longer = fitting.filter((p) => p.beats > span.beats).map((p) => p.beats)
   const shorter = fitting.filter((p) => p.beats < span.beats).map((p) => p.beats)
@@ -141,10 +172,10 @@ export function pickPattern(
   const always = candidates.filter((p) => p.weight >= 9)
   if (always.length) candidates = always
   if (candidates.length > 1 && prevId) candidates = candidates.filter((p) => p.id !== prevId)
-  const total = candidates.reduce((sum, p) => sum + p.weight, 0)
+  const total = candidates.reduce((sum, p) => sum + weightOf(p), 0)
   let draw = rnd() * total
   for (const p of candidates) {
-    draw -= p.weight
+    draw -= weightOf(p)
     if (draw < 0) return p
   }
   return candidates[candidates.length - 1]
@@ -169,10 +200,12 @@ export function placePattern(pattern: Pattern, span: Pick<Span, 'start' | 'beats
 export interface PickState {
   chosen: WeakMap<object, Map<number, Pattern | undefined>>
   prev: WeakMap<object, string>
+  /** Whether the track's last pick was a drone pattern. */
+  prevDrone: WeakMap<object, boolean>
 }
 
 export function newPickState(): PickState {
-  return { chosen: new WeakMap(), prev: new WeakMap() }
+  return { chosen: new WeakMap(), prev: new WeakMap(), prevDrone: new WeakMap() }
 }
 
 export interface BarContext {
@@ -187,6 +220,8 @@ export interface BarContext {
   /** The whole-band pattern drawn for this phrase (drawBand); a lane then plays only its patterns of
    * it and those of no band (the patterns made for one chord change). */
   band?: string | null
+  /** The part is a drone section (Task 119; drawn once per part by the arranger). */
+  drone?: boolean
 }
 
 /** Every lane plays one band pattern for this many bars, then one is drawn again. */
@@ -221,8 +256,12 @@ export function patternBar(track: { role: string; patterns: Pattern[] }, bar: Ba
     if (!chosen.has(span.start)) {
       // With a band pattern drawn, only its patterns and those of no band; else those of no band.
       const mine = track.patterns.filter((p) => !p.band || p.band === bar.band)
-      const p = pickPattern(mine, span, bar.rnd, state.prev.get(track))
+      const p = pickPattern(mine, span, bar.rnd, state.prev.get(track), { on: !!bar.drone, after: !!state.prevDrone.get(track) })
       if (p) state.prev.set(track, p.id)
+      // A chord that cannot drone (fit 0) played plain does not end the drone: it resumes after it,
+      // still with the stay bonus (Task 122: "switched to normal accomp mode there and kept on").
+      const forced = bar.drone && (span.droneFit ?? 0) === 0
+      state.prevDrone.set(track, p?.drone ? true : forced ? !!state.prevDrone.get(track) : false)
       chosen.set(span.start, p)
     }
     return chosen.get(span.start)

@@ -10,10 +10,11 @@
  * - the pump: a lane whose notes dip the bass and chords on each kick (depth = velocity / 127).
  * Loaded only when a song uses a dance style, only the instruments it uses.
  */
+import { ACOUSTIC, voiceOf } from './acoustic'
 import { getAudioContext } from './context'
 import { masterBus } from './masterBus'
-import type { Mix, MixRole } from './mix'
-import { levelGain, levelOf } from './mix'
+import type { MixRole } from './mix'
+import { DRUMS_CHANNEL, levelGain, levelOf, type Levels } from './mix'
 import { sampleStorage } from './sampleCache'
 import { soundsUrl } from './sounds'
 import { pieceOf } from '../styles/kits'
@@ -53,6 +54,8 @@ const DRUM_LEVEL: Record<string, number> = {
   // akick, kickSoft and the hats got the shared room in Task 100: levels moved by the measured change
   // in loudness, so the balance stays (akick +3.0 dB, kickSoft +2.7, ahat −1.6, ahatOpen +1.6, hatPedal +2.2).
   akick: 0.64, asnare: 0.6, ahat: 0.54, ahatOpen: 0.33, hatPedal: 0.35, ride: 0.4, rim: 0.55, brush: 0.6, kickSoft: 0.62,
+  // Pop's soft-pop kick (Task 117): rendered as loud as akick, so the same level.
+  kickRound: 0.64,
   acrash: 0.4, lkick: 0.95, lsnare: 0.65, lhat: 0.45, jingle: 0.4, tamb: 0.4,
   // The labs' toms (Task 109) are rendered 3 dB under the snare; the snare's level.
   tomHi: 0.6, tomMid: 0.6, tomLow: 0.6,
@@ -67,6 +70,8 @@ interface Graph {
   ctx: AudioContext
   roles: Record<MixRole, GainNode>
   pump: GainNode
+  /** Each instrument's fader, by name (Task 118). */
+  inst: Map<string, GainNode>
 }
 
 let manifest: Promise<Manifest> | null = null
@@ -77,7 +82,7 @@ const loading = new Map<string, Promise<void>>()
 let graph: Graph | null = null
 const live: AudioBufferSourceNode[] = []
 const openHats = new Map<string, AudioBufferSourceNode>()
-let mixNow: Partial<Mix> | undefined
+let mixNow: Levels = {}
 /** Files asked for and decoded since the loads last all finished: the play button's percent. */
 let wanted = 0
 let decoded = 0
@@ -109,7 +114,7 @@ function getGraph(): Graph {
   bass.connect(pump)
   const piano = ctx.createGain()
   piano.connect(pump)
-  graph = { ctx, roles: { drums, bass, piano }, pump }
+  graph = { ctx, roles: { drums, bass, piano }, pump, inst: new Map() }
   setFunMix(mixNow)
   return graph
 }
@@ -221,7 +226,29 @@ function playNote(name: string, e: StartEvent) {
   amp.gain.setValueAtTime(v, time)
   amp.gain.setValueAtTime(v, time + len)
   amp.gain.linearRampToValueAtTime(0, time + len + rel)
-  src.connect(amp).connect(g.roles[BASSES.has(name) ? 'bass' : 'piano'])
+  // An acoustic voice (Task 124, lib/audio/acoustic.ts): darker when soft, a little out of tune,
+  // a hard low string sharp at first, the strings spread in stereo.
+  const acoustic = ACOUSTIC[name]
+  let out: AudioNode = amp
+  if (acoustic) {
+    const voice = voiceOf(acoustic, midi, vel, Math.random())
+    src.detune.setValueAtTime(voice.startCents, time)
+    if (voice.startCents !== voice.restCents) src.detune.setTargetAtTime(voice.restCents, time, voice.settle / 3)
+    if (voice.cutoff) {
+      const lp = g.ctx.createBiquadFilter()
+      lp.type = 'lowpass'
+      lp.frequency.value = voice.cutoff
+      lp.Q.value = 0.5
+      out = out.connect(lp)
+    }
+    if (voice.pan) {
+      const pan = g.ctx.createStereoPanner()
+      pan.pan.value = voice.pan
+      out = out.connect(pan)
+    }
+  }
+  src.connect(amp)
+  out.connect(channel(g, name))
   const held = String(e.noteId ?? '').startsWith('h')
   src.start(time, held ? 0 : (onsets.get(buffer) ?? 0))
   src.stop(time + len + rel + 0.02)
@@ -272,11 +299,33 @@ export function funInstrument(name: string): { start: (e: StartEvent) => void } 
   return { start: (e) => playNote(name, e) }
 }
 
-/** The child's levels (the mixer's three rows: drums, bass, chords). Works while playing. */
-export function setFunMix(mix?: Partial<Mix>): void {
-  mixNow = mix
+/**
+ * The bass 3 dB under the rest at every level, in every style (Task 118, the user: "the bass is
+ * always too loud in every style. add -3 to it now. and make that 0 for all").
+ */
+const BASS_TRIM_DB = -3
+const ROLE_TRIM: Record<MixRole, number> = { drums: 1, bass: 10 ** (BASS_TRIM_DB / 20), piano: 1 }
+
+/** An instrument's own fader (Task 118): a gain into its role's bus, made on its first note. */
+function channel(g: Graph, name: string): GainNode {
+  let node = g.inst.get(name)
+  if (!node) {
+    node = g.ctx.createGain()
+    node.gain.value = levelGain(levelOf(mixNow, name))
+    node.connect(g.roles[BASSES.has(name) ? 'bass' : 'piano'])
+    g.inst.set(name, node)
+  }
+  return node
+}
+
+/** The child's levels (Soitto's faders: the kit and each instrument). Works while playing. */
+export function setFunMix(levels: Levels = {}): void {
+  mixNow = levels
   if (!graph) return
-  for (const role of ['drums', 'bass', 'piano'] as MixRole[]) graph.roles[role].gain.value = levelGain(levelOf(mix, role))
+  graph.roles.drums.gain.value = levelGain(levelOf(levels, DRUMS_CHANNEL))
+  graph.roles.bass.gain.value = ROLE_TRIM.bass
+  graph.roles.piano.gain.value = ROLE_TRIM.piano
+  for (const [name, node] of graph.inst) node.gain.value = levelGain(levelOf(levels, name))
 }
 
 /** Forgets the decoded sounds and the manifest, so the next load reads the files again. */

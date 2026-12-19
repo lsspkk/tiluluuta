@@ -27,7 +27,8 @@ const PLACES: { value: Phrase; label: string }[] = [
 ]
 
 /** Toggles a value in a mask field; an emptied field (and an emptied mask) is removed: fits everywhere. */
-function toggle<K extends keyof Mask>(mask: Mask | undefined, field: K, value: NonNullable<Mask[K]>[number]): Mask | undefined {
+type ListField = 'next' | 'steps' | 'kinds' | 'phrase'
+function toggle<K extends ListField>(mask: Mask | undefined, field: K, value: NonNullable<Mask[K]>[number]): Mask | undefined {
   const list = (mask?.[field] ?? []) as (typeof value)[]
   const nextList = list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
   const next: Mask = { ...mask, [field]: nextList.length ? nextList : undefined }

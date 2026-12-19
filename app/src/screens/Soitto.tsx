@@ -9,7 +9,7 @@ import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SongNav } from '../components/ui/SongNav'
 import { arrange } from '../lib/audio/arrange'
 import { onFunProgress } from '../lib/audio/funBand'
-import { getPlayback, play, preview, setBpm, stop, subscribe } from '../lib/audio/player'
+import { getPlayback, jumpTo, play, preview, setBpm, stop, subscribe } from '../lib/audio/player'
 import { keyOf, MAX_BPM, MIN_BPM } from '../lib/song/song'
 import type { StyleId } from '../lib/styles/styles'
 import type { MarkerLook } from '../stores/markerStore'
@@ -32,6 +32,8 @@ export function Soitto() {
   const [progress, setProgress] = useState(0)
   /** The one open panel above the transport row, if any (ux-patterns §4 Soitto). */
   const [panel, setPanel] = useState<'tempo' | 'style' | null>(null)
+  // Where Play starts (Task 116): a chord tapped while stopped; 0 the song's start. Per song.
+  const [start, setStart] = useState<{ songId: string; beat: number } | null>(null)
   const toggle = (p: 'tempo' | 'style') => setPanel((open) => (open === p ? null : p))
   const tempoOpen = panel === 'tempo'
   const styleOpen = panel === 'style'
@@ -61,10 +63,18 @@ export function Soitto() {
     void preview(next)
   }
 
+  const startBeat = start && song && start.songId === song.id ? start.beat : 0
+
+  /** A chord tapped (Task 116): playing, the band moves there; stopped, Play will start there. */
+  function playFromChord(beat: number) {
+    if (!song || status === 'loading') return
+    if (status === 'stopped' || !jumpTo(song, beat)) setStart({ songId: song.id, beat })
+  }
+
   function handlePlay() {
     if (!song) return
     if (status !== 'stopped') stop()
-    else void play(song)
+    else void play(song, 0, startBeat)
   }
 
   if (bars.length === 0) {
@@ -88,7 +98,7 @@ export function Soitto() {
 
       {/* The sheet gets all the room; the count-in shows big on top of it */}
       <section className={`relative min-h-0 flex-1 px-2 ${status === 'stopped' ? 'overflow-y-auto' : 'overflow-hidden'}`}>
-        <ChordSheet arrangement={arr} songKey={songKey} marker={marker} beatSeconds={60 / song.bpm} playing={status === 'playing'} />
+        <ChordSheet arrangement={arr} songKey={songKey} marker={marker} beatSeconds={60 / song.bpm} playing={status === 'playing'} onChordTap={playFromChord} startBeat={startBeat > 0 ? startBeat : undefined} />
         {status === 'playing' && <CountIn />}
       </section>
 
