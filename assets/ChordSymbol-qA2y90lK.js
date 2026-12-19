@@ -1,0 +1,1 @@
+import{C as e,b as t,x as n}from"./index-DXNKaLA6.js";var r=e();function i({chord:e,withKind:i=!0,now:a=!1,songKey:o=null}){return(0,r.jsx)(`span`,{className:`font-display-fun text-lg font-extrabold whitespace-nowrap ${a?`text-highlight`:`text-ink`}`,children:i?t(e,o):n(e.root,o)})}export{i as t};
