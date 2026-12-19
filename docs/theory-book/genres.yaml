@@ -141,6 +141,6 @@ nordic:
   styles: [polska, sottiisi, jenkka, pelimannivalssi, hidasvalssi]
   say: Nordic dances (Väsen, Frigg, Ale Möller; the user's taste) on guitar, mandolin, accordion and upright bass
   source: [web:folk-wiki-polska, web:pat-polska-wikipedia, web:pat-schottische-wikipedia, web:folk-norbeck-swedtrad, web:folk-wiki-nordic-dance-music, web:folk-fmq-accordion-dance, web:pat-nordic-dance-wikipedia]
-  polska: { meter: '3/4', say: 'the 16th polska: beat 1 long, beat 3 early; the bass on 1 and 3, the chords on 2', bass: '1.......5...', chords: '....x...x...' }
+  polska: { meter: '3/4', say: "beats 1 and 3 are almost always the main beats (the foot taps 1 and 3: folk-norbeck-swedtrad; the user 2026-12-19); a part's last bar ends on 1 and 2; variations decorate (a light 2, a pickup before 1); the notes ring with the rhythm, 1 into 3, 3 into the next bar; the beats uneven (feel.yaml polska-beats)", bass: '1.......5...', chords: 'x.......x...', ending: 'x...x.......', source: [user, web:folk-norbeck-swedtrad] }
   sottiisi: { meter: '4/4', say: "schottische: bouncy and staccato, 140-155 bpm; the bass on 1 and 3, the chords on 2 and 4 with a soft pickup before 4 (the Nordic cards)", bass: '1.......5.......', chords: '....x.....g.x...' }
   jenkka: { meter: '4/4', say: "jenkka: the Finnish schottische, faster and crisper than the sottiisi (155-170 bpm, shorter notes, no pickup: the Nordic cards, docs/patterns/recommended.md)", bass: '1.......5.......', chords: '....x.......x...' }

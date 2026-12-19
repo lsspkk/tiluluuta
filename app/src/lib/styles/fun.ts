@@ -618,6 +618,7 @@ export function partGroove(style: FunStyle, part: PartLanes): Groove {
   for (const c of part.chords) {
     const note = (ch: string, beat: number, vel: number) => ({
       beat, vel, len: ch === 'o' || ch === 'O' ? (c.droneLen ?? c.len) : c.ring && ch !== 'g' ? RING : c.len,
+      ...(ch === 'g' ? { light: true } : {}),
       ...(c.top ? { top: c.top } : {}),
       ...(ch === 'n' ? { next: true } : ch === 'N' ? { next: true, tie: true } : ch === 'a' ? { arp: true } : ch === 'h' ? { held: true } : ch === 't' ? { top: 1 } : {}),
       ...(ch === '2' ? { top: 2 } : ch === 'o' ? { drone: 'alone' as const } : ch === 'O' ? { drone: 'under' as const } : {}),

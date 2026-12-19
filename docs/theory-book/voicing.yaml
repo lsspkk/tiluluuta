@@ -80,3 +80,17 @@ colour-by-style:
   swing:    { maj: '6', min: m7, '7': '7', extra: { maj7: 2 } }
   folk:     { maj: maj, min: min, extra: { sus4: 2, sus2: 2 } }
   disco:    { maj: maj, min: m7, extra: { '7': 1 } }
+
+# The guitar (Task 123): its chord is the hand's shape on the neck, not a voice-led piano voicing.
+# Built in app/src/lib/theory/guitar.ts. The engineering figure of a strum (about 22 ms) is from a
+# keyboard-to-guitar patent (USPTO 7420114); the soft-is-slower link from Câmara et al. 2024
+# (Empirical Musicology Review, guitar microtiming).
+guitar:
+  say: a strummed guitar plays 4-6 strings in a hand shape, open strings ringing, the root on the lowest string, spread over two octaves
+  open-first: { strength: 1, say: "frets 0-3, at most three fingers, no muted string between the bass and the top (C x32010, G 320003, Am x02210)" }
+  barre-else: { strength: 1, say: "no open shape: the CAGED E or A barre shape, the lower position of the two (F 133211, Bm x24432)" }
+  seventh-no-fifth: { say: "a seventh chord may leave out its fifth" }
+  strum-down: { say: "measured (GuitarSet singer-songwriter and rock comping, 3806 strums, Task 125): sweep median 24 ms, quartiles 16 and 35; 3 strings 42 %, 4 38 %, 5 14 %, 6 5 %; the downbeat from the bass, other strokes the top strings; uneven gaps (4-12 ms); a fast stroke harder" }
+  strum-up: { say: "off the beat: the top strings, high to low, a little softer, as slow as a downstroke (median 24 ms, quartiles 13 and 37); 3 strings 53 %, 4 26 %, 5 14 %, 6 6 %" }
+  choke: { say: "the next strum stops the strings it hits: a downstroke all, an upstroke those from its lowest note up" }
+  source: [user, data:guitarset]

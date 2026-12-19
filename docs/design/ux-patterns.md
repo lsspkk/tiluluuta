@@ -302,9 +302,9 @@ and the lab buttons did not show the genres at all. Research: [style-picker.md](
 - Pictures: `app/public/art/<style id>.webp` and `<lab id>.webp`, all in their family's look
   (art-sources.md). Missing one: the tile shows its family's two-colour gradient, so the page
   works before the pictures exist.
-- Under the grid, two quiet text rows that open in place, both closed by default: "Osat erikseen"
-  (the per-part rows, as before; open by itself when the parts have different styles) and
-  "Soittimien voimakkuus" (the mixer).
+- Under the grid, a quiet text row that opens in place, closed by default: "Osat erikseen" (the
+  per-part rows, as before; open by itself when the parts have different styles). The mixer
+  ("Soittimien voimakkuus") moved to Soitto's style panel (Task 118).
 
 ### Soitto (player): a distraction-free view
 - Main content: the sheet, full height, current bar highlighted; the count-in as a big number
@@ -318,6 +318,16 @@ and the lab buttons did not show the genres at all. Research: [style-picker.md](
   How it is drawn cheaply: `docs/dev/player-performance.md` (one cursor over the sheet, moved by
   transform; no re-render per beat). The sheet's rows are
   tight (`gap-1`) and part names sit in the left gutter, so more rows fit.
+- Tap a chord to play from there (Task 116, the user 2026-12-19: "if i click/tap on a chord of the
+  song the playing should move there"): while playing, the band moves at once to the start of the
+  tapped chord (the beat where it began in that bar) and plays on, no count-in. Stopped, a tap only
+  chooses where Play starts (the user: "i should also click the play button" and "should use
+  playing cursor to indicate that position"): the playing cursor rests on that chord in the
+  child's marker look (bar tint, the chord lit, the ball or light still over it), and Play starts
+  there after the count-in; tapping the first chord
+  brings it back to the start. The chosen start stays until another tap or another song. The whole
+  sheet is the tap area; while loading a tap does nothing. No extra control: the chord itself is
+  the target.
 - Transport row, the screen's toolbar (Task 25, 2026-12-07): one line, one height (h-14):
   Tyyli · tempo · play/stop. Configuration stays apart from the transport, and the tempo controls
   sit together around the one value they change
@@ -418,7 +428,32 @@ and the lab buttons did not show the genres at all. Research: [style-picker.md](
     takes over on the next beat; when stopped it plays the 4-bar preview (principle 1).
   - Height: 4 rows of 48 + 3 gaps of 6 + padding 12 + the panel's top line ≈ 230 px with 16
     styles, ≈ 285 px with 18 (5 rows), ≈ 120 px with 8.
-  - Time signature, per-part styles and the mixer stay on Tyyli; the panel is the quick change.
+  - The mixer on top of the panel (Task 118, the user 2026-12-19: "move the equalizer into same
+    menu as the style ... on top have volume control for all instrument groups ... minimal slider
+    design ... mixers are usually top down sliders"; then: "this must fit to [the styles' look]
+    ... i thought you have more than 3 instruments in a style, why not having controls for all of
+    them"): a fader for the kit (Rummut) and one for every instrument the song's styles play (the
+    basses first), in the pads' dark panel (`bg-slate-900 rounded-2xl p-1.5`, `gap-1.5`). Each
+    channel is a strip like a pad (`rounded-lg bg-white/5`), sharing the row equally. Minimal
+    and hardware-like, greys with one accent (the user 2026-12-19: the coloured caps "look like
+    toy ... minimalistic modern, then some tech and music hardware style"; a near-monochrome
+    palette with one accent, [mixer-te-design-language](../web/mixer-te-design-language.txt)): a
+    dark groove (`w-1 bg-black/60`, `h-30`, 1.5 × the first 80 px) filled up to the cap in the
+    channel's blue: the app's primary with a small shift per channel (sky, indigo, cyan; the
+    user: "blue was great ... just do minor colour change difference per instrument"), as a slider's track fills to its thumb; a tick per step on the left, the normal (5)
+    one longer and brighter (tick marks for the scale,
+    [mixer-apple-hig-sliders](../web/mixer-apple-hig-sliders.txt)); the cap the three tried caps in one (the user: "merge all those 3 together using all of
+    their ideas"): a pad's rounded shape (`h-6 w-9`), crisp: a thin dark edge and a tight shadow, no bevel (the user: the lit shading had "too much 3d"), a desk
+    cap's light metal body (`from-slate-100 to-slate-400`), and its indicator line across the
+    middle as a thin stripe in the channel's blue, sliding up and down (up is louder); the name under it in the pads' small
+    capitals (`text-[10px] font-bold uppercase`, white at 70 %), no numbers. Drag or tap on the strip;
+    arrow keys, Home, End. When none of the song's styles plays drums, the Rummut fader is
+    shown dimmed (40 %) and does not move (`aria-disabled`; the user 2026-12-19: "if some style
+    has no drum the volume slider could be disabled"), so the row keeps its shape from style to
+    style. The levels are the device's, by instrument: a fader holds in every
+    style and song that plays that instrument; heard at once, also while playing. It left Tyyli
+    ("Soittimien voimakkuus" is gone). Height: + about 170 px.
+  - Time signature and per-part styles stay on Tyyli; the panel is the quick change.
 - Header and tabs stay on screen while playing (Task 64, the user's call 2026-12-10: "hiding main
   nav or bottom nav also is not worth it"); no tap-to-reveal. The sheet window measures the height
   left between them. The band keeps playing across the song tabs; a new style takes effect on the

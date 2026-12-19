@@ -32,11 +32,21 @@ export interface Acoustic {
 /** The instruments with an acoustic voice, by sample name. */
 export const ACOUSTIC: Record<string, Acoustic> = {
   // The Meta steel guitar's medium layer (Task 120): our pattern velocities for it are 40–75.
-  steelgtr: { refVel: 0.55, darkHz: 1400, cents: 4, sharp: 7, settle: 0.08, centre: 55, width: 0.35 },
+  // darkHz and cents by ear in the guitar lab (the user, 2026-12-19, Task 133).
+  steelgtr: { refVel: 0.55, darkHz: 1300, cents: 3, sharp: 7, settle: 0.08, centre: 55, width: 0.35 },
 }
 
-/** Which parts are on (the test page turns them off one by one). */
-export const acousticOn = { filter: true, cents: true, sharp: true, pan: true }
+/**
+ * Which parts are on (the test page turns them off one by one). Task 128, from guitar software
+ * (docs/web/snd-ample-guitar-manual.txt § 4.4–4.6): `stroke` keeps the pick's stroke (the sample
+ * from its start, the note moved earlier by it: "otherwise it will sound like piano"); `noise` a
+ * short pick scrape per string; the arranger's `sympathetic` (unstruck strings ring along) and
+ * `damp` (light strums muted short) are in lib/theory/guitar.ts strumModel.
+ */
+export const acousticOn = { filter: true, cents: true, sharp: true, pan: true, stroke: true, noise: true, keytrack: true }
+
+/** The pick's scrape: a band of noise this loud against the note, this long (seconds). */
+export const PICK_NOISE = { level: 0.22, hz: 3200, q: 0.9, len: 0.025 } // level by ear in the lab (Task 133)
 
 export interface Voice {
   /** Low-pass cutoff in Hz, or null for none. */
@@ -54,7 +64,10 @@ export function voiceOf(a: Acoustic, midi: number, vel: number, rnd: number): Vo
   const on = acousticOn
   const share = Math.min(1, vel / a.refVel)
   // Exponential in frequency, as the ear hears it: darkHz at 0, 18 kHz at the reference.
-  const cutoff = on.filter && share < 1 ? a.darkHz * (18000 / a.darkHz) ** share : null
+  // Key tracking (Task 129, the user: "the high strings are lacking something"): the cutoff rises
+  // with pitch, an octave per octave above E2, so a soft high string keeps its sparkle.
+  const track = on.keytrack ? 2 ** Math.max(0, (midi - 40) / 12) : 1
+  const cutoff = on.filter && share < 1 ? Math.min(20000, a.darkHz * track * (18000 / a.darkHz) ** share) : null
   const rest = on.cents ? (rnd * 2 - 1) * a.cents : 0
   const hard = Math.max(0, (vel - a.refVel) / (1 - a.refVel))
   const low = Math.max(0, Math.min(1, (52 - midi) / 12))

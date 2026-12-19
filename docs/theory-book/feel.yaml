@@ -36,3 +36,13 @@ pocket:
   bass:  { ms: 0 }
   snare: { ms: 8, style: [chillhop, ballad], say: "a late snare relaxes the groove" }
   hat:   { ms: -3, style: [disco], say: "a pushed hat drives" }
+
+# Polska's uneven beats (Task 120), measured: 1,409 bars of five polskas played by four fiddlers
+# (the Melodic Beat dataset, CC0; Misgeld, Holzapfel, Kallioinen, Ahlbäck 2021): the share of the
+# bar each beat takes. These tunes are the short-first-beat kind; Väsen's Uppland polskas are
+# more even, so the style uses half of the shift (lib/styles/groove.ts Groove.beatMap).
+polska-beats:
+  source: [web:nfolk-4tu-melodic-beat-data, data:melodic-beat]
+  measured: { beat1: 0.287, beat2: 0.368, beat3: 0.344, sd: [0.048, 0.046, 0.023] }
+  per-tune: { Pellar: [0.256, 0.396, 0.348], Lorik: [0.280, 0.370, 0.349], JamtOlle: [0.291, 0.371, 0.337], Blecko: [0.313, 0.346, 0.341], Storpolska: [0.307, 0.351, 0.342] }
+  use: { beat-starts: [0, 0.31, 0.66], say: "half way between even and measured: beat 2 and 3 a little early" }

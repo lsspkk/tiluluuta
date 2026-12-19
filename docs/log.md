@@ -63,3 +63,4 @@ Format — one line per entry:
 2026-12-13 | Task 92 | Joululaulut — the first collection, the four Christmas songs (accepted in the review of all open tasks)
 2026-12-13 | Task 93 | Collections on the song list — "Sointulappuja netistä", preview and copy (accepted in the review of all open tasks)
 2026-12-13 | Task 26 | Fun release umbrella closed: its Tasks 51, 52, 53 (fun band, Disko-pop, Euroviisu and K-pop club) are done
+2026-12-19 | Task 125 | Measured strum from GuitarSet's real comping (3-4 strings, uneven gaps, measured sweep); guitar lab switch; rest to Task 126

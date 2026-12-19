@@ -98,3 +98,9 @@ export const TASK113_POP_BASS: HistoryStep = {
   note: "the user's listening notes: Pop's verse bass as rolled 2010s riffs (tresillo, shifted pulse, the fifth into the next chord), a long intro bass",
   sources: ['docs/web/pop-omt-rhythm-meter.txt', 'docs/web/bass-attack-5-synth-tips.txt'],
 }
+
+export const TASK127_IRISH_GUITAR: HistoryStep = {
+  code: 'human-edit', date: '2026-12-19', task: 'Task 127',
+  note: "the user: the Irish backing guitar's rhythm into Polkka, Sottiisi and Jenkka (no DADGAD); a guitar with shapes and the measured strum; Polkka and Jenkka the 123-123-123-123-12-12 polka accents, Sottiisi the reel's running 8ths accented on 2 and 4",
+  sources: ['docs/web/folk-peghead-irish-polka.txt', 'docs/web/folk-peghead-irish-reel.txt'],
+}

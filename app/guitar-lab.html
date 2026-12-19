@@ -18,14 +18,22 @@
   <body>
     <!-- Served by the dev server only: the build takes index.html alone (Task 124). -->
     <h1>Guitar lab</h1>
-    <p>The arranger's Polska guitar, 8 bars in a loop. Turn the acoustic parts on and off (lib/audio/acoustic.ts).</p>
-    <div id="toggles"></div>
+    <p>How to use: pick a style and chords, press Play. It loops. Compare with "All tricks off" and
+      "All tricks on", or switch one checkbox at a time; changes apply from the next notes.</p>
+    <select id="style"></select>
     <select id="song"></select>
+    <div>
+      <button id="allOff">All tricks off</button>
+      <button id="allOn">All tricks on</button>
+    </div>
+    <div id="toggles"></div>
     <div>
       <button id="play">Play</button>
       <button id="stop">Stop</button>
     </div>
     <div id="status"></div>
+    <p>The values now (copy and paste them to Claude):</p>
+    <pre id="values" style="white-space: pre-wrap; background: #1e293b; padding: 10px; border-radius: 10px; font-size: 12px; user-select: all;"></pre>
     <script type="module" src="/src/lab/guitarLab.ts"></script>
   </body>
 </html>

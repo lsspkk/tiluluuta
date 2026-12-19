@@ -138,6 +138,47 @@ pedal:
     dominant-pedal: { bass: key.5, where: [build], say: "the bass repeats the 5 before the chorus" }
     inner-pedal: { voice: top, hold: common-tone, say: "the top voice holds one note through the changes" }
 
+# Drone: the key's 1 and 5 ringing under the changing chords, the Nordic folk way (Task 119). The
+# nyckelharpa's and the fiddle's open strings, and Tallroth's open-tuned guitar, hold it; the
+# arranging book makes it from steps 1 and 5, held or rhythmised, one note or two. A drone is a
+# pedal point in an upper or middle voice, not only the bass. The arranger reads `odds`, `fit` and
+# `stay` (lib/styles/pick.ts droneFit); a style opts in with its own odds (polska: 0.2).
+drone:
+  source: [web:polska-wmc-vasen-drone, web:pat-nordic-sfcv-cold-climates, web:nfolk-centria-tune-to-togetherness, web:polska-mandozine-double-stops, user]
+  say: >-
+    In a drone section a part plays as much as it can over the key's 1 and 5; a chord that clashes
+    with the drone gets a plain chord instead, and the drone comes back with the next chord that
+    fits. Whether a part is a drone section is drawn once, at the start of each A or B part.
+  notes: { tones: [key.1, key.5], low: true, say: "the open strings: the key's 1 and 5, low; the chord's top two notes may ring over them (O)" }
+  # The odds that an A or B part opens as a drone section (the user: about 20 %).
+  odds: 0.2
+  # In a drone section a drone pattern is this many times as likely as its weight says, so the
+  # section mostly drones; once one played, the next is `stay` times more likely again.
+  weight: 3
+  stay: 4
+  # How well a chord's root sits over the drone, by its distance above the key's 1 in semitones
+  # (the user, 2026-12-19): 1, 4 and 5 are fine, 3rds fine, 2nds not so good, a half step, a 6th
+  # or a ♭7th not at all (then the chord is played plain and the drone resumes after it).
+  fit:
+    0: 1      # I
+    7: 1      # V
+    5: 1      # IV
+    3: 0.8    # ♭III, iii of a minor key
+    4: 0.8    # iii, III
+    2: 0.25   # ii
+    10: 0     # ♭VII (the user, 2026-12-19: Cm → B♭ kept the drone on; it must switch to plain chords)
+    1: 0      # ♭II, a half step
+    11: 0     # vii, a half step
+    6: 0      # the tritone
+    8: 0      # ♭VI
+    9: 0      # vi
+  rules:
+    when-to-use: { where: [verse, chorus], not: [intro, ending], say: "a whole A or B part, from its start; the frame parts stay plain" }
+    plain-on-clash: { when: { fit: 0 }, then: plain-chords, say: "a really strange chord over the drone is converted into a normal chord" }
+    keep-going: { strength: 4, say: "a drone pattern follows a drone pattern (stay)" }
+    chords-over: { say: "over the bass's drone the chord instruments may play soft held chords, one a bar, voiced into each change with the least motion (keep the common notes, else the nearest); such patterns are labelled drone (Task 122)" }
+    two-note: { voice: top-two, say: "the arranging book's two-note drone: the chord's top two notes, rhythmised (the mandolin's double stop, letter 2)" }
+
 # Cadences: how a phrase ends. A phrase is usually 4 or 8 bars (form.yaml).
 cadences:
   source: [general]

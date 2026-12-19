@@ -8,7 +8,7 @@
  */
 import type { FunStyle, PartLanes } from './fun'
 import { LEADS, endingPart, lane, withAlts } from './laneKit'
-import { FROM_MMA_68, FROM_MMA_V1, TASK100_REWRITE } from './history'
+import { FROM_MMA_68, FROM_MMA_V1, TASK100_REWRITE, TASK127_IRISH_GUITAR } from './history'
 import { leadAlts, moveAlts } from './moves'
 
 // ---------- Valssi: the old-time waltz (genres.yaml waltz) ----------
@@ -104,9 +104,17 @@ const POLKA_DRUMS = (v: number): PartLanes['drums'] => ({
   asnare: lane({ x: v - 18 }, '..x...x.'),
   ahat: lane({ x: 40 }, 'x.x.x.x.'),
 })
+/**
+ * The Irish backing guitar's polka strum (Task 127; Flynn Cohen's lesson, docs/web/folk-peghead-irish-polka.txt):
+ * accents grouped 123-123-123-123-12-12 over two 2/4 bars (8ths of 16ths: steps 0, 3, 6, 9, 12, 14),
+ * light strums between; a guitar (Task 123): shapes, the measured strum, choked strings.
+ */
+const POLKA_GUITAR = (x: number, g: number) => ({
+  inst: 'steelgtr', lane: withAlts(lane({ x, g }, 'x.gxg.x.', 'gxg.x.x.'), [{ id: 'plain', steps: 'x.g.x.g.', weight: 2 }]), len: 0.2, ring: 0.9, guitar: true,
+})
 const POLKKA: FunStyle = {
   id: 'polkka',
-  history: [FROM_MMA_V1, ...TASK100_REWRITE],
+  history: [FROM_MMA_V1, ...TASK100_REWRITE, TASK127_IRISH_GUITAR],
   time: '2/4',
   bpm: 116,
   voicing: 'triad',
@@ -116,7 +124,7 @@ const POLKKA: FunStyle = {
     verse: {
       drums: POLKA_DRUMS(80),
       bass: { inst: 'tuba', lane: POLKA_TUBA, len: 0.4 },
-      chords: [{ inst: 'accordion', lane: withAlts(lane({ x: 62 }, '..x...x.'), [...leadAlts('..x...n.', LEADS)]), len: 0.2 }],
+      chords: [{ inst: 'accordion', lane: withAlts(lane({ x: 62 }, '..x...x.'), [...leadAlts('..x...n.', LEADS)]), len: 0.2 }, POLKA_GUITAR(58, 36)],
       pump: 0,
     },
     chorus: {
@@ -126,6 +134,7 @@ const POLKKA: FunStyle = {
         { inst: 'accordion', lane: withAlts(lane({ x: 70 }, '..x...x.'), [...leadAlts('..x...n.', LEADS)]), len: 0.2 },
         { inst: 'piano', lane: lane({ x: 58 }, '..x...x.'), len: 0.2, octave: 12 },
         { inst: 'clarinet', lane: lane({ t: 50 }, 't...t...'), len: 0.8, octave: 12 },
+        POLKA_GUITAR(62, 38),
       ],
       pump: 0,
     },

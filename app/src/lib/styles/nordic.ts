@@ -11,7 +11,7 @@ import type { StyleId } from './styles'
 import { LEADS, endingPart, lane, withAlts } from './laneKit'
 import { leadAlts, moveAlts } from './moves'
 import type { HistoryStep } from './history'
-import { TASK100_REWRITE, TASK119_POLSKA_DRONE, TASK120_POLSKA_SOUND } from './history'
+import { TASK100_REWRITE, TASK119_POLSKA_DRONE, TASK120_POLSKA_SOUND, TASK127_IRISH_GUITAR } from './history'
 
 const FROM_CARD: HistoryStep = { code: 'from-card', date: '2026-12-06', task: 'Task 14', note: 'the Nordic dance cards', sources: ['docs/patterns/recommended.md'] }
 
@@ -126,7 +126,8 @@ const POLSKA_GUITAR = (x: number, g: number) => withAlts(lane({ x, g, o: x, O: x
 // hits ring with the rhythm (Task 121). Five or six strings sum about 3 dB over the old three:
 // the velocities were x 0.8, then x 0.92 ("guitar is a bit more silent", about +2 dB, 2026-12-19).
 // The callers' numbers stay the old ones.
-const GUITAR = (x: number, g: number) => ({ inst: 'steelgtr', lane: POLSKA_GUITAR(Math.round(x * 0.92), Math.round(g * 0.92)), len: 0.3, ring: 0.9, droneLen: 1.6, guitar: true })
+// The light strums (g) x 0.75 more, about 4 dB (the user 2026-12-19: "polska needs more silent strums, and main beats are fine").
+const GUITAR = (x: number, g: number) => ({ inst: 'steelgtr', lane: POLSKA_GUITAR(Math.round(x * 0.92), Math.round(g * 0.92 * 0.75)), len: 0.3, ring: 0.9, droneLen: 1.6, guitar: true })
 
 /**
  * The accordion over the drone (Task 122, the user: "silent chords full length, one chord in a
@@ -224,9 +225,14 @@ const SCHOTTIS = (id: 'sottiisi' | 'jenkka', bpm: number, pickup: boolean, len: 
     ...moveAlts('1.......5...?...', { 1: 2, 5: 1, P: 2 }),
   ])
   const drums = (v: number): PartLanes['drums'] => ({ kickSoft: lane({ x: v }, 'x.......x.......'), brush: lane({ x: v - 18 }, '....x.......x...') })
+  // The Irish backing guitar (Task 127; docs/web/folk-peghead-irish-*.txt), a guitar (Task 123):
+  // Sottiisi the reel's running 8ths, accented on 2 and 4 where the schottische's chords are;
+  // Jenkka, faster, the polka's 123-123-123-123-12-12 accents in one bar.
+  const strum = pickup ? 'g.g.x.g.g.g.x.g.' : 'x.gxg.x.gxg.x.x.'
+  const guitar = (x: number, g: number) => ({ inst: 'steelgtr', lane: withAlts(lane({ x, g }, strum), [{ id: 'plain', steps: 'g...x...g...x...', weight: 2 }]), len: 0.2, ring: 0.9, guitar: true })
   return {
     id,
-    history: [FROM_CARD, ...TASK100_REWRITE],
+    history: [FROM_CARD, ...TASK100_REWRITE, TASK127_IRISH_GUITAR],
     bpm,
     voicing: 'triad',
     syncopate: false,
@@ -235,7 +241,7 @@ const SCHOTTIS = (id: 'sottiisi' | 'jenkka', bpm: number, pickup: boolean, len: 
       verse: {
         drums: drums(56),
         bass: { inst: 'upright', lane: bass, len: len * 2 },
-        chords: [{ inst: 'accordion', lane: withAlts(lane({ x: 62, g: 46 }, chord), [...leadAlts(chord.slice(0, 14) + 'n.', LEADS)]), len }],
+        chords: [{ inst: 'accordion', lane: withAlts(lane({ x: 62, g: 46 }, chord), [...leadAlts(chord.slice(0, 14) + 'n.', LEADS)]), len }, guitar(56, 34)],
         pump: 0,
       },
       chorus: {
@@ -243,7 +249,7 @@ const SCHOTTIS = (id: 'sottiisi' | 'jenkka', bpm: number, pickup: boolean, len: 
         bass: { inst: 'upright', lane: bass, len: len * 2 },
         chords: [
           { inst: 'accordion', lane: lane({ x: 68, g: 50 }, chord), len },
-          { inst: 'steelgtr', lane: lane({ x: 60 }, '....x.......x...'), len, top: 3 },
+          guitar(60, 36),
           { inst: 'mandolin', lane: lane({ a: 46 }, 'a.a.a.a.a.a.a.a.'), len: 0.15, octave: 12 },
         ],
         pump: 0,

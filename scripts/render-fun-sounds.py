@@ -24,7 +24,13 @@ Run:
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --hats       # only the dance hats
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --kits       # only the four labs' drum kits (Task 109)
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --kits pop   # only the named labs' kits
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --kits pop.kickRound   # only that piece
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --real       # recorded instruments (Task 120)
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --real steelgtr   # only the named ones
 Needs ffmpeg (AAC encoding). Writes <instrument>/<midi>.m4a, drums/<name>.m4a and manifest.json.
+--real (Task 120) reads recorded multisamples from sample-crate/real/ (git-ignored; download them
+as docs/audio/sound-library.md says): the Meta Open Sound steel-string guitar (CC0, its medium
+layer: the patterns' velocities set the loudness) and the FreePats Hohner button accordion (CC0).
 """
 import json
 import subprocess
@@ -425,6 +431,11 @@ KITS = {
         'rim': (16, 37, 105, [HighpassFilter(250), PeakFilter(1800, 2, 1.2), room(0.3, 0.12)], -6.0, False, 0.4, None),
         'brush': (40, 38, 105, [HighpassFilter(200), room(0.3, 0.12)], -5.0, True, 0.6, None),
         'kickSoft': (16, 36, 80, [HighpassFilter(40), LowpassFilter(4000), Compressor(threshold_db=-20, ratio=3, attack_ms=25)], -3.0, True, 0.6, None),
+        # Pop's soft-pop kick (Task 117, the user: "make soft pop kick"): the Standard kit's rounder
+        # kick hit a little softer; weight at 60-80 Hz, the box (300 Hz) a touch down, the beater
+        # click (1-4 kHz) cut and the top shelved down 4 dB, gentle 2:1 compression with a slow
+        # attack (docs/web/mix-gear4music-kick-eq.txt, docs/web/mix-ni-kick-eq.txt).
+        'kickRound': (0, 36, 96, [HighpassFilter(35), LowShelfFilter(70, 2), PeakFilter(300, -2, 1.0), PeakFilter(3000, -4, 1.0), HighShelfFilter(8000, -4), Compressor(threshold_db=-20, ratio=2, attack_ms=30, release_ms=120), room(0.2, 0.08, 1.0, 500)], -1.5, True, 0.6, None),
         'tomHi': (16, 50, 105, [HighpassFilter(80), Compressor(threshold_db=-18, ratio=3, attack_ms=20), parallel(-32, 8, -10), room(0.3, 0.14)], -4.0, True, 0.9, None),
         'tomMid': (16, 47, 105, [HighpassFilter(70), Compressor(threshold_db=-18, ratio=3, attack_ms=20), parallel(-32, 8, -10), room(0.3, 0.14)], -4.0, True, 1.0, None),
         'tomLow': (16, 43, 105, [HighpassFilter(55), Compressor(threshold_db=-18, ratio=3, attack_ms=20), parallel(-32, 8, -10), room(0.3, 0.14)], -4.0, True, 1.1, None),
@@ -472,7 +483,7 @@ KITS = {
 BUS = {'pop': POP_BUS, 'jazz': JAZZ_BUS, 'folk': FOLK_BUS, 'chill': []}
 
 
-LOUD_AS = {'tomHi': 'asnare', 'tomMid': 'asnare', 'tomLow': 'asnare'}
+LOUD_AS = {'tomHi': 'asnare', 'tomMid': 'asnare', 'tomLow': 'asnare', 'kickRound': 'akick'}
 
 
 def hit_loudness(x: np.ndarray) -> float:
@@ -482,12 +493,21 @@ def hit_loudness(x: np.ndarray) -> float:
 
 
 def render_kits(manifest: dict, labs: list[str]) -> int:
-    """The labs' kits (`--kits`): drums/<lab>/<piece>.m4a, manifest key `<lab>.<piece>`."""
+    """The labs' kits (`--kits`): drums/<lab>/<piece>.m4a, manifest key `<lab>.<piece>`.
+    `pop.kickRound` renders only that piece and leaves the kit's other files as they are."""
     total = 0
-    for lab in labs:
-        for old in (OUT / 'drums' / lab).glob('*.m4a'):
-            old.unlink()
+    only = {}
+    for a in labs:
+        if '.' in a:
+            lab, piece = a.split('.', 1)
+            only.setdefault(lab, []).append(piece)
+    for lab in dict.fromkeys(a.split('.', 1)[0] for a in labs):
+        if lab not in only:
+            for old in (OUT / 'drums' / lab).glob('*.m4a'):
+                old.unlink()
         for piece, (prog, note, vel, chain, peak, st, length, post) in KITS[lab].items():
+            if lab in only and piece not in only[lab]:
+                continue
             raw = render_sf(prog, note, 0.8, max(1.2, length), vel, bank=128, drums=True)
             x = fx(chain + BUS[lab] + [Limiter(threshold_db=-1)], raw)
             if post:
@@ -506,8 +526,129 @@ def render_kits(manifest: dict, labs: list[str]) -> int:
     return total
 
 
+# ---------- 4. recorded instruments (Task 120) ----------
+#
+# Recorded instruments instead of General MIDI presets: a real guitar and a real accordion. One
+# layer per note, the guitar's medium one (the user: loudness comes from the patterns' velocities,
+# not from a sample per strength); the samples play unmodified (the Meta readme) and we mix both
+# instruments lightly, as the engineers say for acoustic folk: a high-pass under the fundamental,
+# a little less boom, a touch of air, polite slow-attack compression, a small room, less reverb
+# rather than more (docs/web/snd-sos-mix-eastern-folk.txt, snd-izotope-mix-acoustic-guitar.txt).
+
+REAL = CRATE / 'real'
+NOTE_NAMES = ['C', 'Cs', 'D', 'Ds', 'E', 'F', 'Fs', 'G', 'Gs', 'A', 'As', 'B']
+STEEL_STRINGS = [('LowE', 40), ('A', 45), ('D', 50), ('G', 55), ('B', 59), ('HighE', 64)]
+
+
+def load_audio(path: Path) -> np.ndarray:
+    """Any audio file → float stereo (2, n) at SR, through ffmpeg."""
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).T.copy()
+
+
+def repitch(x: np.ndarray, cents: float) -> np.ndarray:
+    """Shift by `cents` (resampling: shorter when higher)."""
+    if abs(cents) < 0.5:
+        return x
+    ratio = 2 ** (cents / 1200)
+    n = int(x.shape[1] / ratio)
+    t = np.arange(n) * ratio
+    return np.vstack([np.interp(t, np.arange(x.shape[1]), ch) for ch in x])
+
+
+def steel_sample(midi: int, layer: int) -> np.ndarray:
+    """The note on the string a player would use: the thinnest string that reaches it within the
+    first seven frets, as the open chord shapes do, else the nearest (the Meta readme: choose the
+    string a player would use)."""
+    note = f'{NOTE_NAMES[midi % 12]}{midi // 12 - 1}'
+    file = lambda name: REAL / 'meta-steel' / f'INSGuitarSteel_String{name}_Vel0{layer}_{note}_01.ogg'
+    # Not every pitch is on every string (the readme): the existing ones, the low frets first.
+    choices = [(name, midi - open_) for name, open_ in STEEL_STRINGS if 0 <= midi - open_ <= 20 and file(name).exists()]
+    # The thinnest string within seven frets (Task 129): the open chord shapes play the high
+    # notes on the thin strings (B3 the open B, E4 the open high E); a high note fretted on a
+    # thicker string measured half as bright (attack centroid B3: G string 930 Hz, open B 1902 Hz).
+    near = [c for c in choices if c[1] <= 7]
+    name, _ = near[-1] if near else min(choices, key=lambda c: c[1])
+    return load_audio(file(name))
+
+
+STEEL_CHAIN = [HighpassFilter(80), PeakFilter(220, -2, 1.0), HighShelfFilter(10000, 1.5),
+               Compressor(threshold_db=-20, ratio=2, attack_ms=25, release_ms=150),
+               Reverb(room_size=0.25, damping=0.6, wet_level=0.1, dry_level=0.95, width=0.8)]
+ACCORDION_CHAIN = [HighpassFilter(120), PeakFilter(300, -1.5, 1.0),
+                   Compressor(threshold_db=-20, ratio=2, attack_ms=30, release_ms=150),
+                   Reverb(room_size=0.25, damping=0.6, wet_level=0.1, dry_level=0.95, width=0.8)]
+
+
+def accordion_regions() -> list[tuple[int, Path, float, int, int]]:
+    """(key, file, tune cents, loop start, loop end) from the FreePats SFZ's sustain regions."""
+    import re
+    base = next((REAL / 'accordion-hn').glob('Button Accordion HN SFZ+WAV-*'))
+    sfz = next(base.glob('*.sfz')).read_text()
+    sustain = sfz.split('trigger=release')[0]
+    out = []
+    for m in re.finditer(r'sample=(.+?\.wav) pitch_keycenter=(\d+).*?tune=(-?\d+)\s+loop_start=(\d+) loop_end=(\d+)', sustain, re.S):
+        out.append((int(m[2]), base / m[1], float(m[3]), int(m[4]), int(m[5])))
+    return out
+
+
+def accordion_note(path: Path, tune: float, loop_start: int, loop_end: int, seconds: float = 3.0) -> np.ndarray:
+    """A held reed: the recording, then its loop (crossfaded) to `seconds`, a 40 ms bellows attack,
+    tuned by the SFZ's correction."""
+    x = load_audio(path)
+    loop = x[:, loop_start:loop_end]
+    fade = min(2000, loop.shape[1] // 4)
+    out = x[:, :loop_end]
+    while out.shape[1] < seconds * SR:
+        ramp = np.linspace(0, 1, fade)
+        out = np.concatenate([out[:, :-fade], out[:, -fade:] * (1 - ramp) + loop[:, :fade] * ramp, loop[:, fade:]], axis=1)
+    out = out[:, :int(seconds * SR)]
+    attack = int(0.04 * SR)
+    out[:, :attack] *= np.linspace(0, 1, attack)
+    release = int(0.15 * SR)
+    out[:, -release:] *= np.linspace(1, 0, release)
+    return repitch(out, tune)
+
+
+def render_real(manifest: dict, only: list[str]) -> int:
+    """The recorded instruments (`--real`): steelgtr, accordion."""
+    total = 0
+    if not only or 'steelgtr' in only:
+        for old in (OUT / 'steelgtr').glob('*.m4a'):
+            old.unlink()
+        # Every semitone (Task 123): a repitched sample moves the body's resonance and sounds plastic.
+        notes = list(range(40, 85))
+        for m in notes:
+            raw = steel_sample(m, 2)[:, :int(3.5 * SR)]
+            x = normalize(trim(fx(STEEL_CHAIN + [Limiter(threshold_db=-1)], raw)), -3.0)
+            total += write(x, OUT / 'steelgtr' / f'{m}.m4a', True, 96)
+        manifest['instruments']['steelgtr'] = notes
+        print(f'steelgtr: {len(notes)} notes')
+    if not only or 'accordion' in only:
+        for old in (OUT / 'accordion').glob('*.m4a'):
+            old.unlink()
+        notes = []
+        for key, path, tune, a, b in accordion_regions():
+            x = normalize(trim(fx(ACCORDION_CHAIN + [Limiter(threshold_db=-1)], accordion_note(path, tune, a, b))), -3.0)
+            total += write(x, OUT / 'accordion' / f'{key}.m4a', True, 96)
+            notes.append(key)
+        manifest['instruments']['accordion'] = notes
+        print(f'accordion: {len(notes)} notes')
+    return total
+
+
 def main() -> None:
     import sys
+    if '--real' in sys.argv:
+        # Only the recorded instruments; every other file stays as it is.
+        manifest = json.loads((OUT / 'manifest.json').read_text())
+        render_real(manifest, [a for a in sys.argv[1:] if not a.startswith('--')])
+        manifest['bytes'] = sum(f.stat().st_size for f in OUT.rglob('*.m4a'))
+        (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
+        print(f"{manifest['bytes'] / 1e6:.2f} MB in {OUT.relative_to(ROOT)}")
+        subprocess.run(['node', str(ROOT / 'scripts' / 'sound-files.mjs')], check=True)
+        return
     if '--hats' in sys.argv:
         # Only the dance hats; every other file stays as it is.
         manifest = json.loads((OUT / 'manifest.json').read_text())

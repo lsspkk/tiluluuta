@@ -98,6 +98,138 @@ lead with accordion or harmonium (Finnish pelimanni; FMQ names waltzes, tangos, 
 jenkkas as the accordion's dance repertoire, [folk-fmq-accordion-dance](../web/folk-fmq-accordion-dance.txt)),
 a double bass, guitar. No drums in the old style.
 
+## 3b. Polska accompaniment: guitar, accordion, mandolin (2026-12-19)
+
+The user: the Polska guitar does not play like Roger Tallroth (Väsen); find the accordion's and
+the mandolin's ways too. No transcription of Tallroth or of Väsen's backing is free to read (the
+tune books and lessons are paid), so these are the players' and teachers' own descriptions.
+
+Guitar (Tallroth):
+- A 12-string in A-D-A-D-A-D, the lowest string a fifth under a normal guitar's: "a fat,
+  bass-driven accompaniment", "drone-based, chordal" ([pat-nordic-sfcv-cold-climates](../web/pat-nordic-sfcv-cold-climates.txt)).
+- The low D and A strings nylon, with steel octave strings: nylon sustain, steel attack
+  ([polska-session-tallroth-adadad](../web/polska-session-tallroth-adadad.txt)).
+- "Most of the music we play is modal, based on a scale and a drone"; "all these ringing open
+  strings"; like two fiddle drone tunings stacked (Olov Johansson,
+  [polska-wmc-vasen-drone](../web/polska-wmc-vasen-drone.txt)).
+- He moves between bass, rhythm guitar and counter-melody ([polska-tallroth-site](../web/polska-tallroth-site.txt)).
+- His polska Forslund: 3/4 with each beat in triplets, or 9/8 ([polska-peghead-forslund](../web/polska-peghead-forslund.txt)).
+
+Accordion:
+- The accompaniment of Swedish old-time dance comes from the accordion's idiom: a bass note on
+  beat 1 in 3/4, almost always an alternating bass (root, then another chord tone) varied at the
+  end of a phrase; the chords where the bass does not play; nearly only triads; three to six
+  chords, most in the key; B and C parts often start on the subdominant
+  ([polska-gupea-gammeldans-thesis](../web/polska-gupea-gammeldans-thesis.txt), on gammeldans,
+  not polska only).
+- The polska's own stress: beats 1 and 3, the foot on both ([folk-norbeck-swedtrad](../web/folk-norbeck-swedtrad.txt)),
+  so the chord on 3 is the stronger one, 2 the light one.
+
+Drones and riffs, any instrument (the Nordic arranging book, [nfolk-centria-tune-to-togetherness](../web/nfolk-centria-tune-to-togetherness.txt) § 6):
+- A drone is scale step 1 or 5 of the tune's scale, held or rhythmised, as one note or that
+  step's chord; steps 2, 4, 6 to develop it.
+- A two-note drone from the chords: the bottom two notes of each triad (version 1), the top two
+  (version 2), the two in turn (3), or all the chord's notes before the change (4). The guitar may
+  rhythmise both notes.
+- A riff or ostinato: from a note of the first chord, the nearest note of the next chord, and so
+  on; then a rhythm for it. Riffs work like drones and may clash with the melody.
+- Save the unusual chords for the B part; a bass line in sixths or thirds under the tune when two
+  chords alternate.
+
+Mandolin:
+- The fiddle's way: drone the next lower string under the fretted note; double stops and drones
+  together (a Mandolin Cafe thread, not saved: the page gives no text to the saver).
+- Double stops in thirds of the scale; the chop chord from the middle two notes of a chord shape
+  ([polska-mandozine-double-stops](../web/polska-mandozine-double-stops.txt)).
+- A polska lesson arranges the tune with added double stops ([polska-mandosecrets-juringius](../web/polska-mandosecrets-juringius.txt)).
+- Nothing found supports our chorus mandolin's running 16ths (`agagagagagag`) as a polska backing.
+
+What the engine lacks for these: a drone (the key's 1 and 5 held under every chord), a two-note
+voicing (a chord's bottom two or top two notes), and the polska's triplet division of the beat.
+
+## 3c. Why the folk band sounded mechanical, and the sound fixes (2026-12-19, Task 120)
+
+The user: the guitar and accordion "sound mechanical, machine like"; the double bass sounds
+acoustic. Causes found and the fix for each:
+- One General MIDI preset per instrument (GeneralUser GS), the same sample at every strength. Now
+  recorded instruments, both CC0: the Meta Open Sound steel-string guitar
+  ([snd-meta-steel-guitar-readme](../web/snd-meta-steel-guitar-readme.txt): six strings sampled
+  chromatically; pick the string a player would use) and the FreePats Hohner button accordion
+  ([snd-freepats-accordion](../web/snd-freepats-accordion.txt)). One layer each: the loudness comes
+  from the patterns' velocities (the user's call: no velocity-layer samples).
+- Every note exactly on the grid and at the pattern's exact velocity: the dance band never applied
+  humanize. Now a style may set `human`: each onset a little late (Polska: up to 0.025 beats, about
+  14 ms) and 8 % louder or softer, a strum's strings together. Practitioners: humanize sparingly,
+  just off the grid ([snd-samplefocus-naturally-played](../web/snd-samplefocus-naturally-played.txt);
+  the machine-gun effect: [snd-musicradar-round-robin](../web/snd-musicradar-round-robin.txt)).
+- Even beats where a polska's are uneven. Measured in the Melodic Beat dataset (CC0, 1,409 bars):
+  beat 1 0.287, beat 2 0.368, beat 3 0.344 of the bar; Polska plays half of that shift
+  (theory-book feel.yaml polska-beats).
+- A block chord with every string at once and cut short. Now strummed (low string first on the
+  beat, up off it) and left to ring.
+- Mixing, as engineers say for acoustic folk: a high-pass under the fundamental, a little less
+  boom, a touch of air, polite slow-attack compression, a small room, less reverb rather than
+  more ([snd-sos-mix-eastern-folk](../web/snd-sos-mix-eastern-folk.txt),
+  [snd-izotope-mix-acoustic-guitar](../web/snd-izotope-mix-acoustic-guitar.txt)).
+- Väsen's sound in reviews: the guitar "spreads out under the other two like a sheet of felt"
+  ([vasen-popmatters-street](../web/vasen-popmatters-street.txt)); the drone strings' buzz is the
+  character, a chamber-music feel ([vasen-rootsworld-duo](../web/vasen-rootsworld-duo.txt)). Antti
+  Paalanen: the acoustic accordion's raw, earthy power with heavy, repeated rhythms
+  ([accordion-musicfinland-paalanen](../web/accordion-musicfinland-paalanen.txt)). No engineer's
+  notes on Väsen's or Kalaniemi's recordings were found.
+- No free, properly licensed mandolin multisample was found (searched sfz collections, FreePats,
+  VCSL, Freesound CC0); the mandolin stays the GeneralUser GS one.
+
+## 3d. A guitar from one take that does not sound plastic (2026-12-19, Tasks 123, 124)
+
+The guitar still sounded plastic after the recorded samples (Task 120). What the sources say and
+what we did:
+
+- Strums built from single notes rarely sound real; libraries record whole strums or chord
+  shapes ([snd-freesound-strum-note](../web/snd-freesound-strum-note.txt); Strummed Acoustic recorded
+  fifths and sequenced the rest, [snd-sos-sampling-acoustic-guitar](../web/snd-sos-sampling-acoustic-guitar.txt)).
+  We keep single notes but play them as a hand does: guitar shapes, a down and up strum with
+  per-string timing, the next strum choking the strings (Task 123, voicing.yaml `guitar`).
+- Brightness must follow strength: "a low-pass filter too", velocity-controlled
+  ([snd-sos-virtual-instruments](../web/snd-sos-virtual-instruments.txt)); the Meta layers differ
+  by attack brightness, not level ([snd-meta-steel-guitar-readme](../web/snd-meta-steel-guitar-readme.txt)).
+  Built: a soft note is darker (lib/audio/acoustic.ts).
+- One take repeats: the substitute for round robin is "a tiny amount of random pitch-shift to
+  successive samples" (snd-sos-virtual-instruments). Built: ±4 cents per note.
+- Low strings go sharp when hit hard (snd-sos-sampling-acoustic-guitar). Built: up to 7 cents at
+  the start, settling in 80 ms.
+- A recorded acoustic guitar has a stereo image from two mic spots and "wraps around" a vocal
+  (snd-sos-sampling-acoustic-guitar). Built: low strings a little left, high a little right (±0.35).
+- Not built: sympathetic resonance of the other strings and fret noise at chord changes
+  ([snd-ni-picked-nylon](../web/snd-ni-picked-nylon.txt)) need samples we do not have.
+- The dev server's /guitar-lab.html turns each part on and off over the arranger's Polska guitar.
+
+## 3e. Real strums measured, and how guitar software does it (2026-12-19, Task 125)
+
+- GuitarSet (Xi et al. 2018, CC BY 4.0, zenodo.org/record/3371780), downloaded to
+  sample-crate/measure/guitarset (annotation/ 360 jams; mic/ the mono-mic audio, 657 MB). Its
+  singer-songwriter and rock comping, 3806 strums (3+ strings within 90 ms; script:
+  measure with the strings' note_midi onsets): a downstroke sweeps a median 24 ms (quartiles
+  16, 35); an upstroke is as slow (24 ms; 13, 37); a downstroke strikes 3 strings 42 %, 4 38 %,
+  5 14 %, 6 5 %; an upstroke 3 53 %, 4 26 %; the gaps between strings are uneven (4–12 ms).
+  All five genres together: 20 ms median. Built: lib/theory/guitar.ts planStrum, the default.
+- Damping and speed against the gap to the next strum (Task 130; the same takes, the strings'
+  note ends): sweep quartiles stay 16–40 ms in every gap bin (under 150 ms: 17, 25, 35), so
+  players do not sweep faster when strumming fast. The strings the next strum hits end at it
+  (0.95–1.07 of the gap) while the gap is under 400 ms; the strings it misses ring on (1.5–2.3
+  gaps). With 400–700 ms gaps the strings end at about 0.6 of the gap (missed 0.8), over 700 ms
+  at 0.43 (0.4): the hand damps halfway. Built: the choke pass in lib/audio/arrange.ts; a sweep
+  is at most a quarter of the gap.
+- Ample Guitar ([snd-ample-guitar-manual](../web/snd-ample-guitar-manual.txt) § 4.4–4.6, 5.2):
+  "after pick strokes string, it takes around 50ms to get the string really vibrating. Ample
+  Guitar preserves the moment of the stroke, otherwise it will sound like piano"; controllable
+  resonance (body ringing, muted by the hand); fret sound ("without fret sound virtual
+  instruments would sound artificially clean"); strum time; mute depth for chops.
+  Our sampler starts each sample at its measured onset (half peak − 8 ms, funBand.measureOnset),
+  so it cuts the pick stroke: not yet changed (next step 1 in Task 125).
+- AAS Strum GS-2 (MusicRadar review) is physical modelling: strings coupled at the bridge, a
+  body model, 84 chords assigned to the likely strings. Not tried.
+
 ## 4. Irish: reel, jig, polka
 
 What the sources give: the reel is 4/4 felt in 2, the jig 6/8 felt in 2 (search snippets of a tune

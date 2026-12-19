@@ -309,6 +309,495 @@ lib/styles/poprock.ts, history.ts, styleCheck.ts (+ test), docs/research/styles/
 
 ---
 
+## Task 113: Pop's bass carries: 2010s riffs that roll, the fifth as a passing note
+
+Status: review (built 2026-12-19)
+Epic: M19
+Blocked by: none
+
+*Goal:* Pop's verse bass flows and carries like 2010s mainstream pop, not a kid's root–fifth with
+breaks; the intro has a bass.
+*Decisions (locked, the user 2026-12-19 while listening):*
+- The verse's old line (the pianist's left hand plus kicks, short, cut for the snare) sounded edgy
+  with too many breaks; its root–fifth on beat 2 "sounds like a kid learning to play the bass".
+- Riffs with flow, about six to nine notes a bar, from the 2010s rhythm research: the tresillo
+  3+3+2 and 3+3+3+3+2+2 (SMC 2024: back in the charts after 2010), the straight pulse shifted a 16th
+  early (Open Music Theory's straight syncopation), more notes spread evenly (the post-millennial
+  corpus study), octave and 1-5-8-9 jumps, dead notes and chord-tone fills (Attack Magazine). A
+  steady 8th pulse is only an influence, never played as is.
+- Many patterns rolled per chord span (the arranger's pick), so the pulse shifts and the bass
+  varies; no pattern twice in a row.
+- The fifth as a passing note into the next chord where it leads (the next root a step from it or
+  on it: up a fourth, up a fifth, up a sixth), sometimes, not always; else the root, the octave or
+  a scale passing tone.
+- A chord held two bars or more gets its own two-bar riffs: something interesting happens.
+- Note lengths: the verse long (about 0.85 of the gap), no snare cut; the intro a long root and a
+  short note on the last 16th, with the kick. The chorus stays as it is (the user likes it).
+- Kick lock as accents: bass notes on the drummer's loud kicks are louder; no notes added.
+- Second listen (2026-12-19): the verse "a bit too busy, just use some common pop pattern, add a
+  long note": now the common figures (a long one with the kick, 3+3+2, the Charleston with the
+  octave, a half note then 3), three or four held notes a bar. The chorus "wont carry": the main
+  hits with the kick stay, accented; the rest of the bar holds a smooth fifth or moves on softer
+  octaves and fifths, no snare cut. Octaves and ninths went "super high" ("we dont make solo
+  here, we want to support the soloist"): Pop's register is roots F1..E2, nothing above E3
+  (BassLane.register; a high root takes the whole riff an octave down).
+- Third listen (2026-12-19): the verse "bounces in kind of random way into notes that are not root
+  notes ... a clear pattern with slight variation ... take into account if the chord stays same or
+  has a change ... perhaps you forgot [the theory book]". Rebuilt on bass.yaml: one root line per
+  part held for a 4-bar phrase (band patterns: verse tresillo or dotted quarter + 8th, chorus root
+  and fifth held or the octave moving), and only the last note before a change varies, by the
+  book's measured endings (own root 28.9, fifth 28.4 where it leads, step toward the next root
+  17.7, the next root an 8th early tied 16.5). A held chord plays the line on (Span.held,
+  Mask.held: no change-ending inside a long chord); now and then the walk back 3-2
+  (held-chord-walk-3-2). Lane.fixed: no rule-made syncopations on these lanes. The root check
+  accepts the tied early root (the book's exception).
+- Fourth round (2026-12-19, the user: "multiple patterns especially designed for harmony changes
+  would do miracles"): endings made for the change, on every line's last beat, masked to the move:
+  Q.P. walks the scale into the next root (thirds, fourths, fifths; down a step), 5.3. comes down
+  the chord into a root a step above (IV→V, V→vi), 1.P. holds and steps in; a held chord gets the
+  octave now and then (1.8., 8...). New bass letter Q: the scale tone two steps from the next root
+  on the side the line comes from (lib/audio/arrange.ts), so a walk lands on the root really played.
+- Fifth round (2026-12-19, the user: "the verse sounds like pop rock. i'm more into soft pop ...
+  slight softening to verse chords"): the verse piano 62 → 54 and ringing 1.9 beats (was 0.79),
+  the chorus's strings pad under it at 24 (the chorus's 36). The intro, made from the verse, too.
+- No new automated check for the bass (the user: "no automated checks for music styles"). The
+  existing checks stay; Pop's verse is no longer the pianist's left hand, so the bass checks run on
+  the styles that still play it.
+*Files:* lib/styles/poprock.ts (Pop's verse and intro bass), lib/styles/fun.ts (articulation for
+patterns, accents, letters 9 and f), lib/audio/arrange.ts (f: the fifth nearest the next root;
+accents), lib/styles/groove.ts, lib/styles/history.ts, lib/styles/styleCheck.test.ts.
+*Sources:* docs/web/pop-omt-rhythm-meter.txt, docs/web/bass-attack-5-synth-tips.txt; the corpus
+study (static1.squarespace.com …/PostMillenialAnalysis.pdf) and SMC 2024 Tresillo paper
+(lsv.uni-saarland.de …/SMC2024_Tresillo.pdf) were read but webfetch.mjs could not save PDFs.
+
+---
+
+## Task 133: The guitar's sound settled by ear in the lab; Polska's light strums quieter
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* "these sound ok on sottiisi, but polska needs more silent
+strums, and main beats are fine"; the lab values pasted.
+*Built:* the defaults from the user's lab values: ACOUSTIC.steelgtr darkHz 1300, cents 3;
+PICK_NOISE.level 0.22 (lib/audio/acoustic.ts); dampTune farMs 875, far 0.85, missedGaps 4, ring 0.9
+(lib/theory/guitar.ts); Polska's light strums (g) x 0.75 (lib/styles/nordic.ts GUITAR); the lab
+shows its values as text to copy (app/guitar-lab.html, src/lab/guitarLab.ts).
+
+---
+
+## Task 132: The guitar's damping adjustable in the lab
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* yes to sliders for the damping.
+*Built:* lib/theory/guitar.ts dampTune (the Task 130 numbers: pickMs 400, farMs 700, near 0.6,
+nearMissed 0.8, far 0.43, farMissed 0.4, missedGaps 2, ring 1), used by the choke pass in
+lib/audio/arrange.ts; six lab sliders. Not yet: by accent (a hard strum ringing longer than a light
+one), GuitarSet's annotations have no strength; settle by ear.
+
+---
+
+## Task 131: The guitar lab changes the sound on the fly, with sliders
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* "it should offer variations on the fly i think all tricks
+must be there just some adjustment. i feel like clicking something does not impact the sound
+right away".
+*Built:* app/src/lab/guitarLab.ts: any switch or slider re-arranges at once (after 0.15 s of rest)
+and goes on from where the loop is (before, the strum switches waited for the next 16-bar loop);
+sliders: the darkest cutoff, cents, stereo width, pick-noise level and band, the sweep speed
+(lib/theory/guitar.ts strumTune.sweep) and the sympathetic level (strumTune.sympathy). The lab's
+values are not saved: once the human likes a setting, the next agent writes it into
+lib/audio/acoustic.ts (ACOUSTIC.steelgtr, PICK_NOISE) and lib/theory/guitar.ts (strumTune).
+
+---
+
+## Task 130: Damping at the measured moment; no slow rolls in fast strumming
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* "with this style that there are many strums up and down, the
+actual strumming delay must be faster. now dampening does not happen at right moment i can not
+tell what the right moment is you can study it".
+*Built:* measured in GuitarSet (folk-patterns.md § 3e): close strums (under 400 ms) stop the
+strings by the next pick, the missed strings ring on; far strums are damped by the hand at 0.6
+(400–700 ms) or 0.43 (longer) of the gap. Task 128's fixed 60 ms chop on light strums removed.
+A strum's sweep is at most a quarter of the gap to the next. lib/audio/arrange.ts (the choke
+pass), lib/theory/guitar.ts strumModel.damp; the lab's switch "Measured damping".
+
+---
+
+## Task 129: The guitar's high strings keep their brightness
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* "the low strings sound great, and general feeling too, but the
+high strings are lacking something".
+*Built:* key tracking of the soft-note low-pass (lib/audio/acoustic.ts acousticOn.keytrack: the
+cutoff an octave higher per octave above E2, as samplers' filter key tracking does); no downstroke
+loudness taper on strings from G3 up (lib/audio/arrange.ts strumGuitar); a lab switch.
+Then "the high strings sound plastic or kinda nylon, not metallic. i guess they also ring too
+long": the render took each note from the lowest string within seven frets, so the high notes
+came from thicker strings, half as bright (attack centroid B3: G string 930 Hz, open B 1902 Hz;
+E4: B string 1762 Hz, open high E 2632 Hz); now the thinnest string within seven frets, as the
+open shapes play them (scripts/render-fun-sounds.py steel_sample, the 45 notes re-rendered, the
+same 8.35 MB); the steel guitar's release 0.25 s → 0.08 s and its shortest note 0.2 s → 0.05 s,
+so a choke and a damped chop stop the string (lib/audio/funBand.ts RELEASE, MIN_LEN).
+*If still lacking:* the render chain's treble (STEEL_CHAIN high shelf +1.5 dB at 10 kHz).
+
+---
+
+## Task 128: The guitar from notes with every trick: pick stroke, pick noise, sympathetic strings, damped chops
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* "these sound like midi guitar"; "we must have that made by
+notes. and all modern tricks used. cause we have so many chords to cover we cant sample them all"
+(no recorded whole strums).
+*Built:* lib/audio/acoustic.ts acousticOn.stroke (funBand.playNote starts the steel guitar's
+sample at 0, earlier by its onset: Ample § 4.6) and .noise (a 25 ms band of noise at 3.2 kHz per
+string, PICK_NOISE); lib/theory/guitar.ts strumModel.sympathetic (the shape's unstruck strings at
+12 %, SYMPATHY) and .damp (a light strum, GrooveNote.light from letter g, cut to 60 ms, CHOP_SEC);
+each a switch in the guitar lab. Not built: body resonance (the Meta samples are recordings of a
+real guitar body, the 100 Hz air mode and ~230 Hz top plate are in them already: UNSW music
+acoustics, newt.phys.unsw.edu.au/music/guitaracoustics/modes.html); fret noise (no sample).
+*Test:* the lab (/guitar-lab.html), Polkka, Sottiisi, Jenkka, Polska: each switch on and off; is
+the pick noise too much; do the chops sound like a muted hand.
+
+---
+
+## Task 127: The Irish backing guitar's rhythm in Polkka, Sottiisi and Jenkka
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* "dadgad does not matter, adapt the rhythmic into polka
+sottiisi and jenkka".
+*Built:* a guitar lane (Task 123's shapes and the measured strum, Task 125) in each verse and
+chorus: Polkka (lib/styles/oldtime.ts) the Irish polka accents 123-123-123-123-12-12 over two 2/4
+bars ('x.gxg.x.', 'gxg.x.x.'); Jenkka the same accents in one 4/4 bar; Sottiisi the reel's running
+8ths accented on 2 and 4 ('g.g.x.g.g.g.x.g.') (lib/styles/nordic.ts); a plain alternative in each
+(weight 2); history step TASK127_IRISH_GUITAR. Sources: docs/web/folk-peghead-irish-polka.txt,
+folk-peghead-irish-reel.txt (lesson outlines; the strum grids are behind a paywall, so the accent
+grouping is the lesson's, the light strums between are ours).
+*Test:* Polkka, Sottiisi, Jenkka on the speaker: the guitar's accents push against the
+accordion's off-beats without crowding them; the level against the accordion.
+
+---
+
+## Task 126: Guitar sound, the next steps (from Task 125)
+
+Status: draft
+Epic: M14
+Blocked by: none
+
+*Context:* the user accepted the measured strum (2026-12-19: "measured strum is great"); these were
+left for later. GuitarSet is in sample-crate/measure/guitarset (annotation/, mic/ the mono-mic
+audio, 360 files, md5 verified 2026-12-19). Research: docs/research/folk-patterns.md § 3d–3e.
+1. (Done in Task 128: the pick stroke.)
+2. (The user 2026-12-19: no recorded whole strums; the guitar is made from notes. Steps 2 and 4
+   are only for comparison by ear, if ever.) A real-chord reference in the lab: cut 6–10 clean strums from GuitarSet mic/ *_SS*_comp.wav
+   with their onsets from the jams (500+ ms before the next strum) into app/lab-audio/
+   (git-ignored; served by the dev server only); the lab plays ours, then the real one. Credit
+   GuitarSet (CC BY 4.0) on the lab page.
+3. Offline comparison (scripts/, Python in sample-crate/.venv): our strum of the same chord vs the
+   real one: spectral centroid over the first 300 ms, time to peak, decay; tune acoustic.ts.
+4. Only if real strums clearly win by ear: recorded strums within a few MB (20 MB is too much);
+   ask the user first.
+5. (Chops done in Task 128.) Fret noise at chord changes (Ample § 4.5, mute depth): theory-book
+   rules first (voicing.yaml guitar), then letters in the lane notation.
+6. The guitar mode (Task 123) and the measured strum for the other styles' steel guitars
+   (acoustic.ts, countryfolk.ts, jazz.ts, christmas.ts …), one by one, by ear.
+
+---
+
+## Task 125: The guitar from real players' strums, and the lab to decide the sound
+
+Status: done (2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* "look at how some other software creates acoustic metal string
+guitar chords strumming"; "improve guitar lab, add alternative based on research"; "measured strum
+is great". The rest went to Task 126.
+*Built:* real strums measured from GuitarSet (folk-patterns.md § 3e); lib/theory/guitar.ts
+MEASURED_STRUM, planStrum, strumModel (3–4 strings most often, the downbeat from the bass, uneven
+gaps, the sweep drawn from the measured spread); the arranger strums by it (lib/audio/arrange.ts);
+the lab's "Measured strum" switch; the theory book's guitar strum numbers updated.
+
+---
+
+## Task 124: An acoustic voice for the steel guitar, and a local guitar lab
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* "strum is good the sound itself or guitar part still plastic
+a bit"; "go study theory and how to make guitar sound more acoustic, research, apply fix based on
+web findings. you could make some test site available only in local version".
+*Built:* lib/audio/acoustic.ts (velocity to low-pass, ±4 cents per note, a hard low string sharp
+at first, a stereo spread per string; tested), applied in lib/audio/funBand.ts to the steel
+guitar; the dev-only page app/guitar-lab.html (src/lab/guitarLab.ts): the arranger's Polska guitar
+for three songs in a loop, each part and the bass on or off. Research: docs/research/folk-patterns.md § 3d.
+*Not done:* sympathetic resonance and fret noise (no samples for them).
+
+---
+
+## Task 123: A guitar that plays like a guitar: shapes, a hand's strum, choked strings, every semitone
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* "why does the guitar sound still very plastic?"; "do what you
+can. also can use different voicing theory than piano, and different choking, and strum theory";
+"1mb more is fine".
+*Built:* lib/theory/guitar.ts (open shapes on frets 0–3 with at most three fingers and no muted
+middle string, else the CAGED E or A barre; tested against C, G, D, Am, Em, Dm, A, E7, F, F#, B♭,
+Bm, Cm); GrooveTrack.guitar / ChordLane.guitar: the arranger voices the shape, strums it as a hand
+(down: all strings low to high, the first hardest, 20–35 ms, slower when soft; up: the top four,
+softer, quicker) and chokes what the next strum hits (lib/audio/arrange.ts); the steel guitar's
+samples every semitone, 45 notes, +1.3 MB (scripts/render-fun-sounds.py --real steelgtr); Polska's
+guitar is the first to use it, its velocities x 0.8 for the extra strings; the theory in
+docs/theory-book/voicing.yaml `guitar`.
+*Not done:* other styles' steel guitar keep the piano voicing (they gain the new samples);
+alternating samples per strum (round robin) needs a second recording per note.
+
+---
+
+## Task 122: Polska's accordion over the drone: held chords voiced smoothly; ♭VII leaves the drone
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* over the drone the accordion plays "silent chords full length,
+one chord in a bar", voiced "so that the movement of notes stays minimal", with chord-change
+patterns labelled drone; "Cminor chord was having borduna, then B major chord came, and borduna
+stayed on, should have switched to normal accomp mode there and kept on".
+*Built:* LanePattern.drone (an explicit drone label, lib/styles/fun.ts); held chords (h) last the
+whole gap in a ringing lane; Polska's accordion drone patterns: a soft held chord with the common
+lead and one pattern per chord change (leadAlts: common, near), in the verse, chorus and intro
+(lib/styles/nordic.ts); harmony.yaml drone fit: ♭VII 0; a forced plain chord keeps the drone's
+stay bonus, so the drone resumes after it (lib/styles/pick.ts).
+*Assumption:* "B major" read as Finnish B = B♭ (♭VII in C minor). B natural (vii) already had fit 0.
+
+---
+
+## Task 121: Polska on 1 and 3, endings on 1 and 2, chords that ring with the rhythm
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Decisions (the user, 2026-12-19):* "the guitar ring or chord accomp length is always equal on
+all beats"; "the accordion on A part does not have the polska rhythm"; "basic 1 3 polska where
+ending usually is on beats 1 and 2, almost always 1 and 3 are main beats, with some variations
+and decorations".
+*Built:* ChordLane.ring in lib/styles/fun.ts (a hit rings for a share of the gap to the next
+hit; the light decoration g stays short); Polska's guitar, accordion, mandolin and bass on 1
+and 3, a part's last chord on 1 and 2 (weight 9, phrase last), decorations a light 2 and a
+pickup (lib/styles/nordic.ts); docs/theory-book/genres.yaml nordic.polska rewritten.
+
+---
+
+## Task 120: Polska sounds acoustic: recorded guitar and accordion, uneven beats, a player's feel
+
+Status: review (built 2026-12-19)
+Epic: M14
+Blocked by: none
+
+*Goal:* the folk band sounds played, not machine-made. Research: docs/research/folk-patterns.md § 3c.
+*Decisions (the user, 2026-12-19):*
+- "the guitar and accordion ... sound mechanical": recorded CC0 samples, the Meta steel guitar
+  and the FreePats Hohner accordion, for every style that plays them (steelgtr, accordion).
+- "just steel is fine ... simplify": no nylon strings, no 12-string build.
+- "cant we simplify with volume for notes in patterns": one sample layer; loudness from velocity.
+- "if its a drone, then the bass should play the main drone root and the chords should change on
+  top": in a drone section the bass holds the key's root under every chord that fits the drone.
+- "I hear only bass in intro": Polska's intro is a drone opening (guitar, accordion, the bass on
+  the drone root).
+*Built:* scripts/render-fun-sounds.py --real; lib/audio/arrange.ts (beat map warp, the bass
+pedal in drone bars, the humanize pass, drone octave); lib/styles/fun.ts and groove.ts
+(FunStyle.beatMap, human, PartLanes.drone 'always', ChordLane.droneOctave); lib/styles/nordic.ts
+(Polska); theory book feel.yaml polska-beats.
+*Not done:* the mandolin (no free recorded mandolin found).
+
+---
+
+## Task 119: Polska: drone sections, the accordion's komp and the mandolin's double stops
+
+Status: review (built 2026-12-19)
+Epic: M14 (Task 84's Polska part)
+Blocked by: none
+
+*Goal:* Polska's backing as Väsen-style players play it: drones in the Tallroth way, the
+accordion's old-time komp, the mandolin's double stops. Research: docs/research/folk-patterns.md
+§ 3b. The patterns are written in the lane notation, in text.
+*Decisions (the user, 2026-12-19):*
+- Drone patterns have a mark of their own: the chord-lane letters o (the key's 1 and 5, low, as
+  open strings) and O (the drone with the chord's top two notes over it); a pattern holding one
+  is a drone pattern. Also 2: the chord's top two notes (the mandolin's double stop).
+- A drone section is drawn at the start of each A or B part, about 20 %. In one, drone patterns
+  score high, higher still after a drone pattern; a chord that does not fit the drone scores
+  zero and is played plain: by its root above the key's 1, I IV V fit, thirds fine, seconds poor,
+  a half step, the tritone or a sixth not at all. The rules and numbers are in
+  docs/theory-book/harmony.yaml drone, which the arranger reads.
+*Built:* lib/styles/pick.ts (droneFit, drone weights in pickPattern, BarContext.drone),
+lib/styles/fun.ts (letters o O 2, ChordLane.droneLen, FunStyle.drone), lib/audio/arrange.ts (the
+drone voicing, the draw per part), lib/styles/nordic.ts (Polska: guitar, accordion in the verse,
+mandolin double stops instead of the running 16ths), pick.test.ts (5 tests).
+*Not done:* beat 3 early (the theory book's 16th polska) and the triplet division of the beat:
+the grid has no uneven beats yet.
+
+---
+
+## Task 118: One mixer for all styles, on top of Soitto's style panel; the bass 3 dB down
+
+Status: review (built 2026-12-19)
+Epic: M10
+Blocked by: none
+
+*Goal:* the user sets the instrument groups' volumes once, where the styles are chosen, and they
+hold for every style and song.
+*Decisions (the user, 2026-12-19):*
+- "the bass is always too loud in every style. add -3 to it now. and make that 0 for all": the
+  bass bus 3 dB down at the normal level, in every style (lib/audio/funBand.ts BASS_TRIM_DB).
+- "move the equalizer into same menu as the style is on the play display ... on top have volume
+  control for all instrument groups ... if i change them, it will impact all styles ... minimal
+  slider design ... top down sliders"; then "this must fit to [the styles' look] ... controls for
+  all [instruments]": a fader for the kit and one per instrument the song's styles play, drawn
+  like the style pads (components/soitto/Fader.tsx); levels per instrument name, the device's
+  (stores/mixStore.ts v2, persisted; lib/audio/funBand.ts: a gain per instrument), so a fader
+  holds in every style with that instrument; Tyyli's mixer is gone (ux-patterns.md Soitto).
+*Files:* lib/audio/funBand.ts, lib/audio/player.ts, stores/mixStore.ts,
+components/soitto/MixerFaders.tsx, components/soitto/StylePanel.tsx, screens/Tyyli.tsx,
+components/tyyli/Mixer.tsx (removed), lib/texts/fi.ts.
+
+---
+
+## Task 117: Pop's soft-pop kick — rounder, little click
+
+Status: review (built 2026-12-19)
+Epic: M19
+Blocked by: none
+
+*Goal:* Pop's kick sounds like 2020s soft pop, not pop rock (the user: "make soft pop kick").
+*Decisions:* a new pop-kit piece `kickRound`, played only by Pop (Purkkapop, Rock and Balladi keep
+the punchy `akick`): the Standard kit's kick (program 0) at velocity 96; high-pass 35 Hz, +2 dB
+shelf at 70 Hz (weight), −2 dB at 300 Hz (box), −4 dB at 3 kHz (the beater click), −4 dB shelf
+from 8 kHz, 2:1 compression with a 30 ms attack, the pop room; as loud as akick
+(docs/web/mix-gear4music-kick-eq.txt, docs/web/mix-ni-kick-eq.txt). The render script renders
+one piece with `--kits pop.kickRound`, so the rest of the kit's files stay.
+*Files:* scripts/render-fun-sounds.py, app/public/sounds/fun/drums/pop/kickRound.m4a,
+manifest.json, files.json, lib/styles/kits.ts, fun.ts (FunDrum), poprock.ts, lib/audio/funBand.ts
+(level), drumMoves.ts and styleCheck.ts (a kick), studio/generate.ts, fi.ts (new),
+docs/audio/sound-library.md.
+
+---
+
+## Task 116: Soitto — tap a chord to play from there
+
+Status: review (built 2026-12-19)
+Epic: M10
+Blocked by: none
+
+*Goal:* the user taps a chord on Soitto's sheet and the band plays from that chord.
+*Decisions (the user, 2026-12-19):* while playing, the playing moves there; stopped, a tap only
+chooses the start (the playing cursor rests on the chord) and Play starts there after the
+count-in. The jump goes to the start of the tapped chord within its bar
+(ux-patterns.md Soitto).
+*Files:* lib/audio/player.ts (play from a beat, jump), components/ui/ChordSheet.tsx (the tap),
+screens/Soitto.tsx.
+
+---
+
+## Task 114: One file per style, named after it — every pattern and setting of a style in its file
+
+Status: draft (2026-12-19, the user: "the filenames for song styles should match the styles ...
+all stuff related to style should be in one file, and if some of them are common, the file/folder
+structure and naming should be logical so that its easy to find the styles")
+Epic: M18
+Blocked by: none
+
+*Goal:* the user opens one text file to read and edit a style's patterns (the lane letters: digits,
+dots, dashes), and finds it by the style's name.
+*Sketch:*
+- Today a style is spread out: grouped files by family (poprock.ts holds Pop, Purkkapop, Rock,
+  Balladi, Disko, Dance; fun.ts holds Disko-pop, Euroviisu, Synthpop, Future bass and the engine),
+  the real players' phrases in popDrums.gen.ts / popPiano.gen.ts, history steps in history.ts,
+  fixes in fun-edits.json, looks in families.ts / kits.ts / worlds.ts.
+- After: one file per style named by its id, in a folder per world or time (likely
+  lib/styles/catalog/hitstudio/pop.ts …): its tempo, voicing, every part's lanes, riffs and
+  alternatives, bass register and articulation, its history. Shared pieces in plainly named
+  modules (the lane format and helpers, drum tops, the riff and move builders, history codes).
+  The engine (lanes → grooves, pick, articulation) apart from the styles (fun.ts split).
+- The generated phrases: each style's chosen phrases written into its own file (or a sibling
+  `<id>.gen.ts`), so nothing about a style hides in a shared generated file.
+- A short guide at the top of the folder (README or the format doc): the letters, how to edit,
+  where a new style goes.
+*Decide during the task:* folder per world (the labs) or per family; TypeScript (type-checked)
+vs. a data format (JSON / YAML) for the patterns; where Task 103's file format fits (the style
+file could become that format later).
+*Watch out:* pure refactor, no sound changes: a test that arranges every style on fixed songs
+before and after and compares the notes (a refactor safety net, not a style check). Style ids,
+fun-edits.json keys, the studio's saved files and songs keep working. One task, but split into
+steps that each pass.
+*Files (likely):* lib/styles/** (moved), scripts that write .gen.ts files, docs/patterns/README.md,
+style-history.md paths.
+
+---
+
+## Task 115: Pattern composer — one pattern, every instrument, edit with mouse and keyboard
+
+Status: draft (2026-12-19, the user: "some kind of composer tool that can edit these patterns so
+that its visually easy, designed for desktop, and has various playing possibilites ... a new tab
+in [the style editor] ... open one pattern with all instruments and let me use some mouse and
+keyboard interface to edit e.g. bass lines, chords, drums")
+Epic: M18
+Blocked by: Task 114 (where an edited pattern is saved)
+
+*Goal:* on a laptop the user opens one pattern of a style (a part, or one riff or alternative) and
+sees and edits all its instruments at once, and hears it while editing.
+*Sketch:*
+- Research first (saved pages): step sequencers and piano rolls of DAWs and web tools (grid,
+  rows, velocity, keyboard use), and how they show scale degrees. Then written into
+  ux-patterns.md (Tyylistudio) before code.
+- A new tab in Tyylistudio (#/studio), next to the band patterns; Kuviopaja's StepGrid may be
+  reused.
+- The view: drum rows per kit piece; a bass grid whose rows are the bass letters (1, 3, 5, 8, 9,
+  f, P …) on 16ths; chord lanes (x, a, h, n); loudness level per hit (accent, normal, ghost);
+  the alternatives and two-bar riffs of a lane listed beside it with their weights and masks.
+- Mouse: click to set or clear a step, drag to paint, a level by click or wheel. Keyboard: arrows
+  move a cursor, the lane letter types a note, Delete clears, Space plays and stops, copy and paste
+  of a bar or lane.
+- Playing: loop the pattern or the whole part with its rolled alternatives; over a chosen
+  progression (I–V–vi–IV, a held chord, the current song); tempo; solo and mute per lane.
+- Saving: the device's edits as now (workbench store, export to fun-edits.json); later, text in the
+  style file's format to paste into the style's file (Task 114).
+*Decide during the task:* how it relates to Kuviopaja (merge or keep); lengths shown (the
+articulation sets them, the grid only onsets); whether the dev server can write the style file.
+*Watch out:* desktop only, like Tyylistudio; Finnish texts in fi.ts marked new; Lucide icons.
+*Files (likely):* screens/Studio.tsx (a tab), components/studio/composer/, lib/studio/,
+docs/design/ux-patterns.md.
+
+---
+
 ## Task 103: Style files — research versioned formats, then one envelope and a pattern format
 
 Status: draft (2026-12-13, the user)

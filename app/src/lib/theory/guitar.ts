@@ -92,8 +92,29 @@ export const MEASURED_STRUM = {
   up: { median: 0.024, q1: 0.013, q3: 0.037, strings: [[3, 53], [4, 26], [5, 14], [6, 6]] as [number, number][] },
 }
 
-/** Which strum model plays: the measured one, or Task 123's (the guitar lab compares them). */
-export const strumModel = { measured: true }
+/**
+ * Which strum model plays: the measured one, or Task 123's (the guitar lab compares them).
+ * Task 128: `sympathetic`, the shape's unstruck strings ring along quietly (Ample § 4.4, NI Picked
+ * Nylon: "plucking one string on a guitar will always set adjacent strings into motion");
+ * `damp` (Task 130, replacing Task 128's fixed 60 ms chop): the measured damping, the strings
+ * stopped by the next pick when strums are close, by the hand before the next strum when they
+ * are far apart (lib/audio/arrange.ts, the choke pass).
+ */
+export const strumModel = { measured: true, sympathetic: true, damp: true }
+/** The strum's adjustments (the guitar lab's sliders, Task 131): the sympathetic strings' loudness
+ * against the strum, and a factor on the measured sweep. */
+export const strumTune = { sympathy: 0.12, sweep: 1 }
+
+/**
+ * The measured damping (Task 130, GuitarSet; folk-patterns.md § 3e), adjustable in the guitar lab
+ * (Task 132): under `pickMs` the next pick stops the strings; up to `farMs` the hand damps at `near`
+ * of the gap (the missed strings at `nearMissed`); beyond, at `far` (`farMissed`); `missedGaps`: how
+ * many gaps a missed string may ring under `pickMs`; `ring`: how much of the time to its stopper a
+ * string rings (1 = to the pick).
+ */
+// By ear in the guitar lab (the user, 2026-12-19, Task 133): farMs 700 → 875, far 0.43 → 0.85,
+// missedGaps 2 → 4, ring 1 → 0.9; the rest as measured.
+export const dampTune = { pickMs: 400, farMs: 875, near: 0.6, nearMissed: 0.8, far: 0.85, farMissed: 0.4, missedGaps: 4, ring: 0.9 }
 
 export interface StrumPlan {
   /** The strings struck, in the order the pick meets them. */
@@ -119,7 +140,7 @@ export function planStrum(shape: number[], up: boolean, fromBass: boolean, rnd: 
   // A log-normal sweep fitted to the quartiles (sigma from the spread between them).
   const sigma = Math.log(m.q3 / m.q1) / 1.349
   const z = Math.sqrt(-2 * Math.log(1 - rnd() * 0.999)) * Math.cos(2 * Math.PI * rnd())
-  const sweep = Math.min(0.08, Math.max(0.006, m.median * Math.exp(sigma * z)))
+  const sweep = Math.min(0.08, Math.max(0.004, m.median * strumTune.sweep * Math.exp(sigma * z)))
   // Uneven gaps: each a random share of the sweep.
   const parts = notes.slice(1).map(() => 0.4 + rnd() * 1.2)
   const sum = parts.reduce((a, b) => a + b, 0) || 1

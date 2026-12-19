@@ -62,6 +62,8 @@ export interface GrooveNote {
    * `under` the drone with the chord's top two notes over it (letter O).
    */
   drone?: 'alone' | 'under'
+  /** A light strum (letter g, Task 128): a guitar damps it into a short chop. */
+  light?: boolean
 }
 
 export interface Humanize {

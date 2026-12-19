@@ -10,7 +10,7 @@
  * - the pump: a lane whose notes dip the bass and chords on each kick (depth = velocity / 127).
  * Loaded only when a song uses a dance style, only the instruments it uses.
  */
-import { ACOUSTIC, voiceOf } from './acoustic'
+import { ACOUSTIC, acousticOn, PICK_NOISE, voiceOf } from './acoustic'
 import { getAudioContext } from './context'
 import { masterBus } from './masterBus'
 import type { MixRole } from './mix'
@@ -24,15 +24,19 @@ interface Manifest {
   drums: Record<string, string>
 }
 
-/** Seconds a note fades out after its end, and the shortest a note may sound (by ear on the bench). */
+/**
+ * Seconds a note fades out after its end, and the shortest a note may sound (by ear on the bench).
+ * The steel guitar (Task 129, the user: the high strings "ring too long"): a hand or the next pick
+ * stops a string, 0.08 s; its shortest 0.05 s, so a damped chop stays short.
+ */
 const RELEASE: Record<string, number> = {
   strings: 0.35, supersaw: 0.3, epiano: 0.2, pluck: 0.15, guitar: 0.08, brass: 0.12, bass808: 0.1,
-  piano: 0.3, upright: 0.1, steelgtr: 0.25, mandolin: 0.06, flute: 0.15, epwarm: 0.3,
+  piano: 0.3, upright: 0.1, steelgtr: 0.08, mandolin: 0.06, flute: 0.15, epwarm: 0.3,
   // glockhall: its hall tail is in the sample; a long release lets it ring on.
   celesta: 0.6, glock: 0.6, glockhall: 1.5, warmpad: 0.6,
   tuba: 0.1, accordion: 0.12, clarinet: 0.12, nylon: 0.3, drivegtr: 0.08,
 }
-const MIN_LEN: Record<string, number> = { epiano: 0.22, pluck: 0.12, strings: 0.3, supersaw: 0.2, brass: 0.12, flute: 0.2, steelgtr: 0.2 }
+const MIN_LEN: Record<string, number> = { epiano: 0.22, pluck: 0.12, strings: 0.3, supersaw: 0.2, brass: 0.12, flute: 0.2, steelgtr: 0.05 }
 /** Level per instrument against the kick (by ear on the bench). */
 const LEVEL: Record<string, number> = {
   bass: 0.95, epiano: 0.5, guitar: 0.45, strings: 0.38, brass: 0.42, supersaw: 0.3, pluck: 0.36, synthbass: 0.8, bass808: 0.9,
@@ -250,9 +254,41 @@ function playNote(name: string, e: StartEvent) {
   src.connect(amp)
   out.connect(channel(g, name))
   const held = String(e.noteId ?? '').startsWith('h')
-  src.start(time, held ? 0 : (onsets.get(buffer) ?? 0))
+  const onset = onsets.get(buffer) ?? 0
+  if (acoustic && acousticOn.stroke && !held) {
+    // Keep the pick's stroke (Task 128): the sample from its start, begun earlier by its onset so
+    // the note still speaks on time (when that is not already past).
+    const at = Math.max(g.ctx.currentTime, time - onset)
+    src.start(at, Math.max(0, onset - (time - at)))
+    if (acousticOn.noise) pickNoise(g, at, v, out)
+  } else {
+    src.start(time, held ? 0 : onset)
+  }
   src.stop(time + len + rel + 0.02)
   keep(src)
+}
+
+let noiseBuf: AudioBuffer | null = null
+/** The pick's scrape on one string (Task 128): a short band of noise, as loud as the note allows. */
+function pickNoise(g: Graph, at: number, v: number, out: AudioNode) {
+  if (!noiseBuf || noiseBuf.sampleRate !== g.ctx.sampleRate) {
+    noiseBuf = g.ctx.createBuffer(1, Math.round(g.ctx.sampleRate * 0.05), g.ctx.sampleRate)
+    const d = noiseBuf.getChannelData(0)
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
+  }
+  const src = g.ctx.createBufferSource()
+  src.buffer = noiseBuf
+  const bp = g.ctx.createBiquadFilter()
+  bp.type = 'bandpass'
+  bp.frequency.value = PICK_NOISE.hz
+  bp.Q.value = PICK_NOISE.q
+  const amp = g.ctx.createGain()
+  amp.gain.setValueAtTime(0, at)
+  amp.gain.linearRampToValueAtTime(v * PICK_NOISE.level, at + 0.002)
+  amp.gain.exponentialRampToValueAtTime(0.0001, at + PICK_NOISE.len)
+  src.connect(bp).connect(amp).connect(out)
+  src.start(at)
+  src.stop(at + 0.05)
 }
 
 function playHit(e: StartEvent) {

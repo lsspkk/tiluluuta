@@ -24,7 +24,7 @@ import { BOOK } from '../theory/book/book'
 import { droneFit } from '../styles/pick'
 import type { AnyLead } from '../theory/voicing'
 import { colourIntervals, isTopLead, voiceChord } from '../theory/voicing'
-import { guitarVoicing, planStrum, strumModel } from '../theory/guitar'
+import { dampTune, guitarVoicing, planStrum, strumModel, strumTune } from '../theory/guitar'
 import { voiceByTop } from '../theory/book/voice'
 import { passingNote, scalePcs } from '../theory/passing'
 import type { ApproachKind } from '../theory/approach'
@@ -364,7 +364,7 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
           continue
         }
         if (track.guitar) {
-          strumGuitar(funLane(name), notes, start, n.vel, duration, start % 1 >= 0.25, n.beat < 0.01)
+          strumGuitar(funLane(name), notes, start, n.vel, duration, start % 1 >= 0.25, n.beat < 0.01, !!n.light)
           continue
         }
         // A strum: down from the low string on the beat, up from the top off the beat.
@@ -482,17 +482,50 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
     }
   }
 
-  // A guitarist's choke (Task 123): the next strum stops the strings it hits, as the pick lands on
-  // them; a downstroke hits all, an upstroke the strings from its lowest note up.
+  // A guitarist's choke (Task 123) and damping (Task 130, measured in GuitarSet's singer-songwriter
+  // and rock comping, folk-patterns.md § 3e): with the next strum under 400 ms away, the strings it
+  // hits stop as the pick lands (1.0 of the gap) and the others ring on (about 2 gaps); with a
+  // longer gap the hand damps before it: 400–700 ms at 0.6 (missed strings 0.8), longer at 0.43 (0.4).
+  // A strum's sweep is at most a quarter of the gap (the measured sweeps, about 25 ms, stay well
+  // under it: the user, "with many strums up and down the strumming delay must be faster").
   const strums = [...new Set(strumOf.values())]
+  const notesOf = new Map<Strum, SequencerNote[]>()
+  for (const [note, s] of strumOf) notesOf.set(s, [...(notesOf.get(s) ?? []), note])
+  const startOf = (s: Strum) => Math.min(...(notesOf.get(s) ?? []).map((m) => Number(m.at)))
+  const msOf = (ticks: number) => (ticks / PPQ) * (60 / song.bpm) * 1000
+  const nextOf = new Map<Strum, Strum | undefined>()
+  for (const s of strums) {
+    nextOf.set(s, strums.filter((t) => t.lane === s.lane && t.at > s.at).reduce<Strum | undefined>((a, t) => (!a || t.at < a.at ? t : a), undefined))
+  }
+  for (const s of strums) {
+    const next = nextOf.get(s)
+    if (!next) continue
+    const first = startOf(s)
+    const gap = startOf(next) - first
+    const notes = notesOf.get(s) ?? []
+    const sweep = Math.max(...notes.map((m) => Number(m.at))) - first
+    if (sweep > gap / 4) for (const m of notes) m.at = first + Math.round(((Number(m.at) - first) * gap) / 4 / sweep)
+  }
   for (const [note, own] of strumOf) {
     const at = Number(note.at)
-    const next = strums
-      .filter((s) => s.lane === own.lane && s !== own && s.at > own.at && (s.down || Number(note.note) >= s.low))
-      .reduce<Strum | undefined>((a, s) => (!a || s.at < a.at ? s : a), undefined)
+    const next = nextOf.get(own)
     if (!next) continue
-    const end = Math.min(...[...strumOf].filter(([, s]) => s === next).map(([m]) => Number(m.at)))
-    note.duration = Math.max(1, Math.min(Number(note.duration), end - at + 6))
+    const nextAt = startOf(next)
+    const gapMs = msOf(nextAt - startOf(own))
+    const hit = next.down || Number(note.note) >= next.low
+    let end: number
+    const D = dampTune
+    if (gapMs < D.pickMs || !strumModel.damp) {
+      // The pick stops the strings it hits; the strings it misses ring on to the strum that hits them.
+      const stopper = hit ? next : strums.filter((t) => t.lane === own.lane && t.at > own.at && (t.down || Number(note.note) >= t.low)).reduce<Strum | undefined>((a, t) => (!a || t.at < a.at ? t : a), undefined)
+      if (!stopper) continue
+      end = startOf(own) + Math.round(D.ring * (startOf(stopper) - startOf(own))) + 6
+      if (strumModel.damp && !hit) end = Math.min(end, startOf(own) + D.missedGaps * (nextAt - startOf(own)))
+    } else {
+      const share = gapMs < D.farMs ? (hit ? D.near : D.nearMissed) : hit ? D.far : D.farMissed
+      end = startOf(own) + Math.round(share * (nextAt - startOf(own)))
+    }
+    note.duration = Math.max(1, Math.min(Number(note.duration), end - at))
   }
 
   out.totalTicks = toTicks(totalBeats)
@@ -506,7 +539,7 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
    * attack and fast strum"): half are that normal sweep, a quarter fast and hard (10–14 ms, a little
    * louder), a quarter a slow soft roll (40–55 ms, a little softer).
    */
-  function strumGuitar(lane: SequencerNote[], notes: number[], start: number, vel: number, duration: number, up: boolean, downbeat: boolean) {
+  function strumGuitar(lane: SequencerNote[], notes: number[], start: number, vel: number, duration: number, up: boolean, downbeat: boolean, light = false) {
     if (strumModel.measured && notes.length > 2) {
       // The measured strum (Task 125, lib/theory/guitar.ts): 3–4 strings most often, the
       // downbeat from the bass, uneven gaps, the sweep drawn from real players' strums.
@@ -514,11 +547,20 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
       const strum: Strum = { lane, at: toTicks(start), down: !up, low: Math.min(...plan.notes) }
       plan.notes.forEach((note, k) => {
         const late = beatsOf(plan.delays[k])
-        const v = Math.round(Math.min(127, vel * plan.gain) * (up ? 0.85 : 1) * (1 - 0.03 * k))
+        // No taper on the top strings (Task 129): a downstroke's high strings ring out with the rest.
+        const v = Math.round(Math.min(127, vel * plan.gain) * (up ? 0.85 : 1) * (note >= 55 ? 1 : 1 - 0.03 * k))
         const sn: SequencerNote = { note, at: toTicks(start + late), duration: Math.max(1, duration - Math.round(late * PPQ)), velocity: Math.max(1, v) }
         lane.push(sn)
         strumOf.set(sn, strum)
       })
+      // The strings the pick missed ring along, quietly (Task 128), not on a damped chop.
+      if (strumModel.sympathetic && !light) {
+        for (const note of notes.filter((m) => !plan.notes.includes(m))) {
+          const sn: SequencerNote = { note, at: toTicks(start + beatsOf(0.012)), duration, velocity: Math.max(1, Math.round(vel * strumTune.sympathy)) }
+          lane.push(sn)
+          strumOf.set(sn, strum)
+        }
+      }
       return
     }
     const strings = up ? notes.slice(-4).reverse() : notes
