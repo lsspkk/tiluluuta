@@ -726,3 +726,7 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | fmt-excalidraw-schema | 2026-12-22 | https://docs.excalidraw.com/docs/codebase/json-schema | Excalidraw file format: type, version, source |
 | ux-hookpad-guide | 2026-12-22 | https://hooktheory.com/support/hookpad | Hookpad user guide: entering and editing chords |
 | ux-material-selection | 2026-12-22 | https://m2.material.io/design/interaction/selection | Material 2: item selection on touch, long press, contextual bar |
+| ux-figma-shortcuts-panel | 2026-12-22 | https://help.figma.com/hc/en-us/articles/360040328653 | Figma: shortcuts panel stays open while working, by category, used shortcuts light up |
+| ux-nng-accelerators | 2026-12-22 | https://www.nngroup.com/articles/ui-accelerators/ | NN/g: UI accelerators, how to teach keyboard shortcuts |
+| ux-primer-keyboard-shortcuts | 2026-12-22 | https://primer.style/accessibility/patterns/keyboard-shortcuts | GitHub Primer: keyboard shortcuts, help dialog, discoverability |
+| ux-gnome-help-overlay | 2026-12-22 | https://wiki.gnome.org/Design/OS/HelpOverlay | GNOME: help overlay of shortcuts, grouped, current view only |

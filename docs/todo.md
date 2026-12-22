@@ -152,6 +152,10 @@ Blocked by: none
 adds what other editors have. Spec: ux-patterns § the keyboard grid.
 *Test (laptop, Soinnut's keyboard button):*
 - Shift + arrows or Shift + click marks bars; Ctrl+C, move, Ctrl+V; Ctrl+X; Delete; Ctrl+Z.
+- Ctrl+Enter, Ctrl+Shift+Enter, Ctrl+Backspace and the small buttons: a bar here, at the end, removed.
+- The help panel on the right: easy to read? The keyboard icon button and `?` hide and show it.
+  What you use turns blue.
+- Intro, A and Loppu always show; the chips over the grid add B, C, D, Väli and Väli 2.
 - `%` repeats the bar before; 1, 5, 4 write the key's chords.
 - Paste copied bars into a message and back.
 *Couldn't verify:* the clipboard keys in a real browser (tested in memory only).

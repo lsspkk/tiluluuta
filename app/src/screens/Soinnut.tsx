@@ -336,7 +336,7 @@ export function Soinnut() {
   const area = choosing?.area ?? null
   const marked = area ? areaBars(bars, area).length : 0
   const areaMessage =
-    choosing?.said ?? (!area ? T.alue.pickFirst : area.open ? T.alue.pickLast : fillText(T.alue.chosen, { n: marked }))
+    choosing?.said ?? (!area ? T.alue.pickOne : area.open ? T.alue.pickOther : fillText(T.alue.chosen, { n: marked }))
   const fills = QUICK_FILLS[part]
   const songKey = keyOf(song)
 

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ClipboardEvent, KeyboardEvent } from 'react'
-import { ChevronLeft } from 'lucide-react'
+import { ChevronLeft, Keyboard } from 'lucide-react'
+import { useMedia } from '../ui/useMedia'
 import { ScreenHeader } from '../ui/ScreenHeader'
 import { SongNav } from '../ui/SongNav'
+import { GridHelp } from './GridHelp'
 import { GridPart } from './GridPart'
 import { SuggestList } from './SuggestList'
 import { previewChord } from '../../lib/audio/tapSounds'
@@ -11,10 +13,12 @@ import { chordSymbol } from '../../lib/theory/chords'
 import type { PartId, Song } from '../../lib/song/song'
 import type { Area } from '../../lib/song/area'
 import { areaBars, barsText, copyArea, firstBar, lastBar, removeArea, repeatBar } from '../../lib/song/area'
+import { shortcutOf } from '../../lib/song/gridShortcuts'
 import { stepChord } from '../../lib/theory/key'
-import { keyOf, meterOf } from '../../lib/song/song'
+import { keyOf, meterOf, PART_COLORS, PART_LABELS } from '../../lib/song/song'
 import type { Cell } from '../../lib/song/keyboardEntry'
 import {
+  addBar,
   GRID_PARTS,
   ROW_BARS,
   nextBar,
@@ -26,11 +30,13 @@ import {
   rowCell,
   rowEnd,
   shownBars,
+  shownParts,
   stepCell,
   suggestions,
   withBars,
   writeCell,
 } from '../../lib/song/keyboardEntry'
+import { useEntryStore } from '../../stores/entryStore'
 import { useNavStore } from '../../stores/navStore'
 import { useCurrentSong, useSongStore } from '../../stores/songStore'
 import { T, fill } from '../../lib/texts/fi'
@@ -61,6 +67,12 @@ export function KeyboardGrid() {
   const song = useCurrentSong()
   const updateSong = useSongStore((s) => s.updateSong)
   const undo = useSongStore((s) => s.undo)
+  const { gridHelp, toggleGridHelp, markUsed } = useEntryStore()
+  // Beside the grid on a wide window, as remembered; on a small one over the grid, only when asked for.
+  const wide = useMedia('(min-width: 1024px)')
+  const [helpOver, setHelpOver] = useState(false)
+  const help = wide ? gridHelp : helpOver
+  const toggleHelp = () => (wide ? toggleGridHelp() : setHelpOver(!helpOver))
   const closeSub = useNavStore((s) => s.closeSub)
   const [cursor, setCursor] = useState<Cell>({ part: 'A', bar: 0, slot: 0 })
   const [typed, setTyped] = useState('')
@@ -69,6 +81,8 @@ export function KeyboardGrid() {
   const [list, setList] = useState<{ chords: Chord[]; active: number } | null>(null)
   /** Marked bars of one part (Task 173): Shift + arrows or click. */
   const [mark, setMark] = useState<{ part: PartId; area: Area } | null>(null)
+  /** Empty parts shown because the user added them. */
+  const [opened, setOpened] = useState<PartId[]>([])
   const gridRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -85,6 +99,10 @@ export function KeyboardGrid() {
   // After an undo or a removed bar the cursor may point past the part's end: keep it on the end bar.
   const at: Cell = { ...cursor, bar: Math.min(cursor.bar, shownBars(song, cursor.part, meter).length - 1) }
 
+  // The cursor's part stays in view when its last bar goes.
+  const parts = shownParts(song, [...opened, at.part])
+  const hidden = GRID_PARTS.filter((p) => !parts.includes(p))
+
   /** The marked bars that exist now, or null (after an undo the area may be gone). */
   const marked = mark && areaBars(song.parts[mark.part], mark.area).length ? mark : null
 
@@ -97,6 +115,29 @@ export function KeyboardGrid() {
     setTyped('')
     setList(null)
     setMark({ part: at.part, area: { anchor, to, open: false } })
+  }
+
+  function openPart(part: PartId) {
+    if (!commit()) return
+    setOpened([...opened, part])
+    moveTo({ part, bar: 0, slot: 0 })
+    gridRef.current?.focus()
+  }
+
+  /** An empty bar at the cursor or at the part's end; the cursor goes to it. */
+  function newBar(where: 'here' | 'end') {
+    if (!commit()) return
+    const bar = where === 'end' ? (latest()?.parts[at.part].length ?? 0) : at.bar
+    updateSong((s) => addBar(s, at, where, meter))
+    moveTo({ part: at.part, bar, slot: 0 })
+    setStatus(T.nappaimisto.barAdded)
+  }
+
+  /** The marked bars, or the cursor's. */
+  function removeHere() {
+    if (marked) return removeMarked()
+    updateSong((s) => removeBar(s, at))
+    moveTo({ part: at.part, bar: at.bar, slot: 0 })
   }
 
   function removeMarked() {
@@ -174,12 +215,14 @@ export function KeyboardGrid() {
   function pick(chord: Chord) {
     put(chord)
     const s = latest()
-    if (s) moveTo(stepCell(s, at, 1, meter))
+    if (s) moveTo(stepCell(s, at, 1, meter, parts))
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     if (!song) return
     const ctrl = e.ctrlKey || e.metaKey
+    const shortcut = shortcutOf({ key: e.key, ctrl, shift: e.shiftKey, typing: !!typed })
+    if (shortcut) markUsed(shortcut)
     if (list) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault()
@@ -207,17 +250,19 @@ export function KeyboardGrid() {
     }
     if (ctrl && e.key === 'Backspace') {
       e.preventDefault()
-      updateSong((s) => removeBar(s, at))
-      setTyped('')
-      return
+      return removeHere()
+    }
+    if (ctrl && e.key === 'Enter') {
+      e.preventDefault()
+      return newBar(e.shiftKey ? 'end' : 'here')
     }
     if (ctrl && e.key === 'Home') {
       e.preventDefault()
-      return moveTo({ part: GRID_PARTS[0], bar: 0, slot: 0 })
+      return moveTo({ part: parts[0], bar: 0, slot: 0 })
     }
     if (ctrl && e.key === 'End') {
       e.preventDefault()
-      const last = GRID_PARTS[GRID_PARTS.length - 1]
+      const last = parts[parts.length - 1]
       return moveTo({ part: last, bar: shownBars(song, last, meter).length - 1, slot: meter - 1 })
     }
     if (ctrl && e.key.toLowerCase() === 'a') {
@@ -237,6 +282,10 @@ export function KeyboardGrid() {
       e.preventDefault()
       return removeMarked()
     }
+    if (!typed && e.key === '?') {
+      e.preventDefault()
+      return toggleHelp()
+    }
     if (!typed && e.key === '%') {
       e.preventDefault()
       return repeatBefore()
@@ -251,26 +300,27 @@ export function KeyboardGrid() {
       case 'Enter':
       case 'ArrowRight':
         e.preventDefault()
-        return commitAndGo((s) => stepCell(s, at, 1, meter))
+        return commitAndGo((s) => stepCell(s, at, 1, meter, parts))
       case 'ArrowLeft':
         e.preventDefault()
-        return commitAndGo((s) => stepCell(s, at, -1, meter))
+        return commitAndGo((s) => stepCell(s, at, -1, meter, parts))
       case 'ArrowDown':
       case 'ArrowUp':
         e.preventDefault()
-        return commitAndGo((s) => rowCell(s, at, e.key === 'ArrowDown' ? 1 : -1, meter))
+        return commitAndGo((s) => rowCell(s, at, e.key === 'ArrowDown' ? 1 : -1, meter, parts))
       case 'Home':
       case 'End':
         e.preventDefault()
         return commitAndGo((s) => rowEnd(s, at, e.key === 'End', meter))
       case '|':
         e.preventDefault()
-        return commitAndGo((s) => nextBar(s, at, meter))
+        return commitAndGo((s) => nextBar(s, at, meter, parts))
       case 'Tab':
         if (e.shiftKey) return
         e.preventDefault()
         return openList()
       case 'Escape':
+        setHelpOver(false)
         setMark(null)
         setTyped('')
         setBad(false)
@@ -314,12 +364,45 @@ export function KeyboardGrid() {
   const activeId = list ? `${LIST_ID}-${list.active}` : cellId(at)
 
   return (
-    <div className="mx-auto min-h-dvh max-w-4xl pb-28">
-      <ScreenHeader title={song.name} onBack={closeSub} backIcon={ChevronLeft} backLabel={T.nappaimisto.back} />
-      <div className="px-3 pb-2 text-sm leading-snug text-ink-muted">
-        <p>{T.nappaimisto.keys}</p>
-        <p>{T.nappaimisto.keys2}</p>
-        <p>{T.nappaimisto.keys3}</p>
+    <div className="mx-auto min-h-dvh max-w-6xl pb-28">
+      <ScreenHeader
+        title={song.name}
+        onBack={closeSub}
+        backIcon={ChevronLeft}
+        backLabel={T.nappaimisto.back}
+      />
+      <div className="flex items-start">
+        <div className="min-w-0 flex-1">
+      {/* Stays in view, so the help can be closed by touch wherever the grid is scrolled. */}
+      <div className="sticky top-13 z-10 flex items-start gap-1.5 bg-background/95 px-3 py-1 backdrop-blur">
+        <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
+          {hidden.map((part) => (
+            <button
+              key={part}
+              type="button"
+              aria-label={fill(T.nappaimisto.addPart, { part: PART_LABELS[part] })}
+              onClick={() => openPart(part)}
+              className={`h-9 rounded-lg px-2.5 text-sm font-bold whitespace-nowrap active:translate-y-px ${PART_COLORS[part]}`}
+            >
+              +{PART_LABELS[part]}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          aria-label={T.nappaimisto.help}
+          title={T.nappaimisto.help}
+          aria-pressed={help}
+          onClick={() => {
+            toggleHelp()
+            gridRef.current?.focus()
+          }}
+          className={`inline-flex h-9 w-11 shrink-0 items-center justify-center rounded-lg active:translate-y-px ${
+            help ? 'bg-primary text-white' : 'bg-primary/10'
+          }`}
+        >
+          <Keyboard size={20} aria-hidden />
+        </button>
       </div>
       <div
         ref={gridRef}
@@ -333,7 +416,7 @@ export function KeyboardGrid() {
         onCut={(e) => onCopy(e, true)}
         className="mx-3 flex flex-col gap-4 rounded-2xl bg-surface p-3 outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       >
-        {GRID_PARTS.map((part) => (
+        {parts.map((part) => (
           <GridPart
             key={part}
             part={part}
@@ -341,6 +424,9 @@ export function KeyboardGrid() {
             songKey={songKey}
             cursor={at.part === part ? at : null}
             marked={marked?.part === part ? [firstBar(marked.area), lastBar(marked.area)] : null}
+            onNewBar={newBar}
+            onRemoveBar={removeHere}
+            canRemove={!!marked || at.bar < song.parts[part].length}
             typed={typed}
             bad={bad}
             list={list && <SuggestList id={LIST_ID} chords={list.chords} active={list.active} songKey={songKey} onPick={pick} />}
@@ -353,9 +439,12 @@ export function KeyboardGrid() {
           />
         ))}
       </div>
+        </div>
+        {help && <GridHelp />}
+      </div>
       <p
         aria-live="polite"
-        className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] mx-auto max-w-4xl bg-background/95 px-4 py-1.5 text-sm text-ink-muted empty:hidden"
+        className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] mx-auto max-w-6xl bg-background/95 px-4 py-1.5 text-sm text-ink-muted empty:hidden"
       >
         {status}
       </p>

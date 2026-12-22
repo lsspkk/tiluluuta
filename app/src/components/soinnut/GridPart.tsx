@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Plus, Trash2 } from 'lucide-react'
 import type { Chord } from '../../lib/theory/chords'
 import { chordSymbol } from '../../lib/theory/chords'
 import type { Key } from '../../lib/theory/key'
@@ -6,6 +7,7 @@ import type { Bar, PartId } from '../../lib/song/song'
 import { PART_COLORS, PART_LABELS } from '../../lib/song/song'
 import { ROW_BARS } from '../../lib/song/keyboardEntry'
 import { BAR_LINE, BAR_LINE_END, BEAT_COLS, rowBand } from '../ui/sheetLook'
+import { BarButton } from './BarButton'
 import { T, fill } from '../../lib/texts/fi'
 
 interface GridPartProps {
@@ -24,6 +26,10 @@ interface GridPartProps {
   cellId: (bar: number, slot: number) => string
   /** `extend`: Shift was down, mark up to this bar. */
   onCell: (bar: number, slot: number, extend: boolean) => void
+  /** The bar buttons of the cursor's part. */
+  onNewBar: (where: 'here' | 'end') => void
+  onRemoveBar: () => void
+  canRemove: boolean
   /** The marked bars, first and last. */
   marked: [number, number] | null
 }
@@ -33,7 +39,7 @@ function cellText(chord: Chord | null, songKey: Key | null): string {
 }
 
 /** One part of the keyboard grid: its chip and its bars, four a row, a cell per beat (ux-patterns § the keyboard grid). */
-export function GridPart({ part, bars, songKey, cursor, typed, bad, list, cellId, onCell, marked }: GridPartProps) {
+export function GridPart({ part, bars, songKey, cursor, typed, bad, list, cellId, onCell, onNewBar, onRemoveBar, canRemove, marked }: GridPartProps) {
   const rows: number[][] = []
   bars.forEach((_, i) => (i % ROW_BARS === 0 ? rows.push([i]) : rows[rows.length - 1].push(i)))
   const lastBar = bars.length - 1
@@ -49,7 +55,17 @@ export function GridPart({ part, bars, songKey, cursor, typed, bad, list, cellId
 
   return (
     <section className="flex flex-col gap-1.5" aria-label={PART_LABELS[part]}>
-      <h2 className={`self-start rounded-lg px-2.5 py-0.5 text-base font-bold ${PART_COLORS[part]}`}>{PART_LABELS[part]}</h2>
+      {/* As tall with the buttons as without, so the grid does not jump when the cursor changes part. */}
+      <div className="flex min-h-9 flex-wrap items-center gap-1.5">
+        <h2 className={`mr-1 rounded-lg px-2.5 py-0.5 text-base font-bold ${PART_COLORS[part]}`}>{PART_LABELS[part]}</h2>
+        {cursor && (
+          <>
+            <BarButton icon={Plus} text={T.nappaimisto.barHere} keys="Ctrl+Enter" onClick={() => onNewBar('here')} />
+            <BarButton icon={Plus} text={T.nappaimisto.barEnd} keys="Ctrl+Shift+Enter" onClick={() => onNewBar('end')} />
+            <BarButton icon={Trash2} text={T.soinnut.removeBar} keys="Ctrl+Backspace" disabled={!canRemove} onClick={onRemoveBar} />
+          </>
+        )}
+      </div>
       {rows.map((row, r) => (
         <div key={r} role="row" className={`grid grid-cols-4 ${rowBand(r)}`}>
           {row.map((barIndex, k) => {
@@ -80,7 +96,7 @@ export function GridPart({ part, bars, songKey, cursor, typed, bad, list, cellId
                         e.preventDefault()
                         onCell(barIndex, slot, e.shiftKey)
                       }}
-                      className={`relative flex min-w-14 cursor-text items-center pl-2 ${
+                      className={`relative flex min-w-0 scroll-mt-28 scroll-mb-32 cursor-text items-center pl-2 ${
                         here ? `rounded-md ring-2 ${bad ? 'ring-red-600' : 'ring-primary'} bg-surface` : ''
                       }`}
                     >

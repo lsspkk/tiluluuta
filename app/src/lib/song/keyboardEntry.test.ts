@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { newSong } from './song'
 import type { Song } from './song'
-import { nextBar, pasteBars, readPasted, readTyped, removeBar, rootOfTyped, rowCell, stepCell, suggestions, writeCell } from './keyboardEntry'
+import { addBar, nextBar, pasteBars, readPasted, readTyped, removeBar, rootOfTyped, rowCell, shownParts, stepCell, suggestions, writeCell } from './keyboardEntry'
 
 const C = { root: 0, quality: 'maj' as const }
 const G7 = { root: 7, quality: '7' as const }
@@ -80,5 +80,24 @@ describe('writing', () => {
   it('pastes chart-style beats as they are, 3 chords in 4/4 from the first beat', () => {
     expect(readPasted('C . G7 .', 4)[0]).toEqual([C, null, G7, null])
     expect(readPasted('C F G', 4)[0]).toEqual([C, { root: 5, quality: 'maj' }, { root: 7, quality: 'maj' }, null])
+  })
+})
+
+describe('bars and parts', () => {
+  const at = { part: 'A' as const, bar: 1, slot: 2 }
+  const roots = (s: Song) => s.parts.A.map((b) => b[0]?.root ?? null)
+  it('adds an empty bar at the cursor or at the end', () => {
+    expect(roots(addBar(song(), at, 'here', 4))).toEqual([0, null, 7])
+    expect(roots(addBar(song(), at, 'end', 4))).toEqual([0, 7, null])
+    expect(roots(addBar(song(), { ...at, bar: 2 }, 'here', 4))).toEqual([0, 7, null])
+  })
+  it('hides empty middle parts until opened, and the arrows skip them', () => {
+    expect(shownParts(song(), [])).toEqual(['intro', 'A', 'loppu'])
+    const parts = shownParts(song(), ['vali', 'B'])
+    expect(parts).toEqual(['intro', 'A', 'B', 'vali', 'loppu'])
+    const end = { part: 'B' as const, bar: 0, slot: 3 }
+    expect(stepCell(song(), end, 1, 4, parts).part).toBe('vali')
+    expect(rowCell(song(), end, 1, 4, ['A', 'B', 'loppu']).part).toBe('loppu')
+    expect(nextBar(song(), { part: 'A', bar: 2, slot: 0 }, 4, ['A', 'loppu'])).toEqual({ part: 'loppu', bar: 0, slot: 0 })
   })
 })

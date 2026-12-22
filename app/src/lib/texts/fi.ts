@@ -100,8 +100,8 @@ export const T = {
   alue: {
     open: 'Valitse tahteja', // new · EN: Choose bars (screen reader label of the button that starts choosing an area of bars to copy)
     close: 'Lopeta valitseminen', // new · EN: Stop choosing (screen reader label of the X)
-    pickFirst: 'Klikkaa ensimmäistä tahtia.', // new · EN: Tap the first bar. (nothing chosen yet)
-    pickLast: 'Klikkaa viimeistä tahtia tai kopioi tämä.', // new · EN: Tap the last bar, or copy this one. (one bar chosen)
+    pickOne: 'Klikkaa tahtia.', // new · EN: Tap a bar. (nothing chosen yet; either end of the area)
+    pickOther: 'Valitse alue tai kopioi tämä tahti.', // EN: Choose an area, or copy this bar. (one bar chosen; a tap on another bar, before or after it, marks the area)
     chosen: '{n} tahtia valittu', // new · EN: {n} bars chosen
     copied: 'Kopioitu. Klikkaa tahtia, johon haluat liittää.', // new · EN: Copied. Tap the bar where you want to paste.
     pasted: 'Liitetty.', // new · EN: Pasted.
@@ -121,12 +121,48 @@ export const T = {
     noGrid: 'Tiedostosta ei löytynyt sointuja tahdeittain.', // new · EN: No chords in bars were found in the file.
     failed: 'Tiedostoa ei voitu tallentaa.', // new · EN: The file could not be saved.
   },
+  ohje: {
+    write: 'Kirjoita', // new · EN: Write (heading of a group in the keyboard grid's help panel)
+    chord: 'Sointu', // new · EN: A chord (the key shown: Am7)
+    nextBeat: 'Seuraava isku', // new · EN: Next beat (Space)
+    nextBar: 'Seuraava tahti', // new · EN: Next bar (the bar line key)
+    hold: 'Sointu jatkuu', // new · EN: The chord goes on (a dot)
+    repeat: 'Tahti uudestaan', // new · EN: The bar again (%)
+    inKey: 'Sävellajin soinnut', // new · EN: The key's own chords (1–7)
+    choices: 'Sointuvaihtoehdot', // new · EN: Chord choices (Tab)
+    names: 'H on H ja B on B♭.', // new · EN: H is B and B is B-flat. (small note under the group)
+    move: 'Liiku', // new · EN: Move (heading)
+    around: 'Iskusta toiseen', // new · EN: From beat to beat (the arrows)
+    rowEnds: 'Rivin päihin', // new · EN: To the row's ends (Home, End)
+    bars: 'Tahdit', // new · EN: Bars (heading)
+    barHere: 'Lisää tähän', // new · EN: Add here (Ctrl+Enter)
+    barEnd: 'Lisää loppuun', // new · EN: Add at the end (Ctrl+Shift+Enter)
+    barRemove: 'Poista', // new · EN: Delete (Ctrl+Backspace)
+    copying: 'Valitse ja kopioi', // new · EN: Choose and copy (heading)
+    mark: 'Valitse tahteja', // new · EN: Choose bars (Shift + arrows)
+    markAll: 'Valitse koko osa', // new · EN: Choose the whole part (Ctrl+A)
+    copy: 'Kopioi', // new · EN: Copy (Ctrl+C)
+    cut: 'Leikkaa', // new · EN: Cut (Ctrl+X)
+    paste: 'Liitä', // new · EN: Paste (Ctrl+V)
+    fix: 'Korjaa', // new · EN: Fix (heading)
+    clear: 'Tyhjennä isku', // new · EN: Clear the beat (Backspace)
+    undo: 'Peru', // new · EN: Undo (Ctrl+Z)
+    help: 'Tämä ohje', // new · EN: This help (the ? key shows and hides the panel)
+    keySpace: 'Välilyönti', // new · EN: Space (the name on a drawn key)
+    keyTab: 'Sarkain', // new · EN: Tab (key name)
+    keyShift: 'Vaihto', // new · EN: Shift (key name)
+    keyBackspace: 'Askelpalautin', // new · EN: Backspace (key name)
+    keyArrows: 'Nuolet', // new · EN: Arrows (key name)
+    pasteText: 'Voit liittää myös tekstiä: C | G7 | Am F | C', // new · EN: You can paste text too: C | G7 | Am F | C (small note under the group)
+  },
   nappaimisto: {
     open: 'Kirjoita näppäimistöllä', // new · EN: Type with the keyboard (Soinnut's button, wide screens only: opens the keyboard grid)
     back: 'Takaisin sointuihin', // new · EN: Back to the chords (screen reader label of the grid's back button)
-    keys: 'Kirjoita sointu ja paina välilyöntiä. Sarkain näyttää vaihtoehdot, | vie seuraavaan tahtiin, piste jatkaa edellistä sointua. B on B♭, H on H.', // new · EN: Type a chord and press Space. Tab shows the choices, | goes to the next bar, a dot continues the chord before. B is B-flat, H is B. (the help line over the grid)
-    keys2: 'Nuolet liikuttavat, askelpalautin tyhjentää, Ctrl+Z peruu, Ctrl+askelpalautin poistaa tahdin. Liittämällä saa monta tahtia: C | G7 | Am F | C', // new · EN: The arrows move, Backspace clears, Ctrl+Z undoes, Ctrl+Backspace removes the bar. Pasting gives many bars: C | G7 | Am F | C (second help line)
-    keys3: 'Vaihto ja nuolet valitsevat tahteja, Ctrl+C kopioi ja Ctrl+V liittää. % toistaa edellisen tahdin. Numerot 1–7 ovat sävellajin omat soinnut.', // new · EN: Shift and the arrows choose bars, Ctrl+C copies and Ctrl+V pastes. % repeats the bar before. The numbers 1–7 are the key's own chords. (third help line)
+    help: 'Näppäimet', // new · EN: Keys (screen reader label and hover text of the keyboard icon button at the end of the parts row: shows and hides the list of keys)
+    barHere: 'Tahti tähän', // new · EN: Bar here (small button with a plus icon: an empty bar at the cursor)
+    barEnd: 'Tahti loppuun', // new · EN: Bar at the end (small button with a plus icon: an empty bar at the part's end)
+    barAdded: 'Tahti lisätty', // new · EN: Bar added (the status line)
+    addPart: 'Lisää osa {part}', // new · EN: Add the part {part} (screen reader label of the +B, +C … chips)
     copied: '{n} tahtia kopioitu', // new · EN: {n} bars copied (the status line after Ctrl+C)
     removed: '{n} tahtia poistettu', // new · EN: {n} bars deleted (the status line after Delete or Ctrl+X on chosen bars)
     grid: 'Kappaleen soinnut tahdeittain', // new · EN: The song's chords bar by bar (screen reader name of the grid)

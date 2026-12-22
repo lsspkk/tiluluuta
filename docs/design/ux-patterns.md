@@ -267,7 +267,8 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
   round, the `SquareDashedMousePointer` button "Valitse tahteja" in the rounds row, or a long press
   on a bar ([ux-material-selection](../web/ux-material-selection.txt): long press or a visible
   shortcut enters selection, then taps extend it).
-  - The first tap marks a bar, the second marks everything between, a third starts again; a tap on
+  - The first tap marks a bar, the second marks everything between (before or
+    after the first, so the texts never say first or last), a third starts again; a tap on
     the only marked bar clears it.
   - The action panel is replaced by the area's own while it is on: one line saying what to do or
     what happened, `Undo2` and `X` at its end, then three buttons: Kopioi (`Copy`), Liitä
@@ -308,8 +309,22 @@ keys ([ux-mdn-grid-role](../web/ux-mdn-grid-role.txt), [ux-mdn-combobox-role](..
   (`#/laulu/<id>/soinnut/nappaimisto`, back returns to Soinnut). Entry: an icon button `Keyboard`
   "Kirjoita näppäimistöllä" in Soinnut's round row, shown only from 768 px (`md:`); the phone never
   sees it. The tap flow stays as it is.
-- Layout `max-w-4xl`: the header (song name, back to Soinnut), one muted `text-sm` line of the keys,
-  then every part as a section in playing order (Intro, A, B, C, D, Väli, Väli 2, Loppu): the part's
+- The help panel (the user, 2026-12-22: "a toolbar on left or right that can be hidden ... easy list"):
+  `w-72` on the right of the grid from 1024 px, staying in view while the grid scrolls. On a
+  narrower window it is hidden at first and opens over the grid's right side, the grid staying where it
+  is; Escape closes it too (the user: "if screen is small hide/show is really only option"). Short groups (Kirjoita, Liiku, Tahdit, Valitse ja kopioi, Korjaa), a row per
+  thing to do: what it does on the left, its keys drawn as keys on the right. The icon-only toggle `Keyboard` (label "Näppäimet") at the right
+  end of the parts row (the user: "on first line ... with parts should be button") shows and hides it, the row
+  staying in view under the header; on a wide window it is shown at first and the choice is remembered. Hidden, the grid takes the width.
+  - `?` in an empty cell shows and hides it too, the usual key for this
+    ([ux-primer-keyboard-shortcuts](../web/ux-primer-keyboard-shortcuts.txt)).
+  - A thing the child has used gets blue keys, kept on the device: the list fills up as it is
+    learned, and the typing goes on beside it (Figma's panel,
+    [ux-figma-shortcuts-panel](../web/ux-figma-shortcuts-panel.txt)).
+  - The most needed group is first ([ux-gnome-help-overlay](../web/ux-gnome-help-overlay.txt)), and
+    the bar buttons show their shortcut on hover, where the action is
+    ([ux-nng-accelerators](../web/ux-nng-accelerators.txt)).
+- Layout `max-w-6xl`: the header (song name, back to Soinnut), then every part as a section in playing order (Intro, A, B, C, D, Väli, Väli 2, Loppu): the part's
   chip (its colour, as on the tabs) and its bars, four bars a row, a bar line (left border) before
   each bar, one cell per beat (`h-12`, `min-w-14`), the chord in `font-display-fun text-lg`, a
   held beat as a faint dot. Each part ends in one empty bar to type into.
@@ -323,6 +338,15 @@ keys ([ux-mdn-grid-role](../web/ux-mdn-grid-role.txt), [ux-mdn-combobox-role](..
 - Areas (Task 173, 2026-12-22), whole bars inside one part: Shift + ← → ↑ ↓ or Shift + click marks,
   Ctrl+A marks the part, Escape clears. Ctrl+C, Ctrl+X, Ctrl+V as everywhere, through the system
   clipboard as text; Delete or Backspace removes the marked bars. Marked bars are tinted.
+- Bars (the user, 2026-12-22: "some way to add bars and remove, some shortcut ... to end of part or
+  current position"): Ctrl+Enter puts an empty bar at the cursor and pushes the rest on,
+  Ctrl+Shift+Enter adds one at the part's end, Ctrl+Backspace removes the cursor's bar. The same as
+  three small tonal buttons beside the chip of the part the cursor is in: `Plus` "Tahti tähän", `Plus`
+  "Tahti loppuun", `Trash2` "Poista tahti" (the marked bars, when some are). An empty bar holds the
+  chord before.
+- Parts (the user, same day): Intro, A and Loppu always show; B, C, D, Väli and Väli 2 show when they have
+  bars or were added. A row of small chips over the grid, `+B +C +D +Väli +Väli 2`, holds the hidden
+  ones; a tap shows the part and puts the cursor in it. The arrows skip hidden parts.
 - `%` in an empty cell writes the bar before again and moves to the next bar.
 - `1`–`7` in an empty cell write the key's own chord on that step (in C: 1 C, 2 Dm, 5 G), as Hookpad
   does ([ux-hookpad-keyboard](../web/ux-hookpad-keyboard.txt)). Without a key yet they do nothing.

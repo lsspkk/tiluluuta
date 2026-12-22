@@ -13,6 +13,14 @@ import { emptyBar, keyOf } from './song'
 /** The parts in playing order, as the grid shows them. */
 export const GRID_PARTS: PartId[] = ['intro', 'A', 'B', 'C', 'D', 'vali', 'vali2', 'loppu']
 
+/** The parts that show even when empty. */
+const ALWAYS: PartId[] = ['intro', 'A', 'loppu']
+
+/** The parts the grid shows: the always-there ones, those with bars, and those `opened` by hand. */
+export function shownParts(song: Song, opened: PartId[]): PartId[] {
+  return GRID_PARTS.filter((p) => ALWAYS.includes(p) || song.parts[p].length > 0 || opened.includes(p))
+}
+
 /** Bars per grid row. */
 export const ROW_BARS = 4
 
@@ -68,7 +76,7 @@ export function shownBars(song: Song, part: PartId, meter: Meter): Bar[] {
 }
 
 /** The cell one step on (`dir` 1) or back (-1), across bars and parts; stays put at either end. */
-export function stepCell(song: Song, at: Cell, dir: 1 | -1, meter: Meter): Cell {
+export function stepCell(song: Song, at: Cell, dir: 1 | -1, meter: Meter, parts: PartId[] = GRID_PARTS): Cell {
   const count = (p: PartId) => shownBars(song, p, meter).length
   let { part, bar, slot } = at
   slot += dir
@@ -79,33 +87,33 @@ export function stepCell(song: Song, at: Cell, dir: 1 | -1, meter: Meter): Cell 
     slot = meter - 1
     bar--
   }
-  const pi = GRID_PARTS.indexOf(part)
+  const pi = parts.indexOf(part)
   if (bar >= count(part)) {
-    if (pi === GRID_PARTS.length - 1) return at
-    return { part: GRID_PARTS[pi + 1], bar: 0, slot: 0 }
+    if (pi === parts.length - 1) return at
+    return { part: parts[pi + 1], bar: 0, slot: 0 }
   }
   if (bar < 0) {
     if (pi === 0) return at
-    part = GRID_PARTS[pi - 1]
+    part = parts[pi - 1]
     return { part, bar: count(part) - 1, slot: meter - 1 }
   }
   return { part, bar, slot }
 }
 
 /** The first beat of the next bar (`|`). */
-export function nextBar(song: Song, at: Cell, meter: Meter): Cell {
-  return stepCell(song, { ...at, slot: meter - 1 }, 1, meter)
+export function nextBar(song: Song, at: Cell, meter: Meter, parts: PartId[] = GRID_PARTS): Cell {
+  return stepCell(song, { ...at, slot: meter - 1 }, 1, meter, parts)
 }
 
 /** One grid row up (-1) or down (1): the same column, into the part before or after at the ends. */
-export function rowCell(song: Song, at: Cell, dir: 1 | -1, meter: Meter): Cell {
+export function rowCell(song: Song, at: Cell, dir: 1 | -1, meter: Meter, parts: PartId[] = GRID_PARTS): Cell {
   const count = (p: PartId) => shownBars(song, p, meter).length
   const col = at.bar % ROW_BARS
   const target = at.bar + dir * ROW_BARS
   if (target >= 0 && target < count(at.part)) return { ...at, bar: target }
-  const pi = GRID_PARTS.indexOf(at.part) + dir
-  if (pi < 0 || pi >= GRID_PARTS.length) return at
-  const part = GRID_PARTS[pi]
+  const pi = parts.indexOf(at.part) + dir
+  if (pi < 0 || pi >= parts.length) return at
+  const part = parts[pi]
   const n = count(part)
   // Into the part's first row going down, its last row going up, the nearest column there.
   const rowStart = dir === 1 ? 0 : Math.floor((n - 1) / ROW_BARS) * ROW_BARS
@@ -134,6 +142,13 @@ export function writeCell(song: Song, at: Cell, chord: Chord | null, meter: Mete
   }
   bars[at.bar][at.slot] = chord
   return withBars(song, at.part, bars)
+}
+
+/** An empty bar at the cursor (the bars from there on move one on), or at the part's end. */
+export function addBar(song: Song, at: Cell, where: 'here' | 'end', meter: Meter): Song {
+  const bars = song.parts[at.part]
+  const to = where === 'end' ? bars.length : Math.min(at.bar, bars.length)
+  return { ...song, parts: { ...song.parts, [at.part]: [...bars.slice(0, to), emptyBar(meter), ...bars.slice(to)] } }
 }
 
 /** Removes the cursor's bar (nothing on the empty end bar). */
