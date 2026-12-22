@@ -23,6 +23,10 @@ From above the same rule turns round (high C, ? → G: `P` = A, `H` = G#). No ro
 takes the half step between, else the root's lower scale neighbour. Patterns:
 `lineAlts(template, befores, weights)`: the note before (3, 5, 8 …) then `P` or `H`, per change.
 
+Any lane, any role: `_` holds the note (or chord) before it through that step, so `1___` is a root
+held a quarter and `5_______<.` a fifth held two beats, then the step into the next root (Task 146:
+fills with a long note). A lane with an articulation (the flute) sets its own lengths instead.
+
 ## Chords: voice-leading motion (`lib/theory/voicing.ts`, Lead)
 
 The next chord's inversion is chosen by how the voices move from the last voicing

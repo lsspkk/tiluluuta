@@ -11,10 +11,14 @@ import { LEADS, endingPart, introOf, lane, withAlts } from './laneKit'
 import { FROM_MMA_V1, TASK100_REWRITE } from './history'
 import { leadAlts, lineAlts, moveAlts } from './moves'
 
-// ---------- Folk: singer-songwriter folk-rock ----------
-// Beside Akustinen folk's band: the boom-chuck (the bass on 1 and 3, the guitar's strum on 2 and 4)
-// in the verse, down-up 8ths in the chorus with a mandolin's chop on the backbeat; a kick and a
-// cross-stick with a tambourine in the verse, the snare in the chorus.
+// ---------- Folk: soft singer-songwriter folk ----------
+// Task 157 (the user 2026-12-20 picked it: "we can use the soft folk version"): Task 139's
+// after-wagon-wheel made gentle. The chords ring until the pick strikes the strings again (ringOut),
+// on the top four strings (the double bass has the low end), a quick even strum (sweep 0.7); the
+// verse down on 1 and 3 with a light up, the chorus wagon-wheel's D DU UDU; a tambourine on 2 and 4
+// in place of a snare ("the snare sounds like its from another world ... with snare tambourine was
+// great"), a soft kick and a quiet shaker in the chorus; the bass and the guitar a little down ("the
+// bass and guitar is loud compared to other instruments"). 92 bpm.
 
 const ALT_BASS = (v: number) =>
   withAlts(lane({ 1: v, 5: v - 10 }, '1.......5.......'), [
@@ -23,60 +27,49 @@ const ALT_BASS = (v: number) =>
     ...moveAlts('1.......5...?...', { 1: 2, 5: 2 }),
     ...lineAlts('1.......#...?...', ['3', '5'], { P: 3, H: 1 }),
   ])
+/** The guitar: ringing chords on the top four strings, a steady quick strum. */
+const FOLK_GUITAR = { inst: 'steelgtr', len: 1.5, ring: 1, ringOut: true, sweep: 0.7, guitar: true, top: 4 }
+/** The verse: down on 1 and 3, a light up after 3; now and then one more light up. */
+const FOLK_VERSE_STRUM = (x: number) => withAlts(lane({ x, g: x - 14 }, 'x.......x...g...'), [
+  { id: 'half', steps: 'x.......', weight: 5 },
+  { id: 'two-ups', steps: 'x.......x.g.g...', weight: 2 },
+  { id: 'one', steps: 'x...............', weight: 1 },
+  ...leadAlts('x.......x...n...', LEADS),
+])
+/** The chorus: D DU UDU (after Wagon Wheel's strum, GuitarChalk), softer and ringing. */
+const FOLK_CHORUS_STRUM = (x: number) => withAlts(lane({ x, g: x - 14 }, 'x...x.g...g.x.g.'), [
+  { id: 'two', steps: 'x...x.g.', weight: 5 },
+  { id: 'calm', steps: 'x...x.g.x...x...', weight: 2 },
+  ...leadAlts('x...x.g...g.x.n.', LEADS),
+])
 const FOLK_VERSE: PartLanes = {
-  drums: {
-    kickSoft: lane({ x: 62 }, 'x.......x.......'),
-    rim: lane({ x: 58 }, '....x.......x...'),
-    tamb: lane({ x: 40, g: 26 }, 'g.g.x.g.g.g.x.g.'),
-  },
-  bass: { inst: 'upright', lane: ALT_BASS(92), len: 1.4 },
-  chords: [
-    {
-      inst: 'steelgtr',
-      lane: withAlts(lane({ x: 62, g: 48 }, '....x.g.....x.g.'), [
-        { id: 'chuck', steps: '....x.......x...', weight: 3 },
-        { id: 'q2', steps: '....x.g.', weight: 5 },
-        ...leadAlts('....x.g.....x.n.', LEADS),
-      ]),
-      len: 0.3,
-      strum: 0.012,
-    },
-  ],
+  drums: { tamb: lane({ x: 46 }, '....x.......x...') },
+  bass: { inst: 'upright', lane: withAlts(lane({ 1: 76, 5: 68 }, '1.......5.......'), [{ id: 'two', steps: '1.......', weight: 5 }, ...lineAlts('1.......#...?...', ['3', '5'], { P: 2, H: 1 })]), len: 1.8 },
+  chords: [{ ...FOLK_GUITAR, lane: FOLK_VERSE_STRUM(48) }],
   pump: 0,
 }
 const FOLK_CHORUS: PartLanes = {
-  drums: {
-    akick: lane({ x: 82 }, 'x.......x.x.....'),
-    asnare: lane({ x: 84 }, '....x.......x...'),
-    tamb: lane({ x: 50, g: 32 }, 'gggxgggxgggxgggx'),
-    acrash: lane({ c: 66 }, 'c', '.', '.', '.'),
-  },
-  bass: { inst: 'upright', lane: ALT_BASS(98), len: 0.9 },
-  chords: [
-    {
-      inst: 'steelgtr',
-      lane: withAlts(lane({ x: 68, g: 52 }, 'x.g.x.ggx.g.x.gg'), [
-        { id: 'dduudu', steps: 'x...x.x...x.x.x.', weight: 3 },
-        { id: 'q2', steps: 'x.g.x.gg', weight: 5 },
-        ...leadAlts('x.g.x.ggx.g.x.n.', LEADS),
-      ]),
-      len: 0.3,
-      strum: 0.012,
-    },
-    { inst: 'mandolin', lane: lane({ x: 56 }, '....x.......x...'), len: 0.12, top: 3, octave: 12 },
-  ],
+  drums: { kickSoft: lane({ x: 50 }, 'x.......x.......'), tamb: lane({ x: 54, g: 32 }, '..g.x...g.g.x...'), shaker: lane({ a: 32, x: 22 }, 'axaxaxaxaxaxaxax') },
+  bass: { inst: 'upright', lane: withAlts(lane({ 1: 82, 5: 74 }, '1.......5...1...'), [{ id: 'two', steps: '1...5...', weight: 5 }, ...lineAlts('1...5...#...?...', ['1', '3'], { P: 2, H: 1 })]), len: 1.2 },
+  chords: [{ ...FOLK_GUITAR, lane: FOLK_CHORUS_STRUM(56) }],
   pump: 0,
 }
 const FOLK: FunStyle = {
   id: 'folk',
-  history: [FROM_MMA_V1, ...TASK100_REWRITE],
-  bpm: 100,
+  history: [
+    FROM_MMA_V1, ...TASK100_REWRITE,
+    { code: 'compared', date: '2026-12-20', task: 'Task 139', note: "after Wagon Wheel's strum (GuitarChalk): D DU UDU, the chords ringing", sources: ['docs/research/styles/folk.yaml', 'docs/web/folk-guitarchalk-easy-strums.txt'] },
+    { code: 'human-edit', date: '2026-12-20', task: 'Task 157', note: 'made soft: ringing chords on the top four strings, a steady strum, 92 bpm; a tambourine on 2 and 4 in place of the snare; the bass and guitar down' },
+    { code: 'human-ear', date: '2026-12-20', task: 'Task 157', note: 'the user picked the soft version over code, mma-folk, after-jet-plane and after-wagon-wheel' },
+  ],
+  bpm: 92,
   voicing: 'triad',
+  human: { vol: 0.04, skip: 0, time: 0.006 },
   parts: {
-    intro: introOf(FOLK_VERSE, ['kickSoft', 'rim'], false),
+    intro: introOf(FOLK_VERSE, ['tamb'], true, 0.85),
     verse: FOLK_VERSE,
     chorus: FOLK_CHORUS,
-    ending: endingPart('kickSoft', 'acrash', FOLK_VERSE.bass, [{ inst: 'steelgtr', lane: lane({ x: 80 }, 'x'), len: 3 }]),
+    ending: endingPart(null, null, FOLK_VERSE.bass, [{ ...FOLK_GUITAR, lane: lane({ x: 50 }, 'x') }], 4),
   },
 }
 

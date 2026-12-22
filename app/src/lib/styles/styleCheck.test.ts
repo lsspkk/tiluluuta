@@ -46,7 +46,9 @@ function measure(id: StyleId) {
 }
 
 describe("the pop family's drums and piano pass the players' rules (drumming.yaml, style-method.md § 5)", () => {
-  for (const id of ['pop', 'purkkapop', 'rock', 'balladi'] as StyleId[]) {
+  // Pop left the list on 2026-12-21 (Task 160): it is synth-pop on the electronic kit now, not a
+  // drummer's groove on the acoustic kit these rules measure.
+  for (const id of ['purkkapop', 'rock', 'balladi'] as StyleId[]) {
     it(id, () => {
       const failed = measure(id).filter((r) => !r.pass)
       expect(failed, JSON.stringify(failed)).toEqual([])

@@ -408,7 +408,7 @@ for a song still in copyright (Rudolph, 1949) only its chords and title, with th
 
 ## M17 — Richer chords: jazz kinds and a bass note per chord (the user, 2026-12-13)
 
-Status: plan (tasks 96–98 are drafts). The app's chord kinds today: maj, min, 7, maj7, m7, dim,
+Status: plan (tasks 96–98 planned to pending 2026-12-20; the extras get a third round on Soinnut, Task 98). The app's chord kinds today: maj, min, 7, maj7, m7, dim,
 sus4 (lib/theory/chords.ts `Quality`). The songbook (M16) and the keyboard editor (Task 95) will
 meet charts with more: aug, sus2, 6, m6, 9, add9, m9, 11, 13, m7♭5 (ø), dim7, 7♭9, 7♯9 and slash
 chords (C/E, Am/G). The user: "tab opening a dropdown containing all possible chord choices maj
@@ -489,6 +489,39 @@ Rules for this epic's tasks: each task updates style-method.md with what it lear
 Changes gets a line); a style keeps its id, so songs keep their style; every phrase source gets
 its row in sources.md and its credit. Replaces M15's way (generate candidates, score by ear) and
 Task 100's theory rewrites; M14's theory stays as the fitting layer.
+
+---
+
+## M20 — Studio sound: the best licensed samples, a mix and a master per style (the user, 2026-12-20)
+
+Status: plan. Comes after M19's style groups (Tasks 162–168; 140 done). Tasks 148–155.
+
+The user: "this app is turning into so great, that we must really use best quality of the sounds
+we have licences to. we could do like 20mb or 30mb soundbank thats loaded to the device. we could
+and should use mastering and effects etc technique with echo and whole band for different styles
+... the playback must be smooth, the audio engine must be able to support these good quality
+samples and perhaps some effects or simple volume etc."
+
+Why now: the patterns got good, the sounds did not keep up. Today's bank is 9 MB of m4a: one
+velocity layer, every 3rd semitone, mostly GeneralUser GS presets rendered with their effects
+baked in for a phone's speaker (docs/audio/fun-sounds.md), and one limiter on the master bus. The
+user listens on a bass-boosted Bluetooth speaker.
+
+The order:
+1. Measure and decide (148, 149): what we have, the best sounds our licences allow, what a
+   phone's memory and CPU can carry. A 30 MB download of m4a decodes to several hundred MB of
+   float PCM, so the bank is loaded per style world, not all at once.
+2. The bank (150, 151, 152): download per world with progress; velocity layers and round robins
+   for the drums first (the biggest gain), then piano, bass, guitar, the synths re-rendered.
+3. The mix (153, 154): buses per role, one shared reverb and an echo per style; a small insert
+   chain per instrument, the guitar's way (Tasks 124–133) made general.
+4. The master per style (155), compared old against new in the listening room.
+
+Rules for this epic's tasks: every sample's licence by docs/research/README.md § Licence policy
+and a row in sound-library.md; the user's ear decides in the listening room, no loudness scores;
+smoothness is measured on the user's phone (no click, no drop-out over a 10-minute loop) before a
+task goes to review; an effect that costs too much is baked into the samples instead. Builds on
+M13's bench idea (render ahead stays the fallback if live effects are too heavy).
 
 ---
 

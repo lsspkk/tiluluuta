@@ -27,6 +27,13 @@ export type DrumName =
  * drums: one drum per track. bass: notes by degree. walk: a walking bass line the arranger picks.
  * piano: chords. arp: single chord notes going up (played on the piano, an octave higher).
  */
+/**
+ * A style's drum echo (Task 158, the user: "could you use a tempo timed echo for the drum rolls?"):
+ * the named kit pieces (asnare, ride …) also feed a delay of `beats` at the song's tempo, each
+ * repeat `feedback` as loud, mixed in at `wet` (lib/audio/funBand.ts setFunEcho).
+ */
+export interface DrumEcho { pieces: string[]; beats: number; feedback: number; wet: number }
+
 export type Role = 'drums' | 'bass' | 'walk' | 'piano' | 'arp'
 
 export interface GrooveNote {
@@ -44,6 +51,9 @@ export interface GrooveNote {
   deg?: string
   /** Piano only: play just the top notes of the voicing (a lighter touch). */
   top?: number
+  /** Chords: the voicing moved this many semitones, a slide into the chord from a half step above
+   * (+1, letter s) or below (-1, letter b): T-Bone Walker's slow-blues comping (Task 165). */
+  shift?: number
   /** Dance band chords: the next chord, pushed in early (a 16th before the bar). */
   next?: boolean
   /** Dance band chords: one note of the voicing, cycling up through it (reset every bar). */
@@ -116,6 +126,13 @@ export interface GrooveTrack {
    */
   guitar?: boolean
   /**
+   * A guitar that lets its chords ring (Task 157, soft folk): no hand damps a strum before the next;
+   * each string rings until a pick strikes it again.
+   */
+  ringOut?: boolean
+  /** A guitar's strum sweep against the measured one (Task 157): 0.7 a quicker, steadier hand. */
+  sweep?: number
+  /**
    * Alternatives to `bars` (Task 55, lib/styles/pick.ts): the arranger picks one per chord span
    * (per bar for drums) by length, mask and weight. Without them the track plays `bars`.
    */
@@ -125,6 +142,13 @@ export interface GrooveTrack {
   /** Bass: the register (Task 113): roots from `low` up an octave, and a note above `top` an octave
    * down, so the line supports the soloist and never climbs into a solo register. */
   register?: BassRegister
+  /** A melodic line (Task 136): a second voice a sixth below every note (lib/theory/sixths.ts). */
+  second?: 'sixth'
+  /** A melodic line (Task 136): every note in the octave nearest the line's previous note, inside the
+   * register, so chord changes move by the smallest step (voice leading), never by a leap. */
+  smooth?: boolean
+  /** Variety (Task 144): a pattern tires for a while after it played (lib/styles/pick.ts FATIGUE). */
+  variety?: boolean
 }
 
 /** Bass register in MIDI notes: the lowest root and the highest note. Default: roots C2..B2, no top. */

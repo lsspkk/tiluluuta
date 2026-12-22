@@ -7,7 +7,7 @@
  * The arranger (lib/audio/arrange.ts) turns style × chords into notes.
  */
 import { T } from '../texts/fi'
-import type { Meter, TimeSig, Variants } from './groove'
+import type { DrumEcho, Meter, TimeSig, Variants } from './groove'
 import { BEATS_PER_BAR } from './groove'
 import { NORDIC_IDS } from './nordic'
 import type { FunStyle } from './fun'
@@ -37,6 +37,10 @@ export interface StyleDef {
   name: string
   /** One short line for the child, in Finnish. */
   hint: string
+  /** The tempo it was written for (FunStyle.bpm); a song takes it when the style is chosen (Task 156). */
+  bpm: number
+  /** A tempo-timed echo on some drums (FunStyle.echo, Task 158). */
+  echo?: DrumEcho
   variants: Variants
   /** A group of its own in the lists (the dance band's styles: "Dancepop"). */
   group?: 'dancepop'
@@ -72,6 +76,8 @@ export function funStyleDef(style: FunStyle): StyleDef {
     name: T.styles[style.id],
     hint: T.styles[`${style.id}Hint`],
     time: style.time ?? '4/4',
+    bpm: style.bpm,
+    ...(style.echo ? { echo: style.echo } : {}),
     variants: funVariants(style),
     history: style.history,
     ...(style.grid === 3 ? { grid: 3 as const } : {}),

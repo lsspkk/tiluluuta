@@ -4,6 +4,7 @@
  * moves each chord to the inversion nearest the last one (voice leading). Pure, no audio.
  */
 import type { Chord } from './chords'
+import { baseOf, playedTones, toneIntervals } from './kinds'
 import type { Key } from './key'
 
 /**
@@ -15,27 +16,37 @@ import type { Key } from './key'
 /**
  * `power`: the rock guitar's power chord, root, fifth and octave from the root in E2–E3 (no third:
  * distortion makes a third sound muddy; Task 100, docs/theory-book/genres.yaml rock).
+ * `powerkey`: only the power chord's root key, E2–E♭3, for an instrument whose sample is the whole
+ * power chord through one amp (rockgtr, Task 161: docs/audio/rock-guitar-tone.md).
+ * The jazz trio pianist's two hands, when no guitar plays (docs/theory-book/jazz.yaml two-hands):
+ * `shell`: the left hand's tenth, root, 7th and the 3rd an octave up (Teddy Wilson's walking tenths,
+ * the "compound tenth"), the root in C2–B2; `garland`: Red Garland's spread voicing, the rootless
+ * 3-5-7-9 in the left hand and an octave plus one (root, 5th, root) in the right, seven notes.
  */
-export type VoicingKind = 'triad' | 'seventh' | 'ninth' | 'wide' | 'power'
+export type VoicingKind = 'triad' | 'seventh' | 'ninth' | 'wide' | 'power' | 'powerkey' | 'shell' | 'garland'
 
-const OWN: Record<Chord['quality'], number[]> = {
-  maj: [0, 4, 7], min: [0, 3, 7], '7': [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], dim: [0, 3, 6], sus4: [0, 5, 7],
-}
+/** The chord's own tones over the root in one octave (kinds.ts; a chart's 9 folds to 2). */
+const OWN = (chord: Chord) => toneIntervals(chord.quality)
+/** dim and sus4, and the chart kinds built on them (m7b5, dim7): no added 7th or 9th. */
+const plain = (chord: Chord) => baseOf(chord.quality) === 'dim' || baseOf(chord.quality) === 'sus4'
+/** A diminished fifth (dim, m7b5, dim7). */
+const flatFive = (chord: Chord) => OWN(chord).includes(6) && !OWN(chord).includes(7)
 const SCALE = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10] }
 
 const pc = (n: number) => ((n % 12) + 12) % 12
 
 /** Is the note (semitones over the chord root) in the key? Without a key: a natural guess. */
 function inKey(chord: Chord, interval: number, key: Key | null): boolean {
-  if (!key) return interval === 2 || interval === (chord.quality === 'min' ? 10 : 11)
+  if (!key) return interval === 2 || interval === (chord.quality === 'min' || chord.quality === 'm6' ? 10 : 11)
   return SCALE[key.mode].includes(pc(chord.root + interval - key.tonic))
 }
 
 /** The chord's 7th: its own, else the key's (minor 7th or major 7th), else none. */
 function seventhOf(chord: Chord, key: Key | null): number | null {
-  const own = OWN[chord.quality].find((i) => i >= 10)
+  const own = OWN(chord).find((i) => i === 10 || i === 11)
   if (own) return own
-  if (chord.quality === 'dim' || chord.quality === 'sus4') return null
+  // A chart's coloured chord without a 7th (6, add9, sus2 is a triad) keeps its own colour.
+  if (plain(chord) || OWN(chord).length > 3) return null
   if (inKey(chord, 10, key)) return 10
   if (inKey(chord, 11, key)) return 11
   return null
@@ -43,16 +54,26 @@ function seventhOf(chord: Chord, key: Key | null): number | null {
 
 /** Intervals over the root a voicing kind plays (the bass has the root in `ninth`). */
 export function colourIntervals(chord: Chord, kind: VoicingKind, key: Key | null): number[] {
-  const own = OWN[chord.quality]
-  if (kind === 'power') return [0, chord.quality === 'dim' ? 6 : 7, 12]
-  if (kind === 'triad' || chord.quality === 'dim' || chord.quality === 'sus4') return own
+  return playedTones(colourTones(chord, kind, key))
+}
+
+function colourTones(chord: Chord, kind: VoicingKind, key: Key | null): number[] {
+  const own = OWN(chord)
+  if (kind === 'power') return [0, flatFive(chord) ? 6 : 7, 12]
+  if (kind === 'powerkey') return [0]
+  if (kind === 'shell') return [0, seventhOf(chord, key) ?? 7, thirdOf(own) + 12]
+  if (kind === 'garland') return [...new Set([...colourTones(chord, 'ninth', key), 0, 7])]
+  if (kind === 'triad' || plain(chord)) return own
   const seventh = seventhOf(chord, key)
   const withSeventh = seventh ? [...own.filter((i) => i < 10), seventh] : own
   if (kind === 'seventh') return withSeventh
-  const ninth = inKey(chord, 2, key) ? 14 : null
+  const ninth = inKey(chord, 2, key) && !own.includes(2) ? 14 : null
   const upper = withSeventh.filter((i) => i !== 0)
   return ninth ? [...upper, ninth] : upper.length >= 3 ? upper : withSeventh
 }
+
+/** The chord's third (major or minor; a sus chord's 4th or 2nd; else the 5th). */
+const thirdOf = (own: number[]) => own.find((i) => i === 3 || i === 4) ?? own.find((i) => i === 5 || i === 2) ?? 7
 
 /** Every way to stack the chord's notes upward from a bottom note in [lo, lo + 12). */
 function inversions(pcs: number[], lo: number): number[][] {
@@ -99,9 +120,20 @@ function motion(v: number[], prev: number[]): number[] {
  */
 export function voiceChord(chord: Chord, kind: VoicingKind, key: Key | null, prev: number[] | null, lead: Lead = 'near', bass?: BassMove): number[] {
   const ivs = colourIntervals(chord, kind, key)
+  if (kind === 'powerkey') return [40 + pc(chord.root - 40)]
+  if (kind === 'shell') {
+    const r = 36 + pc(chord.root - 36)
+    return [r, ...ivs.slice(1).map((i) => r + i)].sort((a, b) => a - b)
+  }
+  if (kind === 'garland') {
+    const left = voiceChord(chord, 'ninth', key, prev ? prev.filter((n) => n < 67) : null, lead, bass)
+    const top = Math.max(...left)
+    const r = top + 3 + pc(chord.root - (top + 3))
+    return [...left, r, r + 7, r + 12]
+  }
   if (kind === 'power') {
     const r = 40 + pc(chord.root - 40)
-    return [r, r + (chord.quality === 'dim' ? 6 : 7), r + 12]
+    return [r, r + (flatFive(chord) ? 6 : 7), r + 12]
   }
   if (kind === 'wide') {
     const r = 48 + pc(chord.root - 48)

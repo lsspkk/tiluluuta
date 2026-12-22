@@ -1,0 +1,28 @@
+# Folk's and Country's spec (Task 139; the M19 method, docs/patterns/style-method.md § 4): what the
+# singer-songwriter folk and country guitar, bass and drums must and must not play, from saved pages
+# (web:<name> = docs/web/<name>.txt). The candidates app/src/lab/candidates/folk.*.ts and
+# country.*.ts are built by it. Status: built 2026-12-20.
+styles: [folk, country]
+
+guitar:
+  must:
+    strum-pattern: { say: "a steady down-up hand; strums on some of the 8ths, air strums on the others (western: 1 . 2 + 3 . 4 +; D DU UDU: 1 2+ +3+ 4)", source: [web:country-wikibooks-railway-western, web:folk-guitarchalk-easy-strums, web:pat-guitar-5-strums] }
+    bass-and-strum: { say: "the bass note on 1 and 3, the strum on 2 and 4 (boom-chick), the bass alternating root and fifth", source: [web:folk-guitaralliance-jet-plane, web:country-guitarworld-cash-boom-chick, web:folk-artistworks-boom-chuck, web:folk-wiki-alternate-bass] }
+    even: { say: "a relaxed hand and an even dynamic on every strum; the guitar as part of the drums", source: [web:country-guitarworld-cash-boom-chick] }
+  must-not:
+    fiddle-banjo: { say: "no fiddle, no banjo, no stomp-clap (the user's taste)", source: [user] }
+country:
+  must:
+    train: { say: "the train feel: muted, choked strums between the beats (Luther Perkins' boom-chicka), brushes on the snare", source: [web:country-americansongwriter-50s-riffs, web:country-guitarworld-cash-boom-chick, web:drum-pas-country-grooves] }
+    walk: { say: "the bass walks into a new chord at a phrase's end", source: [research:mma stdlib/countryswing.mma, web:folk-wiki-alternate-bass] }
+folk:
+  must:
+    sparse: { say: "the verse may be the guitar and bass alone; the chorus adds 8th strums or fingerpicking and a soft beat", source: [research:mma stdlib/folk.mma, web:folk-guitaralliance-jet-plane] }
+
+versions:
+  folk.mma-folk: { say: "MMA's Folk: one strummed chord a bar, the bass on 1 and the fifth on 3, a loose tambourine; the chorus picks 8th arpeggios (FolkWalk's guitar)", source: [research:mma stdlib/folk.mma] }
+  folk.after-jet-plane: { say: "after Leaving on a Jet Plane's lesson: the bass alternating on 1 and 3, quarter strums on 2 and 4; down-up 8ths in the chorus", source: [web:folk-guitaralliance-jet-plane] }
+  folk.after-wagon-wheel: { say: "after Wagon Wheel's strum: D DU UDU over a soft kick and brushes", source: [web:folk-guitarchalk-easy-strums] }
+  country.mma-countryswing: { say: "MMA's CountrySwing: a strum on every beat, the bass on 1 and 3, a walk in every fourth bar, the hat on 1 and 3, swung", source: [research:mma stdlib/countryswing.mma] }
+  country.after-cash: { say: "after Johnny Cash's boom-chick: strums on the beats, choked chops between (1 and 2 and a), the bass alternating, brushes", source: [web:country-guitarworld-cash-boom-chick, web:country-americansongwriter-50s-riffs] }
+  country.after-western: { say: "after the railway and western strums: low strings on 1 and 3, the treble strings answering; the railway's straight 8ths in the chorus", source: [web:country-wikibooks-railway-western] }

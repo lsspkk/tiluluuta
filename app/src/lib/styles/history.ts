@@ -27,6 +27,7 @@ export const HISTORY_CODES = {
   'human-edit': { kind: 'work', say: 'The human changed the pattern by hand (the workbench, the style studio) or asked for a change.' },
   'studio-scored': { kind: 'work', say: "Scored in the style studio; the picks became the style's library." },
   'mix': { kind: 'work', say: "The sound changed: the instruments, their levels or the samples' effects." },
+  'scored': { kind: 'work', say: "Variation weights from scores against human-made patterns (MMA, Impro-Visor, Groove MIDI, POP909) and the theory book's points, small found variations added, a pattern tiring after it played (lib/styles/score, Task 144)." },
 } as const satisfies Record<string, { kind: HistoryKind; say: string }>
 
 export type HistoryCode = keyof typeof HISTORY_CODES
@@ -97,6 +98,12 @@ export const TASK113_POP_BASS: HistoryStep = {
   code: 'human-edit', date: '2026-12-19', task: 'Task 113',
   note: "the user's listening notes: Pop's verse bass as rolled 2010s riffs (tresillo, shifted pulse, the fifth into the next chord), a long intro bass",
   sources: ['docs/web/pop-omt-rhythm-meter.txt', 'docs/web/bass-attack-5-synth-tips.txt'],
+}
+
+export const TASK135_WALTZ: HistoryStep = {
+  code: 'human-edit', date: '2026-12-19', task: 'Task 135',
+  note: "the user: the waltzes are too edgy, a waltz is not just one two three; the uneven Viennese beats (short-long-medium, beat 2 early), light spice now and then (an upbeat into 1, the 3 left out, a broken chord); Pelimannivalssi on the guitar",
+  sources: ['docs/theory-book/feel.yaml', 'docs/web/waltz-yang-blue-danube-timing.txt', 'docs/web/waltz-acousticguitar-alternating-bass.txt'],
 }
 
 export const TASK127_IRISH_GUITAR: HistoryStep = {

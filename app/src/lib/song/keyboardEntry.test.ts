@@ -19,8 +19,9 @@ describe('readTyped', () => {
     expect(readTyped('Bbm')).toMatchObject({ chord: { root: 10, quality: 'min' } })
     expect(readTyped('F#m')).toMatchObject({ chord: { root: 6, quality: 'min' } })
   })
-  it('takes a kind the app plays simpler, marked', () => {
-    expect(readTyped('Hm7b5')).toEqual({ kind: 'chord', chord: { root: 11, quality: 'dim' }, exact: false })
+  it('reads a chart kind, and a slash bass marked as played simpler (Task 96)', () => {
+    expect(readTyped('Hm7b5')).toEqual({ kind: 'chord', chord: { root: 11, quality: 'm7b5' }, exact: true })
+    expect(readTyped('C/B')).toEqual({ kind: 'chord', chord: { root: 0, quality: 'maj', bass: 10 }, exact: false })
   })
   it('reads a dot as a held beat and refuses nonsense', () => {
     expect(readTyped('.')).toEqual({ kind: 'hold' })

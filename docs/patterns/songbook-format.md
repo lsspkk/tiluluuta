@@ -111,25 +111,37 @@ The root is a note name with an optional accidental: `C D E F G A H`, `Bb` (or `
 black key under H, `#`/`♯` and `b`/`♭`. A bare `B` is refused as ambiguous (Finnish B is B♭,
 English B is H): write `H` or `Bb`. Then the kind:
 
-| Written | App kind | Exact? |
-| ------- | -------- | ------ |
-| (nothing), `maj`, `M` | duuri | yes |
-| `m`, `min`, `-` | molli | yes |
-| `7` | 7 | yes |
-| `maj7`, `M7`, `Δ`, `Δ7` | maj7 | yes |
-| `m7`, `min7`, `-7` | m7 | yes |
-| `dim`, `o`, `°` | dim | yes |
-| `sus4`, `sus` | sus4 | yes |
-| `6`, `add9`, `aug`, `+` | duuri | no (closest) |
-| `9`, `13`, `7sus4` | 7 | no |
-| `m6`, `m9`, `madd9` | molli | no |
-| `m7b5`, `ø` | dim | no |
-| `dim7`, `o7` | dim | no |
+The one parser is `app/src/lib/theory/symbols.ts` (Task 96); the kinds and their tones are in
+`app/src/lib/theory/kinds.ts`. Spellings as MuseScore and iReal Pro charts write them
+([ux-musescore-chord-symbols](../web/ux-musescore-chord-symbols.txt)): parentheses and commas
+are ignored, `♭` = `b`, `♯` = `#`.
 
-A slash bass (`C/E`) is read and dropped (the app has no bass note yet: Task 96/97). A symbol the
-reader doesn't know is an error in the test, so a chart can't ship with one. "Exact? no" chords
-are allowed and listed by the reader (`approximations`), so the preview can say the band plays a
-simpler chord.
+| Written | App kind |
+| ------- | -------- |
+| (nothing), `maj`, `M`, `Ma` | duuri |
+| `m`, `mi`, `min`, `-` | molli |
+| `7` | 7 |
+| `maj7`, `M7`, `Ma7`, `Δ`, `Δ7` | maj7 |
+| `m7`, `mi7`, `min7`, `-7` | m7 |
+| `dim`, `o`, `°` | dim |
+| `sus4`, `sus`, `4` | sus4 |
+| `sus2`, `2` | sus2 |
+| `7sus4`, `7sus`, `9sus4` | 7sus4 |
+| `6`; `6/9`, `69` | 6; 6/9 |
+| `add9`, `add2` | add9 |
+| `maj9`, `9`, `13` | maj9, 9, 13 |
+| `7b9`, `7(b9)`; `7#9` | 7♭9; 7♯9 |
+| `aug`, `+` | aug |
+| `m6`, `m9` | m6, m9 |
+| `mMaj7`, `m(maj7)`, `-Δ7` | m(maj7) |
+| `m7b5`, `-7b5`, `ø`, `ø7`, `0` | m7♭5 |
+| `dim7`, `o7`, `°7` | dim7 |
+| `madd9`, `11`, `7#5`, `7b5` | read as m, 7sus4, aug, 7: played simpler, listed |
+
+A slash bass (`C/E`, `Am/G`, `C6/9/E`) is kept on the chord as its bass note; the band does not play
+it yet (Task 97), so a slash chord is listed as played simpler. A symbol the reader doesn't know is
+an error in the test, so a chart can't ship with one. The listed chords (`approximations`) let the
+preview say the band plays a simpler chord.
 
 ## From chart to song (the copy)
 

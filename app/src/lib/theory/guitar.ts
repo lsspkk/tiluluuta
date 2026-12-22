@@ -9,14 +9,14 @@
  *   2. else a barre (the CAGED E and A shapes moved up the neck), the lower position first.
  * Pure: no audio, no React.
  */
-import type { Chord, Quality } from './chords'
+import type { Chord } from './chords'
+import { baseOf, playedTones, toneIntervals, type BaseKind } from './kinds'
 
 /** Standard tuning, low E to high E (MIDI). */
 export const TUNING = [40, 45, 50, 55, 59, 64]
 
-const TONES: Record<Quality, number[]> = {
-  maj: [0, 4, 7], min: [0, 3, 7], '7': [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], dim: [0, 3, 6], sus4: [0, 5, 7],
-}
+/** The chord's tones over the root in one octave (a chart's 9 or 13 folded down; Task 96). */
+const tonesOf = (chord: Chord) => playedTones(toneIntervals(chord.quality))
 
 const pc = (n: number) => ((n % 12) + 12) % 12
 
@@ -25,7 +25,7 @@ export type Shape = (number | null)[]
 
 /** The open-position shape (frets 0–4), or null when the chord has none a hand can hold. */
 function openShape(chord: Chord): Shape | null {
-  const tones = TONES[chord.quality].map((i) => pc(chord.root + i))
+  const tones = tonesOf(chord).map((i) => pc(chord.root + i))
   const FRETS = [0, 1, 2, 3]
   const bass = TUNING.findIndex((open) => FRETS.some((f) => pc(open + f) === chord.root))
   if (bass < 0 || bass > 2) return null
@@ -44,7 +44,7 @@ function openShape(chord: Chord): Shape | null {
 /** Every chord tone sounds, at least four strings, the fretted notes within four frets. */
 function playable(shape: Shape, chord: Chord): boolean {
   const notes = shape.flatMap((f, s) => (f === null ? [] : [pc(TUNING[s] + f)]))
-  const tones = TONES[chord.quality].map((i) => pc(chord.root + i))
+  const tones = tonesOf(chord).map((i) => pc(chord.root + i))
   // A seventh chord may leave out its fifth, as guitarists do.
   const needed = tones.filter((_, k) => !(tones.length === 4 && k === 2))
   if (notes.length < 4 || !needed.every((t) => notes.includes(t))) return false
@@ -53,11 +53,11 @@ function playable(shape: Shape, chord: Chord): boolean {
 }
 
 /** The barre shapes: frets above the barre per string, from the E-string root (E) or the A-string root (A). */
-const E_SHAPES: Record<Quality, Shape> = {
+const E_SHAPES: Record<BaseKind, Shape> = {
   maj: [0, 2, 2, 1, 0, 0], min: [0, 2, 2, 0, 0, 0], '7': [0, 2, 0, 1, 0, 0], m7: [0, 2, 0, 0, 0, 0],
   maj7: [0, null, 1, 1, 0, null], dim: [0, 1, 2, 0, null, null], sus4: [0, 2, 2, 2, 0, 0],
 }
-const A_SHAPES: Record<Quality, Shape> = {
+const A_SHAPES: Record<BaseKind, Shape> = {
   maj: [null, 0, 2, 2, 2, 0], min: [null, 0, 2, 2, 1, 0], '7': [null, 0, 2, 0, 2, 0], m7: [null, 0, 2, 0, 1, 0],
   maj7: [null, 0, 2, 1, 2, 0], dim: [null, 0, 1, 2, 1, null], sus4: [null, 0, 2, 2, 3, 0],
 }
@@ -66,8 +66,36 @@ function barreShape(chord: Chord): Shape {
   const onE = pc(chord.root - TUNING[0])
   const onA = pc(chord.root - TUNING[1])
   // The lower barre of the two, at least fret 1 (fret 0 is the open position).
-  const [shape, at] = (onE || 12) <= (onA || 12) ? [E_SHAPES[chord.quality], onE || 12] : [A_SHAPES[chord.quality], onA || 12]
-  return shape.map((f) => (f === null ? null : f + at))
+  // A chart's kind without a barre shape of its own plays its nearest of the seven (Task 96).
+  const kind = baseOf(chord.quality)
+  const [shape, at] = (onE || 12) <= (onA || 12) ? [E_SHAPES[kind], onE || 12] : [A_SHAPES[kind], onA || 12]
+  return withColours(shape.map((f) => (f === null ? null : f + at)), chord)
+}
+
+/**
+ * A chart kind on its base's barre shape (Task 97): each colour tone the shape lacks (the 9 of a
+ * C9, the 6 of a C6, the ♭5 of a m7♭5) replaces a doubled note, top string first, one or two frets
+ * away, as a guitarist moves a finger. A tone with no such string stays out.
+ */
+function withColours(shape: Shape, chord: Chord): Shape {
+  const want = tonesOf(chord).map((i) => pc(chord.root + i))
+  const out = [...shape]
+  const notes = () => out.map((f, s) => (f === null ? null : pc(TUNING[s] + f)))
+  for (const tone of want) {
+    if (notes().includes(tone)) continue
+    for (let s = 5; s > 0; s--) {
+      const f = out[s]
+      const n = notes()
+      if (f === null || s === n.findIndex((x) => x !== null)) continue
+      const doubled = n.filter((x) => x === n[s]).length > 1 || !want.includes(n[s]!)
+      const move = [-2, -1, 1, 2].find((d) => f + d >= 0 && pc(TUNING[s] + f + d) === tone)
+      if (doubled && move !== undefined) {
+        out[s] = f + move
+        break
+      }
+    }
+  }
+  return out
 }
 
 /** The shape a guitarist would play for the chord. */
@@ -128,8 +156,9 @@ export interface StrumPlan {
 /**
  * One strum by the measured model. `shape` low to high; `fromBass`: the stroke starts at the
  * bass string (a bar's downbeat), else the pick meets the top `k` strings. `rnd` gives 0..1.
+ * `sweepBy`: a lane's factor on the sweep (Task 157); under 1 the player is also steadier (half the spread).
  */
-export function planStrum(shape: number[], up: boolean, fromBass: boolean, rnd: () => number): StrumPlan {
+export function planStrum(shape: number[], up: boolean, fromBass: boolean, rnd: () => number, sweepBy = 1): StrumPlan {
   const m = up ? MEASURED_STRUM.up : MEASURED_STRUM.down
   let r = rnd() * 100
   let k = m.strings[m.strings.length - 1][0]
@@ -140,7 +169,7 @@ export function planStrum(shape: number[], up: boolean, fromBass: boolean, rnd: 
   // A log-normal sweep fitted to the quartiles (sigma from the spread between them).
   const sigma = Math.log(m.q3 / m.q1) / 1.349
   const z = Math.sqrt(-2 * Math.log(1 - rnd() * 0.999)) * Math.cos(2 * Math.PI * rnd())
-  const sweep = Math.min(0.08, Math.max(0.004, m.median * strumTune.sweep * Math.exp(sigma * z)))
+  const sweep = Math.min(0.08, Math.max(0.004, m.median * strumTune.sweep * sweepBy * Math.exp(sigma * z * (sweepBy < 1 ? 0.5 : 1))))
   // Uneven gaps: each a random share of the sweep.
   const parts = notes.slice(1).map(() => 0.4 + rnd() * 1.2)
   const sum = parts.reduce((a, b) => a + b, 0) || 1

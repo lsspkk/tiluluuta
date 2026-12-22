@@ -1,7 +1,8 @@
 # MVP focus guide
 
-**Status: built (rule)** (2026-12-06), the user's call. While the MVP is open, **this file overrides
-every other plan doc**. Read it before you plan or build any task. If a task, doc or idea pulls
+Status: superseded (2026-12-20: the MVP is done, v1.0 2026-12-07; the app is in its refinement
+phase, see CLAUDE.md). Kept as history. Was: built (rule) (2026-12-06), the user's call. While the
+MVP was open, this file overrode every other plan doc. Read it before you plan or build any task. If a task, doc or idea pulls
 away from this file, this file wins. The MVP epics are `M1`–`M6` in [`epics.md`](epics.md).
 
 ## The goal in one sentence

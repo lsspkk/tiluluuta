@@ -53,7 +53,12 @@ interface Book {
   }
   drums: Record<string, DrumFamily | string>
   comping: Record<string, CompingBand | string>
-  rhythm: { comping: Record<string, Comping | string | string[]>; 'metric-weight': number[] }
+  rhythm: {
+    comping: Record<string, Comping | string | string[]>
+    'metric-weight': number[]
+    /** Points a variation gets on top of its typicality (Task 144). */
+    'variation-rules': Record<string, { points?: number } | string | string[]>
+  }
   harmony: {
     inversions: { rules: Record<string, HarmonyRule> }
     'passing-chords': { rules: Record<string, HarmonyRule> }
@@ -61,6 +66,8 @@ interface Book {
     /** Drone sections (Task 119): the odds per A or B part, the weight in one, the stay, and the fit per root distance from the key's 1. */
     drone: { odds: number; weight: number; stay: number; fit: Record<string, number> }
   }
+  /** A melodic line's energy phases per part (Task 136). */
+  form: { 'line-phases': { odds: { rest: number; build: number }; 'build-before-chorus': number; hold: number } }
 }
 
 export const BOOK = raw as unknown as Book

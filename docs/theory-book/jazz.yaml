@@ -1,0 +1,94 @@
+# Jazz: how the jazz group's piano and guitar voice and comp (Task 141). Human-made sources first:
+# Impro-Visor's chord vocabulary and voicing presets (research/repos/improvisor: vocab/My.voc,
+# voicings/*.fv; GPL-2.0-or-later) and its pianist styles (measured in jazz-comping.yaml), then saved
+# lessons. Weights: 1-5, how often a player reaches for it. Read by no code yet: Task 142 builds the
+# jazz group on it. Conventions: README.md. Status: plan (2026-12-20).
+
+# The two notes that say what a seventh chord is. Every jazz voicing keeps them.
+guide-tones:
+  source: [web:jazz-pwj-guide-tones, web:jazz-premier-guide-tones, web:jazz-berklee-voice-leading-guitar, repo:improvisor]
+  tones: [3, 7]
+  say: the 3rd and the 7th; Impro-Visor's vocabulary lists them first in each chord's priority (CM7 b e g c, C7 bb e g c, Cm7 eb bb g c)
+  descending-fifth:
+    seven-to-three: { say: "the 7th of a chord falls a half step (or a whole step) to the 3rd of the chord a fifth below: Dm7's C → G7's B → C's E...", strength: 0.9 }
+    three-to-seven: { say: "the 3rd holds and becomes the 7th of the chord a fifth below: Dm7's F = G7's F", strength: 0.9 }
+    line: { say: "so two lines move by half steps or hold: in C, F F E and C B B over Dm7 G7 Cmaj7; the ear hears the changes from these two voices alone", weight: 5 }
+  other-root-moves: { say: "roots a step or a third apart: keep each guide tone on the nearest guide tone of the next chord", weight: 3 }
+
+# Voicings per chord kind, in scale degrees above the bass's root (R = root, b = flat).
+voicings:
+  source: [repo:improvisor, web:jazz-pwj-rootless-voicings, web:comp-pianowithjonny-guide]
+  shell:
+    say: "root and guide tones, the 1940s comp (Bud Powell); the left hand R-7 or R-3, or just 3 and 7 when the bass plays the root"
+    shapes: { a: [R, 3, 7], b: [R, 7, 10] }
+    impro-visor: "voicings/Shell.fv: right hand only, 2 notes, rootless, range 55-72"
+    weight: 3
+  rootless:
+    say: "Bill Evans, Red Garland, Wynton Kelly: four notes without the root, the bass has it; A has the 3rd at the bottom, B the 7th; the two alternate in a ii-V-I so the hand barely moves"
+    maj7: { a: [3, 5, 7, 9], b: [7, 9, 3, 5] }
+    m7:   { a: [b3, 5, b7, 9], b: [b7, 9, b3, 5] }
+    '7':  { a: [3, 13, b7, 9], b: [b7, 9, 3, 13], say: "the 13th replaces the 5th, the 9th the root" }
+    m7b5: { a: [b3, b5, b7, R], b: [b7, R, b3, b5], say: "Impro-Visor's left-hand A and B for Cm7b5: eb gb bb c, bb c eb gb" }
+    '6':  { a: [3, 5, 6, 9], b: [6, 9, 3, 5], say: "the tonic in swing: 6/9 instead of maj7 (voicing.yaml colour-by-style: swing maj → 6)" }
+    m6:   { a: [b3, 5, 6, 9], b: [6, 9, b3, 5] }
+    register: { low: 48, high: 72, say: "C3-C5 for a one-hand voicing (PianoWithJonny); Impro-Visor's Closed-Low left hand 48-60" }
+    ii-V-I: { say: "Dm7 A → G7 B → Cmaj7 A (or B, A, B): the guide tones move by half steps and nothing jumps", weight: 5 }
+    weight: 5
+  two-hands:
+    source: [web:jazz-pwj-two-hand-comping, web:jazz-musescore-teddy-wilson, web:jazz-musicgurus-two-feel-shells, web:jazz-pwj-red-garland, web:jazz-pianogroove-garland-voicings, web:jazz-jazzresource-two-handed]
+    say: "when the piano is the only chord instrument (a trio, no guitar) the pianist uses both hands: with a bassist mostly rootless, roots in the left hand when the piano alone accompanies; richer chords at the climaxes"
+    tenths: { shape: [R, 7, 10], say: "the left hand's compound tenth, Teddy Wilson's walking tenths; in a two-feel on 1 and 3 with the bass (voicing `shell`)", weight: 3 }
+    spread: { shape: [3, 5, 7, 9, R, 5, R], say: "Red Garland: the rootless four in the left hand, an octave plus one (R-5-R or 5-R-5) in the right, seven notes; he keeps the left hand until the chord changes (voicing `garland`)", weight: 3 }
+    upper-structure: { say: "a triad in the right hand over a left-hand shell (C7: Eb triad over E and Bb = C7#9)", weight: 2 }
+    drop-2: { say: "four notes, the second from the top dropped an octave; open and rich above middle C, where rootless voicings thin out", weight: 2 }
+    block: { say: "George Shearing's locked hands: a four-note chord in the right hand, its top note doubled an octave below in the left, moving with the tune", weight: 1 }
+    weight: 4
+  quartal:
+    say: "stacked 4ths (C 6/9 as E A D G); a modern colour, the advanced level"
+    impro-visor: voicings/Quartal.fv
+    weight: 1
+  guitar:
+    say: "the swing guitar (Freddie Green): three notes, the root or 7th low, the 3rd and 7th, four quarter strums a bar, short; the 3rd or 7th on top"
+    shapes: { a: [R, 7, 10], b: [R, 10, 14] }
+    weight: 3
+  dominant-colours:
+    say: "a 7 resolving to a minor chord takes b9 (C7b9: e g bb db); to a major chord 9 and 13; #9 for the blues"
+    impro-visor: "My.voc C7b9, C13, C7#9; colours listed per chord"
+    weight: 3
+
+# When the comping hand plays: measured in jazz-comping.yaml, named here.
+comping:
+  source: [web:comp-pianowithjonny-guide, web:comp-wiki-comping, repo:improvisor]
+  measured: "Impro-Visor's seven pianist styles: about 2 chords a bar (1.9-2.7); 45-78 % of them on an and; the and of 4 (the next bar's chord early) the single commonest 8th in five of seven (21-32 %); 14-49 % held a beat or more"
+  charleston:   { steps: 'x.....x.........', say: "on 1, then the and of 2; short-LONG or LONG-short", weight: 4 }
+  reverse:      { steps: '..x.....x.......', say: "the reverse Charleston: the and of 1, then 3", weight: 3 }
+  anticipation: { steps: '..............x.', ties: next-bar, say: "the next chord on the and of 4, held over the bar line; Red Garland's commonest bar is the and of 2 and the and of 4", weight: 5 }
+  doo-dit:      { steps: '......xx........', say: "pairs of 8ths, the first legato, the second short and accented", weight: 2 }
+  long-on-one:  { steps: 'x...............', say: "one long chord, the ballad and the two-feel", weight: 3 }
+  space:        { say: "a bar of rest now and then (9 % of Bobby Timmons' bars): the soloist and the bass breathe", weight: 2 }
+  mix:          { say: "never one rhythm for a whole chorus; the lesson ends: cycle between them so the comp is not predictable", weight: 5 }
+  waltz:        { steps: '....x.......', say: "jazz waltz: on 2, or the and of 1 and 3; never oom-pah-pah (genres.yaml jazzwaltz)", weight: 4 }
+  bossa:        { say: "the guitar's bass on 1 and 3, the chord's top notes syncopated (genres.yaml bossa)", weight: 4 }
+  slide:        { source: [web:blues-gw-slow-blues-comping, web:blues-gw-tbone-walker], say: "slow blues (T-Bone Walker): the same ninth or sixth shape a half step above or below the I, IV or V, slid into the chord: motion without changing the harmony; the 13th on top as a small melody", weight: 2 }
+
+# Cadences inside a song form (memory: jazz cadences in context): parts of a tune, never a loop of their own.
+cadences:
+  source: [web:comp-pianowithjonny-guide, repo:improvisor, user]
+  ii-V-I:      { say: "the cadence that ends an A section or lands the bridge back on I; the V a bar or two beats before the I", weight: 5 }
+  turnaround:  { chords: [I, vi, ii, V], say: "the last two bars of a chorus, back to the top; the vi may be VI7 (a secondary dominant)", weight: 4 }
+  minor-ii-V:  { chords: [ii-m7b5, V7b9, i-m6], say: "the same in minor: the half-diminished ii and the b9 dominant", weight: 3 }
+  where:       { say: "the app inserts them only where the child's song ends a part or loops (harmony.yaml passing chords ii-V-of-next, swing only)" }
+
+# Chord kinds these rules use that the app lacks (Task 96 plans the parser from this list).
+needs-kinds:
+  have: [maj, min, '7', maj7, m7, dim, sus4]    # app/src/lib/theory/chords.ts Quality
+  lack:
+    - { kind: '6', for: "the swing tonic (voicing.yaml colour-by-style: swing maj → 6)", weight: 4, note: "a voicing colour today" }
+    - { kind: m7b5, for: "the minor ii-V", weight: 4 }
+    - { kind: dim7, for: "passing chords (harmony.yaml diminished-passing); today's dim is the triad", weight: 3 }
+    - { kind: '9', for: "rootless voicings on 7 chords (the 9 replaces the root)", weight: 3, note: "a voicing colour; a chord kind only when the child chooses it" }
+    - { kind: '13', for: "rootless B on dominants", weight: 2, note: "as 9" }
+    - { kind: 7b9, for: "the minor ii-V's dominant", weight: 3 }
+    - { kind: m6, for: "the minor tonic", weight: 3 }
+    - { kind: '69', for: "the swing tonic", weight: 2, note: "as 9" }
+    - { kind: slash-bass, for: "line clichés, inversions in the walk", weight: 2 }

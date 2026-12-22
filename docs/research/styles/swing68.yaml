@@ -1,0 +1,41 @@
+# Swing 6/8's spec (Task 162; the M19 method, docs/patterns/style-method.md § 4): what a 6/8 jazz
+# trio's drums, bass and piano must and must not play, from saved pages (web:<name> =
+# docs/web/<name>.txt) and MMA (research:mma). Its three candidates (app/src/lab/candidates/
+# swing68.*.ts) are built by it. Status: built 2026-12-21. Written from what the sources say.
+styles: [swing68]
+
+tempo:
+  range: [48, 70]
+  say: "a medium jazz-waltz feel: All Blues is a 12-bar blues in 6/8 felt as a jazz waltz (two 3/4 bars per 6/8 bar); a dotted quarter about 50; MMA's 68Swing was written for a lilting show tune (Hey, Look Me Over), faster"
+  source: [web:jazz-pwj-all-blues, research:mma lib/stdlib/68swing.mma]
+
+feel:
+  two-groups: { say: "6/8 is two felt beats of three 8ths; the 8ths are the triplet, so no swing ratio on top", source: [web:bass-notreble-68-soul] }
+  hypnotic: { say: "the groove and texture are the point: a repeating bass figure, a repeating vamp, a soft piano tremolo", source: [web:jazz-pwj-all-blues] }
+
+drums:
+  must:
+    brushes-in-the-head: { say: "Jimmy Cobb's brushes: the right brush on every 3/4 quarter (every 6/8 8th), the left brush sweeping dotted quarters from the and of 1: two over three, hypnotic", source: [web:drum-bonedo-kind-of-blue] }
+    pulse: { say: "a clear quarter pulse; less is more, restrained, relaxed but driving", source: [web:drum-bonedo-kind-of-blue] }
+    mma: { say: "MMA 68Swing: snare (soft) on 8ths 1 3 4 6, accents on 1 and 3; kick on 1 and 4; hat on 1 4 6; bar 4 a snare on every 8th", source: [research:mma lib/stdlib/68swing.mma] }
+  must-not:
+    backbeat-rock: { say: "no loud snare backbeat; light drums in swing (the user)", source: [user] }
+
+bass:
+  must:
+    ostinato: { say: "Paul Chambers' bass ostinato through more than two-thirds of the form, left only where the V and bVI come (bars 9 and 10)", source: [web:jazz-pwj-all-blues, web:jazz-bassmag-all-blues] }
+    dotted-quarters: { say: "MMA 68Swing: dotted quarters on 1 and 4 for three bars, then quarter-8th quarter-8th", source: [research:mma lib/stdlib/68swing.mma] }
+    groups-of-three: { say: "6/8 bass grooves sit on the two groups of three; a pickup into the next group", source: [web:bass-notreble-68-soul] }
+
+piano:
+  must:
+    vamp: { say: "a repeated vamp of second-inversion triads of the mode, the top line 5-6-b7-6-5; Evans varies its rhythm behind the soloists", source: [web:jazz-pwj-all-blues] }
+    tremolo: { say: "a soft tremolo in the middle register, like a Leslie organ", source: [web:jazz-pwj-all-blues] }
+    modal-not-static: { say: "a long chord is not one voicing over and over: the shapes move through the mode", source: [web:jazz-pwj-all-blues] }
+    mma: { say: "MMA 68Swing: two chords a bar (dotted quarters), once a bar, or 4-8-4-8", source: [research:mma lib/stdlib/68swing.mma] }
+    comping: { say: "comp around the beat, many figures cycled, the next chord early on the last 8th; rootless and shell voicings", source: [web:comp-pianowithjonny-guide, web:jazz-pwj-rootless-voicings] }
+
+versions:
+  mma-68swing: "MMA's 68Swing and 68Swing2 as lanes: brushes 1 3 4 6, kick 1 4, dotted-quarter bass and chords, the walk in bar 4"
+  after-all-blues: "the ideas of All Blues (not its notes): the bass's one-bar ostinato rising 5-b7-8 back to the root, brushes two over three in the verse, sticks on the ride in the chorus, the piano answering between the bass notes with a soft shimmer under it"
+  jazz-book: "the theory book's comping figures (jazz.yaml comping, in 6/8) and the bass's moves into each change, many per lane, bands per four-bar phrase"

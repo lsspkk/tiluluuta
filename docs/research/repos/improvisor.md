@@ -20,3 +20,17 @@ Status: research (2026-12-10, Task 71). Its style grammar for bass, chords and d
   notes; ride `X4 X8 X8 X4 X8 X8` with hi-hat on 2 and 4, swing 0.67); `ballad.sty` (swing 0.55,
   bass `B4. R8 C4 A4`, chords `X1`, `X2`, `X1+1`...); `funk-disco.sty` (bass and drums from
   Marvin Gaye's "Got to Get It Up": octave and b7 figures, four-on-the-floor, claps on 2 and 4).
+
+## Jazz theory (Task 141, 2026-12-20)
+
+- Chord vocabulary `vocab/My.voc`: per chord `spell`, `color` (allowed tensions), `priority` (which
+  tones to keep first: the 3rd and 7th lead, e.g. CM7 `b e g c`, C7 `bb e g c`, Cm7 `eb bb g c`) and
+  named voicings: `left-hand-A` (3 at the bottom), `left-hand-B` (7 at the bottom), `two-hand-A`.
+  C9 A `e g bb d`, B `bb d e g`; C13 A `e a bb d`, B `bb d e a`; Cm7b5 A `eb gb bb c`. Into
+  `docs/theory-book/jazz.yaml` § voicings.
+- Voicing presets `voicings/*.fv` (Shell, Closed-Low/High, Open-Low, Quartal): hand ranges, notes per
+  hand, `rootless on/off`, motion multipliers. Shell: right hand only, two notes, 55-72.
+- The pianist styles `styles/swing-<pianist>.sty` (Red Garland, Barry Harris, Bobby Timmons, Bud
+  Powell, Horace Silver, Sonny Clark, Tad Dameron): their chord rules measured by
+  `scripts/improvisor-comping.py` into `docs/theory-book/jazz-comping.yaml`: about two chords a
+  bar, 45-78 % off the beat, the and of 4 the commonest single 8th in five of seven.

@@ -20,17 +20,22 @@ Run:
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --acoustic   # only the M14 bands' sounds
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --xmas        # only the Christmas bells, pad, jingle, tambourine
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --xmas glockhall  # only the named Christmas sounds
-  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --classic    # only Task 100's tuba, accordion, clarinet, nylon and drive guitars
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --classic    # only Task 100's tuba, accordion, nylon and drive guitars
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --hats       # only the dance hats
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --kits       # only the four labs' drum kits (Task 109)
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --kits pop   # only the named labs' kits
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --kits pop.kickRound   # only that piece
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --real       # recorded instruments (Task 120)
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --discobass  # only Disko's bass with a little synth
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --pads       # only the junopad and voxpad
+  sample-crate/.venv/bin/python scripts/render-fun-sounds.py --rock       # only Rock's amped guitars (needs fsbs-direct)
   sample-crate/.venv/bin/python scripts/render-fun-sounds.py --real steelgtr   # only the named ones
 Needs ffmpeg (AAC encoding). Writes <instrument>/<midi>.m4a, drums/<name>.m4a and manifest.json.
 --real (Task 120) reads recorded multisamples from sample-crate/real/ (git-ignored; download them
 as docs/audio/sound-library.md says): the Meta Open Sound steel-string guitar (CC0, its medium
-layer: the patterns' velocities set the loudness) and the FreePats Hohner button accordion (CC0).
+layer: the patterns' velocities set the loudness), the FreePats Hohner button accordion (CC0) and
+the VSCO 2 Community Edition clarinet (CC0, Versilian Studios: Woodwinds/Clarinet/susLong, the v2
+layer, from github.com/sgossner/VSCO-2-CE into sample-crate/real/vsco-clarinet/).
 """
 import json
 import subprocess
@@ -40,7 +45,7 @@ from pathlib import Path
 import numpy as np
 import tinysoundfont
 from pedalboard import (
-    Bitcrush, Chain, Chorus, Compressor, Distortion, Gain, HighpassFilter, HighShelfFilter, Limiter,
+    Bitcrush, Chain, Chorus, Compressor, Delay, Distortion, Gain, HighpassFilter, HighShelfFilter, Limiter,
     LowpassFilter, LowShelfFilter, Mix, PeakFilter, Pedalboard, Resample, Reverb,
 )
 
@@ -270,8 +275,7 @@ INSTRUMENTS_CLASSIC = {
              -3.0, False, 80),
     'accordion': (range(48, 84, 3), lambda m: render_sf(21, m, 1.0, 0.3, 95),
                   [HighpassFilter(150), GLUE, ROOM], -3.0, True, 80),
-    'clarinet': (range(52, 89, 3), lambda m: render_sf(71, m, 1.0, 0.3, 95),
-                 [HighpassFilter(180), GLUE, ROOM], -3.0, True, 80),
+    # The clarinet is a recording since 2026-12-20 (VSCO 2 CE, --real clarinet); GS 71 no longer.
     'nylon': (range(40, 79, 3), lambda m: render_sf(24, m, 1.0, 0.6, 95),
               [HighpassFilter(90), GLUE, ROOM], -3.0, True, 96),
     'drivegtr': (range(40, 72, 3), lambda m: render_sf(29, m, 0.6, 0.25, 100),
@@ -351,6 +355,35 @@ def decode(path: Path) -> np.ndarray:
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).T.copy()
+
+
+# ---------- pads that are not the warm pad (2026-12-21) ----------
+# The user, after Pop's after-as-it-was: "it uses the same pad sound that all our styles use. need an
+# alternative for that sound for the pad chords". Two, from the synth-pop and modern pop pages:
+# - junopad: the Roland Juno-60's pad, "an archetypal '80s synth" behind Blinding Lights's synths
+#   (docs/web/fun-musicradar-blinding-lights.txt): our own synth, a saw and a slowly
+#   pulse-width-modulated square through a low-pass, a soft attack, and the Juno's stereo chorus;
+# - voxpad: a vocal "ooh" pad (Blinding Lights's later choruses: "vocal pads filling up space in the
+#   background", fun-notetracks-blinding-lights.txt), GeneralUser GS Voice Oohs (program 53), a
+#   chorus and a hall.
+def juno_pad(note: int, hold: float = 2.4, tail: float = 1.0) -> np.ndarray:
+    n = int((hold + tail) * SR)
+    f = 440 * 2 ** ((note - 69) / 12)
+    t = np.arange(n) / SR
+    width = 0.5 + 0.3 * np.sin(2 * np.pi * 0.45 * t)  # PWM, as the Juno's LFO
+    phase = (f * t) % 1.0
+    pulse = np.where(phase < width, 1.0, -1.0)
+    x = 0.55 * saw(f, n) + 0.45 * pulse
+    return stereo(x * env(n, 0.35, 0.6, 0.85, hold, tail))
+
+
+INSTRUMENTS_PADS = {
+    'junopad': (range(40, 85, 3), juno_pad,
+                [HighpassFilter(120), LowpassFilter(2600), LowpassFilter(5200), PeakFilter(900, 1.5, 0.8),
+                 Chorus(rate_hz=0.5, depth=0.35, centre_delay_ms=7, feedback=0.0, mix=0.55), ROOM], -5.0, True, 96),
+    'voxpad': (range(48, 85, 3), lambda m: render_sf(53, m, 2.4, 1.0, 85),
+               [HighpassFilter(180), LowpassFilter(7000), Chorus(rate_hz=0.3, depth=0.2, mix=0.3), HALL], -5.0, True, 96),
+}
 
 
 def render_acoustic(manifest: dict, instruments: dict | None = None, kit: dict | None = None) -> int:
@@ -611,8 +644,96 @@ def accordion_note(path: Path, tune: float, loop_start: int, loop_end: int, seco
     return repitch(out, tune)
 
 
+CLARINET_CHAIN = [HighpassFilter(150), PeakFilter(400, -1.5, 1.0), HighShelfFilter(9000, 1.0),
+                  Compressor(threshold_db=-20, ratio=2, attack_ms=30, release_ms=150),
+                  Reverb(room_size=0.3, damping=0.6, wet_level=0.12, dry_level=0.95, width=0.8)]
+
+
+def clarinet_regions() -> list[tuple[int, Path]]:
+    """(midi, file) of the VSCO clarinet's sustained notes, medium layer. Its names count middle C
+    as C3 (D2 is MIDI 50, measured); the file named F#5 sounds F5 (measured 89.0), so it maps there."""
+    import re
+    names = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
+    out = []
+    for path in sorted((REAL / 'vsco-clarinet').glob('DCClar_susLong_*_v2_rr1_sum.wav')):
+        m = re.search(r'susLong_([A-G]#?)(\d)_', path.name)
+        midi = (int(m[2]) + 2) * 12 + names.index(m[1])
+        out.append((89 if m[1] + m[2] == 'F#5' else midi, path))
+    return out
+
+
+def clarinet_note(path: Path, seconds: float = 4.0) -> np.ndarray:
+    """A held note: the recording's start (its own attack) to `seconds`, a 0.2 s fade at the end."""
+    x = load_audio(path)
+    # The breath starts the note: cut the silence before it (5 ms before it passes -40 dB).
+    start = max(0, int(np.argmax(np.abs(x).max(axis=0) > 10 ** (-40 / 20))) - int(0.005 * SR))
+    x = trim(x[:, start:])[:, :int(seconds * SR)]
+    # The swell lifted (Task 158, the user: "does not sound at all like a clarinet"): some notes take
+    # 150–800 ms to reach their tone (measured), so a swung 8th (0.2 s at 176) was only breath. The
+    # envelope after the first 15 ms is lifted toward the note's steady level (0.6–1.5 s), at most
+    # +12 dB, smoothed over 30 ms: the tone is there within about 60 ms, the onset stays its own.
+    level = np.abs(x).max(axis=0)
+    win = int(0.03 * SR)
+    env = np.convolve(level, np.ones(win) / win, mode='same') + 1e-6
+    steady = float(np.median(env[int(0.6 * SR):int(1.5 * SR)]))
+    lift = np.clip(steady / env, 1.0, 4.0)
+    keep = int(0.015 * SR)
+    lift[:keep] = np.linspace(1.0, lift[keep], keep)
+    lift[int(0.6 * SR):] = 1.0
+    lift = np.convolve(lift, np.ones(win) / win, mode='same')
+    lift[int(0.6 * SR):] = 1.0
+    x = x * lift
+    # Every note to the same steady loudness, so a run does not jump from sample to sample.
+    x = x * (0.12 / max(steady, 1e-4))
+    release = int(0.2 * SR)
+    x[:, -release:] *= np.linspace(1, 0, release)
+    return x
+
+
+# The clean electric guitar for Chillhop's hook (2026-12-21, the user: the hook is great, "just the
+# soudn used there is not ... find some real producer sound that fits"): FreePats' FSBS Electric
+# Guitar, jazz variant (a Fender sampled direct, then through an amp and rack, CC0), its soft layer,
+# first take. Lo-fi producers' guitar: clean and warm, chorus for the nostalgic shimmer, tape delay,
+# the highs rolled off (docs/web/chill-andertons-lofi-guitar-tone.txt, chill-gearnews-lofi-guitar.txt,
+# gen-ujam-lofi-guide.txt "low pass filtering will be your best friend"). Baked in: a low-pass, a slow
+# chorus, a soft echo on the 8th at 84 bpm (Chillhop's tempo), a small room.
+# Round 2 (the user: "it still looses. i suspect cause it has no effects. the mellow pads just take
+# control of the space"): the effects audible, the tone forward of the e-piano's held chords: a
+# presence lift where the warm e-piano has little (2.5–3.5 kHz), the low-pass opened to 7.5 kHz, a
+# deeper and wider chorus, the echo louder with more repeats, a wider room.
+ELGTR_CHAIN = [HighpassFilter(160), LowShelfFilter(300, -3.0), PeakFilter(2800, 3.0, 0.9), LowpassFilter(7500),
+               Chorus(rate_hz=0.5, depth=0.3, centre_delay_ms=9, feedback=0.1, mix=0.5),
+               Compressor(threshold_db=-22, ratio=2.5, attack_ms=15, release_ms=150),
+               Delay(delay_seconds=60 / 84 / 2, feedback=0.38, mix=0.24),
+               Reverb(room_size=0.45, damping=0.6, wet_level=0.2, dry_level=0.9, width=1.0)]
+
+
+def elgtr_regions() -> list[tuple[int, Path]]:
+    """(key centre, file) of the soft layer's first takes, from the bank's SFZ."""
+    import re
+    base = next((REAL / 'fsbs-jazz').glob('EGuitarFSBS-jazz SFZ+FLAC-*'))
+    sfz = next(base.glob('*.sfz')).read_text()
+    out = []
+    for group in sfz.split('<group>')[1:]:
+        m = re.search(r'pitch_keycenter=(\d+)', group)
+        sample = re.search(r'sample=(\S+_soft_01\.flac)', group)
+        if m and sample:
+            out.append((int(m[1]), base / sample[1]))
+    return sorted(out)
+
+
+def elgtr_note(midi: int, regions: list[tuple[int, Path]], seconds: float = 3.0) -> np.ndarray:
+    """The nearest sample, repitched (at most a step and a half: the bank has one every 3 semitones)."""
+    centre, path = min(regions, key=lambda r: abs(r[0] - midi))
+    x = trim(load_audio(path))[:, :int(seconds * SR)]
+    x = repitch(x, (midi - centre) * 100)
+    release = int(0.15 * SR)
+    x[:, -release:] *= np.linspace(1, 0, release)
+    return x
+
+
 def render_real(manifest: dict, only: list[str]) -> int:
-    """The recorded instruments (`--real`): steelgtr, accordion."""
+    """The recorded instruments (`--real`): steelgtr, accordion, clarinet, elgtr."""
     total = 0
     if not only or 'steelgtr' in only:
         for old in (OUT / 'steelgtr').glob('*.m4a'):
@@ -635,11 +756,226 @@ def render_real(manifest: dict, only: list[str]) -> int:
             notes.append(key)
         manifest['instruments']['accordion'] = notes
         print(f'accordion: {len(notes)} notes')
+    if not only or 'clarinet' in only:
+        for old in (OUT / 'clarinet').glob('*.m4a'):
+            old.unlink()
+        notes = []
+        for key, path in clarinet_regions():
+            x = fx(CLARINET_CHAIN + [Limiter(threshold_db=-1)], clarinet_note(path))
+            # No peak over -4 dBFS: room for AAC's overshoot (see normalize).
+            x = x * min(1.0, 10 ** (-4 / 20) / max(float(np.abs(x).max()), 1e-6))
+            total += write(x, OUT / 'clarinet' / f'{key}.m4a', True, 96)
+            notes.append(key)
+        manifest['instruments']['clarinet'] = notes
+        print(f'clarinet: {len(notes)} notes')
+    if not only or 'elgtr' in only:
+        (OUT / 'elgtr').mkdir(exist_ok=True)
+        for old in (OUT / 'elgtr').glob('*.m4a'):
+            old.unlink()
+        regions = elgtr_regions()
+        notes = list(range(48, 85))
+        for m in notes:
+            # The echo and the room need room to ring: a second of silence after the note.
+            raw = np.concatenate([elgtr_note(m, regions), np.zeros((2, 2 * SR), dtype=np.float32)], axis=1)
+            x = normalize(trim(fx(ELGTR_CHAIN + [Limiter(threshold_db=-1)], raw)), -3.0)
+            total += write(x, OUT / 'elgtr' / f'{m}.m4a', True, 96)
+        manifest['instruments']['elgtr'] = notes
+        print(f'elgtr: {len(notes)} notes')
+    return total
+
+
+# ---------- Rock's guitar through our own amp (Task 161, docs/audio/rock-guitar-tone.md) ----------
+# A dry (DI) Fender, FreePats FSBS Electric Guitar Direct (CC0), played as a whole power chord (root,
+# fifth, octave, a downstroke's 8 ms between strings) and only then through one amp, so the strings
+# grind together as a chord does through a real amp. The amp: a screamer's low cut and mid push,
+# three gain stages oversampled 4x (no aliasing fizz), a tone stack, a 4x12 cabinet as EQ
+# resonances (no CC0 cabinet IR found), a compressor, a small room. Double tracked: two takes from
+# different recordings of each string, a few cents apart, one hard left and one hard right.
+# One sample per root key, E2–Eb3 (voicing `powerkey`): 12 open chords and 12 palm-muted ones.
+OS = 4  # oversampling
+
+
+def rock_regions(layer: str = '') -> list[tuple[int, list[Path]]]:
+    """(key centre, takes) of the bridge pickup's normal-velocity layer, from the bank's SFZ."""
+    import re
+    base = next((REAL / 'fsbs-direct').glob('EGuitarFSBS-direct SFZ+FLAC-*'))
+    sfz = next(base.glob('*.sfz')).read_text()
+    out = []
+    for group in sfz.split('<group>')[1:]:
+        if 'lovel=93' not in group:
+            continue
+        m = re.search(r'pitch_keycenter=(\d+)', group)
+        takes = [base / t for t in re.findall(r'sample=(\S+\.flac)', group)]
+        if m and takes:
+            out.append((int(m[1]), takes))
+    return sorted(out)
+
+
+def rock_string(midi: int, regions, take: int, cents: float, seconds: float) -> np.ndarray:
+    centre, takes = min(regions, key=lambda r: abs(r[0] - midi))
+    x = trim(load_audio(takes[take % len(takes)]))[:, :int(seconds * SR)]
+    return repitch(x, (midi - centre) * 100 + cents)
+
+
+def rock_chord(root: int, regions, take: int, cents: float, seconds: float, spread_ms: float) -> np.ndarray:
+    notes = [root, root + 7, root + 12]
+    parts = [rock_string(m, regions, take + k, cents, seconds) for k, m in enumerate(notes)]
+    gap = int(spread_ms / 1000 * SR)
+    n = max(p.shape[1] for p in parts) + gap * len(parts)
+    out = np.zeros((2, n), dtype=np.float32)
+    for k, p in enumerate(parts):
+        out[:, k * gap:k * gap + p.shape[1]] += p * (1 - 0.06 * k)
+    return out.mean(axis=0)  # a guitar is one mono source
+
+
+def amp(x: np.ndarray, drive: float) -> np.ndarray:
+    """Mono DI → mono amped signal."""
+    x = Pedalboard([HighpassFilter(130), PeakFilter(720, 6.0, 0.8), LowpassFilter(6000)])(x.astype(np.float32)[None, :], SR)[0]
+    x = x / max(float(np.abs(x).max()), 1e-6)
+    up = np.interp(np.arange(len(x) * OS) / OS, np.arange(len(x)), x).astype(np.float32)
+    sr = SR * OS
+    smooth = Pedalboard([LowpassFilter(9000), LowpassFilter(9000)])
+    up = smooth(up[None, :], sr)[0]
+    # Preamp: asymmetric (tube-like, even harmonics), then a softer stage, then the power amp.
+    up = np.tanh(drive * up + 0.15) - np.tanh(0.15)
+    up = Pedalboard([HighpassFilter(90), LowpassFilter(7500)])(up[None, :].astype(np.float32), sr)[0]
+    up = np.tanh(2.2 * up)
+    up = Pedalboard([LowpassFilter(8000)])(up[None, :].astype(np.float32), sr)[0]
+    up = up / (1 + np.abs(1.4 * up)) * 1.4
+    up = smooth(up[None, :].astype(np.float32), sr)[0]
+    y = up[::OS].astype(np.float32)
+    tone_and_cab = Pedalboard([
+        LowShelfFilter(120, 2.0), PeakFilter(500, -2.5, 1.0), HighShelfFilter(3200, 1.5),  # tone stack
+        HighpassFilter(80), PeakFilter(110, 3.0, 1.2), PeakFilter(2400, 3.0, 1.4),          # the cabinet
+        LowpassFilter(5500), LowpassFilter(5500), PeakFilter(4200, -4.0, 2.0),
+        Compressor(threshold_db=-16, ratio=3, attack_ms=12, release_ms=140),
+    ])
+    return tone_and_cab(y[None, :], SR)[0]
+
+
+def rock_note(root: int, regions, mute: bool, drive: float | None = None) -> np.ndarray:
+    seconds = 0.45 if mute else 2.6
+    takes = []
+    for side, (take, cents, spread) in enumerate([(0, -4, 8), (1, 5, 11)]):
+        di = rock_chord(root, regions, take, cents, seconds, spread)
+        if mute:
+            # Palm mute: the hand on the bridge damps the highs and the ring.
+            di = Pedalboard([LowpassFilter(1100)])(di[None, :].astype(np.float32), SR)[0]
+            n = len(di)
+            di = di * np.exp(-np.arange(n) / (0.09 * SR))
+        else:
+            fade = int(0.25 * SR)
+            di[-fade:] *= np.linspace(1, 0, fade)
+        takes.append(amp(di, drive if drive is not None else (7.0 if mute else 9.0)))
+    n = max(len(t) for t in takes)
+    lr = np.vstack([np.pad(t, (0, n - len(t))) for t in takes])
+    room = Reverb(room_size=0.2, damping=0.6, wet_level=0.07, dry_level=0.95, width=1.0)
+    return room(lr.astype(np.float32), SR)
+
+
+# Rock's bass (Task 161; the user: "bass line sounds cheap"): Karoryfer Growlybass (CC0), a Squier
+# Jazz bass recorded direct, "to be used with an amp simulator" (docs/web/snd-sfzinstruments-basses.txt),
+# its forte layer. A rock bass keeps its low end clean and puts the grit in the mids and highs
+# (docs/web/rock-izotope-6-tips-rock-roll.txt); Novoselic's tone "crunchy and warm, with sufficient
+# top to give it definition" (docs/web/grunge-guitarworld-5-nirvana-bass.txt): the lows under 220 Hz
+# dry, a parallel band from 220 Hz driven through a soft clipper and a cabinet's low-pass, then a mid
+# bump for definition and a compressor. The pack names notes an octave up (its e2 = our E1, MIDI 28).
+def growly_regions() -> list[tuple[int, list[Path]]]:
+    import re
+    base = REAL / 'growlybass' / 'Growlybass'
+    sfz = (base / 'growlybass_clean.sfz').read_text()
+    out = {}
+    for group in sfz.split('<group>')[1:]:
+        m = re.search(r'pitch_keycenter=(\d+)', group)
+        takes = [base / t.replace('\\', '/') for t in re.findall(r'sample=(sustain\\\S+_f_rr\d\.wav)', group)]
+        if m and takes:
+            out[int(m[1]) - 12] = takes
+    return sorted(out.items())
+
+
+def rock_bass(note: int, regions) -> np.ndarray:
+    centre, takes = min(regions, key=lambda r: abs(r[0] - note))
+    x = trim(load_audio(takes[0]))[:, :int(1.6 * SR)]
+    x = repitch(x, (note - centre) * 100).mean(axis=0).astype(np.float32)
+    fade = int(0.12 * SR)
+    x[-fade:] *= np.linspace(1, 0, fade)
+    x = x / max(float(np.abs(x).max()), 1e-6)
+    low = Pedalboard([LowpassFilter(220), LowpassFilter(220)])(x[None, :], SR)[0]
+    band = Pedalboard([HighpassFilter(220), HighpassFilter(220)])(x[None, :], SR)[0]
+    band = np.tanh(4.0 * band / max(float(np.abs(band).max()), 1e-6)).astype(np.float32)
+    band = Pedalboard([LowpassFilter(4500), PeakFilter(1200, 2.0, 1.0)])(band[None, :], SR)[0]
+    y = low / max(float(np.abs(low).max()), 1e-6) + 0.45 * band
+    y = Pedalboard([HighpassFilter(35), PeakFilter(800, 2.5, 1.0),
+                    Compressor(threshold_db=-18, ratio=4, attack_ms=8, release_ms=90)])(y[None, :].astype(np.float32), SR)[0]
+    return np.vstack([y, y])
+
+
+def render_rock(manifest: dict) -> int:
+    regions = rock_regions()
+    total = 0
+    (OUT / 'rockbass').mkdir(exist_ok=True)
+    for old in (OUT / 'rockbass').glob('*.m4a'):
+        old.unlink()
+    growly = growly_regions()
+    bass_notes = list(range(28, 56, 3))
+    for m in bass_notes:
+        x = normalize(trim(fx([Limiter(threshold_db=-1)], rock_bass(m, growly))), -3.0)
+        total += write(x, OUT / 'rockbass' / f'{m}.m4a', False, 80)
+    manifest['instruments']['rockbass'] = bass_notes
+    print(f'rockbass: {len(bass_notes)} notes')
+    for name, mute, drive in (('rockgtr', False, 9.0), ('rockmute', True, 7.0), ('rockcrunch', False, 2.5)):
+        (OUT / name).mkdir(exist_ok=True)
+        for old in (OUT / name).glob('*.m4a'):
+            old.unlink()
+        roots = list(range(40, 52))
+        for r in roots:
+            x = normalize(trim(fx([Limiter(threshold_db=-1)], rock_note(r, regions, mute, drive))), -3.0)
+            total += write(x, OUT / name / f'{r}.m4a', True, 96)
+        manifest['instruments'][name] = roots
+        print(f'{name}: {len(roots)} chords')
+    return total
+
+
+# Disko's bass, a bit more synth (2026-12-21, the user: "make the bass sound a bit more like synth,
+# just a bit"): the dance band's electric bass (GS 33) with our synth bass mixed under it at about
+# -10 dB, before the bass's own chain, so they sound as one instrument: the plucked attack and the
+# finger tone stay, a round saw-and-square body joins under them (layering a synth with the
+# electric bass, docs/web/bass-premierguitar-layering.txt). One instrument, not two lanes, so the
+# bass's every pattern and variation carries it.
+def disco_bass(note: int) -> np.ndarray:
+    electric = stereo(render_sf(33, note, 1.1, 0.25))
+    synth = stereo(synth_bass(note))
+    n = max(electric.shape[1], synth.shape[1])
+    pad = lambda x: np.pad(x, ((0, 0), (0, n - x.shape[1])))
+    e, sy = pad(electric), pad(synth)
+    # The synth at -10 dB of the electric's peak level.
+    sy = sy * (np.abs(e).max() / max(np.abs(sy).max(), 1e-6)) * 10 ** (-10 / 20)
+    return e + sy
+
+
+def render_disco_bass(manifest: dict) -> int:
+    notes, _, chain, peak, st, kbps = INSTRUMENTS['bass']
+    total, files = 0, []
+    for m in notes:
+        x = normalize(trim(fx(chain + [Limiter(threshold_db=-1)], disco_bass(m))), peak)
+        total += write(x, OUT / 'discobass' / f'{m}.m4a', st, kbps)
+        files.append(m)
+    manifest['instruments']['discobass'] = files
+    print(f'discobass: {len(files)} notes')
     return total
 
 
 def main() -> None:
     import sys
+    if '--rock' in sys.argv:
+        # Only Rock's amped guitars (Task 161); every other file stays as it is.
+        manifest = json.loads((OUT / 'manifest.json').read_text())
+        render_rock(manifest)
+        manifest['bytes'] = sum(f.stat().st_size for f in OUT.rglob('*.m4a'))
+        (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
+        print(f"{manifest['bytes'] / 1e6:.2f} MB in {OUT.relative_to(ROOT)}")
+        subprocess.run(['node', str(ROOT / 'scripts' / 'sound-files.mjs')], check=True)
+        return
     if '--real' in sys.argv:
         # Only the recorded instruments; every other file stays as it is.
         manifest = json.loads((OUT / 'manifest.json').read_text())
@@ -647,6 +983,25 @@ def main() -> None:
         manifest['bytes'] = sum(f.stat().st_size for f in OUT.rglob('*.m4a'))
         (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
         print(f"{manifest['bytes'] / 1e6:.2f} MB in {OUT.relative_to(ROOT)}")
+        subprocess.run(['node', str(ROOT / 'scripts' / 'sound-files.mjs')], check=True)
+        return
+    if '--discobass' in sys.argv:
+        # Only Disko's blended bass; every other file stays as it is.
+        manifest = json.loads((OUT / 'manifest.json').read_text())
+        (OUT / 'discobass').mkdir(exist_ok=True)
+        render_disco_bass(manifest)
+        manifest['bytes'] = sum(f.stat().st_size for f in OUT.rglob('*.m4a'))
+        (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
+        subprocess.run(['node', str(ROOT / 'scripts' / 'sound-files.mjs')], check=True)
+        return
+    if '--pads' in sys.argv:
+        # Only the junopad and voxpad; every other file stays as it is.
+        manifest = json.loads((OUT / 'manifest.json').read_text())
+        for name in INSTRUMENTS_PADS:
+            (OUT / name).mkdir(exist_ok=True)
+        render_acoustic(manifest, INSTRUMENTS_PADS, {})
+        manifest['bytes'] = sum(f.stat().st_size for f in OUT.rglob('*.m4a'))
+        (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
         subprocess.run(['node', str(ROOT / 'scripts' / 'sound-files.mjs')], check=True)
         return
     if '--hats' in sys.argv:
@@ -706,7 +1061,9 @@ def main() -> None:
     for old in OUT.rglob('*.m4a'):
         old.unlink()
     manifest: dict = {'instruments': {}, 'drums': {}, 'bytes': 0}
-    total = render_acoustic(manifest) + render_acoustic(manifest, INSTRUMENTS_XMAS, KIT_XMAS) + render_acoustic(manifest, INSTRUMENTS_CLASSIC, {})
+    for name in INSTRUMENTS_PADS:
+        (OUT / name).mkdir(exist_ok=True)
+    total = render_acoustic(manifest) + render_acoustic(manifest, INSTRUMENTS_XMAS, KIT_XMAS) + render_acoustic(manifest, INSTRUMENTS_CLASSIC, {}) + render_acoustic(manifest, INSTRUMENTS_PADS, {})
     total += render_hats(manifest)
     for name, (notes, make, chain, peak, st, kbps) in INSTRUMENTS.items():
         files = []
@@ -716,6 +1073,8 @@ def main() -> None:
             files.append(m)
         manifest['instruments'][name] = files
         print(f'{name}: {len(files)} notes')
+    (OUT / 'discobass').mkdir(exist_ok=True)
+    total += render_disco_bass(manifest)
     raw_dir = CRATE / 'h2o808'
     raw_dir.mkdir(parents=True, exist_ok=True)
     for name, (src, chain, peak) in DRUMS.items():

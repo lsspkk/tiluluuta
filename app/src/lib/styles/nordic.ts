@@ -11,7 +11,7 @@ import type { StyleId } from './styles'
 import { LEADS, endingPart, lane, withAlts } from './laneKit'
 import { leadAlts, moveAlts } from './moves'
 import type { HistoryStep } from './history'
-import { TASK100_REWRITE, TASK119_POLSKA_DRONE, TASK120_POLSKA_SOUND, TASK127_IRISH_GUITAR } from './history'
+import { TASK100_REWRITE, TASK119_POLSKA_DRONE, TASK120_POLSKA_SOUND, TASK127_IRISH_GUITAR, TASK135_WALTZ } from './history'
 
 const FROM_CARD: HistoryStep = { code: 'from-card', date: '2026-12-06', task: 'Task 14', note: 'the Nordic dance cards', sources: ['docs/patterns/recommended.md'] }
 
@@ -20,28 +20,53 @@ const FROM_CARD: HistoryStep = { code: 'from-card', date: '2026-12-06', task: 'T
 // bar (genres.yaml waltz). The guitar's "pah"s, an accordion's in the chorus and a mandolin's 8ths.
 
 const PV_BASS = withAlts(lane({ 1: 92, 5: 82 }, '1...........', '5...........'), [...moveAlts('1.......?...', { P: 2, H: 1, 5: 2 })])
+
+/**
+ * The guitar (Task 135, the user: "pelimannivalssi would need this new guitar style there"): a
+ * guitar's shapes and strum as in Polska (Task 123), strums on 2 and 3 ringing with the rhythm, the
+ * 3 lighter. The spice now and then (feel.yaml waltz-spice): a light upstroke on the and of 3 into
+ * the next 1, the 3 left out so the 2 rings, a light push on the and of 2. Velocities x 0.92 for
+ * the guitar's six strings, the light strums x 0.75 more (Polska's levels).
+ */
+const PV_GUITAR = (x: number, g: number) => ({
+  inst: 'steelgtr',
+  lane: withAlts(lane({ x: Math.round(x * 0.92), g: Math.round(g * 0.92 * 0.75) }, '....x...g...'), [
+    { id: 'turn', steps: '....x...x.g.', weight: 2 },
+    { id: 'no3', steps: '....x.......', weight: 1 },
+    { id: 'push', steps: '....x.g.x...', weight: 1 },
+    ...leadAlts('....x...n...', LEADS),
+  ]),
+  len: 0.3, ring: 0.9, guitar: true,
+})
+/** The mandolin's double stops on 2 and 3, as in Polska (no running 8ths), a pickup now and then. */
+const PV_MANDOLIN = withAlts(lane({ 2: 42 }, '....2...2...'), [{ id: 'pickup', steps: '....2...2.2.', weight: 2 }])
+
 const PELIMANNIVALSSI: FunStyle = {
   id: 'pelimannivalssi',
-  history: [FROM_CARD, ...TASK100_REWRITE],
+  history: [FROM_CARD, ...TASK100_REWRITE, TASK135_WALTZ],
   time: '3/4',
   bpm: 92,
   voicing: 'triad',
   syncopate: false,
+  // The spinning wheel (Task 135, feel.yaml waltz-beats dance): beat 2 early; a player's small
+  // unevenness as in Polska.
+  beatMap: [0, 0.305, 0.67],
+  human: { vol: 0.08, skip: 0, time: 0.025 },
   parts: {
-    intro: { drums: {}, bass: { inst: 'upright', lane: lane({ 1: 80 }, '1...........'), len: 1.6 }, chords: [{ inst: 'steelgtr', lane: lane({ x: 50 }, '....x...x...'), len: 0.35, top: 3 }], pump: 0 },
+    intro: { drums: {}, bass: { inst: 'upright', lane: lane({ 1: 80 }, '1...........'), len: 1.6 }, chords: [{ inst: 'steelgtr', lane: lane({ x: 46, g: 32 }, '....x...g...'), len: 0.3, ring: 0.9, guitar: true }], pump: 0 },
     verse: {
       drums: { hatPedal: lane({ x: 34 }, '....x...x...') },
       bass: { inst: 'upright', lane: PV_BASS, len: 1.6 },
-      chords: [{ inst: 'steelgtr', lane: withAlts(lane({ x: 58, g: 50 }, '....x...g...'), [...leadAlts('....x...n...', LEADS)]), len: 0.35, top: 3 }],
+      chords: [PV_GUITAR(58, 50)],
       pump: 0,
     },
     chorus: {
       drums: { kickSoft: lane({ x: 50 }, 'x...........'), brush: lane({ x: 36, g: 26 }, '....x...g...') },
       bass: { inst: 'upright', lane: PV_BASS, len: 1.6 },
       chords: [
-        { inst: 'steelgtr', lane: lane({ x: 62, g: 52 }, '....x...g...'), len: 0.35, top: 3 },
+        PV_GUITAR(62, 52),
         { inst: 'accordion', lane: withAlts(lane({ x: 56, g: 48 }, '....x...g...'), [...leadAlts('....x...n...', LEADS)]), len: 0.35 },
-        { inst: 'mandolin', lane: lane({ a: 44 }, 'a.a.a.a.a.a.'), len: 0.2, octave: 12 },
+        { inst: 'mandolin', lane: PV_MANDOLIN, len: 0.2, octave: 12 },
       ],
       pump: 0,
     },
@@ -55,11 +80,14 @@ const PELIMANNIVALSSI: FunStyle = {
 
 const HIDASVALSSI: FunStyle = {
   id: 'hidasvalssi',
-  history: [FROM_CARD, ...TASK100_REWRITE],
+  history: [FROM_CARD, ...TASK100_REWRITE, TASK135_WALTZ],
   time: '3/4',
   bpm: 80,
   voicing: 'seventh',
   syncopate: false,
+  // A slow waltz leans less (Task 135, feel.yaml waltz-beats slow).
+  beatMap: [0, 0.315, 0.665],
+  human: { vol: 0.06, skip: 0, time: 0.02 },
   parts: {
     intro: { drums: {}, chords: [{ inst: 'accordion', lane: lane({ h: 40 }, 'h'), len: 2.9 }], pump: 0 },
     verse: {
@@ -67,7 +95,7 @@ const HIDASVALSSI: FunStyle = {
       bass: { inst: 'upright', lane: withAlts(lane({ 1: 84, 5: 74 }, '1...........', '5...........'), [...moveAlts('1.......?...', { 5: 2, P: 2 })]), len: 2.7 },
       chords: [
         { inst: 'accordion', lane: lane({ h: 42 }, 'h'), len: 2.9 },
-        { inst: 'steelgtr', lane: withAlts(lane({ a: 48 }, 'a.a.a.a.a.a.'), [...leadAlts('a.a.a.a.a.a.', LEADS)]), len: 0.8 },
+        { inst: 'steelgtr', lane: withAlts(lane({ a: 48 }, 'a.a.a.a.a.a.'), [{ id: 'rest-on-3', steps: 'a.a.a.a.a...', weight: 2 }, ...leadAlts('a.a.a.a.a.a.', LEADS)]), len: 0.8 },
       ],
       pump: 0,
     },

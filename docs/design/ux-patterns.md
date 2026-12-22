@@ -134,6 +134,7 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 | Player: open / close the tempo panel | `ChevronUp` / `ChevronDown` | the tempo number and "Tempo" |
 | Tempo panel: tap tempo | `Hand` | Napauta |
 | Tempo panel: steps | (no icon) | −10, −1, +1, +10 |
+| Tempo panel: back to the style's tempo | `RotateCcw` | Tyylin tempo 80 |
 | Player: open / close the style panel | `Drum` | Tyyli |
 | Player: where-are-we marker look | `Sparkles` | Pallo / Valot / Väri |
 | Play / stop | `Play` / `Square`, filled | (icon only, aria-label Soita / Lopeta) |
@@ -169,6 +170,13 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 - The songbook entry (Task 93): a tonal row at the end of the list, `h-14`, `LibraryBig` + "Sointulappuja
   netistä" (the user's words), so the bottom bar keeps its two buttons and the one filled button stays
   "Uusi kappale" (B1). Shown also when the list is empty, right under the empty text.
+- The dev link (the user, 2026-12-20: "only on localhost … can be technical lists"): on the dev
+  server only (`__APP_DEV__`), an icon button `FlaskConical` sits in the header before Tietoa
+  (44 px, `text-ink-muted`, label "Kehitys"). It opens the Kehitys screen (`#/kehitys`): a plain
+  technical list in sections, rows `h-11`, an icon and the name, a short grey line under it. The
+  listening room's topics (links to `/listen.html#<topic>`, from the lab's topic list, so a new
+  topic shows up by itself) and the app's own tools (Kuviopaja, Tyylistudio). The published app
+  never shows the button and never ships the screen.
 
 ### Sointulappuja netistä (the songbook, Task 93)
 - Three levels on one screen, each its own address and history step (N7): `#/kokoelmat` the
@@ -233,6 +241,25 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 - Both rounds stay enabled; a part with no chords in round 2 says so, with a button to round 1.
 - Action panel, round 2: previous / next chord, then the quality grid (duuri, molli, 7, maj7, m7,
   dim, sus4).
+- Round 3, Lisää (Task 98, 2026-12-20): the chart kinds and the bass note, for the selected chord,
+  without touching rounds 1 and 2 (the user: "should not mess up the process of easy chord chart
+  making"). The segmented control gets a third option, `Lisää`, after Sävelet and Soinnut; nothing
+  leads into it, so a child who never opens it never passes it (principle 5, progressive
+  disclosure). It works like round 2: the same sheet and selection, the prev / next row with the
+  chord's symbol, every tap plays the chord (principle 1). Under it:
+  - The extra kinds of the chord's family, as keys labelled with the whole symbol (`C9`, `C6/9`,
+    `Cm7♭5`), `grid-cols-4 h-11`, the chosen one filled: a major-family chord (duuri, 7, maj7,
+    sus4 and their extras) shows sus2, 7sus4, 6, 6/9, add9, maj9, 9, 13, 7♭9, 7♯9, aug; a
+    minor-family one (molli, m7, dim and their extras) m6, m9, m(maj7), m7♭5, dim7. The family
+    is changed in round 2. Like iReal Pro, the common kinds are on the keypad and the rest behind
+    one key ([ireal-editor-buttons](../web/ireal-editor-buttons.txt)).
+  - The bass note: a small label `Basso`, then the 12 note keys in the root colours, labelled
+    `/E`, `/G` (`grid-cols-6 h-11`, as round 1's keypad). The key of the chord's own root means no
+    slash bass; the chosen bass key has a ring.
+  - Round 2 with an extra kind: no kind key is filled; tapping one replaces the extra kind (the
+    bass note stays). The sheet and the header show the whole symbol (`C9/E`) in every round.
+  - The panel is about as tall as round 1's (19 rem padding below the sheet).
+  - On a laptop the keyboard grid (Task 95) takes any symbol typed; this round is the phone's way.
 
 ### Soinnut on a laptop: the keyboard grid (Task 95)
 Sources: MuseScore's chord symbol entry (Space moves to the next beat,
@@ -384,6 +411,13 @@ and the lab buttons did not show the genres at all. Research: [style-picker.md](
     buttons with the number as their word (B4: "−10" says more than a chevron); small steps
     by stepper, big jumps by the slider or tap ([apple-hig-steppers](../web/apple-hig-steppers.txt)).
     The middle is tap tempo: a `Hand` icon and "Napauta", showing "2/4" while the taps are counted.
+  - The style's tempo (Task 156, the user 2026-12-20: "if i choose a style, the tempo gets
+    optimized for that style"): choosing a style for the whole song (here or on Tyyli) sets the
+    tempo the style was written for, as long as the child has not set a tempo by hand (the slider,
+    a step or tap tempo mark the song's tempo as the child's). Once set by hand, a style change
+    keeps it, and a third row appears in this panel, only while the tempo differs from the style's:
+    one tonal `h-11` button across the panel, `RotateCcw` and "Tyylin tempo 80". Tapping it puts the
+    style's tempo back and hands the tempo to the style again.
   - The panel stays open until closed, also across play and stop.
 - Style panel (Task 30, 2026-12-08; the pads rebuilt by Task 63, 2026-12-10): the same kind of
   nonmodal panel in the same place, so the sheet stays in view while the child changes the style

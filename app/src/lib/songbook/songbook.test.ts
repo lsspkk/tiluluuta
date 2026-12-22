@@ -13,10 +13,10 @@ describe('readChord', () => {
     expect(readChord('D#dim').chord).toEqual({ root: 3, quality: 'dim' })
     expect(readChord('Ebmaj7').chord).toEqual({ root: 3, quality: 'maj7' })
   })
-  it('plays a simpler chord for what the app lacks, and says so', () => {
-    expect(readChord('C6')).toEqual({ chord: { root: 0, quality: 'maj' }, exact: false })
-    expect(readChord('Am7b5')).toEqual({ chord: { root: 9, quality: 'dim' }, exact: false })
-    expect(readChord('C/E')).toEqual({ chord: { root: 0, quality: 'maj' }, exact: false })
+  it('reads the chart kinds, and keeps a slash bass marked as played simpler (Task 96)', () => {
+    expect(readChord('C6')).toEqual({ chord: { root: 0, quality: '6' }, exact: true })
+    expect(readChord('Am7b5')).toEqual({ chord: { root: 9, quality: 'm7b5' }, exact: true })
+    expect(readChord('C/E')).toEqual({ chord: { root: 0, quality: 'maj', bass: 4 }, exact: false })
   })
   it('refuses a bare B and unknown kinds', () => {
     expect(() => readChord('B')).toThrow()

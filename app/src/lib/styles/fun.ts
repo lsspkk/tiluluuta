@@ -16,7 +16,8 @@
  * step below, ^ the scale step above, D its fifth above.
  * T (bass) and N (chords): the next chord anticipated and tied over the change (not struck again).
  * Chord letters: x the chord, n the next chord pushed in early, h the chord held, a one note of the
- * voicing (cycling up), t the top note only, 2 the top two notes (a double stop, Task 119).
+ * voicing (cycling up), t the top note only, 2 the top two notes (a double stop, Task 119), s and b
+ * the chord a half step above or below, sliding into it on the next hit (Task 165, jazz.yaml comping.slide).
  * Drone letters (Task 119, docs/theory-book/harmony.yaml drone): o the key's drone alone (its 1 and
  * 5, low, as open strings), O the drone with the chord's top two notes over it. A pattern holding o
  * or O is a drone pattern: it plays only in a drone section (an A or B part drawn as one, about one
@@ -28,7 +29,7 @@
  * patterns of weight `weight` (5 if unset).
  */
 import type { AnyLead, VoicingKind } from '../theory/voicing'
-import type { BassRegister, DrumName, Groove, GrooveNote, GrooveTrack, Humanize, Variants } from './groove'
+import type { BassRegister, DrumEcho, DrumName, Groove, GrooveNote, GrooveTrack, Humanize, Variants } from './groove'
 import type { Mask, Pattern } from './pick'
 import { ACOUSTIC_STYLES } from './acoustic'
 import { CHRISTMAS_STYLES } from './christmas'
@@ -37,11 +38,12 @@ import { JAZZ_STYLES } from './jazz'
 import { COUNTRYFOLK_STYLES } from './countryfolk'
 import { OLDTIME_STYLES } from './oldtime'
 import { NORDIC_STYLES } from './nordic'
-import { leadAlts, lineAlts, moveAlts } from './moves'
+import { leadAlts, moveAlts } from './moves'
 import { syncopations } from '../theory/rhythm'
 import type { HistoryStep } from './history'
 import { lookOf } from './families'
 import { kitHit } from './kits'
+import type { Phase } from './phases'
 
 /** An alternative to a lane's bars, picked per chord span or bar (Task 55). */
 export interface LanePattern {
@@ -58,6 +60,8 @@ export interface LanePattern {
   /** A drone pattern (Task 122): it plays only in a drone section, over the bass's drone. A pattern
    * holding the drone letters o or O is one without this label. */
   drone?: boolean
+  /** A line's energy phase (Task 136): it plays only in a part of that phase (lib/styles/phases.ts). */
+  phase?: Phase
 }
 /** `gain`: the lane's volume in dB (the style studio, 0 or missing = as the style has it). */
 export interface Lane {
@@ -114,10 +118,22 @@ export interface ChordLane {
    * a light decoration (g) keeps `len`. Without it every hit lasts `len`.
    */
   ring?: number
+  /** A guitar's chords ring until the pick strikes the strings again, no hand damping (Task 157). */
+  ringOut?: boolean
+  /** A guitar's strum sweep against the measured one (Task 157): under 1 quicker and steadier. */
+  sweep?: number
 }
+/**
+ * A melodic line on a high instrument (Task 136: the flute): one note at a time, played by the
+ * bass's letters (1 3 5 8, P H Q, scale steps) in its register, the notes ringing up to the next
+ * one, never over it. `second`: a second voice a sixth below (lib/theory/sixths.ts).
+ */
+export interface LineLane extends BassLane { second?: 'sixth'; smooth?: boolean }
 export interface PartLanes {
   drums: Partial<Record<FunDrum, Lane>>
   bass?: BassLane
+  /** Melodic lines (Task 136). */
+  lines?: LineLane[]
   chords: ChordLane[]
   pump: number
   /** `always`: the part drones throughout, whatever the odds (a drone intro, Task 120). */
@@ -170,10 +186,14 @@ export interface FunStyle {
   syncopate?: boolean
   /** Drone sections (Task 119): an A or B part may play its drone patterns (letters o, O). */
   drone?: boolean
+  /** Variety (Task 144): a bass or chord pattern tires for a while after it played (lib/styles/pick.ts). */
+  variety?: boolean
   /** Uneven beats (Task 120, lib/styles/groove.ts Groove.beatMap). */
   beatMap?: number[]
   /** A player's small unevenness on the bass and chord lanes (Task 120): late by up to `time` beats, louder or softer by `vol`. */
   human?: Humanize
+  /** A tempo-timed echo on some drums (Task 158). */
+  echo?: DrumEcho
   /** The tempo the style was made for (the bench's tempo; not set on the song yet). */
   bpm: number
   voicing: VoicingKind
@@ -218,34 +238,56 @@ function frame(verse: PartLanes, held: ChordLane, bass?: BassLane): Pick<FunStyl
 }
 
 /**
- * Disko-pop's alternative bass figures (Task 60): Impro-Visor's `funk-disco.sty` (GPL-2.0-or-later,
- * bass and drums from Marvin Gaye's "Got to Get It Up"), its 4-beat bass rules in our letters:
- * `B4 R4. B8 A4`, `B4 R2 A4`, `B4 R4. A4+8`, `B4 R4. (X b7 8) B8 (X b7 8)`. The approach (A) is
- * rare in pop (POP909: under 3 % of chord changes, docs/research/accompaniment-data.md), so these
- * weigh less than the shipped bars (5).
+ * Diskopop's bass (Task 159, round 5; the user chose dua-fusion "mostly, and a bit of dua-space in
+ * it"): one riff per part, the old riff's start (root, ghost, octave on the 16th before 2) merged
+ * with Dua Lipa's habits, general shapes from the bonedo transcriptions: Don't Start Now's octave
+ * held over the kick's beat and a break after it, the bass in the 16ths between the kick's beats
+ * (docs/web/fun-bonedo-dont-start-now-bass.txt); Levitating's weight on 1 and 3 and the 16ths before
+ * 2 and 4 (fun-bonedo-levitating-bass.txt). Two riffs, each a band drawn per four-bar phrase:
+ * fusion (8) and space (2, fewer and longer notes, wider breaks). While the chord stays the band's
+ * riff always plays (weight 9, the A and B grooves "kinda constant, so that the rhythm and harmonic
+ * pulse from bass form riffs"); into a change the same riff with its last 16th a move that steps
+ * more than it leaps (a passing note 3, a half step under 2, the fifth 2, the root 2, the next root
+ * early 2). `_` holds the long notes; `fixed`: no rule-made syncopations on top.
  */
-const DISKO_BASS_ALTS: LanePattern[] = [
-  { id: 'iv1', steps: '1.........1.A...', weight: 2 },
-  { id: 'iv2', steps: '1...........A...', weight: 1 },
-  { id: 'iv3', steps: '1.........A.....', weight: 1 },
-  { id: 'iv4', steps: '1.........7.1.7.', weight: 3 },
-]
-/**
- * Moves into the next chord, one set per change (lib/styles/moves.ts): the shipped bar ends on the
- * next root pushed in early; in POP909's pop piano the last bass note before a change of root is
- * this chord's root (50 %) or its fifth (25 %) more often than the next root early (11–15 %), an
- * approach under 3 % (docs/research/accompaniment-data.md § 2). Weights follow those odds.
- */
-const DISKO_BASS_MOVES: LanePattern[] = [
-  ...moveAlts('1.d8.18.1.d87.8?', { 1: 4, 5: 3, p: 2 }),
-  ...moveAlts('1.d8.18.1.d87.?.', { T: 2 }),
-  ...lineAlts('1.d8.18.1.d87.#?', ['8', '5', '3'], { P: 1, H: 1 }),
-]
+const DISKO_RIFF = {
+  verse: { fusion: '1.d8__.51.d87_.p', space: '1__8__.5_.d8_..p' },
+  chorus: { fusion: '1.d8_.8d1.d8_.5p', space: '1__8_.8.1__8_.5p' },
+}
+const DISKO_RIFF_BANDS = { fusion: 8, space: 2 }
+const diskoBass = (vel: Record<string, number>, riffs: Record<'fusion' | 'space', string>): Lane => ({
+  ...lane(vel, riffs.fusion),
+  weight: 1,
+  fixed: true,
+  alts: (Object.entries(riffs) as ['fusion' | 'space', string][]).flatMap(([band, riff]) => {
+    const b = { band, bandWeight: DISKO_RIFF_BANDS[band] }
+    return [
+      { id: band, steps: riff, weight: 9, mask: { held: true }, ...b },
+      ...moveAlts(riff.slice(0, -1) + '?', { P: 3, '<': 2, 5: 2, 1: 2, p: 2 }).map((m) => ({ ...m, id: `${band}:${m.id}`, ...b })),
+    ]
+  }),
+})
 /** The e-piano into each change, one pattern per voice-leading lead (lib/theory/voicing.ts). */
 const DISKO_EP_MOVES: LanePattern[] = [
   ...leadAlts('......x........n', { near: 3, common: 2, contrary: 3, up: 1, down: 1 }),
   ...leadAlts('......x.......N.', { near: 2, contrary: 2 }, 'synk'),
 ]
+
+/**
+ * A little of Dua Lipa's Future Nostalgia in the other instruments (Task 159 round 4, kept with the
+ * fusion bass), each a variation beside the style's own bars: the e-piano's chord on 1 and the 16th
+ * push before 2, locking with the bass's octave there ("the first chord ... lands on beat one of the
+ * bar, with the second chord appearing on the 16th note push to each second beat",
+ * docs/web/fun-musicradar-dont-start-now.txt), the brass on the same push; Levitating's tight
+ * straight 8th guitar now and then; a light tambourine on the off-beats in some phrases (the
+ * pre-chorus's claps "later joined by a tambourine", the same page); a short string swell.
+ */
+const DUA_PUSH: LanePattern = { id: 'dua-push', steps: 'x..x...........n', weight: 4 }
+const DUA_TIGHT: LanePattern = { id: 'dua-tight', steps: 'x.x.x.x.x.x.xax.', weight: 2 }
+const DUA_TAMB = (v: number, none: number): Lane => ({ ...lane({ x: v }, '..x...x...x...x.'), alts: [
+  { id: 'off', steps: '..x...x...x...x.', weight: 3 },
+  { id: 'none', steps: '................', weight: none },
+] })
 
 /** funk-disco.sty's clap, second bar: `R4 X4 R4 X8 X8` (2, 4 and the "and" of 4). */
 const DISKO_CLAP_ALTS: LanePattern[] = [{ id: 'iv1', steps: '....x.......x.x.', weight: 2 }]
@@ -256,6 +298,10 @@ const DISKO: FunStyle = {
     { code: 'written-research', date: '2026-12-09', task: 'Task 52', sources: ['docs/research/fun-patterns.md'] },
     { code: 'human-ear', date: '2026-12-09', task: 'Task 52', note: 'grooves picked by ear on the listening bench (app/demo/fun.html)' },
     { code: 'variations', date: '2026-12-13', task: 'Task 60', note: 'generated, scored and picked by ear' },
+    { code: 'human-edit', date: '2026-12-21', task: 'Task 159', note: "the user's ear: the verse's last closed hat an open one, softer accents; the bass riff's first bar two octave leaps fewer (round 2: back near the old riff), moves stepping into the next root; the guitar's ticks voice-led" },
+    { code: 'compared', date: '2026-12-21', task: 'Task 159', note: "Dua Lipa merged in (general shapes): one constant bass riff per part, the old riff's start with Don't Start Now's held octave and break and Levitating's 16th pushes, a sparser riff a phrase in five; the e-piano and brass on the push before 2, tight guitar 8ths, a tambourine, a string swell", sources: ['docs/web/fun-bonedo-dont-start-now-bass.txt', 'docs/web/fun-bonedo-levitating-bass.txt', 'docs/web/fun-musicradar-dont-start-now.txt'] },
+    { code: 'human-ear', date: '2026-12-21', task: 'Task 159', note: 'dua-fusion chosen in the listening room, with a little of dua-space' },
+    { code: 'human-edit', date: '2026-12-21', task: 'Task 159', note: "the user: dua-fusion \"mostly, and a bit of dua-space in it\": the two riffs as bands per phrase (fusion 8, space 2); not yet heard together" },
   ],
   dancepop: true,
   bpm: 116,
@@ -272,12 +318,23 @@ const DISKO: FunStyle = {
         kick: FOUR(108),
         clap: { ...lane({ x: 95 }, '....x.......x...'), alts: DISKO_CLAP_ALTS },
         snare: lane({ x: 70, g: 32 }, '....x..g....x...', '....x..g....x..g'),
-        hat: lane({ x: 45, a: 80, g: 28 }, 'xgagxgagxgagxgag'),
+        // Task 159 (the user: "the last hihat of the bar is so loud. no open hihat"; "the early
+        // closed hihat is golden"): the closed hats as they were up to the last 8th, the accents a
+        // little softer; the bar's last off-beat an open hat (disco's), let ring into the next bar.
+        hat: lane({ x: 45, a: 70, g: 28 }, 'xgagxgagxgagxg..'),
+        hatOpen: { ...lane({ o: 66 }, '..............o.'), alts: [
+          { id: 'end', steps: '..............o.', weight: 6 },
+          { id: 'two', steps: '......o.......o.', weight: 1.5 },
+          { id: 'none', steps: '................', weight: 1 },
+        ] },
+        tamb: DUA_TAMB(44, 3),
       },
-      bass: { inst: 'bass', lane: { ...lane({ 1: 110, 8: 92, 7: 88, 5: 85, d: 38, p: 100 }, '1.d8.18.1.d87.8p', '.d18.18.1.58d78p'), alts: [...DISKO_BASS_ALTS, ...DISKO_BASS_MOVES] }, len: 0.22 },
+      bass: { inst: 'bass', lane: diskoBass({ 1: 108, 8: 88, 7: 84, 5: 88, 3: 84, d: 38, p: 96, P: 86, '<': 86 }, DISKO_RIFF.verse), len: 0.26 },
       chords: [
-        { inst: 'guitar', lane: lane({ x: 55, a: 85, n: 80 }, 'x.xa.xa.x.xa.x.n'), len: 0.12, top: 2, octave: 12 },
-        { inst: 'epiano', lane: { ...lane({ x: 80, n: 85 }, '......x........n'), alts: DISKO_EP_MOVES }, len: 0.5 },
+        // The guitar's ticks (the user: "golden. just if it flows better between chords"): the
+        // same ticks, the next chord's voicing chosen by voice leading (Task 159).
+        { inst: 'guitar', lane: { ...lane({ x: 55, a: 85, n: 80 }, 'x.xa.xa.x.xa.x.n'), alts: [...leadAlts('x.xa.xa.x.xa.x.n', { near: 4, common: 3, contrary: 1 }, 'tick'), DUA_TIGHT] }, len: 0.12, top: 2, octave: 12 },
+        { inst: 'epiano', lane: { ...lane({ x: 80, n: 85 }, '......x........n'), alts: [DUA_PUSH, ...DISKO_EP_MOVES] }, len: 0.5 },
       ],
       pump: 0.2,
     },
@@ -290,13 +347,14 @@ const DISKO: FunStyle = {
         hatOpen: lane({ o: 95 }, '..o...o...o...o.'),
         shaker: lane({ a: 60, x: 38 }, 'axaxaxaxaxaxaxax'),
         crash: CRASH,
+        tamb: DUA_TAMB(52, 1),
       },
-      bass: { inst: 'bass', lane: { ...lane({ 1: 115, 8: 100, 7: 92, 5: 90, d: 40, p: 105 }, '1.d8.18.1d887.8p', '.d18.18.1.58d78p'), alts: [...DISKO_BASS_ALTS, ...DISKO_BASS_MOVES] }, len: 0.22 },
+      bass: { inst: 'bass', lane: diskoBass({ 1: 114, 8: 96, 7: 90, 5: 92, 3: 90, d: 40, p: 102, P: 92, '<': 92 }, DISKO_RIFF.chorus), len: 0.24 },
       chords: [
-        { inst: 'guitar', lane: lane({ x: 55, a: 85, n: 80 }, 'x.xa.xa.x.xa.x.n'), len: 0.12, top: 2, octave: 12 },
-        { inst: 'strings', lane: lane({ x: 85 }, 'x'), len: 1.2, octave: 12 },
+        { inst: 'guitar', lane: { ...lane({ x: 55, a: 85, n: 80 }, 'x.xa.xa.x.xa.x.n'), alts: [...leadAlts('x.xa.xa.x.xa.x.n', { near: 4, common: 3, contrary: 1 }, 'tick'), DUA_TIGHT] }, len: 0.12, top: 2, octave: 12 },
+        { inst: 'strings', lane: { ...lane({ x: 85 }, 'x'), alts: [{ id: 'dua-swell', steps: '..x.............', weight: 2 }] }, len: 1.2, octave: 12 },
         { inst: 'strings', lane: lane({ h: 48 }, 'h'), len: 3.9 },
-        { inst: 'brass', lane: lane({ x: 100, n: 105 }, '......x........n', '..x...x.........'), len: 0.25 },
+        { inst: 'brass', lane: { ...lane({ x: 100, n: 105 }, '......x........n', '..x...x.........'), alts: [{ id: 'dua-push', steps: '...x..x........n', weight: 2 }] }, len: 0.25 },
       ],
       pump: 0.3,
     },
@@ -468,10 +526,13 @@ const withSyncopations = (style: FunStyle): FunStyle => {
   return { ...style, parts: { ...style.parts, verse: part(style.parts.verse), chorus: part(style.parts.chorus) } }
 }
 
+/** A style as written → as the arranger plays it: the syncopated alternatives, parts C and D. */
+export const prepareStyle = (style: FunStyle): FunStyle => withFourParts(withSyncopations(style))
+
 export const FUN_STYLES: FunStyle[] = [
   DISKO, EURO, SYNTHPOP, FUTURE, ...ACOUSTIC_STYLES, ...CHRISTMAS_STYLES,
   ...POPROCK_STYLES, ...JAZZ_STYLES, ...COUNTRYFOLK_STYLES, ...OLDTIME_STYLES, ...NORDIC_STYLES,
-].map(withSyncopations).map(withFourParts)
+].map(prepareStyle)
 
 // ---------- lanes → grooves ----------
 
@@ -503,11 +564,21 @@ function laneBars(l: Lane, bars: number, note: (ch: string, beat: number, vel: n
   return Array.from({ length: bars }, (_, b) => {
     const s = l.bars[b % l.bars.length]
     const out: GrooveNote[] = []
+    let held: { n: GrooveNote; at: number } | null = null
     for (let k = 0; k < s.length; k++) {
+      // `_` holds the note before through this step (Task 146: a long note in a fill).
+      if (s[k] === '_') {
+        if (held) held.n.len = ((k + 1) * beats) / s.length - held.at
+        continue
+      }
+      held = null
       const vel = velOf(l, s[k])
       if (!vel) continue
       const n = note(s[k], feel((k * beats) / s.length), vel)
-      if (n) out.push(n)
+      if (n) {
+        out.push(n)
+        held = { n, at: (k * beats) / s.length }
+      }
     }
     return out
   })
@@ -561,20 +632,31 @@ function lanePatterns(l: Lane, note: (ch: string, beat: number, vel: number) => 
   if (!l.alts?.length) return undefined
   const notes = (steps: string) => {
     const out: GrooveNote[] = []
+    // A pattern longer than a bar (a two-bar riff, Task 113) is 16ths like the rest, not squeezed into one bar.
+    const at = (k: number) => (steps.length > beats * grid ? k / grid : (k * beats) / Math.max(steps.length, beats * grid))
+    let held: { n: GrooveNote; at: number } | null = null
     for (let k = 0; k < steps.length; k++) {
+      // `_` holds the note before through this step (Task 146: a long note in a fill).
+      if (steps[k] === '_') {
+        if (held) held.n.len = at(k + 1) - held.at
+        continue
+      }
+      held = null
       // A letter the lane's table lacks (an approach in a bass pattern) plays at its first velocity.
       const vel = velOf(l, steps[k])
-      // A pattern longer than a bar (a two-bar riff, Task 113) is 16ths like the rest, not squeezed into one bar.
-      const n = vel ? note(steps[k], feel(steps.length > beats * grid ? k / grid : (k * beats) / Math.max(steps.length, beats * grid)), vel) : null
-      if (n) out.push(n)
+      const n = vel ? note(steps[k], feel(at(k)), vel) : null
+      if (n) {
+        out.push(n)
+        held = { n, at: at(k) }
+      }
     }
     return out
   }
   // A pattern holding a drone letter (o, O) is a drone pattern: it plays only in a drone section (Task 119).
   const drone = (steps: string, label?: boolean) => (label || /[oO]/.test(steps) ? { drone: true } : {})
-  const own = l.bars.map((steps, b) => ({ id: `bar${b}`, beats, weight: l.weight ?? 5, notes: notes(steps), ...drone(steps) }))
+  const own = l.bars.map((steps, b) => ({ id: `bar${b}`, beats, weight: l.weight ?? 5, notes: notes(steps), ...drone(steps), ...(l.bars.length > 1 ? { ownBar: { index: b, of: l.bars.length } } : {}) }))
   return [...own, ...l.alts.map((a) => ({
-    id: a.id, beats: a.steps.length / grid, weight: a.weight, mask: a.mask, band: a.band, bandWeight: a.bandWeight, ...drone(a.steps, a.drone),
+    id: a.id, beats: a.steps.length / grid, weight: a.weight, mask: a.mask, band: a.band, bandWeight: a.bandWeight, ...drone(a.steps, a.drone), ...(a.phase ? { phase: a.phase } : {}),
     notes: a.lead ? notes(a.steps).map((n) => ({ ...n, lead: a.lead })) : notes(a.steps),
   }))]
 }
@@ -587,7 +669,7 @@ export const beatsOfStyle = (style: FunStyle): 2 | 3 | 4 => (style.time === '3/4
 
 /** One part of a style as a groove for the arranger (a bar of `beatsOfStyle`). */
 export function partGroove(style: FunStyle, part: PartLanes): Groove {
-  const lanes = [...Object.values(part.drums), ...(part.bass ? [part.bass.lane] : []), ...part.chords.map((c) => c.lane)]
+  const lanes = [...Object.values(part.drums), ...(part.bass ? [part.bass.lane] : []), ...(part.lines ?? []).map((l) => l.lane), ...part.chords.map((c) => c.lane)]
   const bars = lanes.reduce((n, l) => lcm(n, l.bars.length), 1)
   const tracks: GrooveTrack[] = []
   const feel = feelOf(style)
@@ -599,22 +681,28 @@ export function partGroove(style: FunStyle, part: PartLanes): Groove {
     const hit = (_: string, beat: number, vel: number) => ({ beat, len: 0, vel })
     tracks.push({ role: 'drums', drum: DRUM_OF[name] ?? (name as DrumName), fun, human: STILL, bars: laneBars(l, bars, hit, feel, B), patterns: lanePatterns(l, hit, feel, B, G) })
   }
-  if (part.bass) {
-    const { inst, len } = part.bass
-    const level = style.bassLevel ?? 1
+  /** A line by the bass's letters: the bass itself, or a melodic line (Task 136). */
+  const lineTrack = (b: LineLane, isBass: boolean): GrooveTrack => {
+    const { inst, len } = b
+    const level = isBass ? (style.bassLevel ?? 1) : 1
     const note = (ch: string, beat: number, vel: number) => ({ beat, vel: Math.round(vel * level), len: ch === 'd' ? DEAD_NOTE_LEN : len, deg: BASS_DEG[ch] ?? '1', ...(ch === 'T' ? { tie: true } : {}) })
-    const lines = laneBars(part.bass.lane, bars, note, feel, B)
-    const art = part.bass.articulation
-    const patterns = lanePatterns(part.bass.lane, note, feel, B, G)
-    const accent = part.bass.kickAccent ? { beats: kickBeats(part, B), by: part.bass.kickAccent } : undefined
-    tracks.push({
+    const lines = laneBars(b.lane, bars, note, feel, B)
+    const art = b.articulation
+    const patterns = lanePatterns(b.lane, note, feel, B, G)
+    const accent = b.kickAccent ? { beats: kickBeats(part, B), by: b.kickAccent } : undefined
+    return {
       role: 'bass', fun: inst, human: STILL,
       bars: art ? articulate(lines, art, B) : lines,
       patterns: art && patterns ? patterns.map((p) => ({ ...p, notes: ringLengths(p.notes, art, p.beats) })) : patterns,
       ...(accent?.beats.length ? { accent } : {}),
-      ...(part.bass.register ? { register: part.bass.register } : {}),
-    })
+      ...(b.register ? { register: b.register } : {}),
+      ...(b.second ? { second: b.second } : {}),
+      ...(b.smooth ? { smooth: true } : {}),
+      ...(style.variety ? { variety: true } : {}),
+    }
   }
+  if (part.bass) tracks.push(lineTrack(part.bass, true))
+  for (const l of part.lines ?? []) tracks.push(lineTrack(l, false))
   for (const c of part.chords) {
     const note = (ch: string, beat: number, vel: number) => ({
       beat, vel, len: ch === 'o' || ch === 'O' ? (c.droneLen ?? c.len) : c.ring && ch !== 'g' ? RING : c.len,
@@ -622,11 +710,12 @@ export function partGroove(style: FunStyle, part: PartLanes): Groove {
       ...(c.top ? { top: c.top } : {}),
       ...(ch === 'n' ? { next: true } : ch === 'N' ? { next: true, tie: true } : ch === 'a' ? { arp: true } : ch === 'h' ? { held: true } : ch === 't' ? { top: 1 } : {}),
       ...(ch === '2' ? { top: 2 } : ch === 'o' ? { drone: 'alone' as const } : ch === 'O' ? { drone: 'under' as const } : {}),
+      ...(ch === 's' ? { shift: 1 } : ch === 'b' ? { shift: -1 } : {}),
     })
     const chordBars = laneBars(c.lane, bars, note, feel, B)
     const chordPatterns = lanePatterns(c.lane, note, feel, B, G)
     tracks.push({
-      role: 'piano', fun: c.inst, voicing: c.voicing ?? style.voicing, octave: c.octave, strum: c.strum, human: STILL, ...(c.guitar ? { guitar: true } : {}),
+      role: 'piano', fun: c.inst, voicing: c.voicing ?? style.voicing, ...(style.variety ? { variety: true } : {}), octave: c.octave, strum: c.strum, human: STILL, ...(c.guitar ? { guitar: true } : {}), ...(c.ringOut ? { ringOut: true } : {}), ...(c.sweep ? { sweep: c.sweep } : {}),
       ...(c.droneOctave ? { droneOctave: c.droneOctave } : {}),
       bars: c.ring ? chordBars.map((b) => ringChords(b, B, c.ring!)) : chordBars,
       patterns: c.ring && chordPatterns ? chordPatterns.map((p) => ({ ...p, notes: ringChords(p.notes, p.beats, c.ring!) })) : chordPatterns,

@@ -32,7 +32,9 @@ export function finnishSymbol(text: string): string {
   const t = text.trim()
   if (!t) return t
   const s = t[0].toUpperCase() + t.slice(1)
-  return s[0] === 'B' && s[1] !== 'b' && s[1] !== '♭' ? `Bb${s.slice(1)}` : s
+  const root = s[0] === 'B' && s[1] !== 'b' && s[1] !== '♭' ? `Bb${s.slice(1)}` : s
+  // The slash bass too (C/B = C over B♭; Task 96).
+  return root.replace(/\/[Bb](?![b♭])/, '/Bb')
 }
 
 /** What a typed text means: a chord, a held beat, or why it can't be read. */
@@ -40,7 +42,7 @@ export function readTyped(text: string): Typed {
   const t = text.trim()
   if (t === '.') return { kind: 'hold' }
   try {
-    const { chord, exact } = readChord(finnishSymbol(t))
+    const { chord, exact } = readChord(t, 'finnish')
     return { kind: 'chord', chord, exact }
   } catch (e) {
     return { kind: 'error', message: (e as Error).message }

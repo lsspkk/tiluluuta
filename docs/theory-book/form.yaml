@@ -25,3 +25,37 @@ energy:
   build:  { density: 0.7, register: 0, drums: rising, pedal: dominant }
   chorus: { density: 1.0, register: +12, drums: full }
   ending: { density: 0.4, cadence: authentic }
+
+# Energy phases of a melodic backing line (Task 136, the flute of Akustinen folk): each A or B part
+# plays one phase, drawn with the song's seeded random, so a song plays the same every time. The
+# user (2026-12-19): "some energy buildup phase, or resting phase even in the B-part or chorus, so
+# that its not always similar style, and then when switching to normal mode that would stay for
+# quite a long time". A backing instrument plays less than it can ("less is more", fills where the
+# singer rests, long notes otherwise) and moves when the melody holds.
+# Built: app/src/lib/styles/phases.ts reads these numbers; a lane's patterns carry their phase.
+line-phases:
+  source: [user, web:line-chiff-accompanying-songs, web:line-violet-what-is-countermelody, web:line-medium-countermelody-guide]
+  say: normal is the most likely and holds; rest and build are short departures, one part long
+  normal: { say: "chord tones on the strong beats, a passing note into the next chord, quarters and halves" }
+  rest:   { say: "long notes: a note a bar or two, a chord tone; the line breathes under the melody" }
+  build:  { say: "denser 8ths, rising, the last beat walking into the next part" }
+  # The odds that a part leaves normal, when it may (after the hold).
+  odds: { rest: 0.2, build: 0.15 }
+  # Before a chorus (the next part is B) a build is likelier.
+  build-before-chorus: 0.35
+  # After a rest or a build the line is normal again for at least this many parts.
+  hold: 2
+
+# A backing line's notes and rhythm (Task 136, the user 2026-12-20: "should avoid root ... more
+# rhythm theme there ... the flute is jumping a lot of intervals ... it should be soothing ...
+# keep busier movement in b part"). Smooth lines move by step and keep their leaps rare; between
+# chords each note goes to the octave nearest the note before. A theme's rhythm repeats so the ear
+# hears one idea, not a random line.
+# Built: app/src/lib/styles/acoustic.ts (FLUTE themes), lib/audio/arrange.ts (`smooth` lines).
+line-themes:
+  source: [user, web:line-wisseloord-countermelodies, web:vl-wiki-voice-leading, web:line-violet-what-is-countermelody]
+  tones: { strong: [3, 5], between: [2, 4], never: [1], say: "the bass has the root; a 6 over a minor chord is a half step over the 5th" }
+  motion: { step: most, leap: rare, change: nearest-octave, say: "primarily conjunct; each note flows to the next by small steps" }
+  theme: { holds: phrase, say: "one rhythm per 4-bar phrase, the pitches change bar to bar" }
+  calm:  { parts: [intro, verse], say: "halves and quarters, a dotted quarter and an 8th" }
+  busy:  { parts: [chorus], say: "8ths, the 3 + 3 + 2 lilt, long-short, a pickup after one" }

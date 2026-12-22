@@ -14,6 +14,7 @@ import { ACOUSTIC, acousticOn, PICK_NOISE, voiceOf } from './acoustic'
 import { getAudioContext } from './context'
 import { masterBus } from './masterBus'
 import type { MixRole } from './mix'
+import type { DrumEcho } from '../styles/groove'
 import { DRUMS_CHANNEL, levelGain, levelOf, type Levels } from './mix'
 import { sampleStorage } from './sampleCache'
 import { soundsUrl } from './sounds'
@@ -34,22 +35,37 @@ const RELEASE: Record<string, number> = {
   piano: 0.3, upright: 0.1, steelgtr: 0.08, mandolin: 0.06, flute: 0.15, epwarm: 0.3,
   // glockhall: its hall tail is in the sample; a long release lets it ring on.
   celesta: 0.6, glock: 0.6, glockhall: 1.5, warmpad: 0.6,
+  // The other pads (2026-12-21): released as the warm pad.
+  junopad: 0.6, voxpad: 0.6,
   tuba: 0.1, accordion: 0.12, clarinet: 0.12, nylon: 0.3, drivegtr: 0.08,
+  // Rock's amped power chords (Task 161): a quick choke, as a player's hand stops the strings.
+  rockgtr: 0.12, rockmute: 0.05, rockcrunch: 0.12, rockbass: 0.06,
+  // The clean electric guitar (2026-12-21): its echo and room are in the sample; a long release
+  // lets them ring on, as glockhall's (0.5 cut the echo off: the user heard "no effects").
+  elgtr: 1.6,
 }
 const MIN_LEN: Record<string, number> = { epiano: 0.22, pluck: 0.12, strings: 0.3, supersaw: 0.2, brass: 0.12, flute: 0.2, steelgtr: 0.05 }
 /** Level per instrument against the kick (by ear on the bench). */
 const LEVEL: Record<string, number> = {
   bass: 0.95, epiano: 0.5, guitar: 0.45, strings: 0.38, brass: 0.42, supersaw: 0.3, pluck: 0.36, synthbass: 0.8, bass808: 0.9,
+  // Disko's bass with a little synth under it (2026-12-21): normalised as the bass, so as loud.
+  discobass: 0.95,
   // The acoustic bands (M14): a first balance, not yet by ear on the phone.
   piano: 0.5, upright: 0.9, steelgtr: 0.45, mandolin: 0.35, flute: 0.38, epwarm: 0.5,
   // IndieTrip's Christmas sounds (2026-12-13): a first balance, by ear still to come.
   // Measured (Task 100): the bells and the pad were 13 dB under the piano, near inaudible; now the
   // bells 4 dB under it and the pad 6 dB under it (docs/research/mixing.md § 3). The ear decides next.
   celesta: 0.35, glock: 0.82, glockhall: 0.8, warmpad: 0.79,
+  // The other pads (2026-12-21): normalised 1 dB under the warm pad, so a little louder; the ear decides.
+  junopad: 0.85, voxpad: 0.85,
   // Task 100's instruments, from the measured loudness of each sample (docs/research/mixing.md § 3):
   // a comping instrument as loud as the piano (−14 dB), the clarinet's held top note 2 dB under it,
   // the tuba as loud as the double bass.
   tuba: 1.6, accordion: 0.6, clarinet: 0.3, nylon: 0.5, drivegtr: 0.6,
+  // Rock's amped power chords (Task 161): dense and compressed, so a little under drivegtr; the ear decides.
+  rockgtr: 0.5, rockmute: 0.45, rockcrunch: 0.5, rockbass: 0.95,
+  // Up from 0.5 (the user: it "still looses" under the e-piano's held chords); the ear decides.
+  elgtr: 0.75,
 }
 // hat: 1 (was 0.55): the GS TR-808 hat (2026-12-12) is 14 dB under the kick in its loudest 30 ms;
 // at 0.55 with a soft velocity it was some 30 dB under the kick. By ear on the phone still to come.
@@ -76,7 +92,11 @@ interface Graph {
   pump: GainNode
   /** Each instrument's fader, by name (Task 118). */
   inst: Map<string, GainNode>
+  /** The drums' echo (Task 158): a send into a tempo-timed delay with feedback, back into the drums. */
+  echo: { send: GainNode; delay: DelayNode; feedback: GainNode }
 }
+
+let echoNow: (DrumEcho & { bpm: number }) | null = null
 
 let manifest: Promise<Manifest> | null = null
 const samples = new Map<string, Map<number, AudioBuffer>>()
@@ -118,8 +138,14 @@ function getGraph(): Graph {
   bass.connect(pump)
   const piano = ctx.createGain()
   piano.connect(pump)
-  graph = { ctx, roles: { drums, bass, piano }, pump, inst: new Map() }
+  const send = ctx.createGain()
+  const delay = ctx.createDelay(2)
+  const feedback = ctx.createGain()
+  send.connect(delay).connect(feedback).connect(delay)
+  delay.connect(drums)
+  graph = { ctx, roles: { drums, bass, piano }, pump, inst: new Map(), echo: { send, delay, feedback } }
   setFunMix(mixNow)
+  applyEcho(graph)
   return graph
 }
 
@@ -312,6 +338,10 @@ function playHit(e: StartEvent) {
   const amp = g.ctx.createGain()
   amp.gain.value = ((e.velocity ?? 100) / 127) ** 1.6 * (DRUM_LEVEL[piece] ?? 0.6)
   src.connect(amp).connect(g.roles.drums)
+  if (echoNow?.pieces.includes(piece)) {
+    amp.connect(g.echo.send)
+    rollVariation(g, echoNow, time)
+  }
   src.start(time)
   keep(src)
   if (piece === 'hatOpen' || piece === 'ahatOpen') openHats.set(name, src)
@@ -352,6 +382,39 @@ function channel(g: Graph, name: string): GainNode {
     g.inst.set(name, node)
   }
   return node
+}
+
+/**
+ * Each echoed stroke moves the echo a little (the user: "the drums rolls sound mechanical. need a
+ * bit variation in that echo roll"): the repeats' spacing ±4 % and how long the roll lasts
+ * (feedback ×0.85–1.08), as a drummer's hand presses each roll a bit differently. A seeded draw
+ * from the stroke's count since the echo was set, so a song plays the same every time.
+ */
+let strokes = 0
+function rollVariation(g: Graph, e: DrumEcho & { bpm: number }, time: number) {
+  const r = (k: number) => {
+    const x = Math.sin((strokes * 2 + k) * 12.9898 + 78.233) * 43758.5453
+    return x - Math.floor(x)
+  }
+  strokes++
+  const spacing = ((e.beats * 60) / e.bpm) * (0.96 + 0.08 * r(0))
+  const feedback = Math.min(0.85, e.feedback * (0.85 + 0.23 * r(1)))
+  g.echo.delay.delayTime.setTargetAtTime(Math.min(2, spacing), time, 0.004)
+  g.echo.feedback.gain.setTargetAtTime(feedback, time, 0.004)
+}
+
+function applyEcho(g: Graph) {
+  const e = echoNow
+  g.echo.send.gain.value = e ? e.wet : 0
+  g.echo.feedback.gain.value = e ? Math.min(0.85, e.feedback) : 0
+  if (e) g.echo.delay.delayTime.value = Math.min(2, (e.beats * 60) / e.bpm)
+}
+
+/** The playing style's drum echo at this tempo (none: off). Works while playing; call again on a tempo change. */
+export function setFunEcho(echo: DrumEcho | undefined, bpm: number): void {
+  echoNow = echo ? { ...echo, bpm } : null
+  strokes = 0
+  if (graph) applyEcho(graph)
 }
 
 /** The child's levels (Soitto's faders: the kit and each instrument). Works while playing. */

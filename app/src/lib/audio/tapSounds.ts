@@ -36,7 +36,7 @@ export function previewChord(chord: Chord): void {
   const now = ac.currentTime + 0.02
   const piano = funInstrument('piano')
   pianoVoicing(chord).forEach((note, i) => piano.start({ note, time: now + i * 0.025, duration: 1.2, velocity: 80 }))
-  funInstrument('upright').start({ note: bassRoot(chord.root) + 12, time: now, duration: 1.2, velocity: 90 })
+  funInstrument('upright').start({ note: bassRoot(chord.bass ?? chord.root) + 12, time: now, duration: 1.2, velocity: 90 })
 }
 
 /** Plays one piano note (the tuner's reference tone). */

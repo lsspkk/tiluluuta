@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { useSongStore } from './songStore'
 
-export type Screen = 'laulut' | 'soinnut' | 'kappale' | 'tyyli' | 'soitto' | 'viritin' | 'tietoa' | 'paja' | 'studio' | 'kokoelmat'
+export type Screen = 'laulut' | 'soinnut' | 'kappale' | 'tyyli' | 'soitto' | 'viritin' | 'tietoa' | 'paja' | 'studio' | 'kokoelmat' | 'kehitys'
 
 /**
  * Which screen is shown, kept in the address (`#/laulu/<id>/tyyli`) so the phone's back gesture
@@ -42,7 +42,7 @@ function hashFor(screen: Screen, songId: string | null, sub: string | null): str
 function parse(hash: string): { screen: Screen; songId: string | null; sub: string | null } {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean)
   if (parts[0] === 'kokoelmat') return { screen: 'kokoelmat', songId: null, sub: parts.slice(1).join('/') || null }
-  if (parts[0] === 'viritin' || parts[0] === 'tietoa' || parts[0] === 'paja' || parts[0] === 'studio') return { screen: parts[0], songId: null, sub: null }
+  if (parts[0] === 'viritin' || parts[0] === 'tietoa' || parts[0] === 'paja' || parts[0] === 'studio' || parts[0] === 'kehitys') return { screen: parts[0], songId: null, sub: null }
   if (parts[0] === 'laulu' && parts[1]) {
     const screen = (Object.keys(SONG_PATHS) as Screen[]).find((s) => SONG_PATHS[s] === parts[2])
     if (screen) return { screen, songId: parts[1], sub: parts[3] ?? null }

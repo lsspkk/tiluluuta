@@ -1,0 +1,35 @@
+# The marches' spec (Task 168; the M19 method, docs/patterns/style-method.md § 4): what Marssi
+# (2/4) and Marssi 6/8 play, from saved pages (web:<name> = docs/web/<name>.txt) and MMA
+# (research:mma). Their candidates (app/src/lab/candidates/marssi.*.ts, marssi68.*.ts) are built by
+# it. Status: built 2026-12-22. Written from what the sources say.
+styles: [marssi, marssi68]
+
+tempo: { say: "about 120 (soldiers' steps); British 116, German a strict 114, Swedish 110-112", source: [web:march-wikipedia-march-music] }
+
+practice:
+  german-swedish: { say: "the bass drum and the low brass on the downbeats, the alto voices (peck horn, trombone) and the snare on the off-beats: oom-pah; Swedish marches share it", source: [web:march-wikipedia-march-music] }
+  countermelody: { say: "countermelodies come in on the repeat of a strain (Sousa: the piccolo's, then the trombones')", source: [web:march-wikipedia-march-music, web:march-libretexts-stars-stripes] }
+  form: { say: "strains, the first two repeated, then the trio (intro A A B B C D C' D C'')", source: [web:march-libretexts-stars-stripes] }
+
+drums:
+  must:
+    beats: { say: "the bass drum on the beats; the snare's figure with a pickup into the next bar (and a ONE)", source: [web:march-soundbrenner-rhythm, user] }
+    cymbal-with-bass-drum: { say: "in traditional marches the cymbals play the bass drum's part; the crash-boom toward the end of a strain", source: [web:march-excelcia-percussion] }
+    mma: { say: "MMA March: snare on the beats, 8ths in the fourth bar; low tom on 1, both beats in bars 3 and 4. 68March: kick on 1, snare on both groups and the last 8th, open hat on 1", source: [research:mma lib/stdlib/march.mma, research:mma lib/stdlib/68march.mma] }
+
+bass:
+  must:
+    root-fifth: { say: "the tuba root and fifth on the beats (the task's decision); MMA March1 walks every other bar", source: [user, research:mma lib/stdlib/march.mma] }
+  must-not:
+    hammer: { say: "the tuba and the afterbeats on every beat for a minute is the hammer on a nail: length rules and phrase variations (Dixie's lesson)", source: [user] }
+
+brass:
+  choice: { say: "one version keeps the brass on the afterbeats as a band; another puts them on the piano or the accordion (Task 168 decision; the user's ear picks)", source: [user] }
+
+versions:
+  marssi.mma-march: "MMA's March and March1 in their 4-bar order; the afterbeats on the piano (MMA has none)"
+  marssi.after-sousa: "brass afterbeats, the cymbal with the bass drum, crash-boom at part ends, the clarinet's countermelody in the chorus, 120"
+  marssi.after-porilaisten: "the Swedish-German practice: snare and accordion on the off-beats, strict 112"
+  marssi68.mma-68march: "MMA's 68March and 68MarchPlus: the piccolo (flute) in the chorus; the afterbeats on the piano"
+  marssi68.after-washington-post: "Sousa's 6/8 band practice: brass afterbeats, cymbal with the bass drum, the clarinet's countermelody, 116"
+  marssi68.european-band: "the German-Swedish practice in 6/8: snare and accordion on the off-beats, 112"

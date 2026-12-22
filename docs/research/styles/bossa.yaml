@@ -1,0 +1,44 @@
+# Bossa's spec (Task 163; the M19 method, docs/patterns/style-method.md § 4): what bossa nova's
+# guitar, bass, piano and drums must and must not play, from saved pages (web:<name> =
+# docs/web/<name>.txt), MMA and Impro-Visor (research:). Its candidates (app/src/lab/candidates/
+# bossa.*.ts) are built by it. Status: built 2026-12-21. Written from what the sources say.
+styles: [bossa]
+
+tempo: { range: [110, 140], say: "a relaxed samba; the code's 130 sits in it", source: [web:bossa-wikipedia, web:bossa-soundbrenner-rhythm] }
+
+feel:
+  straight: { say: "no swing: samba moves side to side, jazz front to back; the second beat (of 2/4) leans", source: [web:bossa-wikipedia] }
+  steady-pulse: { say: "the heartbeat is a steady pulse on 1 and 3 with various upbeat patterns added", source: [web:bossa-illinois-guitar] }
+
+guitar:
+  must:
+    thumb-and-fingers: { say: "the thumb a surdo on half notes (1 and 3 of 4/4), the fingers a tamborim", source: [web:bossa-wikipedia, web:bossa-illinois-guitar, web:bossa-guitarworld-basic-rhythm] }
+    basic: { say: "the basic one-bar pattern: three hits, one, two and the and of three, over the thumb's half notes", source: [web:bossa-illinois-guitar, web:bossa-wikipedia] }
+    two-bar: { say: "two-bar patterns carry a syncopation into the second bar (the swaying); Gilberto moves from the one-bar to a two-bar pattern as the record goes on", source: [web:bossa-wikipedia, web:bossa-illinois-guitar] }
+    mma: { say: "MMA BossaNova: chords on 1 2 3, the and of 3, the and of 4; then the and of 1, the and of 2, 3, 4", source: [research:mma lib/stdlib/bossanova.mma] }
+  must-not:
+    strum: { say: "never a strum: the fingers pluck the chord together", source: [web:bossa-wikipedia] }
+
+bass:
+  must:
+    root-fifth: { say: "root and fifth; the dotted quarter and 8th push; the original recording's bass is simple (1 and 3)", source: [web:bossa-talkingbass-beginners, web:bossa-discoverdoublebass-lines, research:improvisor bossa.sty] }
+    with-thumb: { say: "with a bass player the guitarist may hold the thumb or leave it out", source: [web:bossa-illinois-guitar] }
+
+piano:
+  must:
+    rootless: { say: "rootless voicings with extensions, the 6 and 9 on a major chord", source: [web:bossa-pianogroove-major-grooves] }
+    patterns: { say: "a common comping pattern from the downbeat and its reverse from the upbeat; 16th ghost notes; both hands in one rhythm keep it tight; the guitar's figure works on the piano", source: [web:bossa-pianogroove-major-grooves, web:latin-yamaha-rhythms] }
+    no-pedal: { say: "no sustain pedal: it blurs the bass line's rhythm", source: [web:latin-yamaha-rhythms] }
+
+drums:
+  must:
+    soft: { say: "soft drums: cross-stick or brushes, never a busy kit (the user)", source: [user] }
+    clave-cross-stick: { say: "the cross-stick bossa clave over two bars; the kick the surdo with its pickup", source: [web:drum-britco-bossa, web:drum-musicradar-bossa, research:improvisor bossa.sty] }
+    eighths: { say: "the ride or a shaker in steady 8ths", source: [research:improvisor bossa.sty, research:mma lib/stdlib/bossanova.mma] }
+  must-not:
+    clutter: { say: "the clave and the batida both syncopate: keep one of them steady (Task 163 watch-out)", source: [user] }
+
+versions:
+  mma-bossanova: "MMA's BossaNova: the bass on the guitar's thumb, MMA's two-bar chords, cabasa, side-stick clave, kick with pickups"
+  after-ipanema: "Gilberto's batida over the thumb's half notes (one-bar in the verse, two-bar in the chorus), the record's simple bass, brushes"
+  piano-lessons: "the bossa piano lessons and Impro-Visor: rootless 6/9 chords in two bands (held / comped), the clave over the ride's 8ths, a flute answer"

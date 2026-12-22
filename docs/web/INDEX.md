@@ -539,3 +539,152 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | snd-ample-guitar-manual | 2026-12-19 | https://www.amplesound.net/en/Ample_Guitar_Manual.pdf | Ample Guitar manual: strummer, strum time, resonance, fret noise, keep the 50 ms pick stroke |
 | folk-peghead-irish-polka | 2026-12-19 | https://pegheadnation.com/string-school/courses/irish-backup-guitar/rhythmic-patterns-for-polkas-hornpipes-and-slides-part-1-polkas/ | Peghead Nation Irish backup guitar: polka strum 123-123-123-123-12-12 (Pinball Wizard) |
 | folk-peghead-irish-reel | 2026-12-19 | https://www.pegheadnation.com/string-school/courses/irish-backup-guitar/backing-reels-part-1-picking-hand-technique-and-reel-rhythm/ | Peghead Nation Irish backup guitar: reel rhythm, accents, damped strings (Ó Domhnaill) |
+| waltz-yang-blue-danube-timing | 2026-12-19 | https://musau.org/parts/neue-article-page/view/135 | Yang 2022, Musicologica Austriaca: timing of 34 Blue Danube recordings; Viennese beat ratio about 1:1.4:1.3 |
+| waltz-acousticguitar-alternating-bass | 2026-12-19 | https://store.acousticguitar.com/blogs/news/41572929-use-the-alternating-bass-technique-in-3-4-time | Acoustic Guitar: alternating bass in 3/4 (Carter style), bass runs |
+| waltz-rodgers-guitar-waltz-time | 2026-12-19 | https://www.jeffreypepperrodgers.com/blog/acoustic-guitar-lesson-on-playing-in-waltz-time | Jeffrey Pepper Rodgers: guitar in waltz time, beyond 1-2-3: picking, voicings, bass lines |
+| waltz-creativeguitar-country-strum | 2026-12-19 | https://creativeguitarstudio.blogspot.com/2018/08/rhythm-guitar-012-country-strum-patterns.html | Creative Guitar Studio: country strum patterns, 3/4 strums, alternate and moving bass |
+| nfolk-norbeck-swedtrad | 2026-12-19 | https://www.norbeck.nu/swedtrad/index.html | Norbeck: Swedish traditional music forms: polska, vals, uneven beats |
+| waltz-youngcomposers-rhythmic-distortion | 2026-12-19 | https://www.youngcomposers.com/t16445/rhythmic-distortion-in-viennese-waltzes | Forum: rhythmic distortion in Viennese waltzes, the long second beat |
+| line-violet-what-is-countermelody | 2026-12-20 | https://violetrecording.com/what-is-a-countermelody/ | What is a countermelody: move when the melody rests, longer notes, thirds and sixths |
+| line-wisseloord-countermelodies | 2026-12-20 | https://wisseloord.org/?p=54978 | How to write counter-melodies and harmonies: safe chord tones per bar, contrary motion |
+| line-guitarworld-sixths | 2026-12-20 | https://www.guitarworld.com/acoustic-nation/lesson-sixths-sense | Guitar World: diatonic sixths below a melody, light and airy |
+| line-chiff-accompanying-songs | 2026-12-20 | https://www.chiffandfipple.com/t/accompanying-songs/25692 | Chiff and Fipple forum: whistle accompanying songs, fills between vocal lines, long notes |
+| line-chiff-oldtime-whistle | 2026-12-20 | https://www.chiffandfipple.com/t/tin-whistle-playing-in-american-old-time-music/92465?page=2 | Chiff and Fipple: whistle in old-time music, melody, harmony or alternate |
+| chill-sunhouse-dilla-fall-in-love | 2026-12-20 | https://sunhou.se/blog/j-dilla-fall-in-love | Sunhouse: recreating J Dilla Fall In Love, kick 1 and 3 plus a kick before the downbeat, 8th hats, swing per element |
+| chill-flypaper-dilla-swing | 2026-12-20 | https://flypaper.soundfly.com/play/three-examples-of-dilla-swing/ | Soundfly: three examples of Dilla swing, per-element swing |
+| chill-musicradar-dilla-beat | 2026-12-20 | https://www.musicradar.com/tuition/tech/how-to-program-a-head-nodding-j-dilla-style-hip-hop-beat-644491 | MusicRadar: program a head-nodding J Dilla style beat, quantised snares, nudged kicks |
+| chill-ethanhein-noname-beat | 2026-12-20 | https://ethanhein.substack.com/p/what-is-going-on-in-this-noname-beat | Ethan Hein: what is going on in this Noname beat, drums, chords, bass analysed |
+| chill-flypaper-hiphop-rhythms | 2026-12-20 | https://flypaper.soundfly.com/produce/a-compendium-of-historys-most-famous-hip-hop-rhythms/ | Soundfly: compendium of famous hip-hop rhythms (boom bap, Dilla) |
+| country-guitarworld-cash-boom-chick | 2026-12-20 | https://guitarworld.com/lessons/johnny-cash-boom-chick-pick-and-strum-country-acoustic-style | Guitar World: Johnny Cash boom-chick pick and strum, bass note then strum, alternating bass |
+| country-wikibooks-railway-western | 2026-12-20 | https://en.wikibooks.org/wiki/Guitar/Railway_and_Western_Strumming_Pattern | Wikibooks: railway and western strumming pattern (country train rhythm) |
+| folk-guitarchalk-easy-strums | 2026-12-20 | https://www.guitarchalk.com/easy-strumming-patterns-beginners/ | GuitarChalk: easy strumming patterns, D DU UDU counted 1 2+ +3+ (Wagon Wheel) |
+| folk-guitaralliance-jet-plane | 2026-12-20 | https://guitaralliance.net/leaving-jet-plane-john-denver | Guitar Alliance: Leaving on a Jet Plane, quarter strum, alternating bass |
+| country-americansongwriter-50s-riffs | 2026-12-20 | https://americansongwriter.com/3-iconic-country-music-guitar-riffs-from-the-1950s-that-transformed-the-modern-guitar | American Songwriter: Luther Perkins muted boom-chicka, train feel |
+| jazz-pwj-rootless-voicings | 2026-12-20 | https://pianowithjonny.com/piano-lessons/rootless-voicings/ | PianoWithJonny: rootless voicings A (3-5-7-9) and B (7-9-3-5), 13 for 5 on dominants, register |
+| jazz-pwj-guide-tones | 2026-12-20 | https://pianowithjonny.com/piano-lessons/guide-tones-piano-the-complete-guide/ | PianoWithJonny: guide tones 3 and 7, half-step resolution in descending fifths |
+| jazz-premier-guide-tones | 2026-12-20 | https://www.premierguitar.com/lessons/jazz/all-about-guide-tones | Premier Guitar: all about guide tones, ii-V-I lines |
+| jazz-berklee-voice-leading-guitar | 2026-12-20 | https://online.berklee.edu/takenote/voice-leading-for-guitar/ | Berklee: voice leading for guitar, 7 of ii to 3 of V, 3 of ii to 7 of V |
+| bass-talkingbass-disco-riffs | 2026-12-20 | https://www.talkingbass.net/top-5-classic-disco-bass-riffs/ | TalkingBass: top 5 classic disco bass riffs |
+| bass-talkingbass-good-times | 2026-12-20 | https://www.talkingbass.net/good-times-breakdown-of-a-bernard-edwards-classic/ | TalkingBass: Chic Good Times bass breakdown (Bernard Edwards, 16ths, chord tones) |
+| bass-bassmusician-disco-patterns | 2026-12-20 | https://bassmusicianmagazine.com/2019/08/bass-lines-disco-basic-bass-patterns/amp/ | Bass Musician: disco basic bass patterns (octaves, offbeat 8ths, syncopated 16ths) |
+| bass-talkingbass-disco-octaves | 2026-12-20 | https://www.talkingbass.net/disco-bass-octaves/ | TalkingBass: disco bass octaves and their variations |
+| bass-insounder-disco | 2026-12-20 | https://insounder.org/bass-around-world-5-disco-fun | Insounder: bass around the world, disco fun (patterns) |
+| keys-attack-disco-chords-2 | 2026-12-20 | https://attackmagazine.com/technique/passing-notes/lessons-from-disco-chords/2 | Attack: lessons from disco chords part 2 (syncopated stabs vs four on the floor) |
+| keys-soundbrenner-disco-beat | 2026-12-20 | https://www.soundbrenner.com/blogs/articles/rhythm-library-disco-beat | Soundbrenner: disco beat rhythm library (keys and guitar short stabs on offbeats, 16th accents) |
+| keys-yamaha-mastering-syncopation | 2026-12-20 | https://hub.yamaha.com/keyboards/k-how-to/mastering-syncopation | Yamaha Hub: mastering syncopation on keyboards (offbeat chords, anticipations) |
+| keys-8notes-funk-pattern | 2026-12-20 | https://8notes.com/school/lessons/piano/funk_pattern1.asp | 8notes: rock and pop piano funk pattern 1 (16th comping) |
+| bass-talkingbass-fills-method | 2026-12-20 | https://www.talkingbass.net/the-secret-to-creating-amazing-bass-fills-a-step-by-step-method/ | TalkingBass: bass fills step by step (lead back to the groove, chord tones, register) |
+| bass-dummies-fills | 2026-12-20 | https://www.dummies.com/article/academics-the-arts/music/instruments/bass-guitar/how-to-create-fills-for-the-bass-guitar-154755/ | Dummies: how to create bass fills (strong counts for chord notes, weak counts for fills) |
+| bass-talkingbass-simple-fills | 2026-12-20 | https://www.talkingbass.net/4-simple-bass-fills-beginners/ | TalkingBass: 4 simple bass fills (chord tones, runs, octaves) |
+| trance-sos-sandstorm | 2026-12-20 | https://www.soundonsound.com/techniques/classic-tracks-darude-sandstorm | Sound On Sound Classic Tracks: Darude Sandstorm (production, bassline, arrangement) |
+| trance-musicradar-sandstorm | 2026-12-20 | https://www.musicradar.com/artists/when-you-turn-on-the-roland-jp-8080-the-first-sound-that-comes-up-is-called-sandstorm-how-darude-created-the-era-defining-trance-anthem-thats-named-after-a-synth-preset | MusicRadar: how Darude made Sandstorm (JP-8080 preset, era-defining trance) |
+| house-musicradar-avicii-levels | 2026-12-20 | https://www.musicradar.com/tuition/tech/get-the-sound-of-aviciis-levels-536632 | MusicRadar: get the sound of Avicii's Levels (plucked lead, warm chords, sidechain pump) |
+| house-musicradar-avicii-melodies | 2026-12-20 | https://musicradar.com/how-to/avicii-melodies | MusicRadar: how to write Avicii-style melodies (rhythm, repetition, chords) |
+| house-wiki-levels | 2026-12-20 | https://en.wikipedia.org/wiki/Levels_(Avicii_song) | Wikipedia: Levels (Avicii song), progressive house |
+| lic-vsco2-ce-github | 2026-12-20 | https://github.com/sgossner/VSCO-2-CE | VSCO 2 Community Edition on GitHub: CC0 orchestral samples, its folders and licence |
+| lic-vsco2-ce-versilian | 2026-12-20 | https://versilian-studios.com/vsco-community/ | Versilian Studios: VSCO 2 CE, CC0, the instruments in it |
+| lic-iowa-mis | 2026-12-20 | https://theremin.music.uiowa.edu/MIS.html | University of Iowa Musical Instrument Samples: free for any project, the terms and the credit asked |
+| dixie-jazzbook-drums | 2026-12-20 | https://jazzbook.readthedocs.io/en/latest/drum.html | Jazz book (readthedocs): traditional jazz drumming, press rolls, backbeats, bass drum ground beats |
+| dixie-jazzbook-ensemble | 2026-12-20 | https://jazzbook.readthedocs.io/en/latest/ensemble.html | Jazz book (readthedocs): the traditional jazz ensemble, lead, clarinet obbligato, trombone, rhythm section roles |
+| dixie-drums20s-baby-dodds | 2026-12-20 | https://drumsinthetwenties.com/2016/12/08/heroes-1-warren-baby-dodds-1898-1959/ | Drums in the Twenties: Baby Dodds, his press rolls and time keeping |
+| dixie-closerwalk-threads | 2026-12-20 | https://acloserwalknola.com/historical-context/musical-threads-early-jazz/ | A Closer Walk: musical threads of early jazz, the front line's three voices |
+| dixie-tubaforum-basslines | 2026-12-20 | https://mail.tubaforum.net/viewtopic.php?p=99548 | Tuba Forum: bass line tips for tuba players thrown into a dixieland / traditional jazz band |
+| dixie-muter-tuba-walk | 2026-12-20 | https://www.billmuter.net/jt-2 | Bill Muter: bass line theory for tuba, how to walk, two-beat |
+| dixie-gurus-two-feel | 2026-12-20 | https://www.musicgurus.com/courses/exploring-jazz-piano/lessons/two-feel-bass-lines | Tim Richards: two-feel bass lines from roots and fifths, the third instead of the fifth |
+| fun-bonedo-dont-start-now-bass | 2026-12-20 | https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-dua-lipa-dont-stop-now/ | bonedo (de): Dont Start Now bass riff, roots and octaves, transitions, Bernard Edwards model |
+| fun-bonedo-levitating-bass | 2026-12-20 | https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-dua-lipa-levitating/ | bonedo (de): Levitating bass riff, accents on 1 and 3, anticipated 2 and 4, the phrase-end echo of the vocal |
+| fun-bonedo-break-my-heart-bass | 2026-12-20 | https://www.bonedo.de/?p=621586 | bonedo (de): Break My Heart bass riff in notes and tabs |
+| fun-splice-dont-start-now-bass | 2026-12-20 | https://splice.com/blog/?p=17270 | Splice: recreating the bassline from Dua Lipa Dont Start Now |
+| chill-mixedinkey-lofi | 2026-12-21 | https://mixedinkey.com/captain-plugins/wiki/how-to-make-lofi-hip-hop/ | Mixed In Key: how to make lofi hip hop, chord rhythm, kicks answering the chords |
+| chill-edmprod-lofi | 2026-12-21 | https://www.edmprod.com/lofi-hip-hop/ | EDMProd: lofi hip hop in 5 steps, chords 2-4 in simple rhythms |
+| snd-freepats-clean-electric-guitar | 2026-12-21 | https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html | FreePats clean electric guitar, SFZ, CC0, processed and unprocessed variants |
+| chill-andertons-lofi-guitar-tone | 2026-12-21 | https://blog.andertons.co.uk/learn/top-5-tips-for-a-lofi-guitar-tone | Andertons: 5 tips for a lofi guitar tone (clean, chorus, tape, sidechain) |
+| chill-gearnews-lofi-guitar | 2026-12-21 | https://www.gearnews.com/lo-fi-guitar/ | Gearnews: lo-fi guitar sound, clean warm single-coils, chorus, tape delay, wow and flutter |
+| pop-bonedo-as-it-was-drums | 2026-12-21 | https://www.bonedo.de/artikel/harry-styles-as-it-was-auf-dem-schlagzeug-lernen-mit-noten-audios | bonedo: Harry Styles As It Was drums, transcription (German) |
+| pop-bonedo-flowers-drums | 2026-12-21 | https://www.bonedo.de/artikel/miley-cyrus-flowers-auf-dem-schlagzeug-lernen-mit-noten-audios/ | bonedo: Miley Cyrus Flowers drums, transcription (German) |
+| pop-bonedo-flowers-bass | 2026-12-21 | https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-miley-cyrus-flowers | bonedo: Miley Cyrus Flowers bass riff, each bar a static half and a moving half (German) |
+| pop-bonedo-attention-bass | 2026-12-21 | https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-charlie-puth-attention/ | bonedo: Charlie Puth Attention bass riff, four-bar loop (German) |
+| pop-bonedo-shake-it-off-drums | 2026-12-21 | https://www.bonedo.de/artikel/taylor-swift-shake-it-off-auf-dem-schlagzeug-lernen-mit-noten-audios/ | bonedo: Taylor Swift Shake It Off drums, transcription (German) |
+| pop-splice-shape-of-you | 2026-12-21 | https://splice.com/blog/how-ed-sheerans-shape-of-you-topped-the-charts/ | Splice Hits Decoded: Shape of You, marimba loop, dancehall drums |
+| pop-bonedo-pink-never-gonna-drums | 2026-12-21 | https://www.bonedo.de/artikel/drum-cover-pnk-never-gonna-not-dance-again | bonedo: Pink Never Gonna Not Dance Again drums (German) |
+| pop-ujam-modern-pop-drums | 2026-12-21 | https://www.ujam.com/tutorials/how-to-make-modern-pop-drums/ | UJAM: how to make modern pop drums, basic patterns, sound choice, reverb |
+| pop-izotope-10-tips-mixing-pop | 2026-12-21 | https://www.izotope.com/en/learn/10-tips-for-mixing-pop-music | iZotope: 10 tips for mixing pop music |
+| pop-edmprod-pop-house | 2026-12-21 | https://www.edmprod.com/how-to-make-pop-house/ | EDMProd: how to make pop house, kick, off-beat hats, layered claps, sidechain |
+| pop-musicradar-kick-snare-clap | 2026-12-21 | https://musicradar.com/how-to/why-the-kick-snare-and-clap-are-the-core-elements-of-a-beat | MusicRadar: kick, snare and clap as the core of a beat, layering |
+| pop-sos-cirkut | 2026-12-21 | https://www.soundonsound.com/people/cirkut | Sound On Sound: Cirkut, pop drums forward, punchy, with grit |
+| pop-musicradar-sidechain | 2026-12-21 | https://musicradar.com/how-to/sidechain-compression-mix | MusicRadar: sidechain compression to enhance a mix |
+| pop-musicradar-taylor-dubstep | 2026-12-21 | https://www.musicradar.com/artists/i-was-like-i-think-just-no-drums-and-theyre-like-what-if-its-electric-guitar-and-dubstep-were-not-putting-a-piano-in-this-how-max-martin-and-shellback-casually-informed-taylor-swift-that-they-were-going-to-turn-her-ballad-into-a-banger | MusicRadar: Max Martin and Shellback turning a Taylor Swift ballad into a banger |
+| bass-bonedo-edwards-1 | 2026-12-21 | https://www.bonedo.de/artikel/play-alike-bernard-edwards-bass-workshop | Bernard Edwards play-alike workshop part 1: his grooves transcribed (bonedo, German) |
+| bass-bonedo-edwards-2 | 2026-12-21 | https://www.bonedo.de/artikel/play-alike-bernard-edwards-bass-workshop-teil-2/ | Bernard Edwards play-alike part 2: building disco lines with his devices (bonedo, German) |
+| bass-bonedo-disco-funk-2 | 2026-12-21 | https://www.bonedo.de/artikel/alles-ueber-disco-funk-basslines-teil-2-bass-als-praegendes-melodisches-element/ | Disco funk basslines part 2: the bass as melodic element (bonedo, German) |
+| bass-bonedo-funk-patterns | 2026-12-21 | https://www.bonedo.de/artikel/funk-bass-patterns-die-fast-immer-passen | Funk bass patterns that almost always fit, incl. the disco octave split (bonedo, German) |
+| bass-bonedo-upside-down | 2026-12-21 | https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-diana-ross-upside-down/ | Diana Ross Upside Down bass riff, rhythm and notes (bonedo, German) |
+| rock-musicradar-6-rhythm-styles | 2026-12-21 | https://www.musicradar.com/news/master-6-rhythm-guitar-styles-inspired-by-acdc-metallica-the-who-pantera-guns-n-roses-and-iron-maiden | MusicRadar: six rhythm guitar styles (AC/DC, Metallica, The Who, Pantera, GNR, Maiden) |
+| rock-splice-midi-guitar-real | 2026-12-21 | https://splice.com/blog/make-guitar-patterns | Splice: how to make a MIDI guitar sound real (chord shapes, strum spread) |
+| rock-musicradar-program-real-drummer | 2026-12-21 | https://www.musicradar.com/how-to/how-to-program-drums-that-sound-like-they-were-played-by-a-real-drummer | MusicRadar: program drums that sound like a real drummer |
+| rock-loopmasters-realistic-midi-drums | 2026-12-21 | https://www.loopmasters.com/articles/4436-How-to-Program-Realistic-MIDI-Drums-5-advanced-tips-for-virtual-drummers | Loopmasters: five tips for realistic MIDI drums (ghosts, hats, fills) |
+| rock-truefire-5-bass-grooves | 2026-12-21 | https://blog.truefire.com/guitar-lessons/5-rock-bass-grooves-must-know/ | TrueFire: five rock bass grooves you must know |
+| rock-guitarworld-power-chords | 2026-12-21 | https://www.guitarworld.com/lessons/5-ways-to-get-more-out-of-your-power-chords | Guitar World: five ways to get more out of power chords |
+| gtr-plap-10-tricks-mixing | 2026-12-21 | https://producelikeapro.com/blog/10-tricks-mixing-guitars/ | Produce Like A Pro: 10 tricks for mixing guitars |
+| gtr-plap-producing-mixing | 2026-12-21 | https://producelikeapro.com/blog/producing-mixing-guitars-tips/ | Produce Like A Pro: producing and mixing guitars tips |
+| gtr-reverb-double-track | 2026-12-21 | https://reverb.com/news/how-to-double-track-guitars | Reverb: how to double-track guitars (two takes hard panned) |
+| gtr-neuraldsp-mix-electric | 2026-12-21 | https://neuraldsp.com/us/getting-started/how-to-mix-electric-guitars | Neural DSP: how to mix electric guitars (filters, doubler, panning) |
+| gtr-thm-amp-plugin | 2026-12-21 | https://thmstudio.com/blog/how-i-made-a-guitar-amp-plugin/ | How I made a guitar amp plugin: ladder filter, IIR, waveshapers with pregain, IR cab |
+| gtr-kvr-need-amp-sims | 2026-12-21 | https://www.kvraudio.com/forum/viewtopic.php?p=7831525 | KVR: do we really need amp sims? EQ + waveshaper + IR |
+| gtr-arxiv-ddsp-amp | 2026-12-21 | https://ar5iv.labs.arxiv.org/html/2408.11405 | DDSP Guitar Amp: interpretable amp modelling (preamp, tone stack, power amp, transformer) |
+| gtr-reverb-home-mix-guitars | 2026-12-21 | https://reverb.com/news/home-recording-basics-how-to-mix-guitars | Reverb: home recording basics, how to mix guitars |
+| gtr-musicradar-11-software-guitar | 2026-12-21 | https://www.musicradar.com/music-tech/software-apps/it-makes-it-sound-like-an-authentic-recording-and-less-like-you-programmed-the-whole-thing-with-your-mouse-11-tips-for-making-software-guitar-sound-like-the-real-thing | MusicRadar: 11 tips for software guitar that sounds real |
+| gtr-pluginalliance-virtual-real | 2026-12-21 | https://plugin-alliance.com/en/blog/blogpost/items/5-tips-to-make-virtual-guitars-sound-real.html | Plugin Alliance: 5 tips to make virtual guitars sound real (layers, noise) |
+| gtr-mtm-mix-distorted | 2026-12-21 | https://www.masteringthemix.com/blogs/learn/how-to-mix-distorted-guitar | Mastering The Mix: how to mix distorted guitar (HPF, LPF, 2-4 kHz) |
+| rock-izotope-6-tips-rock-roll | 2026-12-21 | https://www.izotope.com/en/learn/6-tips-for-mixing-good-ol-fashioned-rock-and-roll | iZotope: 6 tips for mixing rock and roll |
+| gtr-sos-epic-guitars | 2026-12-21 | https://www.soundonsound.com/sound-advice/q-how-do-make-guitars-sound-more-epic | SOS: how do I make guitars sound more epic |
+| grunge-drumeo-12-grohl-grooves | 2026-12-21 | https://www.drumeo.com/beat/the-12-best-dave-grohl-grooves/ | Drumeo: the 12 best Dave Grohl grooves (Teen Spirit flams, In Bloom 16th kicks) |
+| grunge-mills-grohl-fill-language | 2026-12-21 | https://jonathanmills.squarespace.com/blog/2020/10/28/dave-grohl-drum-fill-language | Jonathan Mills: Dave Grohl's drum fill language (Come As You Are fills) |
+| grunge-musicradar-4-chords | 2026-12-21 | https://musicradar.com/how-to/learn-4-key-guitar-chords-from-classic-grunge-songs | MusicRadar: 4 key guitar chords from classic grunge songs |
+| grunge-guitarworld-guide-90s | 2026-12-21 | https://guitarworld.com/features/a-grunge-guitar-guide-to-the-90s | Guitar World: a grunge guitar guide to the 90s |
+| grunge-musicradar-drop-d | 2026-12-21 | https://www.musicradar.com/tuition/guitars/play-better-rhythm-drop-d-riffing-34034 | MusicRadar: play better rhythm, drop D riffing |
+| grunge-guitarworld-5-nirvana-bass | 2026-12-21 | https://www.guitarworld.com/features/the-5-nirvana-basslines-you-need-to-hear | Guitar World: the 5 Nirvana basslines you need to hear |
+| grunge-substack-novoselic | 2026-12-21 | https://sandybuglass.substack.com/p/6-things-that-make-krist-novoselic | 6 things that make Krist Novoselic underrated (melodic bass) |
+| jazz-pwj-two-hand-comping | 2026-12-21 | https://pianowithjonny.com/piano-lessons/jazz-piano-comping-with-two-hand-voicings/ | PianoWithJonny: jazz piano comping with two-hand voicings (1+2, 1+3, 2+2, 1+4) |
+| jazz-jazzresource-two-handed | 2026-12-21 | https://www.thejazzresource.com/two_handed_voicings.html | The Jazz Resource: two-handed voicings, upper structure triad over a shell |
+| jazz-pwj-red-garland | 2026-12-21 | https://pianowithjonny.com/piano-lessons/how-to-play-in-the-style-of-red-garland/ | PianoWithJonny: how to play in the style of Red Garland (block chords, voicings) |
+| jazz-pianogroove-garland-voicings | 2026-12-21 | https://pianogroove.com/jazz-piano-lessons/red-garland-voicing-block-chord-tutorial/ | PianoGroove: Red Garland voicings, 7-note block chords |
+| jazz-musescore-teddy-wilson | 2026-12-21 | https://musescore.com/articles/materials/jazz-piano/teddy-wilson | MuseScore: Teddy Wilson, walking tenths in the left hand |
+| jazz-pwj-3-steps-swing | 2026-12-21 | https://pianowithjonny.com/piano-lessons/3-steps-to-play-jazz-swing-piano/ | PianoWithJonny: 3 steps to play jazz swing piano |
+| jazz-musicgurus-two-feel-shells | 2026-12-21 | https://www.musicgurus.com/courses/beginning-jazz-piano-part-2/lessons/how-to-play-two-feel-bass-line-shells-jazz-piano | MusicGurus: two-feel bass lines and shells |
+| grunge-musicradar-teen-spirit-riff | 2026-12-21 | https://www.musicradar.com/tuition/guitars/weekend-riff-nirvana-smells-like-teen-spirit-609516 | MusicRadar weekend riff: Smells Like Teen Spirit, 16th picking with scratch mutes |
+| grunge-rgu-teen-spirit | 2026-12-21 | https://rockguitaruniverse.com/smells-like-teen-spirit-on-the-guitar | Rock Guitar Universe: how to play Smells Like Teen Spirit (rhythm, mutes) |
+| grunge-premier-grohl-primer | 2026-12-21 | https://www.premierguitar.com/lessons/rock/dave-grohl-foo-fighters-primer?rebelltitem=12 | Premier Guitar: Dave Grohl Foo Fighters rhythm guitar primer |
+| grunge-maclennan-everlong | 2026-12-21 | https://www.jonmaclennan.com/blog/everlong-chords | Jon MacLennan: Everlong chords and guitar lesson (drop D, ringing strings) |
+| grunge-premier-pixies-santiago | 2026-12-21 | https://www.premierguitar.com/artists/pixies-joey-santiago-paz-lenchantin-accidental-heroes | Premier Guitar: Pixies' Joey Santiago on loud-quiet and chugging |
+| snd-sfzinstruments-basses | 2026-12-21 | https://sfzinstruments.github.io/basses | sfzinstruments: bass sample sets and licences (Karoryfer Growlybass CC0, DI Squier Jazz) |
+| snd-freepats-clean-bass | 2026-12-21 | https://freepats.zenvoid.org/ElectricGuitar/clean-electric-bass.html | FreePats clean electric bass (Yamaha RBX), CC0 |
+| jazz-pwj-all-blues | 2026-12-21 | https://pianowithjonny.com/piano-lessons/play-miles-davis-all-blues-on-piano/ | PianoWithJonny: All Blues on piano, 6/8 jazz-waltz feel, bass ostinato, voicings |
+| jazz-bassmag-all-blues | 2026-12-21 | https://bassmusicianmagazine.com/2021/06/bass-lines-miles-davis-all-blues/amp/ | Bass Musician Magazine: All Blues bass line, Paul Chambers' 6/8 ostinato |
+| drum-bonedo-kind-of-blue | 2026-12-21 | https://www.bonedo.de/artikel/drum-cover-miles-davis-kind-of-blue/ | Bonedo (de): Jimmy Cobb's drums on Kind of Blue incl. All Blues, notation |
+| bass-notreble-68-soul | 2026-12-21 | https://www.notreble.com/?p=107790 | No Treble: bass in 6/8, soul groove after Bring It On Home to Me |
+| bossa-illinois-guitar | 2026-12-21 | https://publish.illinois.edu/illinoisjazzguitar/2017/10/22/bossa-nova-guitar/ | Illinois Jazz Guitar: bossa nova guitar, thumb half notes, chord hits, variations |
+| bossa-wikipedia | 2026-12-21 | https://en.wikipedia.org/wiki/Bossa_nova | Wikipedia: bossa nova, Gilberto's batida from samba, 2-bar patterns, syncopation in the second bar |
+| bossa-pianogroove-major-grooves | 2026-12-21 | https://pianogroove.com/bossa-nova-lessons/major-grooves-comping-patterns-voicings/ | PianoGroove: bossa nova major grooves, comping patterns and voicings |
+| bossa-discoverdoublebass-lines | 2026-12-21 | https://discoverdoublebass.com/lesson/bossa-nova-bass-lines | Discover Double Bass: bossa nova bass lines for beginners |
+| jwaltz-soundbrenner-groove | 2026-12-21 | https://www.soundbrenner.com/blogs/articles/jazz-waltz | Soundbrenner: the jazz waltz groove, swing in 3, bass outlines three, ride accents 1 |
+| jwaltz-discoverdoublebass-34 | 2026-12-21 | https://discoverdoublebass.com/lesson/playing-in-three-four | Discover Double Bass: playing bass in 3/4 over Someday My Prince Will Come |
+| jwaltz-bassmag-basic-waltz | 2026-12-21 | https://bassmusicianmagazine.com/2025/11/bass-lines-basic-waltz-rhythm-on-the-bass/amp/ | Bass Musician Magazine: basic waltz rhythm on the bass |
+| jwaltz-cruiseshipdrummer-vocab | 2026-12-21 | https://cruiseshipdrummer.com/?p=388 | Cruise Ship Drummer: a basic jazz waltz vocabulary, ride and comping in 3 |
+| jwaltz-pianogroove-34-grooves | 2026-12-21 | https://www.pianogroove.com/live-seminars/3-4-rhythms-grooves/ | PianoGroove: 3/4 rhythms and grooves seminar |
+| blues-gw-slow-blues-comping | 2026-12-21 | https://www.guitarworld.com/lessons/blues-power-walk-dont-run-slow-blues-comping | Guitar World: slow blues comping, sliding sixth and ninth shapes |
+| blues-gw-tbone-walker | 2026-12-21 | https://www.guitarworld.com/lessons/kirk-fletcher-t-bone-walker | Guitar World: Kirk Fletcher on T-Bone Walker's style, Stormy Monday, ninth chords |
+| blues-forbass-slow-128 | 2026-12-21 | https://forbassplayersonly.com/that-slow-dirty-12-8-feel-blues-on-the-bass/ | For Bass Players Only: the slow 12/8 blues on bass |
+| blues-notreble-slow-each-note | 2026-12-21 | https://www.notreble.com/?p=21405 | No Treble: slow blues bass, making each note count |
+| blues-bonedo-68-blues | 2026-12-21 | https://www.bonedo.de/?p=329180 | Bonedo (de): basic drum grooves #10, 6/8 blues |
+| cwaltz-songtabs-tennessee-waltz | 2026-12-21 | https://songtabs.pages.dev/patsy-cline-tennessee-waltz | Songtabs: Tennessee Waltz (Patsy Cline) chords, waltz strum bass then down-up down-up |
+| cwaltz-rockclass-tennessee-waltz | 2026-12-21 | https://rockclass101.com/tennessee-waltz/ | Rock Class 101: Tennessee Waltz (Patti Page) lesson |
+| cwaltz-studydrums-waltz | 2026-12-21 | https://studydrums.com/waltz01.html | Study Drums: waltz beats, 8th triplet 3/4 waltz used in country, quarter waltz for fast tunes |
+| lull-wikipedia-brahms | 2026-12-21 | https://en.wikipedia.org/wiki/Wiegenlied_(Brahms) | Wikipedia: Brahms's Wiegenlied Op. 49 No. 4, 1868, its accompaniment |
+| lull-pressbooks-irish-lullaby | 2026-12-21 | https://pressbooks.pub/friedheim/chapter/performance-notes-on-irish-lullaby | Performance notes on an Irish lullaby: piano imitates the rocking chair, low-high alternation, 6/8 asymmetrical rocking |
+| lull-wikipedia-lullaby | 2026-12-21 | https://en.wikipedia.org/wiki/Lullaby | Wikipedia: lullaby, triple meter or 6/8, rocking motion |
+| lull-melodyloops-genre | 2026-12-21 | https://melodyloops.com/music-genres/lullaby | Melodyloops: lullaby music, music box, piano, harp, soft pad |
+| march-excelcia-percussion | 2026-12-21 | https://excelciamusic.com/?p=2234 | Excelcia: marches, rehearsal techniques and performance practices for percussion |
+| march-libretexts-stars-stripes | 2026-12-21 | https://human.libretexts.org/Bookshelves/Music/Ethnomusicology/Resonances_-_Engaging_Music_in_its_Cultural_Context_(Morgan-Ellis_Ed.)/05%3A_Functional_Music/12%3A_Music_for_Moving/12.03%3A_John_Philip_Sousa_-_The_Stars_and_Stripes_Forever | LibreTexts: Sousa's Stars and Stripes Forever, strains, trio, piccolo and trombone countermelodies |
+| march-wikipedia-march-music | 2026-12-21 | https://en.wikipedia.org/wiki/March_(music) | Wikipedia: march music, tempo about 120, 2/4 and 6/8 marches, strains and trio |
+| march-wikipedia-porilaisten | 2026-12-21 | https://en.wikipedia.org/wiki/Porilaisten_marssi | Wikipedia: Porilaisten marssi (Björneborgarnas marsch), 18th century, honorary march of the Finnish Defence Forces |

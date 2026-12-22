@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Hand } from 'lucide-react'
+import { Hand, RotateCcw } from 'lucide-react'
 import { Button } from '../ui/Button'
 import { TempoSlider } from './TempoSlider'
 import { createTapTempo } from '../../lib/audio/tapTempo'
@@ -9,10 +9,13 @@ interface TempoPanelProps {
   bpm: number
   /** Sets the tempo; the caller clamps it to the allowed range. */
   onChange: (bpm: number) => void
+  /** The tempo of the song's style (Task 156); a button brings it back when the tempo differs. */
+  styleBpm: number
+  onStyleBpm: () => void
 }
 
-/** The tempo panel of the player: the tempo slider, then −10 −1 [tap] +1 +10 (ux-patterns §4 Soitto). */
-export function TempoPanel({ bpm, onChange }: TempoPanelProps) {
+/** The tempo panel of the player: the tempo slider, then −10 −1 [tap] +1 +10, then the style's tempo when it differs (ux-patterns §4 Soitto). */
+export function TempoPanel({ bpm, onChange, styleBpm, onStyleBpm }: TempoPanelProps) {
   const tapTempo = useRef(createTapTempo())
   const [taps, setTaps] = useState(0)
   const reset = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -44,6 +47,11 @@ export function TempoPanel({ bpm, onChange }: TempoPanelProps) {
         {step(1, '+1')}
         {step(10, '+10')}
       </div>
+      {bpm !== styleBpm && (
+        <Button onClick={onStyleBpm} icon={RotateCcw} className="w-full">
+          {T.soitto.styleTempo.replace('{n}', String(styleBpm))}
+        </Button>
+      )}
     </div>
   )
 }

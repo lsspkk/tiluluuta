@@ -10,6 +10,8 @@ import type { Chord, Quality } from '../theory/chords'
 import type { Key } from '../theory/key'
 import type { GrooveNote } from './groove'
 import { BOOK } from '../theory/book/book'
+import type { Phase } from './phases'
+import { baseOf } from '../theory/kinds'
 
 /** The bass's move to the next chord's root, as an interval class; `end` when none follows. */
 export type Move = 'same' | 'up2' | 'down2' | 'up3' | 'down3' | 'up4' | 'up5' | 'tritone' | 'end'
@@ -63,6 +65,11 @@ export interface Pattern {
   bandWeight?: number
   /** A drone pattern (the letters o or O, Task 119, or labelled drone, Task 122): it plays only in a drone section. */
   drone?: boolean
+  /** A line's energy phase (Task 136, lib/styles/phases.ts): it plays only in a part of that phase. */
+  phase?: Phase
+  /** One of a lane's own bars (lib/styles/fun.ts), `index` of `of`: with pickTune.ordered it plays
+   * only in its turn, the part's bar number modulo `of` (Task 169). */
+  ownBar?: { index: number; of: number }
 }
 
 /**
@@ -140,7 +147,8 @@ function fits(mask: Mask | undefined, span: Pick<Span, 'chord' | 'move' | 'phras
   if (mask.held !== undefined && mask.held !== !!span.held) return false
   if (mask.next && !mask.next.includes(span.move)) return false
   if (mask.steps && !(span.step && mask.steps.includes(span.step))) return false
-  if (mask.kinds && !mask.kinds.includes(span.chord.quality)) return false
+  // A chart's kind counts as its nearest of the seven (a 9 chord as a 7; Task 96).
+  if (mask.kinds && !mask.kinds.includes(span.chord.quality) && !mask.kinds.includes(baseOf(span.chord.quality))) return false
   if (mask.phrase && !mask.phrase.includes(span.phrase)) return false
   return true
 }
@@ -157,10 +165,12 @@ export function pickPattern(
   rnd: () => number,
   prevId?: string,
   drone: DroneState = { on: false, after: false },
+  tired: (p: Pattern) => number = () => 1,
 ): Pattern | undefined {
   const book = BOOK.harmony.drone
-  const weightOf = (p: Pattern) =>
+  const base = (p: Pattern) =>
     !p.drone ? p.weight : drone.on ? p.weight * (span.droneFit ?? 0) * book.weight * (drone.after ? book.stay : 1) : 0
+  const weightOf = (p: Pattern) => base(p) * tired(p)
   const fitting = patterns.filter((p) => weightOf(p) > 0 && fits(p.mask, span))
   if (!fitting.length) return undefined
   const longer = fitting.filter((p) => p.beats > span.beats).map((p) => p.beats)
@@ -202,11 +212,21 @@ export interface PickState {
   prev: WeakMap<object, string>
   /** Whether the track's last pick was a drone pattern. */
   prevDrone: WeakMap<object, boolean>
+  /** Told every pick as it is made (the listening room's per-bar list). */
+  log?: (pattern: Pattern, span: Span) => void
+  /** The last picks per pattern list (variety, Task 144): keyed by the list, which stays the same from bar to bar. */
+  recent: WeakMap<object, string[]>
 }
 
 export function newPickState(): PickState {
-  return { chosen: new WeakMap(), prev: new WeakMap(), prevDrone: new WeakMap() }
+  return { chosen: new WeakMap(), prev: new WeakMap(), prevDrone: new WeakMap(), recent: new WeakMap() }
 }
+
+/**
+ * Variety (Task 144): a pattern picked in the last `last` picks of its lane draws at `factor` of its
+ * weight for each time it was, so others get their turn; a song still plays the same every time.
+ */
+export const FATIGUE = { last: 4, factor: 0.5 }
 
 export interface BarContext {
   /** The bar's first song beat. */
@@ -222,7 +242,25 @@ export interface BarContext {
   band?: string | null
   /** The part is a drone section (Task 119; drawn once per part by the arranger). */
   drone?: boolean
+  /** The part's line phase (Task 136); none = normal. */
+  phase?: Phase
+  /** The track tires of its patterns (variety, Task 144). */
+  variety?: boolean
+  /** The bar's number in its part, from 0 (Task 169: a lane's own bars in order). */
+  partBar?: number
 }
+
+/**
+ * Task 145, a lab switch until the user has heard it (/listen.html#picks): on, the arranger keys
+ * the pick state by the style's track, which stays the same from bar to bar, so a chord span that
+ * crosses the bar line keeps its pattern, no pattern plays twice in a row across bars, and the
+ * drone's stay bonus carries on. Off (the app now): a new state every bar. Drums draw per bar
+ * either way, without no-repeat: they hold by phrase (band patterns, held grooves).
+ * `ordered` (Task 169, /listen.html#picks too): a lane's own bars keep their order when the lane
+ * also has alternatives: a span plays the own bar of its bar in the part (BarContext.partBar), and
+ * the draw is between that bar and the alternatives. Off (the app now): every own bar is drawn.
+ */
+export const pickTune = { stable: false, ordered: false }
 
 /** Every lane plays one band pattern for this many bars, then one is drawn again. */
 export const BAND_PHRASE = 4
@@ -255,9 +293,18 @@ export function patternBar(track: { role: string; patterns: Pattern[] }, bar: Ba
   const choose = (span: Span) => {
     if (!chosen.has(span.start)) {
       // With a band pattern drawn, only its patterns and those of no band; else those of no band.
-      const mine = track.patterns.filter((p) => !p.band || p.band === bar.band)
-      const p = pickPattern(mine, span, bar.rnd, state.prev.get(track), { on: !!bar.drone, after: !!state.prevDrone.get(track) })
+      // A pattern of a line phase plays only in a part of that phase (Task 136).
+      // With pickTune.ordered, only the own bar whose turn it is (Task 169).
+      const turn = (p: Pattern) => !pickTune.ordered || !p.ownBar || p.ownBar.index === (bar.partBar ?? 0) % p.ownBar.of
+      const mine = track.patterns.filter((p) => (!p.band || p.band === bar.band) && (!p.phase || p.phase === (bar.phase ?? 'normal')) && turn(p))
+      const recent = bar.variety ? (state.recent.get(track.patterns) ?? []) : []
+      const tired = (q: Pattern) => FATIGUE.factor ** recent.filter((id) => id === q.id).length
+      // Drums never carry the last pick into the next bar (pickTune).
+      const carry = track.role !== 'drums'
+      const p = pickPattern(mine, span, bar.rnd, carry ? state.prev.get(track) : undefined, { on: !!bar.drone, after: carry && !!state.prevDrone.get(track) }, tired)
       if (p) state.prev.set(track, p.id)
+      if (p && bar.variety) state.recent.set(track.patterns, [...recent, p.id].slice(-FATIGUE.last))
+      if (p) state.log?.(p, span)
       // A chord that cannot drone (fit 0) played plain does not end the drone: it resumes after it,
       // still with the stay bonus (Task 122: "switched to normal accomp mode there and kept on").
       const forced = bar.drone && (span.droneFit ?? 0) === 0

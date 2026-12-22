@@ -1,16 +1,20 @@
 /**
- * Chord vocabulary: 12 roots × seven kinds (duuri, molli, 7, maj7, m7, dim, sus4).
- * Pure music theory, no audio, no React.
+ * Chord vocabulary: 12 roots × the kinds in kinds.ts; the child picks from seven (duuri, molli,
+ * 7, maj7, m7, dim, sus4), a chart may bring the rest (Task 96). Pure music theory, no audio, no React.
  */
 import { T } from '../texts/fi'
 import type { Key } from './key'
+import { KINDS, playedTones, toneIntervals, type Kind } from './kinds'
+import { writeSymbol } from './symbols'
 
-export type Quality = 'maj' | 'min' | '7' | 'maj7' | 'm7' | 'dim' | 'sus4'
+export type Quality = Kind
 
 export interface Chord {
   /** Pitch class 0..11, C = 0. */
   root: number
   quality: Quality
+  /** The bass note's pitch class when it is not the root (a slash chord: C/E); Task 96. */
+  bass?: number
 }
 
 /**
@@ -48,39 +52,26 @@ export const QUALITIES: { id: Quality; label: string }[] = [
   { id: 'sus4', label: 'sus4' },
 ]
 
-const INTERVALS: Record<Quality, number[]> = {
-  maj: [0, 4, 7],
-  min: [0, 3, 7],
-  '7': [0, 4, 7, 10],
-  maj7: [0, 4, 7, 11],
-  m7: [0, 3, 7, 10],
-  dim: [0, 3, 6],
-  sus4: [0, 5, 7],
+/** The chord's tones in one octave over the root (9 → 2, 13 → 9). */
+const intervalsOf = (q: Quality) => toneIntervals(q)
+
+/** "C", "Am", "G7", "Fmaj7", "Hdim", "Dsus4", "C/E"; black-key roots spelled for `key`. */
+export function chordSymbol(chord: Chord, key?: Key | null): string {
+  return writeSymbol(chord, key)
 }
 
-const SUFFIX: Record<Quality, string> = { maj: '', min: 'm', '7': '7', maj7: 'maj7', m7: 'm7', dim: 'dim', sus4: 'sus4' }
 
-/** "C", "Am", "G7", "Fmaj7", "Hdim", "Dsus4"; black-key roots spelled for `key`. */
-export function chordSymbol(chord: Chord, key?: Key | null): string {
-  return rootName(chord.root, key) + SUFFIX[chord.quality]
+/** The chord's tones as pitch classes (root first). */
+export function chordPcs(chord: Chord): number[] {
+  return intervalsOf(chord.quality).map((i) => (chord.root + i) % 12)
 }
 
 /**
  * The scale a bass line uses over a chord, as 7 steps in semitones from the root (degree 1–7).
  * Degrees 3, 5 and 7 are the chord's own notes where it has them (sus4: the 4th stands in for 3).
  */
-const SCALES: Record<Quality, number[]> = {
-  maj: [0, 2, 4, 5, 7, 9, 11],
-  min: [0, 2, 3, 5, 7, 8, 10],
-  '7': [0, 2, 4, 5, 7, 9, 10],
-  maj7: [0, 2, 4, 5, 7, 9, 11],
-  m7: [0, 2, 3, 5, 7, 9, 10],
-  dim: [0, 2, 3, 5, 6, 8, 9],
-  sus4: [0, 2, 5, 5, 7, 9, 10],
-}
-
 export function scaleOf(chord: Chord): number[] {
-  return SCALES[chord.quality]
+  return KINDS[chord.quality].scale
 }
 
 /**
@@ -88,7 +79,7 @@ export function scaleOf(chord: Chord): number[] {
  * Keeping all chords in one window gives smooth voice leading for free.
  */
 export function pianoVoicing(chord: Chord): number[] {
-  return INTERVALS[chord.quality].map((i) => 55 + ((chord.root + i - 7 + 12) % 12)).sort((a, b) => a - b)
+  return playedTones(intervalsOf(chord.quality)).map((i) => 55 + ((chord.root + i - 7 + 12) % 12)).sort((a, b) => a - b)
 }
 
 /**
@@ -97,7 +88,7 @@ export function pianoVoicing(chord: Chord): number[] {
  * next octave, at least two notes, as MMA does).
  */
 export function arpeggioNotes(chord: Chord, range = 1): number[] {
-  const base = INTERVALS[chord.quality].map((i) => 60 + chord.root + i)
+  const base = intervalsOf(chord.quality).map((i) => 60 + chord.root + i)
   const out: number[] = []
   const whole = Math.max(1, Math.floor(range))
   for (let o = 0; o < whole; o++) out.push(...base.map((n) => n + 12 * o))

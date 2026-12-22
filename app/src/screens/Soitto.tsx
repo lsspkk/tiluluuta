@@ -10,7 +10,7 @@ import { SongNav } from '../components/ui/SongNav'
 import { arrange } from '../lib/audio/arrange'
 import { onFunProgress } from '../lib/audio/funBand'
 import { getPlayback, jumpTo, play, preview, setBpm, stop, subscribe } from '../lib/audio/player'
-import { keyOf, MAX_BPM, MIN_BPM } from '../lib/song/song'
+import { keyOf, styleTempo, withHandBpm, withStyle, withStyleTempo } from '../lib/song/song'
 import type { StyleId } from '../lib/styles/styles'
 import type { MarkerLook } from '../stores/markerStore'
 import { useMarkerStore } from '../stores/markerStore'
@@ -49,17 +49,28 @@ export function Soitto() {
   const arr = status !== 'stopped' && arrangement ? arrangement : songArrangement
   const bars = arr.bars
 
+  /** A tempo set by hand: the song keeps it over style changes (Task 156). */
   function changeBpm(bpm: number) {
-    const clamped = Math.max(MIN_BPM, Math.min(MAX_BPM, Math.round(bpm)))
-    updateSong((s) => ({ ...s, bpm: clamped }), false)
-    setBpm(clamped)
+    if (!song) return
+    const next = withHandBpm(song, bpm)
+    updateSong(() => next, false)
+    setBpm(next.bpm)
   }
 
-  /** One style for the whole song: heard on the next beat while playing, as a preview when stopped. */
+  /** Back to the style's tempo; the style decides it again. */
+  function styleBpm() {
+    if (!song) return
+    const next = withStyleTempo(song)
+    updateSong(() => next, false)
+    setBpm(next.bpm)
+  }
+
+  /** One style for the whole song, with its tempo unless set by hand: heard on the next beat while playing, as a preview when stopped. */
   function pickStyle(id: StyleId) {
     if (!song) return
-    const next = { ...song, styles: { frame: id, A: id, B: id } }
+    const next = withStyle(song, id)
     updateSong(() => next)
+    setBpm(next.bpm)
     void preview(next)
   }
 
@@ -102,7 +113,7 @@ export function Soitto() {
         {status === 'playing' && <CountIn />}
       </section>
 
-      {tempoOpen && <TempoPanel bpm={song.bpm} onChange={changeBpm} />}
+      {tempoOpen && <TempoPanel bpm={song.bpm} styleBpm={styleTempo(song.styles.A)} onChange={changeBpm} onStyleBpm={styleBpm} />}
       {styleOpen && <StylePanel song={song} onPick={pickStyle} />}
 
       {/* One transport row, one height: Tyyli | tempo (opens the panel) | play (ux-patterns §4 Soitto) */}

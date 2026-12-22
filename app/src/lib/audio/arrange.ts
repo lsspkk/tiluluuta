@@ -22,6 +22,8 @@ import type { PartId, Song } from '../song/song'
 import { isFramePart, keyOf, meterOf, styleSlotOf, timeOf } from '../song/song'
 import { BOOK } from '../theory/book/book'
 import { droneFit } from '../styles/pick'
+import { drawPhases, lineTune } from '../styles/phases'
+import { secondBelow } from '../theory/sixths'
 import type { AnyLead } from '../theory/voicing'
 import { colourIntervals, isTopLead, voiceChord } from '../theory/voicing'
 import { dampTune, guitarVoicing, planStrum, strumModel, strumTune } from '../theory/guitar'
@@ -31,7 +33,7 @@ import type { ApproachKind } from '../theory/approach'
 import { approachNote } from '../theory/approach'
 import type { Key } from '../theory/key'
 import type { Span } from '../styles/pick'
-import { BAND_PHRASE, chordSpans, drawBand, newPickState, patternBar } from '../styles/pick'
+import { BAND_PHRASE, chordSpans, drawBand, newPickState, patternBar, pickTune } from '../styles/pick'
 import type { Groove, GrooveNote, GrooveTrack, Humanize, Meter, TimeSig, Variant } from '../styles/groove'
 import type { StyleDef, StyleId } from '../styles/styles'
 import { countIn, countInBars, getStyle as libraryStyle } from '../styles/styles'
@@ -97,21 +99,26 @@ function bassNote(deg: string, chord: Chord, next: Chord | undefined, root = bas
   // Dance band: the minor 7th under the octave.
   if (deg === 'm7') return root + 10
   const kind = deg[0] === 'A' ? APPROACH[deg.slice(1)] : undefined
+  // A slash chord's bass note (C/E: E) is where approaches aim and what degree 1 plays (Task 97).
+  const nextBass = next ? (next.bass ?? next.root) : -1
+  const same = !next || nextBass === (chord.bass ?? chord.root)
   if (kind) {
-    if (!next || next.root === chord.root) return root + scaleOf(chord)[4]
-    // The next root in this octave or the one below, whichever is nearer.
-    const up = (next.root - chord.root + 12) % 12
-    return approachNote(kind, root + (up > 6 ? up - 12 : up), next, key)
+    if (same) return root + scaleOf(chord)[4]
+    // The next bass note in this octave or the one below, whichever is nearer.
+    const up = (nextBass - chord.root + 12) % 12
+    return approachNote(kind, root + (up > 6 ? up - 12 : up), next!, key)
   }
   if (deg === 'A') {
-    if (!next || next.root === chord.root) return root + scaleOf(chord)[4]
-    const target = bassRoot(next.root)
+    if (same) return root + scaleOf(chord)[4]
+    const target = bassRoot(nextBass)
     // Step into the next root from a semitone below or above, whichever is closer to here.
     return Math.abs(target - 1 - root) <= Math.abs(target + 1 - root) ? target - 1 : target + 1
   }
   const m = /^([1-7])([#b]?)([+-]*)$/.exec(deg)
   if (!m) return root
-  const step = scaleOf(chord)[Number(m[1]) - 1]
+  // Degree 1 of a slash chord is its bass note, the nearer way from the root (C/H: down a step).
+  const slash = chord.bass == null ? null : (chord.bass - chord.root + 12) % 12
+  const step = m[1] === '1' && !m[2] && slash != null ? (slash > 6 ? slash - 12 : slash) : scaleOf(chord)[Number(m[1]) - 1]
   const accidental = m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0
   const octaves = [...m[3]].reduce((sum, c) => sum + (c === '+' ? 12 : -12), 0)
   return root + step + accidental + octaves
@@ -129,10 +136,27 @@ export interface ArrangeOptions {
   ending?: boolean
   /** Another source of styles (the workbench plays a style with one pattern switched on). */
   styleOf?: (id: StyleId, time: TimeSig) => StyleDef
+  /** Another draw of the seeded picks (the listening room's New seed); 0, the default, is the app's. */
+  seed?: number
+  /** Told every pattern picked (the listening room's per-bar list): the bar, its part, the lane, the pattern. */
+  onPick?: (pick: PickInfo) => void
 }
 
-export function arrange(song: Song, { countIn: withCountIn = true, ending: withEnding = true, styleOf = libraryStyle }: ArrangeOptions = {}): Arrangement {
+/** One pick of a lane's pattern (ArrangeOptions.onPick). */
+export interface PickInfo {
+  bar: number
+  part: PartId
+  /** The track's instrument or kit sample (GrooveTrack.fun). */
+  lane: string
+  role: string
+  id: string
+  weight: number
+}
+
+export function arrange(song: Song, { countIn: withCountIn = true, ending: withEnding = true, styleOf = libraryStyle, seed = 0, onPick }: ArrangeOptions = {}): Arrangement {
   const getStyle = styleOf
+  /** The seeded random numbers, moved by `seed` (0: the app's draw). */
+  const rand = (n: number) => random(n + seed * 1000003)
   const meter = meterOf(song)
   const time = timeOf(song)
   const lead = withCountIn ? countInBars(meter) : 0
@@ -144,7 +168,7 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
   /** A guitar's strums (Task 123): each note's strum, for the humanize pass (a strum moves as one) and the choke. */
   const strumOf = new Map<SequencerNote, Strum>()
   /** The guitar's strum kinds, drawn per strum (seeded: a song plays the same each time). */
-  const strumRnd = random(7919)
+  const strumRnd = rand(7919)
   /** Seconds to beats at the song's tempo. */
   const beatsOf = (sec: number) => (sec * song.bpm) / 60
 
@@ -166,6 +190,8 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
   // The chord spans of each part in the form, for tracks with patterns (Task 55).
   const spans: Span[][] = partStarts.map((from, f) => chordSpans(out.beatChords, from, partStarts[f + 1] ?? totalBeats, key))
   const picks = newPickState()
+  /** Each part's line phase (Task 136, lib/styles/phases.ts): rest, normal or build. */
+  const phases = drawPhases(song.form.map(styleSlotOf), rand(4421))
   /** Song beat (may be fractional) → sequencer ticks, after the count-in. */
   /** Each bar's uneven beats (Groove.beatMap, Task 120), set as the bar is played. */
   const barMap: (number[] | undefined)[] = []
@@ -221,6 +247,8 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
   const lastVoiced = new Map<GrooveTrack, Chord>()
   const leadOf = new Map<GrooveTrack, AnyLead | undefined>()
   const lastBass = new Map<GrooveTrack, number>()
+  /** A line's second voice's note before (Task 136). */
+  const lastSecond = new Map<GrooveTrack, number>()
   // A tied anticipation: the song beat of the change it was tied over, per track (that hit is not struck).
   const tiedAt = new Map<GrooveTrack, number>()
   /** The beat where the chord after `songBeat` starts (the end of the song if none). */
@@ -253,6 +281,7 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
         continue
       }
       if (track.role === 'bass') {
+        const pushedBefore = funLane(name).length
         // In a drone section the bass holds the drone's root under every chord that fits it, and
         // the chords change on top (Task 120); a clashing chord gets its own root.
         const pedal = (c: Chord | undefined): Chord | undefined =>
@@ -264,17 +293,31 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
         const reg = track.register
         const base = reg?.low ?? 36
         const low = (c: Chord) => base + ((c.root - base + 120) % 12)
-        const fold = (m: number) => (reg && m > reg.top ? m - 12 : m)
+        // Where a line aims: the next chord's bass note (a slash chord's, else its root; Task 97).
+        const aim = (c: Chord) => base + (((c.bass ?? c.root) - base + 120) % 12)
+        const folded = (m: number) => (reg && m > reg.top ? m - 12 : m)
+        // A smooth line (Task 136): the octave nearest the note before, inside the register (from a
+        // fourth under the lowest root to the top), so it moves by step over the chord changes.
+        const fold = (m: number) => {
+          const prev = lastBass.get(track)
+          if (!track.smooth || !reg || prev === undefined) return folded(m)
+          let best = folded(m)
+          for (let c = m - 24; c <= m + 24; c += 12) {
+            if (c < reg.low - 5 || c > reg.top) continue
+            if (Math.abs(c - prev) < Math.abs(best - prev)) best = c
+          }
+          return best
+        }
         if (n.deg === 'P' || n.deg === 'H') {
           // A passing note from the note this line played before into the next root.
-          const target = low(next ?? chord)
+          const target = aim(next ?? chord)
           const note = fold(passingNote(lastBass.get(track) ?? low(chord), target, n.deg === 'P' ? 'scale' : 'half', lineScale(chord)))
           funLane(name).push({ note, at: toTicks(start), duration: Math.max(1, Math.round(Math.min(n.len, 1) * PPQ)), velocity: n.vel })
           lastBass.set(track, note)
         } else if (n.deg === 'Q') {
           // Q: the scale tone two steps from the next root, on the side the line comes from; with P
           // after it, a walk into the root the bass will really play (Task 113: C → G is C B A G).
-          const target = low(next ?? chord)
+          const target = aim(next ?? chord)
           const prev = lastBass.get(track) ?? low(chord)
           const dir = Math.sign(target - prev) || 1
           const scale = lineScale(chord)
@@ -292,23 +335,41 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
           // f: this chord's fifth, in the octave nearer the next root (above or below this root),
           // so it steps or holds into it (Task 113: C → F plays G F, Am → F plays E F).
           const here = low(chord)
-          const target = low(next ?? chord)
+          const target = aim(next ?? chord)
           const note = fold(Math.abs(here + 7 - target) <= Math.abs(here - 5 - target) ? here + 7 : here - 5)
           funLane(name).push({ note, at: toTicks(start), duration: Math.max(1, Math.round(Math.min(n.len, 1) * PPQ)), velocity: n.vel })
           lastBass.set(track, note)
         } else if (n.deg === 'p' || n.len < 1) {
           // p: the next chord's root, pushed in early (it belongs to the next chord); tied: held
           // over the change for the note's length.
-          const note = fold(n.deg === 'p' ? low(next ?? chord) : bassNote(n.deg ?? '1', chord, next, low(chord), key))
+          const note = fold(n.deg === 'p' ? aim(next ?? chord) : bassNote(n.deg ?? '1', chord, next, low(chord), key))
           if (n.tie) tiedAt.set(track, changeAfter(start))
           funLane(name).push({ note, at: toTicks(start), duration: Math.max(1, Math.round(n.len * PPQ)), velocity: n.vel })
           lastBass.set(track, note)
         } else {
           addHeld(funLane(name), start, n.len, n.vel, (c0, isFirst) => {
             const c = pedal(c0)!
-            return [fold(bassNote(isFirst ? (n.deg ?? '1') : '1', c, pedal(nextChordAfter(start)), low(c), key))]
+            const nextC = pedal(nextChordAfter(start))
+            if (isFirst || !track.smooth) return [fold(bassNote(isFirst ? (n.deg ?? '1') : '1', c, nextC, low(c), key))]
+            // A smooth line held over a change: the new chord's 3rd or 5th, whichever is nearer (Task 136).
+            const prev = lastBass.get(track) ?? low(c)
+            const [a, b] = ['3', '5'].map((d) => fold(bassNote(d, c, nextC, low(c), key)))
+            return [Math.abs(a - prev) <= Math.abs(b - prev) ? a : b]
           })
           lastBass.set(track, fold(bassNote(n.deg ?? '1', chord, next, low(chord), key)))
+        }
+        if (track.second === 'sixth' && lineTune.second) {
+          // A second voice under every note (Task 136, lib/theory/sixths.ts): sixths and thirds on
+          // the chord's tones, held while the line passes; a held note split at the chord changes
+          // gets its own per chord. The chord's own scale, so a chord from outside the key fits.
+          const lane = funLane(name)
+          const pieces = [start, ...changesIn(start, start + n.len)]
+          lane.slice(pushedBefore).forEach((m, k) => {
+            const c = chordAt(pieces[Math.min(k, pieces.length - 1)]) ?? chord
+            const below = secondBelow(Number(m.note), c, scalePcs(c.root, scaleOf(c)), lastSecond.get(track))
+            lastSecond.set(track, below)
+            lane.push({ ...m, note: below, velocity: Math.round((m.velocity ?? 80) * 0.8) })
+          })
         }
         continue
       }
@@ -356,7 +417,7 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
         addHeld(target, start, n.len, n.vel, (c) => voiced(c))
         target.forEach((t) => funLane(name).push({ ...t, id: `h${heldId++}` }))
       } else {
-        const notes = n.drone ? droneNotes(n.drone, chord) : ((v) => (n.top ? v.slice(-n.top) : v))(voiced(chord))
+        const notes = (n.drone ? droneNotes(n.drone, chord) : ((v) => (n.top ? v.slice(-n.top) : v))(voiced(chord))).map((m) => m + (n.shift ?? 0))
         if (n.tie) {
           // Held over the change for the note's length; the chord's own hit there is not struck.
           tiedAt.set(track, changeAfter(start))
@@ -364,7 +425,7 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
           continue
         }
         if (track.guitar) {
-          strumGuitar(funLane(name), notes, start, n.vel, duration, start % 1 >= 0.25, n.beat < 0.01, !!n.light)
+          strumGuitar(funLane(name), notes, start, n.vel, duration, start % 1 >= 0.25, n.beat < 0.01, !!n.light, !!track.ringOut, track.sweep ?? 1, n.beat)
           continue
         }
         // A strum: down from the low string on the beat, up from the top off the beat.
@@ -393,14 +454,17 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
     const phrase = info.partBar === partLen - 1 ? 'last' : info.partBar === 0 ? 'first' : 'middle'
     // A drone section (Task 119): drawn once per A or B part of a style that drones, about one in five (harmony.yaml drone.odds).
     const droneOn = (groove: Groove) =>
-      groove.drone === 'always' || (!!groove.drone && !isFramePart(info.part) && random(info.formIndex * 2003 + 11)() < BOOK.harmony.drone.odds)
-    const notesOf = (track: GrooveTrack, bar: number, t: number, band: string | null, drone: boolean) =>
-      track.patterns
-        ? patternBar({ role: track.role, patterns: track.patterns }, { start: i * meter, meter, spans: spans[info.formIndex], phrase, rnd: random(i * 131 + t * 7 + 1), band, drone }, picks)
-        : (track.bars[bar] ?? [])
+      groove.drone === 'always' || (!!groove.drone && !isFramePart(info.part) && rand(info.formIndex * 2003 + 11)() < BOOK.harmony.drone.odds)
+    const notesOf = (track: GrooveTrack, bar: number, t: number, band: string | null, drone: boolean) => {
+      if (!track.patterns) return track.bars[bar] ?? []
+      picks.log = onPick && ((p) => onPick({ bar: i, part: info.part, lane: track.fun ?? track.role, role: track.role, id: p.id, weight: p.weight }))
+      // The pick state's key: the track itself (stays from bar to bar) or, as before, a new one each bar (Task 145).
+      const key = pickTune.stable ? (track as { role: string; patterns: NonNullable<GrooveTrack['patterns']> }) : { role: track.role, patterns: track.patterns }
+      return patternBar(key, { start: i * meter, meter, spans: spans[info.formIndex], phrase, rnd: rand(i * 131 + t * 7 + 1), band, drone, phase: phases[info.formIndex], variety: track.variety, partBar: info.partBar }, picks)
+    }
     const play = (groove: Groove, bar: number, fill: FillPlan | null = null) => {
       // One whole-band pattern per phrase of the part, the same draw for every lane (Task 86).
-      const band = drawBand(groove.tracks, random(info.formIndex * 1009 + Math.floor(info.partBar / BAND_PHRASE) * 31 + 5))
+      const band = drawBand(groove.tracks, rand(info.formIndex * 1009 + Math.floor(info.partBar / BAND_PHRASE) * 31 + 5))
       let crashOnOne = false
       const drone = droneOn(groove)
       barMap[i] = groove.beatMap
@@ -441,7 +505,7 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
       const fam = change ? fillFamilyOf(style.id, kit) : null
       if (!change || !fam) return null
       const { pieces, scale } = drumsOf(groove.tracks)
-      return planFill({ fam, kit, change, meter, grid: style.grid ?? 4, pieces, scale, rnd: random(i * 7919 + 17), swing8: style.swing8 })
+      return planFill({ fam, kit, change, meter, grid: style.grid ?? 4, pieces, scale, rnd: rand(i * 7919 + 17), swing8: style.swing8 })
     }
 
     if (info.part === 'loppu' || isLast) {
@@ -469,7 +533,7 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
   // A player's unevenness (Task 120): each onset of a humanized lane a little late and a little
   // louder or softer, the notes of one strum together; seeded, so a song plays the same each time.
   for (const [name, h] of humanOf) {
-    const rnd = random(name.length * 977 + 3)
+    const rnd = rand(name.length * 977 + 3)
     const shift = new Map<number, { late: number; gain: number }>()
     for (const note of out.fun[name] ?? []) {
       const at = Number(note.at)
@@ -497,14 +561,23 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
   for (const s of strums) {
     nextOf.set(s, strums.filter((t) => t.lane === s.lane && t.at > s.at).reduce<Strum | undefined>((a, t) => (!a || t.at < a.at ? t : a), undefined))
   }
+  // The sweep follows the chord's length (Task 157, the user: "slower strum on long note, and
+  // faster on short tones"): before a long gap the hand rolls slower, before a quick strum it snaps;
+  // the last strum of a lane (an ending) rolls slowest. Never over a quarter of the gap.
   for (const s of strums) {
     const next = nextOf.get(s)
-    if (!next) continue
     const first = startOf(s)
-    const gap = startOf(next) - first
+    const gap = next ? startOf(next) - first : 4 * PPQ
     const notes = notesOf.get(s) ?? []
     const sweep = Math.max(...notes.map((m) => Number(m.at))) - first
-    if (sweep > gap / 4) for (const m of notes) m.at = first + Math.round(((Number(m.at) - first) * gap) / 4 / sweep)
+    if (sweep <= 0) continue
+    const byLength = Math.min(2.6, Math.max(0.55, 0.35 + 1.1 * (gap / PPQ)))
+    const want = Math.min(sweep * byLength, gap / 4)
+    for (const m of notes) {
+      const late = Math.round(((Number(m.at) - first) * want) / sweep)
+      m.duration = Math.max(1, Number(m.duration) - (late - (Number(m.at) - first)))
+      m.at = first + late
+    }
   }
   for (const [note, own] of strumOf) {
     const at = Number(note.at)
@@ -515,9 +588,11 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
     const hit = next.down || Number(note.note) >= next.low
     let end: number
     const D = dampTune
-    if (gapMs < D.pickMs || !strumModel.damp) {
+    if (gapMs < D.pickMs || !strumModel.damp || own.ringOut) {
       // The pick stops the strings it hits; the strings it misses ring on to the strum that hits them.
-      const stopper = hit ? next : strums.filter((t) => t.lane === own.lane && t.at > own.at && (t.down || Number(note.note) >= t.low)).reduce<Strum | undefined>((a, t) => (!a || t.at < a.at ? t : a), undefined)
+      // A missed string rings to the strum that hits it, or to the next chord shape (Task 157: the
+      // fingers leave the old shape, so its notes do not ring into the new chord).
+      const stopper = hit ? next : strums.filter((t) => t.lane === own.lane && t.at > own.at && (t.down || Number(note.note) >= t.low || t.shape !== own.shape)).reduce<Strum | undefined>((a, t) => (!a || t.at < a.at ? t : a), undefined)
       if (!stopper) continue
       end = startOf(own) + Math.round(D.ring * (startOf(stopper) - startOf(own))) + 6
       if (strumModel.damp && !hit) end = Math.min(end, startOf(own) + D.missedGaps * (nextAt - startOf(own)))
@@ -539,12 +614,20 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
    * attack and fast strum"): half are that normal sweep, a quarter fast and hard (10–14 ms, a little
    * louder), a quarter a slow soft roll (40–55 ms, a little softer).
    */
-  function strumGuitar(lane: SequencerNote[], notes: number[], start: number, vel: number, duration: number, up: boolean, downbeat: boolean, light = false) {
+  function strumGuitar(lane: SequencerNote[], notes: number[], start: number, vel: number, duration: number, up: boolean, downbeat: boolean, light = false, ringOut = false, sweepBy = 1, inBar = 0) {
+    // The same strum sounds almost the same every time (Task 157, the user: "use predeterministic
+    // random, that similar patterns will sound almost the same always"): its draws are seeded by
+    // where it sits in the bar, its direction and the chord shape; the song's running draw only
+    // nudges it a little (a tenth), so a repeated pattern breathes but keeps its character.
+    const seed = Math.round(inBar * 96) * 7919 + (up ? 104729 : 0) + notes.reduce((a, m, k) => a + m * (k + 31), 0) * 131
+    const own = rand(seed)
+    const nudge = () => strumRnd() * 0.1 - 0.05
+    const strumRnd2 = () => Math.min(0.999, Math.max(0, own() + nudge()))
     if (strumModel.measured && notes.length > 2) {
       // The measured strum (Task 125, lib/theory/guitar.ts): 3–4 strings most often, the
       // downbeat from the bass, uneven gaps, the sweep drawn from real players' strums.
-      const plan = planStrum(notes, up, downbeat, strumRnd)
-      const strum: Strum = { lane, at: toTicks(start), down: !up, low: Math.min(...plan.notes) }
+      const plan = planStrum(notes, up, downbeat, strumRnd2, sweepBy)
+      const strum: Strum = { lane, at: toTicks(start), down: !up, low: Math.min(...plan.notes), ringOut, shape: notes.join(' ') }
       plan.notes.forEach((note, k) => {
         const late = beatsOf(plan.delays[k])
         // No taper on the top strings (Task 129): a downstroke's high strings ring out with the rest.
@@ -553,8 +636,9 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
         lane.push(sn)
         strumOf.set(sn, strum)
       })
-      // The strings the pick missed ring along, quietly (Task 128), not on a damped chop.
-      if (strumModel.sympathetic && !light) {
+      // The strings the pick missed ring along, quietly (Task 128), not on a damped chop. Not on a
+      // lane that lets its chords ring (Task 157): there they sounded like a stray second player.
+      if (strumModel.sympathetic && !light && !ringOut) {
         for (const note of notes.filter((m) => !plan.notes.includes(m))) {
           const sn: SequencerNote = { note, at: toTicks(start + beatsOf(0.012)), duration, velocity: Math.max(1, Math.round(vel * strumTune.sympathy)) }
           lane.push(sn)
@@ -564,12 +648,12 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
       return
     }
     const strings = up ? notes.slice(-4).reverse() : notes
-    const r = up ? 0.5 : strumRnd()
-    const kind = r < 0.25 ? { sec: 0.01 + 0.004 * strumRnd(), gain: 1.12 } : r < 0.75 ? { sec: 0.02 + 0.015 * (1 - vel / 127), gain: 1 } : { sec: 0.04 + 0.015 * strumRnd(), gain: 0.9 }
+    const r = up ? 0.5 : strumRnd2()
+    const kind = r < 0.25 ? { sec: 0.01 + 0.004 * strumRnd2(), gain: 1.12 } : r < 0.75 ? { sec: 0.02 + 0.015 * (1 - vel / 127), gain: 1 } : { sec: 0.04 + 0.015 * strumRnd2(), gain: 0.9 }
     vel = Math.min(127, vel * kind.gain)
     const sweep = beatsOf((up ? 0.6 : 1) * kind.sec)
     const step = strings.length > 1 ? sweep / (strings.length - 1) : 0
-    const strum: Strum = { lane, at: toTicks(start), down: !up, low: Math.min(...strings) }
+    const strum: Strum = { lane, at: toTicks(start), down: !up, low: Math.min(...strings), ringOut, shape: notes.join(' ') }
     strings.forEach((note, k) => {
       const at = start + k * step
       const v = Math.round(vel * (up ? 0.78 : 1) * (1 - 0.04 * k))
@@ -586,4 +670,8 @@ interface Strum {
   at: number
   down: boolean
   low: number
+  /** The lane lets its chords ring (GrooveTrack.ringOut): only a pick stops a string. */
+  ringOut: boolean
+  /** The chord shape held (its notes): a new shape lifts the fingers, stopping a string the pick missed. */
+  shape: string
 }

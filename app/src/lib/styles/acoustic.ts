@@ -1,5 +1,5 @@
 /**
- * The acoustic bands of M14 (Tasks 60, 68, 69): pop ballad, swing trio, acoustic folk and chillhop,
+ * The acoustic bands of M14 (Tasks 60, 68, 69): pop ballad, swing trio, acoustic folk and chillhop (chillhop.ts),
  * written in the dance styles' lane format (lib/styles/fun.ts explains the letters) and played on
  * the same sampler with the instruments rendered from GeneralUser GS (scripts/render-fun-sounds.py
  * --acoustic). Each lane that varies holds alternatives with weights and masks, so the arranger's
@@ -8,8 +8,10 @@
  * the research notes (docs/research/theory-variations.md, folk-patterns.md § 2, accompaniment-data.md);
  * the user keeps or drops each by ear. New beside MMA's Balladi, Swing and Folk until preferred.
  */
-import type { FunDrum, FunStyle, Lane, LanePattern, PartLanes } from './fun'
+import type { FunDrum, FunStyle, Lane, LanePattern, LineLane, PartLanes } from './fun'
 import { leadAlts, lineAlts, moveAlts } from './moves'
+import type { Phase } from './phases'
+import { CHILL } from './chillhop'
 
 /** Voice-leading leads into a change and their default weights (lib/theory/voicing.ts). */
 const LEADS = { near: 3, common: 2, contrary: 3, up: 1, down: 1 }
@@ -214,26 +216,134 @@ const FOLK_DRUMS = (v: number): PartLanes['drums'] => ({
   kickSoft: lane({ x: v }, 'x.......x.......'),
   brush: lane({ x: v - 10, g: v - 40 }, '....x.g.....x.g.'),
 })
+/**
+ * The flute as a line, not a chord (Task 136; docs/theory-book/form.yaml line-phases and
+ * line-themes, voicing.yaml sixths): one soothing line, one note at a time, an octave and more
+ * above the bass. It never plays the root (the bass has it) and moves by step: the contours walk
+ * 2, 3, 4 and 5 (3 and 5 on the strong beats, 2 and 4 between), and a chord change takes the
+ * octave nearest the note before (`smooth`), so the change moves a step or holds a common tone.
+ * A rhythm theme holds for a phrase (one band pattern per 4 bars): its rhythm repeats bar after
+ * bar, the pitches change. Each part plays one phase of it: normal, rest (sparse) or build
+ * (denser). The verse's themes are calm (halves and quarters); the chorus's are busier (8ths,
+ * the lilt). The lane's own bar never plays (weight 0): every pattern is a theme's.
+ */
+interface FluteTheme {
+  id: string
+  weight: number
+  /** Per phase: the bar's rhythm (x = a note) and the contours, one letter per x. */
+  phases: Record<Phase, { rhythm: string; contours: string[] }>
+}
+/** The verse and intro: long notes, steps, room for the singer. */
+const CALM_THEMES: FluteTheme[] = [
+  // Half, quarter, quarter.
+  {
+    id: 'calm-hqq', weight: 5, phases: {
+      normal: { rhythm: 'x.......x...x...', contours: ['345', '543', '323', '545', '343'] },
+      rest: { rhythm: 'x...............', contours: ['3', '5'] },
+      build: { rhythm: 'x...x...x...x...', contours: ['3454', '5432', '3234', '5434'] },
+    },
+  },
+  // A dotted quarter, an 8th, a half: the folk song's breath.
+  {
+    id: 'calm-dotted', weight: 4, phases: {
+      normal: { rhythm: 'x.....x.x.......', contours: ['545', '343', '323', '543', '345'] },
+      rest: { rhythm: 'x.......x.......', contours: ['54', '34', '32'] },
+      build: { rhythm: 'x.....x.x...x...', contours: ['5434', '3454', '3234'] },
+    },
+  },
+]
+/** The chorus: busier, 8ths and the lilt, still by step. */
+const BUSY_THEMES: FluteTheme[] = [
+  // The lilt: 3 + 3 + 2 eighths, the folk dance's push.
+  {
+    id: 'lilt', weight: 4, phases: {
+      normal: { rhythm: 'x..x..x.x...x...', contours: ['54345', '34543', '23454', '54323'] },
+      rest: { rhythm: 'x.....x.........', contours: ['54', '34', '32'] },
+      build: { rhythm: 'x..x..x.x.x.x.x.', contours: ['3454345', '5432345', '2345434'] },
+    },
+  },
+  // Long-short: a dotted quarter and an 8th, twice.
+  {
+    id: 'longshort', weight: 5, phases: {
+      normal: { rhythm: 'x.....x.x...x.x.', contours: ['34543', '54345', '32345', '54323'] },
+      rest: { rhythm: 'x...........x...', contours: ['54', '34', '32'] },
+      build: { rhythm: 'x.....x.x.x.x.x.', contours: ['345434', '543234', '234543'] },
+    },
+  },
+  // The pickup: silent on one, where the bass lands; the line answers after it.
+  {
+    id: 'pickup', weight: 3, phases: {
+      normal: { rhythm: '..x.x...x...x.x.', contours: ['34543', '54323', '23454'] },
+      rest: { rhythm: '........x.......', contours: ['5', '3'] },
+      build: { rhythm: '..x.x.x.x.x.x.x.', contours: ['3454323', '5432345', '2345434'] },
+    },
+  },
+]
+/** Puts a contour's letters on a rhythm's x's. */
+const fill = (rhythm: string, contour: string) => {
+  let i = 0
+  return [...rhythm].map((c) => (c === 'x' ? contour[i++] : '.')).join('')
+}
+/** A theme's patterns: a bar per contour, a half bar (quick changes), and two bars (slow changes:
+ * the rhythm twice, a contour and the next). */
+const themePatterns = (t: FluteTheme): LanePattern[] =>
+  (Object.keys(t.phases) as Phase[]).flatMap((phase) => {
+    const { rhythm, contours } = t.phases[phase]
+    const half = rhythm.slice(0, 8)
+    const inHalf = [...half].filter((c) => c === 'x').length
+    const base = { band: t.id, bandWeight: t.weight, phase }
+    return contours.flatMap((c, i): LanePattern[] => [
+      { id: `${t.id}-${phase[0]}${i}`, steps: fill(rhythm, c), weight: 5, ...base },
+      { id: `${t.id}-${phase[0]}${i}-2`, steps: fill(rhythm, c) + fill(rhythm, contours[(i + 1) % contours.length]), weight: 5, ...base },
+      ...(inHalf ? [{ id: `${t.id}-${phase[0]}${i}-h`, steps: fill(half, c), weight: 5, ...base }] : []),
+    ])
+  })
+const CALM_PATTERNS: LanePattern[] = CALM_THEMES.flatMap(themePatterns)
+const BUSY_PATTERNS: LanePattern[] = BUSY_THEMES.flatMap(themePatterns)
+const FLUTE = (v: number, busy?: 'busy', second?: 'sixth'): LineLane => ({
+  inst: 'flute',
+  lane: { bars: ['5.......3.......'], vel: { 3: v - 2, 5: v, 2: v - 6, 4: v - 6 }, alts: busy ? BUSY_PATTERNS : CALM_PATTERNS, weight: 0, fixed: true },
+  len: 1,
+  articulation: { long: true, share: 0.85 },
+  // Roots from F4 up an octave; the line stays between C4 and C6, moving by the nearest octave.
+  register: { low: 65, top: 84 },
+  smooth: true,
+  ...(second ? { second } : {}),
+})
 const FOLK: FunStyle = {
   id: 'folkband',
   history: [
     { code: 'written-research', date: '2026-12-13', task: 'Task 68', sources: ['docs/research/folk-patterns.md'] },
     { code: 'variations', date: '2026-12-13', task: 'Task 68' },
+    {
+      code: 'human-edit', date: '2026-12-20', task: 'Task 136',
+      note: "the user: the flute played chords; now a line by the bass's letters, one note at a time, with rest / normal / build phases per part and a second voice a sixth below in the chorus",
+      sources: ['docs/theory-book/form.yaml', 'docs/theory-book/voicing.yaml', 'docs/web/line-chiff-accompanying-songs.txt', 'docs/web/line-guitarworld-sixths.txt', 'docs/web/line-wisseloord-countermelodies.txt'],
+    },
+    {
+      code: 'human-edit', date: '2026-12-20', task: 'Task 136',
+      note: "the user: the flute played the root, half notes, and jumped; now no root, steps only (2 3 4 5), the octave nearest the note before at a chord change, a rhythm theme held per phrase, calm in the verse and busier in the chorus",
+      sources: ['docs/theory-book/form.yaml', 'docs/web/vl-wiki-voice-leading.txt', 'docs/web/line-wisseloord-countermelodies.txt'],
+    },
+    {
+      code: 'human-edit', date: '2026-12-20', task: 'Task 136',
+      note: "the user: the chorus's second voice sounded out of tune; now only sixths, thirds or a fifth under the line, on the chord's tones and the chord's own scale, held while the line passes",
+      sources: ['docs/theory-book/voicing.yaml', 'docs/web/vl-wiki-voice-leading.txt', 'docs/web/line-guitarworld-sixths.txt'],
+    },
   ],
   bpm: 108,
   voicing: 'triad',
   parts: {
     intro: {
       drums: {},
-      chords: [
-        { inst: 'steelgtr', lane: lane({ x: 70, g: 50 }, 'x...g.g.x...g.g.'), len: 0.45, strum: 0.025 },
-        { inst: 'flute', lane: lane({ a: 55 }, 'a...a...a...a...'), len: 0.9, octave: 12 },
-      ],
+      lines: [FLUTE(52)],
+      chords: [{ inst: 'steelgtr', lane: lane({ x: 70, g: 50 }, 'x...g.g.x...g.g.'), len: 0.45, strum: 0.025 }],
       pump: 0,
     },
     verse: {
       drums: FOLK_DRUMS(60),
       bass: { inst: 'upright', lane: FOLK_BASS, len: 0.9 },
+      lines: [FLUTE(52)],
       chords: [
         { inst: 'steelgtr', lane: FOLK_GUITAR(72), len: 0.4, strum: 0.025 },
         { inst: 'mandolin', lane: lane({ x: 70 }, '....x.......x...'), len: 0.1, top: 3, octave: 12, strum: 0.012 },
@@ -246,17 +356,8 @@ const FOLK: FunStyle = {
       chords: [
         { inst: 'steelgtr', lane: FOLK_GUITAR(84), len: 0.4, strum: 0.025 },
         { inst: 'mandolin', lane: lane({ x: 80 }, '....x.......x...'), len: 0.1, top: 3, octave: 12, strum: 0.012 },
-        {
-          inst: 'flute',
-          lane: withAlts(lane({ a: 58 }, 'a.a.a.a.a.a.a.a.'), [
-            { id: 'slow', steps: 'a...a...a...a...', weight: 3 },
-            { id: 'skip', steps: 'a.a.a...a.a.a...', weight: 2 },
-            { id: 'two', steps: 'a.a.a.a.', weight: 5 },
-          ]),
-          len: 0.5,
-          octave: 12,
-        },
       ],
+      lines: [FLUTE(60, 'busy', 'sixth')],
       pump: 0,
     },
     ending: {
@@ -268,94 +369,6 @@ const FOLK: FunStyle = {
   },
 }
 
-// ---------- Chillhop (IndieTrip) ----------
-// The user (2026-12-10): "acoustic guitar, warm e-piano, round bass, soft drums, calm and easy".
-// A lazy boom-bap beat on the lo-fi kit with swung 16ths, ninth chords on the warm e-piano, a
-// round double bass, the steel guitar picking chord notes.
-
-const CHILL_KICK = withAlts(lane({ x: 92 }, 'x.........x.....'), [
-  { id: 'bap', steps: 'x......x..x.....', weight: 3 },
-  { id: 'skip', steps: 'x.x.......x...x.', weight: 1 },
-])
-const CHILL_EP = (v: number): Lane =>
-  withAlts(lane({ x: v, n: v }, 'x.........x.....'), [
-    { id: 'held', steps: 'x...............', weight: 2 },
-    { id: 'offs', steps: '...x......x.....', weight: 1 },
-    { id: 'two', steps: 'x.......', weight: 5 },
-    ...leadAlts('x.............n.', LEADS),
-    ...leadAlts('x.............N.', { near: 2, contrary: 2 }, 'synk'),
-  ])
-const CHILL_BASS: Lane = withAlts(lane({ 1: 96, 5: 85, 8: 85 }, '1.........1.....'), [
-  { id: 'fifth', steps: '1......5..1.....', weight: 2 },
-  { id: 'two', steps: '1.......', weight: 5 },
-  ...moveAlts('1.........5...?.', { 5: 2, T: 2 }),
-  ...lineAlts('1.........#...?.', ['3', '5', '8'], { P: 2, H: 2 }),
-])
-const CHILL: FunStyle = {
-  id: 'chillhop',
-  history: [
-    { code: 'written-research', date: '2026-12-13', task: 'Task 69', sources: ['docs/research/accompaniment-data.md'] },
-    { code: 'variations', date: '2026-12-13', task: 'Task 69' },
-  ],
-  bpm: 80,
-  voicing: 'ninth',
-  swing16: 0.6,
-  parts: {
-    intro: {
-      drums: { lhat: lane({ x: 40, g: 22 }, 'x.gxx.g.x.gxx.g.') },
-      chords: [{ inst: 'epwarm', lane: lane({ x: 55 }, 'x...............'), len: 3.8 }],
-      pump: 0,
-    },
-    verse: {
-      drums: {
-        lkick: CHILL_KICK,
-        // A 2-bar groove with one ghost skip into bar 3, as the chorus (Task 109: chill drummers'
-        // grooves are 2 bars in 61 % of bars, ghosts at a quarter of the backbeat; drum-moves.yaml).
-        lsnare: lane({ x: 70, g: 24 }, '....x.......x...', '....x.......x..g'),
-        lhat: lane({ x: 42, g: 22 }, 'x.gxx.g.x.gxx.g.'),
-      },
-      bass: { inst: 'upright', lane: CHILL_BASS, len: 1.4 },
-      chords: [
-        { inst: 'epwarm', lane: CHILL_EP(58), len: 1.6 },
-        {
-          inst: 'steelgtr',
-          lane: withAlts(lane({ a: 40 }, '................'), [
-            { id: 'pick', steps: '..a...a...a.a...', weight: 2 },
-            { id: 'late', steps: '........a.a.a.a.', weight: 1 },
-          ], 3),
-          len: 0.6,
-        },
-      ],
-      pump: 0,
-    },
-    chorus: {
-      drums: {
-        lkick: CHILL_KICK,
-        lsnare: lane({ x: 78, g: 30 }, '....x.......x...', '....x.......x..g'),
-        lhat: lane({ x: 48, g: 24 }, 'xgxgxgxgxgxgxgxg'),
-        rim: lane({ x: 40 }, '..........x.....'),
-      },
-      bass: { inst: 'upright', lane: CHILL_BASS, len: 1.4 },
-      chords: [
-        { inst: 'epwarm', lane: CHILL_EP(64), len: 1.6 },
-        {
-          inst: 'steelgtr',
-          lane: withAlts(lane({ a: 48 }, '..a...a...a.a...'), [
-            { id: 'run', steps: 'a.a.a.a.a.a.a.a.', weight: 2 },
-            { id: 'two', steps: '..a...a.', weight: 5 },
-          ]),
-          len: 0.6,
-        },
-      ],
-      pump: 0,
-    },
-    ending: {
-      drums: { lkick: lane({ x: 95 }, 'x') },
-      bass: { inst: 'upright', lane: lane({ 1: 95 }, '1'), len: 3 },
-      chords: [{ inst: 'epwarm', lane: lane({ x: 70 }, 'x'), len: 3.5 }],
-      pump: 0,
-    },
-  },
-}
+// ---------- Chillhop (IndieTrip): its own module, chillhop.ts (Task 138, three sources merged) ----------
 
 export const ACOUSTIC_STYLES: FunStyle[] = [BALLAD, SWING, FOLK, CHILL]

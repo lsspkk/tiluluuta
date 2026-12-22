@@ -9,6 +9,7 @@ import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { SongNav } from '../components/ui/SongNav'
 import { KeyPanel } from '../components/soinnut/KeyPanel'
 import { KeyboardGrid } from '../components/soinnut/KeyboardGrid'
+import { ExtraKinds } from '../components/soinnut/ExtraKinds'
 import { previewChord } from '../lib/audio/tapSounds'
 import type { Chord, Quality } from '../lib/theory/chords'
 import { chordSymbol, QUALITIES, ROOT_COLORS, rootNames } from '../lib/theory/chords'
@@ -33,7 +34,8 @@ import { useNavStore } from '../stores/navStore'
 import { useCurrentSong, useSongStore } from '../stores/songStore'
 import { T } from '../lib/texts/fi'
 
-type Round = 'roots' | 'chords'
+/** Sävelet, Soinnut, and Lisää: the chart kinds and the bass note, never a required step (Task 98). */
+type Round = 'roots' | 'chords' | 'more'
 
 /** How much one note fills and how far the cursor moves in round 1 (Task 44). */
 type Step = 'bar' | 'half' | 'beat'
@@ -143,9 +145,10 @@ export function Soinnut() {
     if (r === round) return
     setRound(r)
     // Keep the place: the same bar and chord in the other round.
-    if (r === 'chords') setSel(chordIndexAt(Math.min(cursor.bar, Math.max(0, bars.length - 1)), cursor.slot ?? 0))
-    else if (selPos) setCursor({ bar: selPos.bar, slot: selPos.slot > 0 ? selPos.slot : null })
-    if (r !== 'chords' || !song) return
+    // Rounds 2 and 3 share the chord selection.
+    if (r !== 'roots' && round === 'roots') setSel(chordIndexAt(Math.min(cursor.bar, Math.max(0, bars.length - 1)), cursor.slot ?? 0))
+    else if (r === 'roots' && selPos) setCursor({ bar: selPos.bar, slot: selPos.slot > 0 ? selPos.slot : null })
+    if (r === 'roots' || !song) return
     // Round 2 only shows parts that have chords: move off an empty one.
     if (!hasChords(song.parts[part])) {
       const filled = PART_IDS.find((p) => hasChords(song.parts[p]))
@@ -166,7 +169,7 @@ export function Soinnut() {
   }
 
   function tapSlot(barIndex: number, slot: number) {
-    if (round === 'chords') {
+    if (round !== 'roots') {
       // The chord sounding at this beat: the last one that starts at or before it.
       let i = positions.length - 1
       while (i > 0 && (positions[i].bar > barIndex || (positions[i].bar === barIndex && positions[i].slot > slot))) i--
@@ -186,9 +189,13 @@ export function Soinnut() {
   }
 
   function setQuality(quality: Quality) {
+    if (selChord) setChord({ ...selChord, quality })
+  }
+
+  /** Replaces the selected chord (round 2's kind, round 3's extra kind or bass note) and plays it. */
+  function setChord(changed: Chord) {
     if (!song || !selPos || !selChord) return
     const nextBars = bars.map((b) => [...b])
-    const changed = { ...selChord, quality }
     nextBars[selPos.bar][selPos.slot] = changed
     save(setBars(song, nextBars))
     previewChord(changed)
@@ -251,7 +258,7 @@ export function Soinnut() {
   const songKey = keyOf(song)
 
   return (
-    <div className={`mx-auto min-h-dvh max-w-md ${round === 'roots' ? 'pb-[19rem]' : 'pb-64'}`}>
+    <div className={`mx-auto min-h-dvh max-w-md ${round === 'chords' ? 'pb-64' : 'pb-[19rem]'}`}>
       <ScreenHeader title={song.name} onBack={() => go('laulut')} />
 
       {/* One compact row: rounds + help */}
@@ -264,6 +271,7 @@ export function Soinnut() {
           options={[
             { value: 'roots', label: T.soinnut.roundRoots },
             { value: 'chords', label: T.soinnut.roundChords },
+            { value: 'more', label: T.soinnut.roundMore },
           ]}
         />
         <IconButton icon={Info} label={T.nav.help} pressed={help} onClick={() => setHelp(!help)} />
@@ -295,8 +303,10 @@ export function Soinnut() {
             <>
               {T.soinnut.rootsHint} {T.soinnut.slotHint}
             </>
-          ) : (
+          ) : round === 'chords' ? (
             T.soinnut.chordsHint
+          ) : (
+            T.soinnut.moreHint
           )}
         </p>
       )}
@@ -305,7 +315,7 @@ export function Soinnut() {
         <KeyPanel songKey={songKey} guessed={!song.key} onChange={(k) => save(applyKey(song, k))} onTranspose={transposeSong} />
       )}
 
-      {round === 'chords' && !selChord && (
+      {round !== 'roots' && !selChord && (
         <section className="mx-3 mb-2 flex items-center gap-2 rounded-xl bg-surface p-2">
           <p className="flex-1 text-sm leading-snug text-ink-muted">{T.soinnut.emptyPart}</p>
           <Button onClick={() => chooseRound('roots')} className="shrink-0">
@@ -366,7 +376,7 @@ export function Soinnut() {
         </section>
       )}
 
-      {round === 'chords' && selChord && (
+      {round !== 'roots' && selChord && (
         <section className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 border-t border-ink/10 bg-background/95 backdrop-blur">
           <div className="mx-auto flex max-w-md flex-col gap-1 p-2">
             <div className="flex items-center gap-1">
@@ -374,7 +384,8 @@ export function Soinnut() {
               <div className="font-display-fun flex-1 text-center text-3xl font-extrabold whitespace-nowrap">{chordSymbol(selChord, songKey)}</div>
               <IconButton icon={ChevronRight} label={T.soinnut.nextChord} onClick={() => selectChord(sel + 1)} className="w-14" />
             </div>
-            <div className="grid grid-cols-4 gap-1">
+            {round === 'more' && <ExtraKinds chord={selChord} songKey={songKey} onChange={setChord} />}
+            {round === 'chords' && <div className="grid grid-cols-4 gap-1">
               {QUALITIES.map((q) => (
                 <button
                   key={q.id}
@@ -385,7 +396,7 @@ export function Soinnut() {
                   {q.label}
                 </button>
               ))}
-            </div>
+            </div>}
           </div>
         </section>
       )}

@@ -74,6 +74,9 @@ export const T = {
     stepBar: 'Tahti', // EN: Bar (a note fills the whole bar, then the next bar)
     stepBeat: 'Isku', // EN: Beat (a note fills one beat, then the next beat)
     roundChords: 'Soinnut', // EN: Step 2: Chords (major, minor, 7 from the key)
+    roundMore: 'Lisää', // new · EN: More (a third tab after Notes and Chords: extra chord kinds like 9, 6/9, m7♭5 and the bass note; optional, never a required step)
+    moreHint: 'Valitse sointu ja anna sille lisäväri tai oma bassosävel.', // new · EN: Pick a chord and give it an extra colour or its own bass note. (help text of the More tab)
+    bass: 'Basso', // new · EN: Bass (small label above the row of bass-note keys: /E, /G…)
     rootsHint: 'Klikkaa nuotti.', // EN: Tap a note. It fills the whole bar.
     slotHint: 'Klikkaa tahtia, niin se aukeaa isona. Valitse isku ja klikkaa nuotti.', // EN: Tap a bar and it opens big. Pick a beat and tap a note.
     clear: 'Tyhjennä', // EN: Clear (the chosen beat, or the whole bar)
@@ -146,8 +149,8 @@ export const T = {
     popHint: 'Iloinen ja tasainen', // EN: Happy and steady
     disko: 'Disko', // EN: Disco (four on the floor, the Eurovision dance-floor sound)
     diskoHint: 'Eurovision dance-meininkiä', // EN: Eurovision dance fun
-    dance: 'Dance', // EN: Dance (club beat with claps, like K-pop dance tracks)
-    danceHint: 'K-pop Club Beat', // EN: K-pop club beat
+    dance: 'Dance', // EN: Dance (2000s trance and EDM: Sandstorm's 16ths, Avicii's plucked chords; Task 146)
+    danceHint: 'Trance ja EDM', // new · EN: Trance and EDM (the style's short hint under its name; genre words kept as they are)
     diskopop: 'Diskopop', // EN: Disco pop (2020s disco pop: syncopated bass, muted guitar, strings, horns)
     diskopopHint: 'Funkkibasso ja jouset', // EN: Funky bass and strings
     euroviisu: 'Euroviisu', // EN: Eurovision (quiet half-time verse, the chorus breaks into a pumping dance beat)
@@ -249,14 +252,22 @@ export const T = {
     short: {
       upright: 'Basso', // new · EN: Bass (the double bass, short)
       synthbass: 'Basso', // new · EN: Bass (the synth bass, short)
+      discobass: 'Basso', // new · EN: Bass (Disko's bass with a little synth, short)
       bass808: 'Basso', // new · EN: Bass (the 808 bass, short)
       epiano: 'Piano', // new · EN: Piano (the electric piano, short)
       epwarm: 'Piano', // new · EN: Piano (the warm electric piano, short)
       steelgtr: 'Kitara', // new · EN: Guitar (the acoustic guitar, short)
       nylon: 'Kitara', // new · EN: Guitar (the nylon-string guitar, short)
       drivegtr: 'Kitara', // new · EN: Guitar (the overdriven guitar, short)
+      rockgtr: 'Kitara', // new · EN: Guitar (Rock's distorted power chords, short)
+      rockmute: 'Vaimennus', // new · EN: Muted (Rock's palm-muted guitar, short)
+      rockcrunch: 'Kitara', // new · EN: Guitar (Rock's low-gain crunch, short)
+      rockbass: 'Basso', // new · EN: Bass (Rock's bass, short)
+      elgtr: 'Kitara', // new · EN: Guitar (the clean electric guitar, short)
       glockhall: 'Kellopeli', // new · EN: Glockenspiel (with echo, short)
       warmpad: 'Syntikka', // new · EN: Synth (the warm pad, short)
+      junopad: 'Syntikka', // new · EN: Synth (the Juno-style pad, short)
+      voxpad: 'Kuoro', // new · EN: Choir (the vocal ooh pad, short)
     },
   },
   soitto: {
@@ -275,6 +286,7 @@ export const T = {
     stop: 'Lopeta', // EN: Stop (a Square icon is shown before it)
     tap: 'Tempo', // EN: Tempo (small line on the tempo button, under the number; it opens the tempo panel)
     tapAlong: 'Napauta', // EN: Tap (tap tempo: tap along with the beat, 4 taps)
+    styleTempo: 'Tyylin tempo {n}', // new · EN: The style's tempo {n} (a button in the tempo panel: puts back the tempo the chosen style was written for)
     slider: 'Tempo', // EN: Tempo (screen reader label of the tempo slider)
   },
   /** Italian tempo words: the current one in handwriting over the tempo slider (musical terms, kept in Italian). */
@@ -332,6 +344,11 @@ export const T = {
     workbench: 'Kuviopaja', // EN: Pattern workbench (a quiet link at the bottom of About, to the tool for the adult who works the styles)
     version: 'Versio', // new · EN: Version (the fixed line at the bottom of About, before the commit hash)
     devVersion: 'kehitys', // new · EN: development (after the hash when the app runs on the dev server)
+  },
+  kehitys: {
+    title: 'Kehitys', // new · EN: Development (dev server only: the icon button's label on the song list, and the title of the screen listing the listening tests and tools)
+    listenHead: 'Kuunteluhuone', // new · EN: Listening room (section heading: links to the listening tests, one per topic)
+    toolsHead: 'Työkalut', // new · EN: Tools (section heading: Kuviopaja, Tyylistudio)
   },
   worlds: {
     dancelab: 'DanceLaboratory', // EN: DanceLaboratory (the dance styles' world; a brand-like name, the user's)
@@ -517,6 +534,7 @@ export const T = {
     instruments: {
       bass: 'Basso', // EN: Bass
       synthbass: 'Syntikkabasso', // EN: Synth bass
+      discobass: 'Diskobasso', // new · EN: Disco bass (an electric bass with a little synth bass under it)
       bass808: '808-basso', // EN: 808 bass
       epiano: 'Sähköpiano', // EN: Electric piano
       guitar: 'Kitara', // EN: Guitar
@@ -534,11 +552,18 @@ export const T = {
       glock: 'Kellopeli', // new · EN: Glockenspiel
       glockhall: 'Kaikuva kellopeli', // new · EN: Glockenspiel with a long echo (reverb)
       warmpad: 'Lämmin syntikka', // new · EN: Warm synth (a soft held pad)
+      junopad: 'Kasarisyntikka', // new · EN: 80s synth (a Juno-style pad with chorus)
+      voxpad: 'Uu-kuoro', // new · EN: Ooh choir (a soft vocal pad)
       tuba: 'Tuuba', // EN: Tuba
       accordion: 'Haitari', // EN: Accordion
       clarinet: 'Klarinetti', // EN: Clarinet
       nylon: 'Nailonkielinen kitara', // EN: Nylon-string guitar (bossa nova)
       drivegtr: 'Särökitara', // EN: Overdriven (distorted) electric guitar
+      rockgtr: 'Rock-kitara', // new · EN: Rock guitar (power chords through an amp, two takes left and right)
+      rockmute: 'Vaimennettu kitara', // new · EN: Palm-muted guitar
+      rockcrunch: 'Rouhea kitara', // new · EN: Crunchy guitar (a little distortion)
+      rockbass: 'Rock-basso', // new · EN: Rock bass (a Jazz bass through a little drive)
+      elgtr: 'Sähkökitara', // new · EN: Electric guitar (clean, warm: Chillhop's hook)
     },
   },
 } as const

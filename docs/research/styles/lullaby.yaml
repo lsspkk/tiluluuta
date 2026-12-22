@@ -1,0 +1,35 @@
+# The lullabies' spec (Task 167; the M19 method, docs/patterns/style-method.md § 4): what
+# Kehtolaulu (3/4) and Tuutulaulu (6/8) play, from saved pages (web:<name> = docs/web/<name>.txt)
+# and MMA (research:mma). Their candidates (app/src/lab/candidates/kehtolaulu.*.ts, tuutu68.*.ts)
+# are built by it. Status: built 2026-12-22. Written from what the sources say.
+styles: [kehtolaulu, tuutu68]
+
+tempo: { say: "slow; the code's 84 (3/4) and 54 (6/8 dotted quarter) or slower", source: [web:lull-wikipedia-lullaby] }
+
+feel:
+  rocking: { say: "triple meter or 6/8, a characteristic swinging or rocking motion, the movement a baby feels when rocked", source: [web:lull-wikipedia-lullaby] }
+  low-high: { say: "the piano imitates the rocking chair: a repeated low, high alternation; in 6/8 the rocking becomes asymmetrical", source: [web:lull-pressbooks-irish-lullaby] }
+  siciliana: { say: "6/8 Stille Nacht: the siciliana's dotted lilt, the left hand's broken chords up and down like gentle waves", source: [web:xmas-hoffman-silent-night] }
+  simple: { say: "lullabies are simple; infants prefer little accompaniment: keep it sparse", source: [web:lull-wikipedia-lullaby] }
+
+sound:
+  palette: { say: "music box and celesta, soft bells, slowly evolving pads, a distant soft piano, strings", source: [web:lull-melodyloops-genre] }
+  pad: { say: "not the shared pad every style uses (style-method § 9.3): voxpad or the strings", source: [user] }
+
+must:
+  soft: { say: "no drums, or only a very soft shaker; chords ring; the parts differ in density, not loudness (the task's decisions)", source: [user] }
+must-not:
+  toy-arpeggio: { say: "a constant 8th arpeggio for a minute is the toy sound: hold it and vary its shape per phrase (Task 167 watch-out)", source: [user] }
+
+mma:
+  arpeggiowaltz: { say: "the piano's chord one note a quarter (AR4) or an 8th (AR8), long", source: [research:mma lib/stdlib/arpeggiowaltz.mma] }
+  lullaby: { say: "a guitar's chord one note a beat (1 2 3 2), a bass on 1 and 3, SlowStrings held", source: [research:mma lib/stdlib/lullaby.mma] }
+  arpeggio68: { say: "six 8ths a bar, the bass on 1, strings held (Sus), two notes a bar in the intro", source: [research:mma lib/stdlib/arpeggio68.mma] }
+
+versions:
+  kehtolaulu.mma-lullaby: "MMA's ArpeggioWaltz quarters in the verse, 8ths with strings in the chorus, Lullaby1's bass"
+  kehtolaulu.after-wiegenlied: "Brahms's Wiegenlied's idea: the hands interlocking in syncopation over a long bass, full and light bars rocking"
+  kehtolaulu.sleep-music: "voxpad, the celesta as a music box rising or rocking per phrase, a soft piano bass"
+  tuutu68.mma-arpeggio68: "MMA's Arpeggio68: six 8ths a bar, the bass on 1, strings in the chorus"
+  tuutu68.after-silent-night: "Stille Nacht's siciliana lilt as long-short in each group; the flute takes it in the chorus"
+  tuutu68.sleep-music: "the soft piano rocking low and high per phrase, voxpad, a quiet celesta"

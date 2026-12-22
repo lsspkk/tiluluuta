@@ -10,7 +10,9 @@ import { previewSong } from '../song/preview'
 import { arrange, FUN_DRUMS, PPQ } from './arrange'
 import type { Arrangement, ArrangeOptions } from './arrange'
 import { closeAudioContext, peekAudioContext, unlockAudio } from './context'
-import { forgetFun, funInstrument, isFunReady, loadFun, silenceFun } from './funBand'
+import { forgetFun, funInstrument, isFunReady, loadFun, setFunEcho, silenceFun } from './funBand'
+import { getStyle } from '../styles/styles'
+import { timeOf } from '../song/song'
 import { emptySoundStore, startSoundSync } from './sampleCache'
 import { preloadTapSounds } from './tapSounds'
 
@@ -191,6 +193,7 @@ export async function play(song: Song, fromForm = 0, fromBeat?: number): Promise
   stop()
   const mySession = session
   const arrangement = arrange(song)
+  useEcho(song)
   // The wake lock is not waited for, and a loaded band starts at once: "loading" shows only while
   // the samples really load (Task 39).
   void requestWakeLock()
@@ -230,6 +233,7 @@ export async function preview(song: Song, slot: PreviewSlot = 'A'): Promise<void
   stop()
   const mySession = session
   const short = previewSong(song, slot)
+  useEcho(song)
   const arrangement = arrange(short, { countIn: false })
   if (!soundReady(arrangement)) {
     setPosition(null)
@@ -278,6 +282,7 @@ export function stop(): void {
 export function restyle(song: Song): void {
   if (state.status !== 'playing' || !state.arrangement || state.preview) return
   const arrangement = arrange(song)
+  useEcho(song)
   if (arrangement.time !== state.arrangement.time || arrangement.bars.length !== state.arrangement.bars.length) {
     stop()
     return
@@ -294,9 +299,17 @@ export function restyle(song: Song): void {
   startAt(song, arrangement, next, false)
 }
 
-/** Changes the tempo, also while playing. */
+/** Changes the tempo, also while playing (the drum echo follows it). */
 export function setBpm(bpm: number): void {
   if (seq) seq.bpm = bpm
+  setFunEcho(echoStyle, bpm)
+}
+
+/** The main style's drum echo (Task 158), kept so a tempo change can retime it. */
+let echoStyle: ReturnType<typeof getStyle>['echo']
+function useEcho(song: Song) {
+  echoStyle = getStyle(song.styles.A, timeOf(song)).echo
+  setFunEcho(echoStyle, song.bpm)
 }
 
 /**

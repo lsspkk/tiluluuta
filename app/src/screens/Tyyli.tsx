@@ -12,7 +12,7 @@ import { SegmentedControl } from '../components/ui/SegmentedControl'
 import { SongNav } from '../components/ui/SongNav'
 import { preview, stop } from '../lib/audio/player'
 import type { Song } from '../lib/song/song'
-import { timeOf, withTime } from '../lib/song/song'
+import { timeOf, withStyle, withTime } from '../lib/song/song'
 import type { StyleId, TimeSig } from '../lib/styles/styles'
 import { getStyle, stylesFor, TIME_SIGS } from '../lib/styles/styles'
 import { useNavStore } from '../stores/navStore'
@@ -63,7 +63,8 @@ export function Tyyli() {
   }
   /** One style for the whole song: A plays its verse, B its chorus, the frame its intro and ending. */
   const setSongStyle = (id: StyleId) => {
-    const next = { ...song, styles: { frame: id, A: id, B: id } }
+    // Its tempo too, unless the child set the tempo by hand (Task 156).
+    const next = withStyle(song, id)
     updateSong(() => next)
     void preview(next)
   }

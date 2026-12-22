@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Gauge, Info, LibraryBig, Plus, Trash2 } from 'lucide-react'
+import { FlaskConical, Gauge, Info, LibraryBig, Plus, Trash2 } from 'lucide-react'
 import { Button, VARIANT_CLASSES } from '../components/ui/Button'
 import { IconButton } from '../components/ui/IconButton'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
@@ -37,14 +37,18 @@ export function Laulut() {
         large
         subtitle={T.laulut.tagline}
         action={
-          <button
-            type="button"
-            onClick={() => go('tietoa')}
-            className="flex h-11 min-w-11 shrink-0 flex-col items-center justify-center text-ink-muted"
-          >
-            <Info size={16} aria-hidden="true" />
-            <span className="text-xs leading-tight">{T.laulut.about}</span>
-          </button>
+          <>
+            {/* Dev server only (ux-patterns § Kappaleet, the dev link). */}
+            {__APP_DEV__ && <IconButton icon={FlaskConical} label={T.kehitys.title} onClick={() => go('kehitys')} className="text-ink-muted" />}
+            <button
+              type="button"
+              onClick={() => go('tietoa')}
+              className="flex h-11 min-w-11 shrink-0 flex-col items-center justify-center text-ink-muted"
+            >
+              <Info size={16} aria-hidden="true" />
+              <span className="text-xs leading-tight">{T.laulut.about}</span>
+            </button>
+          </>
         }
       />
 

@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react-swc'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { execSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 // Public base path. Defaults to the site root (dev server); GitHub Pages serves
 // the app from a subpath, so its workflow sets VITE_BASE_PATH=/tiluluuta/.
@@ -19,6 +21,19 @@ function commitHash(): string {
   }
 }
 
+// The listening room (dev only) reads the task list to say which styles wait for the ear (Task 156).
+const TODO = fileURLToPath(new URL('../docs/todo.md', import.meta.url))
+const labTodo = {
+  name: 'lab-todo',
+  apply: 'serve' as const,
+  resolveId: (id: string) => (id === 'virtual:lab-todo' ? '\0virtual:lab-todo' : undefined),
+  load(this: { addWatchFile(file: string): void }, id: string) {
+    if (id !== '\0virtual:lab-todo') return undefined
+    this.addWatchFile(TODO)
+    return `export default ${JSON.stringify(readFileSync(TODO, 'utf8'))}`
+  },
+}
+
 export default defineConfig(({ command }) => ({
   base,
   define: {
@@ -26,6 +41,7 @@ export default defineConfig(({ command }) => ({
     __APP_DEV__: JSON.stringify(command === 'serve'),
   },
   plugins: [
+    labTodo,
     react(),
     tailwindcss(),
     // Offline app shell and home-screen install (Task 58). The worker precaches

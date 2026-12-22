@@ -23,6 +23,26 @@ export function endingPart(kick: FunDrum | null, crash: FunDrum | null, bass: Ba
 }
 
 /** A soft intro from a part: its drums without `drop`, the chords quieter, no bass unless kept. */
+/**
+ * A style's mix set by ear (the listening room's faders, Task 157): dB per instrument on a part's
+ * bass, lines and chord lanes, as velocity (the band's loudness goes as velocity^1.5, so a dB change
+ * is a velocity factor of 10^(dB/30)). The faders' report gives the dB.
+ */
+export function withMix(part: PartLanes, db: Record<string, number>): PartLanes {
+  const scale = <T extends { inst: string; lane: Lane }>(x: T): T => {
+    const d = db[x.inst]
+    if (!d) return x
+    const f = 10 ** (d / 30)
+    return { ...x, lane: { ...x.lane, vel: Object.fromEntries(Object.entries(x.lane.vel).map(([k, v]) => [k, Math.max(1, Math.round(v * f))])) } }
+  }
+  return {
+    ...part,
+    bass: part.bass && scale(part.bass),
+    ...(part.lines ? { lines: part.lines.map(scale) } : {}),
+    chords: part.chords.map(scale),
+  }
+}
+
 export function introOf(part: PartLanes, drop: FunDrum[] = [], keepBass = true, scale = 0.8): PartLanes {
   const drums = Object.fromEntries(Object.entries(part.drums).filter(([d]) => !drop.includes(d as FunDrum))) as PartLanes['drums']
   const soft = (l: Lane): Lane => ({ ...l, vel: Object.fromEntries(Object.entries(l.vel).map(([k, v]) => [k, Math.round(v * scale)])) })

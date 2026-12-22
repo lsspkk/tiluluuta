@@ -57,7 +57,7 @@ describe('the acoustic bands of M14', () => {
 
   it('plays song part C from its own variation once it is set apart from A', () => {
     const base = FUN_STYLES.find((st) => st.id === 'chillhop')!
-    const quiet = withEdits(base, { c: { 'drums.lkick': { bars: ['................'], alts: [] } } })
+    const quiet = withEdits(base, { c: { 'drums.lkick': { bars: ['................'], weight: 9, alts: [] } } })
     const song = { ...songIn('chillhop'), form: ['A', 'C'] as ('A' | 'C')[], parts: { ...emptyParts(), A: [wholeBar(c, 4)], C: [wholeBar(c, 4), wholeBar(f, 4)] } }
     const a = arrange(song, { countIn: false, ending: false, styleOf: (id, time) => (id === 'chillhop' ? funStyleDef(quiet) : getStyle(id, time)) })
     const kicks = a.fun.drums.filter((n) => n.note === 'chill.lkick').map((n) => Number(n.at) / (4 * PPQ))

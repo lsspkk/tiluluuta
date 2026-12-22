@@ -7,9 +7,10 @@
 import type { Chord } from '../theory/chords'
 import type { Key } from '../theory/key'
 import { detectKey, qualityInKey, tonicChordQuality } from '../theory/key'
+import { transposeChord } from '../theory/symbols'
 import type { Meter, StyleId, TimeSig } from '../styles/styles'
 import type { Mix } from '../audio/mix'
-import { beatsOf, defaultStyles } from '../styles/styles'
+import { beatsOf, defaultStyles, STYLES } from '../styles/styles'
 import { sillyName } from './sillyNames'
 import { T } from '../texts/fi'
 
@@ -79,6 +80,11 @@ export interface Song {
   /** Set in the chords round; until then chord kinds follow the detected key. */
   key?: Key
   bpm: number
+  /**
+   * The child set the tempo by hand (slider, step, tap): a style change keeps it. Unset, a style
+   * chosen for the whole song brings its own tempo (Task 156).
+   */
+  bpmByHand?: boolean
   /** The child's level per instrument; none = all normal. */
   mix?: Mix
   updatedAt: number
@@ -124,6 +130,28 @@ export function withTime(song: Song, time: TimeSig): Song {
   return { ...song, time, meter, bpm, styles: defaultStyles(time), parts: resizeBars(song, meter) }
 }
 
+/** The tempo the style was written for, within the slider's range. */
+export function styleTempo(id: StyleId): number {
+  const bpm = STYLES.find((s) => s.id === id)?.bpm ?? DEFAULT_BPM
+  return Math.max(MIN_BPM, Math.min(MAX_BPM, bpm))
+}
+
+/** One style for the whole song; its tempo too, unless the child set the tempo by hand (Task 156). */
+export function withStyle(song: Song, id: StyleId): Song {
+  const styles = { frame: id, A: id, B: id }
+  return song.bpmByHand ? { ...song, styles } : { ...song, styles, bpm: styleTempo(id) }
+}
+
+/** The tempo set by hand: kept over style changes until the style's tempo is asked back. */
+export function withHandBpm(song: Song, bpm: number): Song {
+  return { ...song, bpm: Math.max(MIN_BPM, Math.min(MAX_BPM, Math.round(bpm))), bpmByHand: true }
+}
+
+/** Back to the main style's tempo; the style decides the tempo again. */
+export function withStyleTempo(song: Song): Song {
+  return { ...song, bpm: styleTempo(song.styles.A), bpmByHand: false }
+}
+
 export function emptyBar(meter: Meter): Bar {
   return Array.from({ length: meter }, () => null)
 }
@@ -166,7 +194,7 @@ export function applyKey(song: Song, key: Key): Song {
  */
 export function transpose(song: Song, steps: number): Song {
   const move = (pc: number) => (((pc + steps) % 12) + 12) % 12
-  const fix = (c: Chord | null) => (c ? { ...c, root: move(c.root) } : null)
+  const fix = (c: Chord | null) => (c ? transposeChord(c, steps) : null)
   const parts = Object.fromEntries(Object.entries(song.parts).map(([p, bars]) => [p, bars.map((b) => b.map(fix))]))
   return { ...song, parts: parts as Song['parts'], key: song.key ? { ...song.key, tonic: move(song.key.tonic) } : undefined }
 }

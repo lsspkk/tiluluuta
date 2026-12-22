@@ -9,12 +9,18 @@ import type { FunStyle, LanePattern, PartLanes } from './fun'
 import { LEADS, endingPart, introOf, lane, withAlts } from './laneKit'
 import { FROM_MMA_68, FROM_MMA_V1, TASK100_REWRITE } from './history'
 import { leadAlts, lineAlts, moveAlts } from './moves'
+import type { HistoryStep } from './history'
+import { DIXIE } from './dixie'
+
+/** The user, 2026-12-20: "the brass must go away. piano and guitar can be there for the chords, harmony and such hooks". */
+const NO_BRASS: HistoryStep = { code: 'mix', date: '2026-12-20', task: 'Task 147', note: "no brass: the piano plays its off-beat shouts as block chords an octave up; the guitar holds the ending" }
 
 // ---------- Swing: the small big band (genres.yaml swing) ----------
 // Beside Swingtrio's piano trio: a rhythm guitar on every beat (the Freddie Green four, short and
 // even), the ride's "ding, ding-a", pedal hat on 2 and 4, a feathered kick; the bass in two in the
 // verse and walking in the chorus, stepping into each root by a half step (bass.yaml pass.half,
-// the jazz norm); the piano comps the Charleston; brass shouts on the off-beats in the chorus.
+// the jazz norm); the piano comps the Charleston and, in the chorus, answers with block chords an
+// octave up on the off-beats (the shout the brass played: no brass, the user 2026-12-20, Task 147).
 
 const RIDE = (v: number): PartLanes['drums'] => ({
   ride: lane({ x: v, a: v + 14, s: v - 16 }, 'x...a.s.x...a.s.'),
@@ -38,12 +44,23 @@ const CHARLESTON: LanePattern[] = [
   { id: 'c2', steps: 'x.......', weight: 3 },
   ...leadAlts('x.....x.......n.', LEADS),
 ]
-const FREDDIE = lane({ x: 52, g: 44 }, 'x...g...x...g...')
+// Louder and a quick strum (the user, 2026-12-21: "a tad too soft ... just a bit humanization.
+// dont make it vary slow, cause its so busy"): 0.02 beats a string, under 20 ms across the chord.
+// The same four to the bar, but the player holds some chords longer (the user, the same day: "the
+// steel guitarist does some different length chords. not being such a robot"): `_` holds a chord
+// on; the plain bar still plays about half the time.
+const FREDDIE = withAlts(lane({ x: 60, g: 50 }, 'x...g...x...g...'), [
+  { id: 'long1', steps: 'x_..g...x_..g...', weight: 2 },
+  { id: 'long3', steps: 'x...g...x___g...', weight: 2 },
+  { id: 'ring2', steps: 'x...g_..x...g...', weight: 1.5 },
+  { id: 'hold', steps: 'x_______x...g...', weight: 1 },
+  { id: 'short4', steps: 'x...g...x_..g_..', weight: 1.5 },
+])
 const SWING_VERSE: PartLanes = {
   drums: RIDE(62),
   bass: { inst: 'upright', lane: TWO_FEEL, len: 1.6 },
   chords: [
-    { inst: 'steelgtr', lane: FREDDIE, len: 0.25, top: 3 },
+    { inst: 'steelgtr', lane: FREDDIE, len: 0.25, top: 3, strum: 0.02 },
     { inst: 'piano', lane: withAlts(lane({ x: 56 }, '......x.........'), CHARLESTON), len: 0.4, voicing: 'ninth' },
   ],
   pump: 0,
@@ -52,15 +69,15 @@ const SWING_CHORUS: PartLanes = {
   drums: { ...RIDE(72), asnare: lane({ x: 52, g: 30 }, '..........g...x.', '..g.............'), acrash: lane({ c: 70 }, 'c', '.', '.', '.') },
   bass: { inst: 'upright', lane: WALKING, len: 0.9 },
   chords: [
-    { inst: 'steelgtr', lane: FREDDIE, len: 0.25, top: 3 },
+    { inst: 'steelgtr', lane: FREDDIE, len: 0.25, top: 3, strum: 0.02 },
     { inst: 'piano', lane: withAlts(lane({ x: 62 }, 'x.....x.........'), CHARLESTON), len: 0.4, voicing: 'ninth' },
-    { inst: 'brass', lane: withAlts(lane({ x: 74 }, '......x.......x.'), [{ id: 'kick', steps: '..x.......x.....', weight: 2 }, ...leadAlts('......x.......n.', { near: 3, up: 2 })]), len: 0.3, voicing: 'seventh' },
+    { inst: 'piano', lane: withAlts(lane({ x: 60 }, '......x.......x.'), [{ id: 'kick', steps: '..x.......x.....', weight: 2 }, ...leadAlts('......x.......n.', { near: 3, up: 2 })]), len: 0.25, voicing: 'seventh', octave: 12 },
   ],
   pump: 0,
 }
 const SWING: FunStyle = {
   id: 'swing',
-  history: [FROM_MMA_V1, ...TASK100_REWRITE],
+  history: [FROM_MMA_V1, ...TASK100_REWRITE, NO_BRASS, { code: 'human-edit', date: '2026-12-21', task: 'Task 147', note: 'the user: the guitar "a tad too soft", "just a bit humanization": velocity 52 → 60 (ghost 44 → 50), a quick strum, 0.02 beats a string; then ("different length chords. not being such a robot") five variations holding a chord longer, the plain bar about half the time' }, { code: 'human-ear', date: '2026-12-21', task: 'Task 147', note: 'the user: "swing is ready"' }],
   bpm: 140,
   voicing: 'seventh',
   swing8: 0.64,
@@ -68,60 +85,11 @@ const SWING: FunStyle = {
     intro: introOf(SWING_VERSE, [], false),
     verse: SWING_VERSE,
     chorus: SWING_CHORUS,
-    ending: endingPart('kickSoft', 'acrash', SWING_VERSE.bass, [{ inst: 'brass', lane: lane({ x: 80 }, 'x'), len: 3, voicing: 'ninth' }, { inst: 'piano', lane: lane({ x: 70 }, 'x'), len: 3, voicing: 'ninth' }]),
+    ending: endingPart('kickSoft', 'acrash', SWING_VERSE.bass, [{ inst: 'steelgtr', lane: lane({ x: 66 }, 'x'), len: 3, strum: 0.05 }, { inst: 'piano', lane: lane({ x: 70 }, 'x'), len: 3, voicing: 'ninth' }]),
   },
 }
 
-// ---------- Dixie: two-beat trad jazz in 2/4 (genres.yaml dixie) ----------
-// A bar of 2/4 is 8 steps. The tuba on both beats (root, then the fifth), walking up the scale into
-// a change; the piano plunks even chords on both beats (the banjo's part: the user wants no banjo);
-// a clarinet holds the chord's top; the drummer's press-roll snare with the second beat accented
-// and the pedal hat on the off-beats (drums.yaml neworleans: ..5...5. in 38 % of bars).
-
-const DIXIE_TUBA = withAlts(lane({ 1: 96, 5: 86, 3: 84 }, '1...5...'), [
-  { id: 'root', steps: '1...1...', weight: 2 },
-  { id: 'third', steps: '1...3...', weight: 2 },
-  ...moveAlts('1...?...', { 5: 3, P: 2, H: 1, A: 1 }),
-])
-const DIXIE_DRUMS = (v: number): PartLanes['drums'] => ({
-  asnare: lane({ x: v, g: v - 40, a: v + 10 }, 'gg.ga.gg', 'gg.ga.g.'),
-  hatPedal: lane({ x: 56 }, '..x...x.'),
-  akick: lane({ x: v - 10, g: v - 40 }, 'x...g...'),
-})
-const DIXIE_VERSE: PartLanes = {
-  drums: DIXIE_DRUMS(70),
-  bass: { inst: 'tuba', lane: DIXIE_TUBA, len: 0.8 },
-  chords: [
-    { inst: 'piano', lane: withAlts(lane({ x: 66, g: 56 }, 'x...g...'), [...leadAlts('x...n...', { near: 3, common: 2 })]), len: 0.45 },
-    { inst: 'clarinet', lane: lane({ t: 46 }, 't'), len: 1.9, octave: 12 },
-  ],
-  pump: 0,
-}
-const DIXIE_CHORUS: PartLanes = {
-  drums: { ...DIXIE_DRUMS(82), acrash: lane({ c: 70 }, 'c', '.', '.', '.') },
-  bass: { inst: 'tuba', lane: DIXIE_TUBA, len: 0.8 },
-  chords: [
-    { inst: 'piano', lane: withAlts(lane({ x: 72, g: 60 }, 'x.g.x.g.'), [...leadAlts('x.g.x.n.', { near: 3, common: 2 })]), len: 0.3 },
-    { inst: 'clarinet', lane: withAlts(lane({ t: 56, a: 50 }, 't...a...'), [{ id: 'run', steps: 'a.a.a.a.', weight: 2 }]), len: 0.9, octave: 12 },
-    { inst: 'brass', lane: lane({ x: 62 }, '..x.....', '..x...x.'), len: 0.3 },
-  ],
-  pump: 0,
-}
-const DIXIE: FunStyle = {
-  id: 'dixie',
-  history: [FROM_MMA_V1, ...TASK100_REWRITE],
-  time: '2/4',
-  bpm: 104,
-  voicing: 'seventh',
-  swing8: 0.6,
-  syncopate: false,
-  parts: {
-    intro: introOf(DIXIE_VERSE, ['akick'], true),
-    verse: DIXIE_VERSE,
-    chorus: DIXIE_CHORUS,
-    ending: endingPart('akick', 'acrash', DIXIE_VERSE.bass, [{ inst: 'piano', lane: lane({ x: 80 }, 'x'), len: 2 }, { inst: 'clarinet', lane: lane({ t: 60 }, 't'), len: 2, octave: 12 }], 2),
-  },
-}
+// Dixie is its own module (dixie.ts, Task 158).
 
 // ---------- Jazzvalssi: jazz waltz (genres.yaml jazzwaltz) ----------
 // A bar of 3/4 is 12 steps. The ride "1, 2-and, 3-and" (drums.yaml waltz: 4...3..43... and
@@ -243,7 +211,7 @@ const SIX_RIDE = (v: number): PartLanes['drums'] => ({
 })
 const SWING68: FunStyle = {
   id: 'swing68',
-  history: [FROM_MMA_68, ...TASK100_REWRITE],
+  history: [FROM_MMA_68, ...TASK100_REWRITE, NO_BRASS],
   time: '6/8',
   grid: 3,
   bpm: 66,
@@ -261,7 +229,7 @@ const SWING68: FunStyle = {
       bass: { inst: 'upright', lane: withAlts(lane({ 1: 96, 3: 84, 5: 86 }, '1.35..'), [{ id: 'r5', steps: '1..5..', weight: 3 }, ...moveAlts('1.35.?', { A: 3, P: 1 })]), len: 0.6 },
       chords: [
         { inst: 'piano', lane: withAlts(lane({ x: 64 }, 'x..x.x'), [{ id: 'two', steps: 'x..x..', weight: 3 }, ...leadAlts('x..x.n', LEADS)]), len: 0.4 },
-        { inst: 'brass', lane: lane({ x: 60 }, '.....x', '......'), len: 0.3 },
+        { inst: 'piano', lane: lane({ x: 54 }, '.....x', '......'), len: 0.25, octave: 12 },
       ],
       pump: 0,
     },

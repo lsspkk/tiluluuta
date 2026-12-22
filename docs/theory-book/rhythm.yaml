@@ -33,3 +33,17 @@ transforms:
 # Metric weight per 16th of a 4/4 bar: higher = stronger. thin and ghost read it.
 metric-weight: [4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0]
 source: [general]
+
+# Points a variation gets or loses on top of how typical it is for its genre (Task 144,
+# app/src/lib/styles/score/score.ts reads `points`). The typical part comes from human-made
+# patterns (scripts/variation-profiles.mjs); these rules say what the sources ask of a style that
+# the numbers alone miss. A score is a rough 0–9 like Band-in-a-Box's weights; it orders
+# variations inside a style, never judges a style (the ear does).
+variation-rules:
+  source: [web:pop-omt-rhythm-meter, user]
+  say: a few must / must-not points per role, each from a source
+  bass-root-on-change: { role: bass, points: 1, source: [research:styles/pop.yaml], say: "the root on the chord's first beat (pop.yaml bass check root-on-change)" }
+  bass-no-downbeat: { role: bass, points: -2, source: [research:styles/pop.yaml], say: "no note on the chord's first beat (a tie into it excepted)" }
+  bass-approach-rare: { role: bass, families: [pop, folk, tanssi, chill], points: -1, source: [research:accompaniment-data.md], say: "a chromatic approach: under 3 % of root changes in pop (POP909)" }
+  push-into-change: { role: [bass, chords], families: [pop, tanssi, chill], points: 0.5, source: [web:pop-omt-rhythm-meter, user], say: "an anticipation into the next chord: the syncopation of 2010s hits (the user: plain grids sound like a toy)" }
+  snare-backbeat: { role: snare, families: [pop, tanssi, folk, chill], points: -2, say: "a 4-beat snare pattern without beat 2 or 4 loses the backbeat", source: [general] }

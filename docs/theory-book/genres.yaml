@@ -46,9 +46,25 @@ disco:
   drums: { kick: 'x...x...x...x...', hatOpen: '..x...x...x...x.', hat: 'x.x.x.x.x.x.x.x. (16ths in the chorus)', snare: '....x.......x...' }
   bass: { all: 'octave 8ths 1-8-1-8 (the disco octave bass)', into-change: [next.early, own.fifth] }
   comping: { guitar: 'muted 16th chanks', strings: 'held, a rising stab into the chorus', piano: 'off-beat 8ths' }
+  # Task 146 (the user 2026-12-20): one main groove per part, small variations, riffs at a part's end.
+  grooves-task146: { say: "two main grooves per part (A1, A2), one drawn per 4-bar phrase; a variation about one bar in three" }
+  bass-task146: { verse: 'A1 1...1...3.5.8..p (Good Times: beats, an 8th climb, a 16th push), A2 1...1.8.1...5.8.', chorus: '1.8.1.881.8.1.8. (octaves, doubled once)', riffs: 'the groove start, then a run, a break, a long note (_) or a 16th roll, ending a half step under the next root', intro: 'one root, or root and octave, breathing' }
+  piano-task146: { all: "stabs on the ands either side of the backbeat, a ghost 16th before each (Lost in Music)", chorus: 'a stab on 1 and 3 as well', change: 'the next chord on the and of 4' }
+  hats-task146: { verse: 'open on the ands of 2 and 4', chorus: 'open on every and, closed 16ths around it, never on its step (a closed hat chokes it)' }
+
+# Dance's sound from Task 146 (the user 2026-12-20: "move it forwards towards 2000 maybe a bit of
+# darude ... merge sandstorm with avicii ideas"). The K-pop club beat below is a candidate now.
+trance-edm:
+  styles: [dance]
+  say: "2000s trance meets Avicii: 132 bpm, between Levels (126) and Sandstorm (136)"
+  source: [web:trance-sos-sandstorm, web:trance-attack-bassline-styles, web:trance-musicradar-rolling-bass, web:house-musicradar-avicii-levels, web:house-musicradar-avicii-melodies]
+  drums: { kick: 'x...x...x...x... (909)', clap: 'on 2 and 4', hatOpen: 'on every and', drop: '16th hats, a crash on the first bar', build: 'a snare roll in 8ths, 16ths, 32nds' }
+  bass: { verse: '..1...1...1...1. (the off-beat bass)', drop: '.111.111.111.111 (the rolling trance bass, ducked by the kick)', riffs: 'a break, a long note, a roll down into the next root' }
+  comping: { pluck: "the verse: Avicii's chord hook x..x..x...x..x.. (3 3 4 3 3) as A1, a straighter A2; the fourth bar pushes", supersaw: 'the drop: straight trance gates, 8ths (A1) or 16ths (A2)', top-line: "Sandstorm's 16ths on the chord's top note: short, short, long", pump: 'sidechain 0.35 verse, 0.6 drop' }
 
 kpopclub:
-  styles: [dance]
+  styles: []
+  candidate: app/src/lab/candidates/dance.kpop-club.ts
   say: "the K-pop club beat (the style's name and hint, the user's): Jersey club, 140 bpm"
   source: [web:pat-orphiq-jersey-club, web:pat-ni-jersey-club, web:fun-wiki-super-shy, web:pat-wiki-jersey-club]
   drums: { kick: 'x...x...x..x..x. (five kicks spaced 4-4-3-3-2)', snare: '........x..x.... (bar 2 adds a ghost on the 11th)', chorus: 'clap on 2 and 4, 16th hats, open hats' }
@@ -67,10 +83,18 @@ swing:
 dixie:
   styles: [dixie]
   say: "two-beat trad jazz in 2/4: tuba on 1 and 3 of the 4/4 bar, banjo or piano on every beat"
-  source: [web:dixie-syncopated-west-coast, data:groove-midi, repo:improvisor]
-  drums: { measured: 'drums.yaml neworleans: hatPedal ..5...5...5...5. 38 %, kick 8..36..3 9 %, snare press rolls', snare: 'press roll 8ths, accent on 2', hatPedal: 'the off-beats' }
-  bass: { tuba: 'root on 1, fifth on 2 (each beat of the 2/4 bar); a scale walk into the change in the last bar' }
-  comping: { piano: 'chords on both beats, even (plunk-plunk)', clarinet: 'a held chord tone, an upper voice' }
+  source: [web:dixie-syncopated-west-coast, web:dixie-closerwalk-threads, web:dixie-drums20s-baby-dodds, web:dixie-tubaforum-basslines, web:dixie-gurus-two-feel, data:groove-midi, repo:improvisor]
+  drums: { measured: 'drums.yaml neworleans: hatPedal ..5...5...5...5. 38 %, kick 8..36..3 9 %, snare press rolls', snare: "Baby Dodds's shimmy beat: light strokes on the beats, a press roll from the backbeat to the next beat", kick: 'two to the bar, four on a chorus', rim: 'light, on the beats' }
+  bass:
+    tuba: 'two-feel: the root where a chord starts, the fifth, third or octave where it goes on; walk rarely, only into a change; repeat a pitch or arpeggiate; four to the bar on a chorus'
+    # Task 158 round 4 (the user: the tuba's note lengths "always the same and sound mechanical").
+    # A wind bass breathes: its note length is the feel. Two-feel notes are long but separated, the
+    # repeats of one chord varied among long, middle and lifted; before a change the last note is
+    # lifted (shorter) so the new root speaks; four to the bar the notes are short, a little
+    # "slap" (the Jazz at Lincoln Center master class: "a 4-beat feel, and then put a little bit of
+    # slap in there"). Every situation, staying on a chord or going to the next, has a few patterns.
+    length: { two-feel: '0.75–0.9 of the span (1.5–1.75 beats of 2)', lift: 'before a change 0.5–0.75 of the span', four: '0.5–0.75 beat, detached', vary: 'two or three lengths per situation, drawn' }
+  comping: { piano: 'the oom-pah: the pah on the after-beat, light on the beat; ragtime pushes; a rolling bar at a phrase end', clarinet: 'the obbligato: rests where the melody enters, motion, an answer into the next root at a phrase end' }
   feel: { swing8: 0.6 }
 
 jazzwaltz:

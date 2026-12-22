@@ -60,7 +60,27 @@ line-cliches:
     major-down:  { on: { kind: maj, bars: '>=2' }, voice: R, path: [0, -1, -2, -1], kinds: [maj, maj7, '7', maj7], say: "C Cmaj7 C7 Cmaj7" }
   bass: stays on the root; the moving voice is on top or inside
 
+# Two voices (Task 136): a second melodic voice under the main one. First built as a diatonic
+# sixth below by the key's scale; the user (2026-12-20): "intervals in 2nd voice are horrible, use
+# theory, simple harmony ... using the chord notes mostly ... do not create dissonant intervals".
+# Now two-voice counterpoint's consonances on the chord's tones. Built: app/src/lib/theory/sixths.ts.
+sixths:
+  source: [user, web:line-guitarworld-sixths, web:line-wisseloord-countermelodies, web:vl-wiki-voice-leading]
+  say: the second voice sounds a sixth or a third under the main note, on the chord's tones, moving as little as it can
+  consonant: { semitones-below: { 8: 1st, 9: 1st, 3: 2nd, 4: 2nd, 7: 3rd }, never: [1, 2, 5, 6, 10, 11], say: "sixths and thirds are the sweet ones, a fifth when nothing else fits; never a second, a fourth, a tritone or a seventh" }
+  tones: { from: chord, scale: chord, say: "the chord's tones, the chord's own scale (a chord from outside the key: E major in A minor takes G sharp, not the key's G)" }
+  passing: { hold: if-consonant, else: scale-third-or-sixth, say: "when the main line passes on a non-chord tone the voice holds its note (oblique motion) if it still sounds sweet; else a scale tone a third or a sixth below, moving with it in parallel" }
+  motion: { prefer: nearest, say: "of the sweet choices the one nearest the voice's note before" }
+  where: { parts: [chorus], say: "harmony is used sparingly, as a lift: the chorus plays two voices, the verse one (the forums: harmony on songs, not throughout)" }
+
 # Spacing and register limits.
+# A chart's big chord (Task 97; jazz.yaml § voicings): a hand plays at most four tones.
+many-tones:
+  source: [web:jazz-pwj-rootless-voicings, repo:improvisor]
+  rule: { say: "more than four tones: the 5th goes first (the 13th replaces it), then the root (the bass has it; the 9th replaces it); C13 → 3 13 b7 9, the rootless A" }
+  guitar: { say: "a kind with no barre shape of its own takes its nearest kind's shape; each missing colour tone replaces a doubled note, top string first, a fret or two away" }
+  slash: { say: "a slash chord's bass note is the bass's degree 1, the nearer way from the root (C/H a step down), and lines aim at the next chord's bass note" }
+
 spacing:
   source: [web:theory-omt-chords-satb, general]
   upper-neighbours-max: 12          # semitones between neighbouring upper voices

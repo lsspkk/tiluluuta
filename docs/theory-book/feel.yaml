@@ -46,3 +46,27 @@ polska-beats:
   measured: { beat1: 0.287, beat2: 0.368, beat3: 0.344, sd: [0.048, 0.046, 0.023] }
   per-tune: { Pellar: [0.256, 0.396, 0.348], Lorik: [0.280, 0.370, 0.349], JamtOlle: [0.291, 0.371, 0.337], Blecko: [0.313, 0.346, 0.341], Storpolska: [0.307, 0.351, 0.342] }
   use: { beat-starts: [0, 0.31, 0.66], say: "half way between even and measured: beat 2 and 3 a little early" }
+# The waltz's uneven beats (Task 135, the user 2026-12-19: "the rhythm has this kind of spinning
+# wheel that is not even"). Yang 2022 timed 34 recordings of The Blue Danube: the Viennese
+# orchestras play "short-long-medium", beat 2 anticipated (a dance coach quoted there: "the time
+# between beats 1 and 2 is shorter than between beats 2 and 3"); other orchestras nearly even.
+# Shares of the bar from the beat-length ratios. The same direction as polska-beats.
+waltz-beats:
+  source: [web:waltz-yang-blue-danube-timing]
+  measured:
+    viennese-5b: { ratio: [1, 1.20, 1.09], share: [0.304, 0.365, 0.331], say: "group A mean, waltz 5B (the milder)" }
+    viennese-1a: { ratio: [1, 1.37, 1.28], share: [0.274, 0.375, 0.351], say: "group A mean, waltz 1A (the stronger)" }
+    others-5b: { ratio: [1, 1.05, 1.06], share: [0.322, 0.338, 0.341], say: "non-Viennese orchestras: nearly even" }
+  use:
+    dance: { beat-starts: [0, 0.305, 0.67], styles: [valssi, pelimannivalssi], say: "the milder Viennese mean: beat 2 early, beat 3 a little early" }
+    slow: { beat-starts: [0, 0.315, 0.665], styles: [hidasvalssi], say: "half way to it: a slow waltz leans less" }
+# The waltz's light spice (Task 135): the backing keeps ONE two three but decorates it now and then;
+# never on every chord, the plain pattern stays the most likely.
+waltz-spice:
+  source: [web:waltz-acousticguitar-alternating-bass, web:waltz-creativeguitar-country-strum, web:waltz-dummies-lh-patterns, web:waltz-yang-blue-danube-timing]
+  moves:
+    upbeat-into-one: "a light strum or chord on the and of 3, pulling into the next 1 (the turn)"
+    leave-out-three: "the 3 left out now and then (Kleiber: never beat the 3); the 2 rings"
+    broken-chord: "the chord's notes one by one on 2, 2-and, 3 instead of a block (Dummies' broken chords)"
+    bass-run: "the bass walks into the next chord on 3 (Creative Guitar Studio: scale runs connecting the bars)"
+  odds: { plain: "about two in three", spice: "one in three, split between the moves" }

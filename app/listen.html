@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Listening room (dev only)</title>
+    <style>
+      body { font: 15px system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0 auto; padding: 16px; max-width: 900px; }
+      /* Task 156: three columns on a wide screen (styles, the player, the panel), one on a phone. */
+      .room { display: grid; gap: 8px 28px; }
+      @media (min-width: 1100px) {
+        body { max-width: 1700px; }
+        .room { grid-template-columns: minmax(300px, 420px) minmax(0, 1fr) minmax(300px, 400px); align-items: start; }
+        #right { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+      }
+      .badge { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #f472b6; color: #0f172a; font-size: 11px; font-weight: 800; }
+      .guide { margin: 0; padding-left: 20px; color: #cbd5e1; font-size: 13px; line-height: 1.45; }
+      .guide li { margin-bottom: 4px; }
+      #panel { background: #111c33; border-radius: 12px; padding: 4px 12px 10px; margin-top: 12px; }
+      #panel h3 { font-size: 16px; margin: 10px 0 4px; }
+      #panel h4 { font-size: 12px; color: #94a3b8; margin: 12px 0 4px; font-weight: 600; }
+      #panel .task { font-size: 13px; padding: 6px 0; border-bottom: 1px solid #1e293b; }
+      #panel .task .test { color: #a5f3fc; margin-top: 2px; }
+      .steps { margin: 0; padding-left: 16px; font-size: 12px; color: #94a3b8; line-height: 1.4; }
+      .steps li { margin-bottom: 3px; }
+      .steps li.fresh { color: #f9a8d4; }
+      .steps b { color: #cbd5e1; font-weight: 600; }
+      /* The mixer (Task 157): the app's faders, vertical, one card per channel. */
+      .fader { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 10px; background: #1e293b; width: 64px; font-size: 11px; }
+      .fader input { writing-mode: vertical-lr; direction: rtl; height: 120px; width: 26px; }
+      .fader .name { color: #cbd5e1; font-size: 12px; font-weight: 600; text-align: center; word-break: break-all; }
+      .fader .out { color: #94a3b8; font-variant-numeric: tabular-nums; text-align: center; }
+      #drawNote { margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: #111c33; }
+      #drawNote .hint { margin: 0 0 6px; }
+      input.note { width: 100%; box-sizing: border-box; margin-top: 6px; font: inherit; font-size: 14px; background: #1e293b; color: inherit; border: 0; border-radius: 8px; padding: 8px 10px; }
+      #drawNote textarea { margin-top: 4px; min-height: 52px; }
+      h1 { font-size: 18px; margin: 0 0 8px; }
+      h2 { font-size: 12px; color: #94a3b8; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+      p { color: #94a3b8; font-size: 13px; margin: 0 0 10px; }
+      button { font: inherit; border: 0; cursor: pointer; color: inherit; }
+      .wrap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      /* Pills: one choice of a row (topic, style, song). */
+      .pill { padding: 7px 14px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; font-weight: 600; font-size: 14px; }
+      .pill.on { background: #3f7fe0; border-color: #3f7fe0; color: white; }
+      /* Buttons: actions. */
+      .btn { padding: 8px 14px; border-radius: 10px; background: #334155; font-weight: 700; font-size: 14px; }
+      .btn.main { background: #3f7fe0; color: white; }
+      /* Toggle chips: one switch each, inline. */
+      .chip { padding: 6px 12px; border-radius: 999px; background: #1e293b; border: 1px solid #475569; font-size: 13px; color: #94a3b8; }
+      .chip[aria-pressed=true] { background: #134e4a; border-color: #14b8a6; color: #ccfbf1; }
+      .chip[aria-pressed=true]::before { content: '● '; color: #2dd4bf; }
+      .chip[aria-pressed=false]::before { content: '○ '; }
+      /* Slider cards. */
+      .slider { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 8px 10px; border-radius: 10px; background: #1e293b; flex: 1 1 240px; max-width: 420px; font-size: 13px; }
+      .slider .name { grid-column: 1 / -1; color: #cbd5e1; }
+      .slider input { width: 100%; }
+      .out { min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+      /* Version cards. */
+      .card { position: relative; display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 40px 10px 12px; border-radius: 14px; background: #1e293b; border: 2px solid #334155; width: 200px; min-height: 64px; }
+      .card b { font-size: 15px; }
+      .card small { color: #94a3b8; font-size: 12px; line-height: 1.3; }
+      .card.on { border-color: #3f7fe0; background: #1e3a8a; }
+      .card .star { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 8px; background: transparent; font-size: 20px; color: #475569; line-height: 1; }
+      .card .star.on { color: #facc15; }
+      /* The form strip. */
+      .part { padding: 6px 12px; border-radius: 8px; background: #1e293b; font-size: 13px; font-weight: 700; color: #94a3b8; }
+      .part.now { background: #f472b6; color: #0f172a; }
+      #tempo { flex: 0 1 280px; }
+      #status { color: #94a3b8; font-size: 13px; }
+      .hint { font-size: 12px; margin: 6px 0 0; }
+      .slot { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; }
+      .slot .pill { border: 0; }
+      .slot .save { padding: 5px 10px; border-radius: 999px; font-size: 12px; color: #94a3b8; background: transparent; }
+      .verdict { padding: 6px 12px; border-radius: 999px; font-size: 13px; background: #1e293b; border: 1px solid #475569; color: #94a3b8; }
+      .verdict.good[aria-pressed=true] { background: #14532d; border-color: #22c55e; color: #dcfce7; }
+      .verdict.bad[aria-pressed=true] { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
+      .pill .mark { font-weight: 400; opacity: 0.8; }
+      textarea { width: 100%; box-sizing: border-box; min-height: 70px; font: inherit; background: #1e293b; color: inherit; border: 0; border-radius: 10px; padding: 10px; }
+      #picks { font-size: 13px; }
+      #picks .bar { padding: 4px 0; border-bottom: 1px solid #1e293b; }
+      #picks .pick { padding: 3px 8px; margin: 2px 4px 2px 0; font-size: 12px; border-radius: 6px; background: #334155; }
+      #picks .pick.dropped { background: #7f1d1d; text-decoration: line-through; }
+      details summary { cursor: pointer; color: #94a3b8; font-size: 13px; margin: 12px 0 4px; }
+      pre { white-space: pre-wrap; background: #1e293b; padding: 10px; border-radius: 10px; font-size: 12px; user-select: all; }
+    </style>
+  </head>
+  <body>
+    <!-- Served by the dev server only: the build takes index.html alone. docs/audio/listening-room.md -->
+    <h1>Listening room</h1>
+    <div id="tabs" class="wrap"></div>
+    <div class="room">
+      <section id="left">
+        <h2>Style <span style="text-transform: none; letter-spacing: 0">(test me: waits for your ear)</span></h2>
+        <div id="styles" class="wrap"></div>
+        <h2>Volume <span style="text-transform: none; letter-spacing: 0">(5 normal; per style, in the JSON)</span></h2>
+        <div id="mixer" class="wrap" style="align-items: stretch"></div>
+      </section>
+      <section id="mid">
+        <p id="howTo" style="margin-top: 12px"></p>
+        <h2>Song</h2>
+        <div id="songs" class="wrap"></div>
+        <h2>Versions <span style="text-transform: none; letter-spacing: 0">(tap to play from the top, ★ = the best)</span></h2>
+        <div id="versions" class="wrap"></div>
+        <h2>Play</h2>
+        <div class="wrap">
+          <button id="play" class="btn main">Play</button>
+          <button id="stop" class="btn">Stop</button>
+          <button id="nextSong" class="btn" title="The next song of this tab; keeps playing">Next song</button>
+          <button id="vary" class="chip" aria-pressed="false" title="Each pass of the loop draws again: hear how much a style varies over a minute">Vary each loop</button>
+          <label class="slider" id="tempo"><span class="name">Tempo (the style's own when you pick it)</span><input id="bpm" type="range" min="40" max="200" step="1" /><span id="bpmOut" class="out"></span></label>
+        </div>
+        <div id="form" class="wrap" style="margin-top: 8px"></div>
+        <p id="status" style="margin-top: 6px"></p>
+        <h2>Variations</h2>
+        <div id="draws" class="wrap"></div>
+        <p class="hint">#0 is what the app plays. "Roll new variations" keeps this version's grooves and draws other variations for its bars (another fill, another riff, another bar's pattern), heard from the next bar. Each roll gets the next number: tap a number to hear it again. ♥ = liked, ✎ = noted, ⊕ = to combine.</p>
+        <div id="drawNote"></div>
+        <div id="controls"></div>
+        <div class="wrap" id="tricks" style="margin-top: 8px">
+          <button id="allOff" class="btn">All tricks off</button>
+          <button id="allOn" class="btn">All tricks on</button>
+        </div>
+        <div id="abBox">
+          <h2>Two settings to compare</h2>
+          <div class="wrap" id="abRow"></div>
+          <p class="hint">Save the controls as they are now into A or B, then tap A or B to hear it while it plays.</p>
+        </div>
+        <details>
+          <summary>Variations played, bar by bar (tap one to drop it)</summary>
+          <div id="picks"></div>
+        </details>
+      </section>
+      <section id="right">
+        <h2>How to choose</h2>
+        <ol class="guide">
+          <li>Pick a style with a test me badge (its tasks and what to listen for are in the panel below). Tap the version cards: each plays from the top. Star the best.</li>
+          <li>Roll new variations a few times; switch songs with Next song so it does not get old.</li>
+          <li>On what you like: ♥, tag chips and a word or two. To merge ideas, mark Combine on several draws and say what to take from each. Then Copy JSON and paste it to Claude.</li>
+        </ol>
+        <div id="panel"></div>
+        <h2>What I heard</h2>
+        <textarea id="notes" placeholder="Which version is better and why, what sounds wrong (kept on this device per topic)"></textarea>
+        <div class="wrap" style="margin-top: 6px">
+          <button id="copy" class="btn main">Copy JSON for Claude</button>
+        </div>
+        <details>
+          <summary>The JSON</summary>
+          <pre id="values"></pre>
+        </details>
+      </section>
+    </div>
+    <script type="module" src="/src/lab/listen.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+# Jazzvalssi's spec (Task 164; the M19 method, docs/patterns/style-method.md § 4): what a jazz
+# waltz trio's drums, bass and piano must and must not play, from saved pages (web:<name> =
+# docs/web/<name>.txt) and MMA (research:mma). Its candidates (app/src/lab/candidates/
+# jazzvalssi.*.ts) are built by it. Status: built 2026-12-21. Written from what the sources say.
+styles: [jazzvalssi]
+
+tempo: { range: [110, 160], say: "slow and lyrical to medium walking; fast ones feel one large pulse a bar", source: [web:jwaltz-soundbrenner-groove] }
+
+feel:
+  swing-in-three: { say: "three beats, swung 8ths inside each beat, closer to triplets when slow; the beat does not limp", source: [web:jwaltz-soundbrenner-groove, web:jwaltz-pianogroove-34-grooves] }
+  beat-two: { say: "beat 1 grounded, 2 and 3 lighter or syncopated; accent the second 8th of each beat, emphasise beat 2", source: [web:jwaltz-soundbrenner-groove, web:jwaltz-pianogroove-34-grooves] }
+  six-beat-phrases: { say: "often phrased in two-bar groups of six beats, still 3/4, not 6/8", source: [web:jwaltz-soundbrenner-groove] }
+
+drums:
+  must:
+    ride: { say: "the ride's 1, 2-and, 3-and (one pattern among many); the pedal hat on 2 and 3; the bass drum feathered", source: [web:jwaltz-soundbrenner, web:jwaltz-soundbrenner-groove] }
+    two-bar-comping: { say: "the snare comps one 8th per bar in two-bar phrases, the bass drum on the note after it; never both 1s", source: [web:jwaltz-cruiseshipdrummer-vocab] }
+    mma: { say: "MMA JazzWaltz: snare on 1, closed hat on the ands, ride on the beats with the skip every other bar", source: [research:mma lib/stdlib/jazzwaltz.mma] }
+  must-not:
+    loud: { say: "light drums in jazz (the user)", source: [user] }
+
+bass:
+  must:
+    one-or-three: { say: "a spacious one-feel, a walk in three, or strong downbeats with moving quarters", source: [web:jwaltz-soundbrenner-groove] }
+    mma: { say: "MMA JazzWaltz: the root on 1 for three bars, a walk in the fourth", source: [research:mma lib/stdlib/jazzwaltz.mma] }
+
+piano:
+  must:
+    syncopated-space: { say: "syncopated chords leaving space, never a steady ballroom pattern", source: [web:jwaltz-soundbrenner-groove] }
+    cross-rhythm: { say: "four over three and dotted-8th phrases that blur the bar, now and then", source: [web:jwaltz-pianogroove-34-grooves] }
+  must-not:
+    oom-pah-pah: { say: "a chord on every beat is the ballroom waltz (MMA's piano does it: left out)", source: [web:jwaltz-soundbrenner-groove, user] }
+
+versions:
+  mma-jazzwaltz: "MMA's JazzWaltz drums and bass in its 4-bar order, its guitar's comping rhythm on the piano"
+  waltz-lessons: "the lessons' trio: drum comping in two-bar phrases, a one-feel verse bass in bands, walking chorus, piano leaving space"
+  after-someday: "walking in three throughout, the ride's waltz with skips, comping on 2 and 3, a 4-over-3 phrase in the chorus"

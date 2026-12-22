@@ -1,0 +1,35 @@
+# Blues 6/8's spec (Task 165; the M19 method, docs/patterns/style-method.md § 4): what a slow 12/8
+# blues band plays, from saved pages (web:<name> = docs/web/<name>.txt) and MMA (research:mma). Its
+# candidates (app/src/lab/candidates/blues68.*.ts) are built by it. Status: built 2026-12-21.
+styles: [blues68]
+
+tempo: { range: [45, 66], say: "a slow blues: four dotted quarters a 12/8 bar (two of our 6/8 bars); count the triplets so it neither drags nor rushes", source: [web:blues-soundbrenner-slow-shuffle, research:mma lib/stdlib/blues128.mma] }
+
+drums:
+  must:
+    triplets: { say: "every 8th of the triplet on the closed hat (verse) or the ride (chorus)", source: [web:blues-bonedo-68-blues, web:blues-soundbrenner-slow-shuffle] }
+    backbeat: { say: "the bass drum on 1, the snare's backbeat on 4 (of six); in the chorus the pedal hat with the backbeat, ghost notes after it", source: [web:blues-bonedo-68-blues] }
+    soft-dark: { say: "not aggressive or attack-heavy: dark rides, soft beaters, mid to low drums", source: [web:blues-bonedo-68-blues] }
+    mma: { say: "MMA Blues128: the snare soft on every triplet, accented on the beats; the side stick on 1 and 3", source: [research:mma lib/stdlib/blues128.mma] }
+
+bass:
+  must:
+    two-feels: { say: "the first and third note of each triplet (like a shuffle) or one sustained note; change between them with the song's intensity", source: [web:blues-notreble-slow-each-note] }
+    arpeggio: { say: "walk 1 3 5 6 b7 8 through the chord; chromatic notes into a change (1 2 #2 3 into the IV), sparingly", source: [web:blues-notreble-slow-each-note] }
+    space: { say: "a lot of space, sustain and note choice; big fat notes", source: [web:blues-notreble-slow-each-note] }
+  must-not:
+    toy-boogie: { say: "the boogie line on every bar is the toy sound: vary it by phrase (Task 165 watch-out)", source: [user] }
+
+guitar:
+  must:
+    ninths: { say: "T-Bone Walker's ninth chords, the 13th on top as a melody, the fifth in the bass", source: [web:blues-gw-tbone-walker] }
+    slides: { say: "the same sixth or ninth shape a half step above or below the I, IV, V, slid into: motion without new harmony; the top three strings", source: [web:blues-gw-slow-blues-comping] }
+
+piano:
+  must:
+    triplet-chords: { say: "8th triplets in the right hand, triads extended to 6ths, 9ths and 13ths, over a repeating left-hand figure; lean into the upbeat", source: [web:blues-pianogroove-128-grooves] }
+
+versions:
+  mma-blues128: "MMA's Blues128 and Blues128Plus: soft snare triplets, side stick, the bass on 1 and 3 and the 7th below, the guitar's ninths, the piano arpeggio in the chorus"
+  after-stormy-monday: "T-Bone's ninths slid in from a half step, the 13th on top, a held or walking bass per phrase, the 6/8 blues lesson's drums"
+  piano-128: "a piano-led New Orleans 12/8: right-hand triplets in ninths, the left hand as the bass, calm or boogie per phrase, a run at part ends"

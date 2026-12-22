@@ -8,7 +8,7 @@
  */
 import type { FunStyle, PartLanes } from './fun'
 import { LEADS, endingPart, lane, withAlts } from './laneKit'
-import { FROM_MMA_68, FROM_MMA_V1, TASK100_REWRITE, TASK127_IRISH_GUITAR } from './history'
+import { FROM_MMA_68, FROM_MMA_V1, TASK100_REWRITE, TASK127_IRISH_GUITAR, TASK135_WALTZ } from './history'
 import { leadAlts, moveAlts } from './moves'
 
 // ---------- Valssi: the old-time waltz (genres.yaml waltz) ----------
@@ -20,9 +20,14 @@ const WALTZ_BASS = withAlts(lane({ 1: 92, 5: 82 }, '1...........', '5...........
   { id: 'r5', steps: '1.......5...', weight: 2 },
   ...moveAlts('1.......?...', { P: 2, H: 1, 5: 2 }),
 ])
+// The spice (Task 135, feel.yaml waltz-spice): now and then a light upbeat on the and of 3 into the
+// next 1, the 3 left out, or the chord broken into its notes; the plain pah-pah stays the likeliest.
 const WALTZ_PAH = (v: number) =>
-  withAlts(lane({ x: v, g: v - 10 }, '....x...g...'), [
+  withAlts(lane({ x: v, g: v - 10, a: v - 14 }, '....x...g...'), [
     { id: 'pahs', steps: '....x...x...', weight: 3 },
+    { id: 'turn', steps: '....x...g.g.', weight: 2 },
+    { id: 'no3', steps: '....x.......', weight: 1 },
+    { id: 'broken', steps: '....a.a.a...', weight: 1 },
     ...leadAlts('....x...n...', LEADS),
   ])
 const WALTZ_DRUMS = (v: number): PartLanes['drums'] => ({
@@ -31,11 +36,14 @@ const WALTZ_DRUMS = (v: number): PartLanes['drums'] => ({
 })
 const VALSSI: FunStyle = {
   id: 'valssi',
-  history: [FROM_MMA_V1, ...TASK100_REWRITE],
+  history: [FROM_MMA_V1, ...TASK100_REWRITE, TASK135_WALTZ],
   time: '3/4',
   bpm: 132,
   voicing: 'triad',
   syncopate: false,
+  // The spinning wheel (Task 135, feel.yaml waltz-beats dance): beat 2 early, the Viennese way.
+  beatMap: [0, 0.305, 0.67],
+  human: { vol: 0.06, skip: 0, time: 0.02 },
   parts: {
     intro: { drums: WALTZ_DRUMS(48), bass: { inst: 'upright', lane: lane({ 1: 80 }, '1...........'), len: 0.9 }, chords: [{ inst: 'piano', lane: lane({ x: 50, g: 42 }, '....x...g...'), len: 0.4 }], pump: 0 },
     verse: {

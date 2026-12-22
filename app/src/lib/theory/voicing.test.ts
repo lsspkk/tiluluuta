@@ -40,3 +40,20 @@ describe('voice leading', () => {
     expect(v.at(-1)! - v[0]).toBeGreaterThanOrEqual(19)
   })
 })
+
+describe('the trio pianist two hands (shell, garland)', () => {
+  const G7: Chord = { root: 7, quality: '7' }
+  const Dm7: Chord = { root: 2, quality: 'm7' }
+  it('shell: the root in C2–B2, the 7th, the 3rd an octave up (a tenth)', () => {
+    expect(voiceChord(G7, 'shell', null, null)).toEqual([43, 48 + 5, 43 + 16])
+    expect(voiceChord(Dm7, 'shell', null, null)).toEqual([38, 48, 38 + 15])
+  })
+  it('garland: four rootless notes, then root, 5th and root above them', () => {
+    const v = voiceChord(G7, 'garland', null, null)
+    expect(v).toHaveLength(7)
+    const right = v.slice(4)
+    expect(right.map((n) => n % 12)).toEqual([7, 2, 7])
+    expect(right[0]).toBeGreaterThan(Math.max(...v.slice(0, 4)))
+    expect(v.slice(0, 4).some((n) => n % 12 === 7)).toBe(false)
+  })
+})

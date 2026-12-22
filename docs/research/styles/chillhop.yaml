@@ -1,0 +1,33 @@
+# Chillhop's spec (Task 138; the M19 method, docs/patterns/style-method.md § 4): what lo-fi /
+# chillhop drums, bass and keys must and must not play, from saved pages (web:<name> =
+# docs/web/<name>.txt). Its three candidates (app/src/lab/candidates/chillhop.*.ts) are built by it.
+# Status: built 2026-12-20. Written from what the sources say, not from our patterns.
+styles: [chillhop]
+
+tempo: { range: [70, 95], say: "boom-bap and lo-fi sit at 70-95; Dilla-style beats at about 95", source: [web:gen-ujam-lofi-guide, web:chill-musicradar-dilla-beat] }
+
+drums:
+  must:
+    backbeat: { say: "snare, clap or rim on 2 and 4, quantised: the steady point the rest leans on", source: [web:chill-musicradar-dilla-beat, web:chill-ethanhein-noname-beat, web:drum-ni-hiphop-101] }
+    kick-on-one: { say: "the first kick of the bar on the grid; the other kicks syncopated (the 'a' of 2, the 'and' of 3, a kick just before the next downbeat)", source: [web:chill-musicradar-dilla-beat, web:chill-sunhouse-dilla-fall-in-love, web:chill-flypaper-hiphop-rhythms] }
+    swing: { say: "swung 16ths or a lazy 8th swing, often only on some elements (the hats), the kick and snare straighter", source: [web:chill-sunhouse-dilla-fall-in-love, web:chill-flypaper-dilla-swing, web:drum-ujam-lofi] }
+    ghosts: { say: "soft ghost kicks and snares between the main hits", source: [web:drum-ni-hiphop-101] }
+    two-bar: { say: "a 2-bar loop; the second bar varies a kick or a hat", source: [web:chill-flypaper-hiphop-rhythms, web:var-soundfly-theme-variation-hiphop] }
+  must-not:
+    busy-fills: { say: "restrained fills: a rest or one hit, never a tom run", source: [web:drum-ujam-lofi] }
+    four-on-the-floor: { say: "no kick on every beat", source: [web:drum-ni-hiphop-101] }
+
+keys:
+  must:
+    sevenths: { say: "maj7, m7, 9ths and 11ths: warm, wondering colours", source: [web:harm-splice-lofi-chords, web:harm-ni-lofi-chords] }
+    sparse: { say: "a chord held or struck once or twice a bar, like a short sampled loop; behind the beat", source: [web:chill-sunhouse-dilla-fall-in-love, web:chill-ethanhein-noname-beat] }
+
+bass:
+  must:
+    round: { say: "an electric or upright bass, not a synth: organic, laid back, not busy", source: [web:gen-ujam-lofi-guide] }
+    with-kick: { say: "the bass notes lock with the kick; the root long on 1", source: [research:mma alexis/hiphop.mma, web:drum-ni-hiphop-101] }
+
+versions:
+  mma-hiphop: { say: "MMA zoom/hiphop.mma HIP02 (verse) and HIP01 (chorus) drums, alexis/hiphop.mma's bass locked to the kick and its pad rhythm (a long chord on 1, one on 4)", source: [research:mma] }
+  after-dilla: { say: "after J Dilla's Fall In Love beat: kick on 1 and 3 with an extra kick just before the downbeat, snare 2 and 4, 8th hats, a short e-piano loop of chords and a top note; general ideas, not the song", source: [web:chill-sunhouse-dilla-fall-in-love, web:chill-flypaper-dilla-swing] }
+  after-noname: { say: "after Noname's Sunny Duet (Ethan Hein's breakdown): rim exactly on 2 and 4, kicks on 1 and the 16th after 2, looser kicks in the back half, lazy swung 8th hats with bursts, a conga, keys and bass behind the beat; general ideas, not the song", source: [web:chill-ethanhein-noname-beat] }

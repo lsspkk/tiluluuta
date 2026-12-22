@@ -21,6 +21,8 @@ const Viritin = lazy(() => import('./screens/Viritin').then((m) => ({ default: m
 const Paja = lazy(() => import('./screens/Paja').then((m) => ({ default: m.Paja })))
 const Kokoelmat = lazy(() => import('./screens/Kokoelmat').then((m) => ({ default: m.Kokoelmat })))
 const Studio = lazy(() => import('./screens/Studio').then((m) => ({ default: m.Studio })))
+// Dev server only: the build never includes it (__APP_DEV__ is false there, so the import is dropped).
+const Kehitys = __APP_DEV__ ? lazy(() => import('./screens/Kehitys').then((m) => ({ default: m.Kehitys }))) : null
 
 /** App root: picks the screen from the nav store. Song screens fall back to the list without a song. */
 export function App() {
@@ -70,6 +72,7 @@ export function App() {
       {shown === 'paja' && <Paja />}
       {shown === 'studio' && <Studio />}
       {shown === 'kokoelmat' && <Kokoelmat />}
+      {shown === 'kehitys' && Kehitys && <Kehitys />}
     </Suspense>
   )
 }

@@ -16,11 +16,12 @@ import type { Key } from './key'
 export type ApproachKind = 'below' | 'above' | 'scaleBelow' | 'scaleAbove' | 'dominantBelow' | 'dominantAbove'
 
 const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
-const SUFFIX: Record<Chord['quality'], string> = { maj: '', min: 'm', '7': '7', maj7: 'maj7', m7: 'm7', dim: 'dim', sus4: 'sus4' }
+/** tonal's names for our kinds: the same ids, but for major and minor (Task 96). */
+const SUFFIX: Partial<Record<Chord['quality'], string>> = { maj: '', min: 'm' }
 
 /** The chord as a tonal symbol ("C#m7"). */
 export function tonalSymbol(chord: Chord): string {
-  return NAMES[chord.root] + SUFFIX[chord.quality]
+  return NAMES[chord.root] + (SUFFIX[chord.quality] ?? chord.quality)
 }
 
 /** The key as a tonal key name ("A minor"). */
