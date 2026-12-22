@@ -1,6 +1,6 @@
 import type { Chord } from '../../lib/theory/chords'
+import { NoteKeypad } from './NoteKeypad'
 import { ChordName } from '../ui/ChordName'
-import { ROOT_COLORS, rootNames } from '../../lib/theory/chords'
 import { extrasFor } from '../../lib/theory/kinds'
 import type { Key } from '../../lib/theory/key'
 import { T } from '../../lib/texts/fi'
@@ -14,10 +14,9 @@ interface ExtraKindsProps {
 
 /**
  * Soinnut's round 3, Lisää (Task 98, ux-patterns § Soinnut): the extra kinds of the chord's family
- * as whole symbols, then the bass-note keys in the root colours (the chord's own root = no slash).
+ * as whole symbols, then the bass-note keys (the chord's own root = no slash).
  */
 export function ExtraKinds({ chord, songKey, onChange }: ExtraKindsProps) {
-  const names = rootNames(songKey)
   return (
     <>
       <div className="grid grid-cols-4 gap-1">
@@ -33,25 +32,15 @@ export function ExtraKinds({ chord, songKey, onChange }: ExtraKindsProps) {
         ))}
       </div>
       <p className="px-1 text-xs font-bold text-ink-muted">{T.soinnut.bass}</p>
-      <div className="grid grid-cols-6 gap-1">
-        {names.map((name, pc) => {
-          const chosen = pc === (chord.bass ?? chord.root)
-          return (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={chosen}
-              onClick={() => {
-                const { bass: _old, ...plain } = chord
-                onChange(pc === chord.root ? plain : { ...plain, bass: pc })
-              }}
-              className={`font-chord h-11 rounded-lg text-xl font-bold whitespace-nowrap ${ROOT_COLORS[pc]} ${chosen ? 'ring-4 ring-ink ring-inset' : ''}`}
-            >
-              {pc === chord.root ? name : `/${name}`}
-            </button>
-          )
-        })}
-      </div>
+      <NoteKeypad
+        songKey={songKey}
+        chosen={chord.bass ?? chord.root}
+        label={(name, pc) => (pc === chord.root ? name : `/${name}`)}
+        onNote={(pc) => {
+          const { bass: _old, ...plain } = chord
+          onChange(pc === chord.root ? plain : { ...plain, bass: pc })
+        }}
+      />
     </>
   )
 }

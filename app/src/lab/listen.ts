@@ -408,6 +408,24 @@ function lightForm() {
   requestAnimationFrame(lightForm)
 }
 
+/** Why a pattern was picked, in a few words, and in full when opened (topics with rules). */
+function whyLine(p: PickInfo): HTMLElement {
+  const HOW = { repeat: 'repeats', only: 'the only one that fits', always: 'always plays here (weight 9)', drawn: 'drawn' }
+  const box = document.createElement('details')
+  box.className = 'why'
+  const line = document.createElement('summary')
+  const name = document.createElement('b')
+  name.textContent = `${p.lane}: ${p.id}`
+  line.append(name, ` ${HOW[p.why.how]}, over ${p.over}`)
+  const list = document.createElement('ul')
+  const row = (text: string) => list.append(Object.assign(document.createElement('li'), { textContent: text }))
+  if (p.why.among.length > 1) row(`Could play: ${p.why.among.map((a) => `${a.id} ${Math.round(a.share * 100)} %`).join(', ')}`)
+  for (const o of p.why.out) row(`Left out: ${o.id}, ${o.why}`)
+  if (!list.children.length) row('It has no alternatives here.')
+  box.append(line, list)
+  return box
+}
+
 /** The per-bar list: which pattern each lane with alternatives played, with Drop. */
 function showPicks(list: PickInfo[] = picksOf(song())) {
   const version = versionOf(styleId)
@@ -426,6 +444,10 @@ function showPicks(list: PickInfo[] = picksOf(song())) {
       const key = `${styleId} ${version} ${p.lane} ${p.id}`
       if (seen.has(`${p.lane} ${p.id}`)) continue
       seen.add(`${p.lane} ${p.id}`)
+      if (topic.rules) {
+        div.append(whyLine(p))
+        continue
+      }
       const b = document.createElement('button')
       b.className = 'pick' + (dropped.has(key) ? ' dropped' : '')
       b.textContent = `${p.lane}: ${p.id} (${p.weight})`
@@ -453,6 +475,9 @@ function openTopic(id: string) {
   topic = TOPICS.find((t) => t.id === id) ?? TOPICS[0]
   for (const b of tabs.querySelectorAll('button')) b.classList.toggle('on', b.dataset.id === topic.id)
   howTo.textContent = topic.howTo
+  $('rules').replaceChildren(...(topic.rules ?? []).map((text) => Object.assign(document.createElement('li'), { textContent: text })))
+  $('rulesBox').hidden = !topic.rules
+  $<HTMLDetailsElement>('picksList').open = !!topic.rules
   showStyles()
   showStylePanel()
   showSongs()

@@ -8,11 +8,15 @@ import { SuggestList } from './SuggestList'
 import { previewChord } from '../../lib/audio/tapSounds'
 import type { Chord } from '../../lib/theory/chords'
 import { chordSymbol } from '../../lib/theory/chords'
-import type { Song } from '../../lib/song/song'
+import type { PartId, Song } from '../../lib/song/song'
+import type { Area } from '../../lib/song/area'
+import { areaBars, barsText, copyArea, firstBar, lastBar, removeArea, repeatBar } from '../../lib/song/area'
+import { stepChord } from '../../lib/theory/key'
 import { keyOf, meterOf } from '../../lib/song/song'
 import type { Cell } from '../../lib/song/keyboardEntry'
 import {
   GRID_PARTS,
+  ROW_BARS,
   nextBar,
   pasteBars,
   readPasted,
@@ -24,6 +28,7 @@ import {
   shownBars,
   stepCell,
   suggestions,
+  withBars,
   writeCell,
 } from '../../lib/song/keyboardEntry'
 import { useNavStore } from '../../stores/navStore'
@@ -62,6 +67,8 @@ export function KeyboardGrid() {
   const [bad, setBad] = useState(false)
   const [status, setStatus] = useState('')
   const [list, setList] = useState<{ chords: Chord[]; active: number } | null>(null)
+  /** Marked bars of one part (Task 173): Shift + arrows or click. */
+  const [mark, setMark] = useState<{ part: PartId; area: Area } | null>(null)
   const gridRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -78,7 +85,49 @@ export function KeyboardGrid() {
   // After an undo or a removed bar the cursor may point past the part's end: keep it on the end bar.
   const at: Cell = { ...cursor, bar: Math.min(cursor.bar, shownBars(song, cursor.part, meter).length - 1) }
 
+  /** The marked bars that exist now, or null (after an undo the area may be gone). */
+  const marked = mark && areaBars(song.parts[mark.part], mark.area).length ? mark : null
+
+  /** Marks from the bar the marking began at to this one, the cursor following. */
+  function markTo(bar: number) {
+    if (!song || !commit()) return
+    const to = Math.max(0, Math.min(bar, (latest() ?? song).parts[at.part].length - 1))
+    const anchor = marked?.part === at.part ? marked.area.anchor : Math.min(at.bar, Math.max(0, song.parts[at.part].length - 1))
+    setCursor({ part: at.part, bar: to, slot: 0 })
+    setTyped('')
+    setList(null)
+    setMark({ part: at.part, area: { anchor, to, open: false } })
+  }
+
+  function removeMarked() {
+    if (!song || !marked) return
+    const n = areaBars(song.parts[marked.part], marked.area).length
+    updateSong((s) => ({ ...s, parts: { ...s.parts, [marked.part]: removeArea(s.parts[marked.part], marked.area) } }))
+    moveTo({ part: marked.part, bar: firstBar(marked.area), slot: 0 })
+    setStatus(fill(T.nappaimisto.removed, { n }))
+  }
+
+  /** Ctrl+C and Ctrl+X: the marked bars as text, so they paste here, in another song or a message. */
+  function onCopy(e: ClipboardEvent<HTMLDivElement>, cut: boolean) {
+    if (!song || !marked) return
+    e.preventDefault()
+    const copied = copyArea(song.parts[marked.part], marked.area)
+    e.clipboardData.setData('text/plain', barsText(copied, songKey))
+    if (cut) removeMarked()
+    else setStatus(fill(T.nappaimisto.copied, { n: copied.length }))
+  }
+
+  /** `%`: the bar before the cursor's again, then the next bar. */
+  function repeatBefore() {
+    if (!song) return
+    const nextBars = repeatBar(song.parts[at.part], at.bar, meter)
+    if (!nextBars) return
+    updateSong((s) => withBars(s, at.part, nextBars))
+    moveTo({ part: at.part, bar: at.bar + 1, slot: 0 })
+  }
+
   function moveTo(next: Cell) {
+    setMark(null)
     setCursor(next)
     setTyped('')
     setBad(false)
@@ -171,7 +220,32 @@ export function KeyboardGrid() {
       const last = GRID_PARTS[GRID_PARTS.length - 1]
       return moveTo({ part: last, bar: shownBars(song, last, meter).length - 1, slot: meter - 1 })
     }
+    if (ctrl && e.key.toLowerCase() === 'a') {
+      e.preventDefault()
+      const n = song.parts[at.part].length
+      if (n) setMark({ part: at.part, area: { anchor: 0, to: n - 1, open: false } })
+      return
+    }
     if (ctrl || e.altKey) return
+    const markStep = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -ROW_BARS, ArrowDown: ROW_BARS }[e.key]
+    if (e.shiftKey && markStep) {
+      e.preventDefault()
+      // The first press marks the cursor's own bar; the next ones extend it. Up and down take a row.
+      return markTo(marked || Math.abs(markStep) > 1 ? at.bar + markStep : at.bar)
+    }
+    if (marked && (e.key === 'Delete' || e.key === 'Backspace')) {
+      e.preventDefault()
+      return removeMarked()
+    }
+    if (!typed && e.key === '%') {
+      e.preventDefault()
+      return repeatBefore()
+    }
+    if (!typed && /^[1-7]$/.test(e.key)) {
+      e.preventDefault()
+      if (songKey) pick(stepChord(songKey, Number(e.key)))
+      return
+    }
     switch (e.key) {
       case ' ':
       case 'Enter':
@@ -197,6 +271,7 @@ export function KeyboardGrid() {
         e.preventDefault()
         return openList()
       case 'Escape':
+        setMark(null)
         setTyped('')
         setBad(false)
         return
@@ -214,6 +289,7 @@ export function KeyboardGrid() {
     }
     if (e.key.length === 1) {
       e.preventDefault()
+      setMark(null)
       setTyped(typed + e.key)
       setBad(false)
       setStatus('')
@@ -225,9 +301,11 @@ export function KeyboardGrid() {
     try {
       const bars = readPasted(e.clipboardData.getData('text'), meter)
       if (!bars.length) return
-      updateSong((s) => pasteBars(s, at, bars))
+      // Over the marked bars from the first one on, else from the cursor's bar.
+      const from = marked ? { part: marked.part, bar: firstBar(marked.area), slot: 0 } : at
+      updateSong((s) => pasteBars(s, from, bars))
       setStatus(fill(T.nappaimisto.pasted, { n: bars.length }))
-      moveTo({ part: at.part, bar: at.bar + bars.length, slot: 0 })
+      moveTo({ part: from.part, bar: from.bar + bars.length, slot: 0 })
     } catch (err) {
       setStatus((err as Error).message)
     }
@@ -241,6 +319,7 @@ export function KeyboardGrid() {
       <div className="px-3 pb-2 text-sm leading-snug text-ink-muted">
         <p>{T.nappaimisto.keys}</p>
         <p>{T.nappaimisto.keys2}</p>
+        <p>{T.nappaimisto.keys3}</p>
       </div>
       <div
         ref={gridRef}
@@ -250,6 +329,8 @@ export function KeyboardGrid() {
         aria-activedescendant={activeId}
         onKeyDown={onKeyDown}
         onPaste={onPaste}
+        onCopy={(e) => onCopy(e, false)}
+        onCut={(e) => onCopy(e, true)}
         className="mx-3 flex flex-col gap-4 rounded-2xl bg-surface p-3 outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       >
         {GRID_PARTS.map((part) => (
@@ -259,12 +340,14 @@ export function KeyboardGrid() {
             bars={shownBars(song, part, meter)}
             songKey={songKey}
             cursor={at.part === part ? at : null}
+            marked={marked?.part === part ? [firstBar(marked.area), lastBar(marked.area)] : null}
             typed={typed}
             bad={bad}
             list={list && <SuggestList id={LIST_ID} chords={list.chords} active={list.active} songKey={songKey} onPick={pick} />}
             cellId={(bar, slot) => cellId({ part, bar, slot })}
-            onCell={(bar, slot) => {
-              moveTo({ part, bar, slot })
+            onCell={(bar, slot, extend) => {
+              if (extend && part === at.part) markTo(bar)
+              else moveTo({ part, bar, slot })
               gridRef.current?.focus()
             }}
           />

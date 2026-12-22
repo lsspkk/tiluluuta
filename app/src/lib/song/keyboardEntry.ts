@@ -120,7 +120,7 @@ export function rowEnd(song: Song, at: Cell, end: boolean, meter: Meter): Cell {
 }
 
 /** The song with the part's bars replaced; the first chord written fixes the key (Task 95). */
-function withBars(song: Song, part: PartId, bars: Bar[]): Song {
+export function withBars(song: Song, part: PartId, bars: Bar[]): Song {
   const next = { ...song, parts: { ...song.parts, [part]: bars } }
   return next.key ? next : { ...next, key: keyOf(next) ?? undefined }
 }

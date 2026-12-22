@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
+import { NoteKeypad } from './NoteKeypad'
 import { Button } from '../ui/Button'
 import { IconButton } from '../ui/IconButton'
 import { SegmentedControl } from '../ui/SegmentedControl'
-import { ROOT_COLORS, rootName, rootNames } from '../../lib/theory/chords'
+import { rootName } from '../../lib/theory/chords'
 import type { Key, Mode } from '../../lib/theory/key'
 import { fill, T } from '../../lib/texts/fi'
 
@@ -37,20 +38,7 @@ export function KeyPanel({ songKey, guessed = false, onChange, onTranspose }: Ke
       </div>
       {choosing && (
         <div className="mt-3 flex flex-col gap-2">
-          <div className="grid grid-cols-6 gap-1.5">
-            {rootNames(songKey).map((n, tonic) => (
-              <button
-                key={n}
-                type="button"
-                onClick={() => onChange({ ...songKey, tonic })}
-                className={`font-display-fun h-11 rounded-lg text-lg font-extrabold ${ROOT_COLORS[tonic]} ${
-                  tonic === songKey.tonic ? 'ring-4 ring-ink' : ''
-                }`}
-              >
-                {n}
-              </button>
-            ))}
-          </div>
+          <NoteKeypad look="soft" songKey={songKey} chosen={songKey.tonic} onNote={(tonic) => onChange({ ...songKey, tonic })} />
           <SegmentedControl<Mode>
             label={T.soinnut.key}
             value={songKey.mode}

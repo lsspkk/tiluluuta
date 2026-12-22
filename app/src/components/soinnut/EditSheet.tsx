@@ -3,6 +3,7 @@ import type { Chord } from '../../lib/theory/chords'
 import type { Key } from '../../lib/theory/key'
 import { fitBar } from '../../lib/sheet/fitBar'
 import { ChordSymbol, symbolText } from '../ui/ChordSymbol'
+import { useLongPress } from './useLongPress'
 import { useWidth } from '../ui/useWidth'
 import { BAR_HEIGHT, BAR_LINE, BAR_LINE_END, BEAT_HIT, beatColumns, rowBand } from '../ui/sheetLook'
 import type { Bar } from '../../lib/song/song'
@@ -15,6 +16,9 @@ interface EditSheetProps {
   /** Beat marked inside the selected bar; null = the bar as a whole. */
   selectedSlot: number | null
   onTapSlot: (bar: number, slot: number) => void
+  /** Marked bars, first and last (Task 172). */
+  marked?: [number, number] | null
+  onLongPress?: (bar: number) => void
   /** The song's key: sharps or flats in the names. */
   songKey: Key | null
 }
@@ -24,9 +28,10 @@ interface EditSheetProps {
  * short bar lines, ChordSymbol on the beat it starts), every beat a tap target. Like iReal Pro's editor:
  * tap a measure, then the keypad.
  */
-export function EditSheet({ bars, carried, selectedBar, selectedSlot, onTapSlot, songKey }: EditSheetProps) {
+export function EditSheet({ bars, carried, selectedBar, selectedSlot, onTapSlot, marked, onLongPress, songKey }: EditSheetProps) {
   const sheet = useRef<HTMLDivElement>(null)
   const barWidth = useWidth(sheet) / 4
+  const longPress = useLongPress(onLongPress)
   const rows: number[][] = []
   bars.forEach((_, i) => (i % 4 === 0 ? rows.push([i]) : rows[rows.length - 1].push(i)))
 
@@ -37,13 +42,15 @@ export function EditSheet({ bars, carried, selectedBar, selectedSlot, onTapSlot,
           {row.map((barIndex, k) => {
             const bar = bars[barIndex]
             const selected = barIndex === selectedBar
+            const inArea = marked != null && barIndex >= marked[0] && barIndex <= marked[1]
             const texts = bar.map((chord) => (chord ? symbolText(chord, songKey) : null))
             const fit = fitBar(texts, barWidth)
             return (
               <div
                 key={barIndex}
-                className={`grid ${BAR_HEIGHT} ${BAR_LINE} ${k === row.length - 1 ? BAR_LINE_END : ''} ${
-                  selected ? 'bg-highlight/20' : ''
+                {...longPress(barIndex)}
+                className={`grid select-none [-webkit-touch-callout:none] ${BAR_HEIGHT} ${BAR_LINE} ${k === row.length - 1 ? BAR_LINE_END : ''} ${
+                  inArea ? 'bg-primary/25' : selected ? 'bg-highlight/20' : ''
                 }`}
                 style={{ gridTemplateColumns: beatColumns(fit.beats) }}
               >
@@ -54,6 +61,7 @@ export function EditSheet({ bars, carried, selectedBar, selectedSlot, onTapSlot,
                     <button
                       key={slot}
                       type="button"
+                      aria-pressed={marked === undefined ? undefined : inArea}
                       onClick={() => onTapSlot(barIndex, slot)}
                       className={`flex items-center overflow-visible pl-1 ${BEAT_HIT} ${mark}`}
                     >

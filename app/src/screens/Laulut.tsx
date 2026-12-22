@@ -3,6 +3,7 @@ import { FlaskConical, Gauge, Info, LibraryBig, Plus, Trash2 } from 'lucide-reac
 import { Button, VARIANT_CLASSES } from '../components/ui/Button'
 import { IconButton } from '../components/ui/IconButton'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
+import { SongFiles } from '../components/laulut/SongFiles'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
 import { chordSymbol } from '../lib/theory/chords'
 import { chordsOf, keyOf } from '../lib/song/song'
@@ -77,6 +78,7 @@ export function Laulut() {
           <LibraryBig size={22} aria-hidden className="shrink-0 text-primary" />
           <span className="truncate text-lg">{T.laulut.songbook}</span>
         </button>
+        <SongFiles />
       </main>
 
       {confirmSong && (

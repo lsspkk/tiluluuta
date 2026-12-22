@@ -99,9 +99,98 @@ controls.
 
 ---
 
+## Task 171: Simple repeats — the band changes only when the music does, and the listening room says why
+
+Status: review (2026-12-22, built: lib/styles/pick.ts, lib/audio/arrange.ts, lab/topics/picks.ts, lab/listen.ts, listen.html, pick.test.ts)
+Epic: M19
+Blocked by: none
+
+*Goal:* the user, 2026-12-22: "output the logic of how band picks patterns to the listening room. imho
+we need simple repeats". Replaces the switches of Tasks 145 and 169 with one, on in the app.
+*Built:* the first time a situation comes in a part, a pattern is drawn; it stays every time the
+situation comes back, also when the part returns. Own bars play in order. The picks topic shows
+the rules, and per bar what each instrument plays and why.
+*Test:*
+- The app: play a song with A B A in Pop, Polska and Pelimannivalssi. The second A plays as the first.
+- `/listen.html#picks`: play, switch Simple repeats off and on; open a line in the list.
+*Couldn't verify:* how it sounds; the listening room page in a browser. In a test song through every
+style, 95 % of the second A's picks match the first A (28 % before).
+*Decided myself:* on in the app at once, since the user asked for it; every style is affected. No
+style asks for variety now; one that did would still draw every time. Fills between parts and the
+line phases (Task 136) are as before, so a part can still be busier the second time.
+
+---
+
+## Task 172: Copy an area of bars, a piano keypad, a repeat key, and a kind without changing round
+
+Status: review (2026-12-22, built: lib/song/area.ts + test, soinnut/{AreaPanel,NoteKeypad,KindRow,useLongPress,EditSheet}, Soinnut.tsx, stores/{clipStore,entryStore}.ts)
+Epic: M3
+Blocked by: none
+
+*Goal:* Task 29's direction of 2026-12-09, asked again 2026-12-22. Spec: ux-patterns § Soinnut.
+*Test (phone):*
+- Long press a bar, tap another, Kopioi, Liitä: the area is added at the end. Undo is one step.
+- Kopioi, go to part B, tap a bar, Liitä: it writes over from there.
+- The keypad: is a piano from C easier to find than before? Are the keys big enough?
+- The repeat key writes the bar before again.
+- The `m 7` chip: tap G, then 7.
+- The key panel and Lisää's bass notes: the same piano keys, no rainbow, the chosen one blue.
+*Couldn't verify:* the long press on a real phone (scrolling must not start it); the feel of the keypad.
+*Decided myself:* the two rounds stay the default, the kind row is off until switched on and is then
+remembered, as is the step. Choosing a kind in it fixes the key, as round 2 does. Paste overwrites
+and never inserts. The copy also goes on the system clipboard as text, where the browser allows it.
+
+---
+
+## Task 173: The keyboard grid — areas, copy and paste, repeat, and the key's chords on 1–7
+
+Status: review (2026-12-22, built: soinnut/{KeyboardGrid,GridPart}.tsx, lib/theory/key.ts stepChord)
+Epic: M3
+Blocked by: none
+
+*Goal:* "there could be keyboard version of it" (the user, 2026-12-22). The grid of Task 95 stays; this
+adds what other editors have. Spec: ux-patterns § the keyboard grid.
+*Test (laptop, Soinnut's keyboard button):*
+- Shift + arrows or Shift + click marks bars; Ctrl+C, move, Ctrl+V; Ctrl+X; Delete; Ctrl+Z.
+- `%` repeats the bar before; 1, 5, 4 write the key's chords.
+- Paste copied bars into a message and back.
+*Couldn't verify:* the clipboard keys in a real browser (tested in memory only).
+*Decided myself:* areas are whole bars in one part. 1–7 need a key, so they do nothing in an empty song.
+
+---
+
+## Task 174: Songs to a file and back — ChordPro with a version
+
+Status: review (2026-12-22, built: lib/songFile/, components/laulut/SongFiles.tsx, Laulut.tsx, Kappale.tsx, songStore.ts addSongs; docs/patterns/song-file-format.md)
+Epic: M7
+Blocked by: none
+
+*Goal:* "export import that would use a proper format ... somehow versioned" (the user, 2026-12-22).
+*Test (phone):*
+- Kappale, the share button: send a song to yourself; the song list, Tuo tiedosto: it comes back as
+  a copy with the same chords, order, styles and tempo.
+- The song list, Vie kaikki: one file; import it on the laptop.
+- Open the file in a text editor: is it readable?
+*Couldn't verify:* the share sheet and the file picker on a real phone; the file in another ChordPro app.
+*Decided myself:* `.txt`, since phones share that; English note names in the file (B is H); import
+never replaces a song.
+
+---
+
+## Task 175: A song as a link
+
+Status: draft
+Epic: M7
+Blocked by: Task 174
+
+*Sketch:* the song file's text compressed into the address after `#`, so opening the link shows the song
+and offers to add it. No server. Study first: address length limits in messaging apps.
+
+---
+
 ## Task 145: The arranger's pick state resets every bar — no-repeat, held spans and the drone stay only work inside a bar
 
-Status: review (2026-12-21, built as option 2 behind a lab switch: lib/styles/pick.ts pickTune, arrange.ts, lab/topics/picks.ts, pick.test.ts)
+Status: review (2026-12-22, merged into Task 171: on by default there, one switch for both; test it there)
 Epic: M19
 Blocked by: none
 
@@ -1661,7 +1750,7 @@ only.
 
 ## Task 169: A lane's own bars keep their order when the lane also has alternatives
 
-Status: review (2026-12-22, built as option 1 behind a lab switch: lib/styles/pick.ts pickTune.ordered, Pattern.ownBar, BarContext.partBar; fun.ts lanePatterns; arrange.ts; lab/topics/picks.ts; pick.test.ts)
+Status: review (2026-12-22, merged into Task 171: on by default there, one switch for both; test it there)
 Epic: M19
 Blocked by: none
 
@@ -1763,7 +1852,7 @@ long names reading upwards, to give the width to the bars.
 
 ## Task 150: The soundbank per style world — downloaded when needed, with progress, kept on the device
 
-Status: pending (2026-12-22, needs the user: is a 20 MB download at the first visit fine?)
+Status: review (2026-12-22, the user: "20-30mb totally fine"; option 1, left as it is, nothing built)
 Epic: M20
 Blocked by: Task 149
 
@@ -3189,7 +3278,9 @@ in Task 81), Tasks 79 (drums) and 80 (arpeggios).
 
 ## Task 29: Chord entry usability — roots, chord kinds, major / minor
 
-Status: draft, new direction (the user, 2026-12-09: "allow somehow choose area and copy, with
+Status: draft; area copy, the piano keypad, the repeat key and the optional kind row were built in Tasks
+172 and 173. Left here: Figurenotes colours on the keypad (optional), a guide line saying what comes
+next. Direction (the user, 2026-12-09: "allow somehow choose area and copy, with
 standard ux buttons to do it. especially id like to copy some areas with tones and chords
 entered, choose area copy, then click somewhere paste"). The study below (a, b, c) is set aside;
 the two phases stay.
@@ -3205,7 +3296,7 @@ The new direction: select a run of bars, copy, paste somewhere else.
   `Scissors` / `Trash2`), shown in a small action row only while bars are selected.
 The keypad (the user, 2026-12-09: "its really difficult to enter chord tones ... colours are so
 random, and also the order"; then "okay yea piano is ok. Figurenotes are optional"):
-- A piano-style keypad, fixed at the bottom, starting from A: seven big keys in one row
+- (Starts from C since 2026-12-22, the user's choice.) A piano-style keypad, fixed at the bottom, starting from A: seven big keys in one row
   `A H C D E F G`, the five in-between keys `B C♯ D♯ F♯ G♯` smaller and dark above the gaps, as on
   a piano. Fixed place and order, so it goes to muscle memory (a keypad that moves next to the
   tapped bar was weighed and not taken: it breaks spatial memory). Replaces the 6 × 2 grid and the

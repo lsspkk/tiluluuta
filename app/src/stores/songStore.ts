@@ -22,6 +22,8 @@ interface SongState {
   createSong: () => void
   /** Adds a ready song (a songbook copy) at the top with a free name, opens it, returns its id. */
   addSong: (song: Song) => string
+  /** Adds songs from a file at the top, each with a free name, opening none; returns their names. */
+  addSongs: (songs: Song[]) => string[]
   openSong: (id: string) => void
   deleteSong: (id: string) => void
   /** Changes the current song; the old version goes to the undo list unless `record` is false. */
@@ -44,6 +46,16 @@ export const useSongStore = create<SongState>()(
         const added = { ...song, name: freeName(song.name, get().songs.map((s) => s.name)), updatedAt: Date.now() }
         set({ songs: [added, ...get().songs], currentId: added.id, past: [] })
         return added.id
+      },
+      addSongs: (songs) => {
+        const taken = get().songs.map((s) => s.name)
+        const added = songs.map((song) => {
+          const name = freeName(song.name, taken)
+          taken.push(name)
+          return { ...song, name, updatedAt: Date.now() }
+        })
+        set({ songs: [...added, ...get().songs] })
+        return added.map((s) => s.name)
       },
       openSong: (id) => set({ currentId: id, past: [] }),
       deleteSong: (id) =>

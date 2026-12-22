@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Copy, Dices, Play, Trash2 } from 'lucide-react'
+import { Copy, Dices, Play, Share2, Trash2 } from 'lucide-react'
 import { Button } from '../components/ui/Button'
 import { IconButton } from '../components/ui/IconButton'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
@@ -8,6 +8,8 @@ import { PAD_LIT, PAD_SELECTED } from '../components/ui/sheetLook'
 import type { DragSource } from '../components/kappale/useFormDrag'
 import { useFormDrag } from '../components/kappale/useFormDrag'
 import { play } from '../lib/audio/player'
+import { deliverSongs } from '../lib/songFile/deliver'
+import { worthSaving } from '../lib/songFile/write'
 import type { FormEdit } from '../lib/song/form'
 import { copyBlock, insertBlock, insertBlockAt, minutes, moveBlockTo, removeBlock, songLength } from '../lib/song/form'
 import { sillyName } from '../lib/song/sillyNames'
@@ -73,7 +75,11 @@ export function Kappale() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-md pb-28">
-      <ScreenHeader title={T.kappale.title} onBack={() => go('laulut')} />
+      <ScreenHeader
+        title={T.kappale.title}
+        onBack={() => go('laulut')}
+        action={<IconButton icon={Share2} label={T.tiedosto.share} disabled={!worthSaving(song)} onClick={() => void deliverSongs([song], song.name)} />}
+      />
 
       <section className="mb-3 flex gap-2 px-3">
         <input

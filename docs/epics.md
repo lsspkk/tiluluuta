@@ -174,7 +174,9 @@ nice instruments. Task 26 holds the open questions.
 ## M7 — Export and import songs (the user's request, 2026-12-07)
 
 Songs live only in one browser on one device today, so a song can't be moved to a new phone,
-backed up, or shared with a friend or teacher. Not started; broken into tasks when the user picks it.
+backed up, or shared with a friend or teacher. Files are built, in review (Task 174, 2026-12-22): ChordPro
+text instead of the JSON sketched below ([song-file-format.md](patterns/song-file-format.md)). The link is
+Task 175, a draft.
 
 - Export one song or all songs as a small file (JSON with a format version, `.tiluluuta.json`),
   through the phone's share sheet where it exists (Web Share API with files), else a download.
@@ -495,7 +497,7 @@ Task 100's theory rewrites; M14's theory stays as the fitting layer.
 ## M20 — Studio sound: the best licensed samples, a mix and a master per style (the user, 2026-12-20)
 
 Status: built, in review (2026-12-22): Tasks 148, 149, 151, 152, 153, 155; 154 merged into them; 150
-waits for a decision. What was chosen: [audio/quality-plan.md](audio/quality-plan.md). Order of the
+decided (the 20 MB download stays). What was chosen: [audio/quality-plan.md](audio/quality-plan.md). Order of the
 styles (the user, 2026-12-22): K-pop and Eurovision, then Scandinavian and folk, then the rest.
 
 The user: "this app is turning into so great, that we must really use best quality of the sounds

@@ -62,6 +62,11 @@ builds `index.html` alone.
   a one-line note and a Combine chip. The pills mark ♥ liked, ✎ noted, ⊕ to combine. With draws
   marked, a field says what to take from each (one per style). All kept on the device, each with
   the patterns the draw played.
+- How the band picks (Task 171, `#picks`): the picking rules in plain words, the switch Simple
+  repeats (on is the app; off is a new draw every bar), and the bar-by-bar list open: per bar and
+  lane the pattern, how it was picked (repeats, drawn, the only one that fits, always), and opened,
+  the odds of each candidate and why the others were left out. The reasons come from the picker
+  itself (`PickWhy` in `lib/styles/pick.ts`).
 - Variations played, bar by bar: every lane that has alternatives, the pattern it played in each
   bar and its weight. Tap one to drop it (it goes into the report's `dropped`); tap again to undo.
   The song loops, arranged by the real arranger (`lib/audio/arrange.ts`) and played on the lane

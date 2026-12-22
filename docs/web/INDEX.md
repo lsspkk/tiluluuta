@@ -716,3 +716,13 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | chordsym-wikipedia | 2026-12-22 | https://en.wikipedia.org/wiki/Chord_notation | Wikipedia: chord notation, dim, aug, sus, extensions |
 | chordsym-intmus | 2026-12-22 | https://intmus.github.io/inttheory/03-triads-7chords-leadsheet/c1-leadsheetnotation.html | Integrated Music Theory: lead sheet notation of triads and sevenths |
 | chordsym-jazz-library | 2026-12-22 | https://jazz-library.com/articles/chord-symbols/ | Jazz-Library: chord symbols guide |
+| web-share-mdn | 2026-12-22 | https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share | MDN navigator.share: shareable file types |
+| ux-hookpad-keyboard | 2026-12-22 | https://hooktheory.com/support/keyboard | Hookpad keyboard shortcuts: 1-7 chords, durations, copy and paste |
+| fmt-chordpro-custom | 2026-12-22 | https://www.chordpro.org/chordpro/chordpro-directives/ | ChordPro directives list, x_ custom directives |
+| fmt-chordpro-implementation | 2026-12-22 | https://www.chordpro.org/chordpro/directives-env_grid/ | ChordPro grid directive, stable docs |
+| fmt-versioning-lowentropy | 2026-12-22 | https://lowentropy.net/posts/versioning-json/ | Versioning JSON: evolve by adding, a version only for a clean break |
+| ux-musescore-copy-paste | 2026-12-22 | https://musescore.org/en/handbook/4/copy-and-paste | MuseScore 4: select a range, copy, paste, repeat selection (R) |
+| fmt-versioning-lsst | 2026-12-22 | https://images.lsst.io/schema-versioning.html | LSST schema versioning: major version and minimum read version |
+| fmt-excalidraw-schema | 2026-12-22 | https://docs.excalidraw.com/docs/codebase/json-schema | Excalidraw file format: type, version, source |
+| ux-hookpad-guide | 2026-12-22 | https://hooktheory.com/support/hookpad | Hookpad user guide: entering and editing chords |
+| ux-material-selection | 2026-12-22 | https://m2.material.io/design/interaction/selection | Material 2: item selection on touch, long press, contextual bar |

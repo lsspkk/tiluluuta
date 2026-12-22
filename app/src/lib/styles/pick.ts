@@ -153,36 +153,78 @@ function fits(mask: Mask | undefined, span: Pick<Span, 'chord' | 'move' | 'phras
   return true
 }
 
-/**
- * One pattern for a span: those that fit its mask and have its length (else the shortest longer
- * one, cut; else the longest shorter one, repeated); weight 9 wins; never `prevId` when another
- * fits; then a draw by weight with `rnd` (0..1). A drone pattern plays only in a drone section,
- * its weight scaled by the chord's fit over the drone and raised after a drone pick (Task 119).
- */
-export function pickPattern(
-  patterns: Pattern[],
-  span: Pick<Span, 'beats' | 'chord' | 'move' | 'phrase' | 'step' | 'held' | 'droneFit'>,
-  rnd: () => number,
-  prevId?: string,
-  drone: DroneState = { on: false, after: false },
-  tired: (p: Pattern) => number = () => 1,
-): Pattern | undefined {
+type PickSpan = Pick<Span, 'beats' | 'chord' | 'move' | 'phrase' | 'step' | 'held' | 'droneFit'>
+
+/** Why a pattern was picked, for people (the listening room's "why" list). */
+export interface PickWhy {
+  /** `repeat`: the same as last time here; `only`: nothing else fits; `always`: weight 9; `drawn`: by weight. */
+  how: 'repeat' | 'only' | 'always' | 'drawn'
+  /** The patterns the draw was between, with their share of it (0..1). */
+  among: { id: string; share: number }[]
+  /** The patterns that could not play here, and the reason. */
+  out: { id: string; why: string }[]
+}
+
+/** Why the mask keeps the pattern out of this span, or null when it fits. */
+function maskSays(mask: Mask, span: PickSpan): string {
+  if (mask.held !== undefined && mask.held !== !!span.held) return mask.held ? 'only where the chord goes on' : 'only before a chord change'
+  if (mask.next && !mask.next.includes(span.move)) return `only before ${mask.next.join(', ')} (here ${span.move})`
+  if (mask.steps && !(span.step && mask.steps.includes(span.step))) return `only for ${mask.steps.join(', ')}`
+  if (mask.phrase && !mask.phrase.includes(span.phrase)) return `only in the part's ${mask.phrase.join(' or ')} bar`
+  return `only on ${mask.kinds?.join(', ')} chords`
+}
+
+/** The patterns one of which plays the span, with their weights, and why the others don't. */
+function eligible(patterns: Pattern[], span: PickSpan, drone: DroneState, tired: (p: Pattern) => number) {
   const book = BOOK.harmony.drone
   const base = (p: Pattern) =>
     !p.drone ? p.weight : drone.on ? p.weight * (span.droneFit ?? 0) * book.weight * (drone.after ? book.stay : 1) : 0
   const weightOf = (p: Pattern) => base(p) * tired(p)
-  const fitting = patterns.filter((p) => weightOf(p) > 0 && fits(p.mask, span))
-  if (!fitting.length) return undefined
+  const out: PickWhy['out'] = []
+  const keep = (list: Pattern[], ok: (p: Pattern) => boolean, why: (p: Pattern) => string) =>
+    list.filter((p) => ok(p) || (out.push({ id: p.id, why: why(p) }), false))
+  const fitting = keep(
+    keep(patterns, (p) => fits(p.mask, span), (p) => maskSays(p.mask!, span)),
+    (p) => weightOf(p) > 0,
+    (p) => (p.drone ? 'no drone here' : 'switched off (weight 0)'),
+  )
+  if (!fitting.length) return { candidates: [], weightOf, out }
   const longer = fitting.filter((p) => p.beats > span.beats).map((p) => p.beats)
   const shorter = fitting.filter((p) => p.beats < span.beats).map((p) => p.beats)
   const length = fitting.some((p) => p.beats === span.beats)
     ? span.beats
     : longer.length ? Math.min(...longer) : Math.max(...shorter)
-  let candidates = fitting.filter((p) => p.beats === length)
-  const always = candidates.filter((p) => p.weight >= 9)
-  if (always.length) candidates = always
-  if (candidates.length > 1 && prevId) candidates = candidates.filter((p) => p.id !== prevId)
+  let candidates = keep(fitting, (p) => p.beats === length, (p) => `${p.beats} beats long, the chord lasts ${span.beats}`)
+  if (candidates.some((p) => p.weight >= 9)) candidates = keep(candidates, (p) => p.weight >= 9, () => 'another has weight 9 (always)')
+  return { candidates, weightOf, out }
+}
+
+/**
+ * One pattern for a span: those that fit its mask and have its length (else the shortest longer
+ * one, cut; else the longest shorter one, repeated); weight 9 wins; never `prevId` when another
+ * fits; then a draw by weight with `rnd` (0..1). A drone pattern plays only in a drone section,
+ * its weight scaled by the chord's fit over the drone and raised after a drone pick (Task 119).
+ * `told` hears why.
+ */
+export function pickPattern(
+  patterns: Pattern[],
+  span: PickSpan,
+  rnd: () => number,
+  prevId?: string,
+  drone: DroneState = { on: false, after: false },
+  tired: (p: Pattern) => number = () => 1,
+  told?: (why: PickWhy) => void,
+): Pattern | undefined {
+  const { candidates: all, weightOf, out } = eligible(patterns, span, drone, tired)
+  if (!all.length) return undefined
+  const candidates = all.length > 1 && prevId ? all.filter((p) => p.id !== prevId) : all
+  if (candidates.length < all.length) out.push({ id: prevId!, why: 'it just played' })
   const total = candidates.reduce((sum, p) => sum + weightOf(p), 0)
+  told?.({
+    how: candidates.length > 1 ? 'drawn' : candidates[0].weight >= 9 ? 'always' : 'only',
+    among: candidates.map((p) => ({ id: p.id, share: weightOf(p) / total })),
+    out,
+  })
   let draw = rnd() * total
   for (const p of candidates) {
     draw -= weightOf(p)
@@ -213,13 +255,15 @@ export interface PickState {
   /** Whether the track's last pick was a drone pattern. */
   prevDrone: WeakMap<object, boolean>
   /** Told every pick as it is made (the listening room's per-bar list). */
-  log?: (pattern: Pattern, span: Span) => void
+  log?: (pattern: Pattern, span: Span, why: PickWhy) => void
+  /** Simple repeats: the pattern each situation got the first time, per pattern list. */
+  settled: WeakMap<object, Map<string, Pattern>>
   /** The last picks per pattern list (variety, Task 144): keyed by the list, which stays the same from bar to bar. */
   recent: WeakMap<object, string[]>
 }
 
 export function newPickState(): PickState {
-  return { chosen: new WeakMap(), prev: new WeakMap(), prevDrone: new WeakMap(), recent: new WeakMap() }
+  return { chosen: new WeakMap(), prev: new WeakMap(), prevDrone: new WeakMap(), recent: new WeakMap(), settled: new WeakMap() }
 }
 
 /**
@@ -248,19 +292,23 @@ export interface BarContext {
   variety?: boolean
   /** The bar's number in its part, from 0 (Task 169: a lane's own bars in order). */
   partBar?: number
+  /** The part's name: with simple repeats, A plays the same patterns every time it comes. */
+  part?: string
 }
 
 /**
- * Task 145, a lab switch until the user has heard it (/listen.html#picks): on, the arranger keys
- * the pick state by the style's track, which stays the same from bar to bar, so a chord span that
- * crosses the bar line keeps its pattern, no pattern plays twice in a row across bars, and the
- * drone's stay bonus carries on. Off (the app now): a new state every bar. Drums draw per bar
- * either way, without no-repeat: they hold by phrase (band patterns, held grooves).
- * `ordered` (Task 169, /listen.html#picks too): a lane's own bars keep their order when the lane
- * also has alternatives: a span plays the own bar of its bar in the part (BarContext.partBar), and
- * the draw is between that bar and the alternatives. Off (the app now): every own bar is drawn.
+ * Simple repeats (Task 171, the user 2026-12-22: "imho we need simple repeats"). On, the app now:
+ * - The first time a situation comes in a part (a span of this length with these patterns to choose
+ *   from), a pattern is drawn; every later time it is the same one, also when the part comes again.
+ *   So the band changes only when the music does: another part, a chord change that has its own
+ *   move, the part's last bar.
+ * - A lane's own bars play in their written order (Task 169).
+ * - A chord held over the bar line keeps its pattern (Task 145).
+ * Not for a style with variety (Task 144): it asks for change, so it draws every time.
+ * Off (/listen.html#picks, to compare): a new draw every bar, the own bars drawn too, never the
+ * same pattern twice in a row inside a bar.
  */
-export const pickTune = { stable: false, ordered: false }
+export const pickTune = { simple: true }
 
 /** Every lane plays one band pattern for this many bars, then one is drawn again. */
 export const BAND_PHRASE = 4
@@ -292,24 +340,42 @@ export function patternBar(track: { role: string; patterns: Pattern[] }, bar: Ba
   if (!chosen) state.chosen.set(track, (chosen = new Map()))
   const choose = (span: Span) => {
     if (!chosen.has(span.start)) {
+      const simple = pickTune.simple
+      const why: PickWhy = { how: 'only', among: [], out: [] }
       // With a band pattern drawn, only its patterns and those of no band; else those of no band.
       // A pattern of a line phase plays only in a part of that phase (Task 136).
-      // With pickTune.ordered, only the own bar whose turn it is (Task 169).
-      const turn = (p: Pattern) => !pickTune.ordered || !p.ownBar || p.ownBar.index === (bar.partBar ?? 0) % p.ownBar.of
-      const mine = track.patterns.filter((p) => (!p.band || p.band === bar.band) && (!p.phase || p.phase === (bar.phase ?? 'normal')) && turn(p))
+      // With simple repeats, only the own bar whose turn it is (Task 169).
+      const blocked = (p: Pattern) =>
+        p.band && p.band !== bar.band ? `belongs to the band pattern ${p.band}`
+          : p.phase && p.phase !== (bar.phase ?? 'normal') ? `only in a ${p.phase} part`
+            : simple && p.ownBar && p.ownBar.index !== (bar.partBar ?? 0) % p.ownBar.of ? `its turn is bar ${p.ownBar.index + 1} of ${p.ownBar.of}`
+              : null
+      const mine = track.patterns.filter((p) => !blocked(p))
       const recent = bar.variety ? (state.recent.get(track.patterns) ?? []) : []
       const tired = (q: Pattern) => FATIGUE.factor ** recent.filter((id) => id === q.id).length
-      // Drums never carry the last pick into the next bar (pickTune).
+      // Drums never carry the last pick into the next bar.
       const carry = track.role !== 'drums'
-      const p = pickPattern(mine, span, bar.rnd, carry ? state.prev.get(track) : undefined, { on: !!bar.drone, after: carry && !!state.prevDrone.get(track) }, tired)
-      if (p) state.prev.set(track, p.id)
-      if (p && bar.variety) state.recent.set(track.patterns, [...recent, p.id].slice(-FATIGUE.last))
-      if (p) state.log?.(p, span)
+      const drone = { on: !!bar.drone, after: carry && !!state.prevDrone.get(track) }
+      let settled = state.settled.get(track.patterns)
+      if (!settled) state.settled.set(track.patterns, (settled = new Map()))
+      const repeats = simple && !bar.variety
+      const situation = repeats ? [bar.part, span.beats, drone.on, ...eligible(mine, span, drone, tired).candidates.map((p) => p.id)].join(' ') : ''
+      const again = settled.get(situation)
+      const p = pickPattern(mine, span, bar.rnd, carry && !repeats ? state.prev.get(track) : undefined, drone, tired, (w) => Object.assign(why, w))
+      const picked = repeats ? (again ?? p) : p
+      if (repeats && again && why.how === 'drawn') why.how = 'repeat'
+      if (repeats && picked) settled.set(situation, picked)
+      if (picked) state.prev.set(track, picked.id)
+      if (picked && bar.variety) state.recent.set(track.patterns, [...recent, picked.id].slice(-FATIGUE.last))
+      if (picked && state.log) {
+        for (const q of track.patterns) if (blocked(q)) why.out.push({ id: q.id, why: blocked(q)! })
+        state.log(picked, span, why)
+      }
       // A chord that cannot drone (fit 0) played plain does not end the drone: it resumes after it,
       // still with the stay bonus (Task 122: "switched to normal accomp mode there and kept on").
       const forced = bar.drone && (span.droneFit ?? 0) === 0
-      state.prevDrone.set(track, p?.drone ? true : forced ? !!state.prevDrone.get(track) : false)
-      chosen.set(span.start, p)
+      state.prevDrone.set(track, picked?.drone ? true : forced ? !!state.prevDrone.get(track) : false)
+      chosen.set(span.start, picked)
     }
     return chosen.get(span.start)
   }
@@ -325,6 +391,14 @@ export function patternBar(track: { role: string; patterns: Pattern[] }, bar: Ba
   for (const span of spans) {
     const p = choose(span)
     if (!p) continue
+    const own = p.ownBar
+    if (pickTune.simple && own && p.beats === bar.meter && (bar.start - span.start) % bar.meter === 0 && bar.start >= span.start) {
+      // A chord held over many bars: the lane's own bars go on in their order, not the first one again.
+      const turn = track.patterns.find((q) => q.band === p.band && q.phase === p.phase && q.ownBar?.of === own.of && q.ownBar.index === (bar.partBar ?? 0) % own.of) ?? p
+      const beats = Math.min(bar.meter, span.start + span.beats - bar.start)
+      for (const n of placePattern(turn, { start: bar.start, beats })) out.push({ ...n, beat: n.beat - bar.start })
+      continue
+    }
     for (const n of placePattern(p, span)) if (n.beat >= bar.start - 1e-6 && n.beat < end - 1e-6) out.push({ ...n, beat: n.beat - bar.start })
   }
   return out

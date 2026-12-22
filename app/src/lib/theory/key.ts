@@ -25,6 +25,15 @@ export function qualityInKey(root: number, key: Key): Quality {
   return DIATONIC[key.mode][(root - key.tonic + 12) % 12] ?? 'maj'
 }
 
+/** The scale steps I–VII, semitones over the tonic (minor: natural, its V major as DIATONIC has it). */
+const STEPS: Record<Mode, number[]> = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10] }
+
+/** The key's own chord on scale step 1..7 (in C: 1 C, 2 Dm, 5 G). */
+export function stepChord(key: Key, step: number): { root: number; quality: Quality } {
+  const root = (key.tonic + STEPS[key.mode][step - 1]) % 12
+  return { root, quality: qualityInKey(root, key) }
+}
+
 /**
  * Finds the key from the roots in song order. The first and last root are the strongest hints
  * (songs usually start and end on the home chord); every root that belongs to a key adds to it.

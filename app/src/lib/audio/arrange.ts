@@ -33,7 +33,7 @@ import type { ApproachKind } from '../theory/approach'
 import { approachNote } from '../theory/approach'
 import type { Key } from '../theory/key'
 import type { Span } from '../styles/pick'
-import { BAND_PHRASE, chordSpans, drawBand, newPickState, patternBar, pickTune } from '../styles/pick'
+import { BAND_PHRASE, chordSpans, drawBand, newPickState, patternBar, pickTune, type PickWhy } from '../styles/pick'
 import type { Groove, GrooveNote, GrooveTrack, Humanize, Meter, TimeSig, Variant } from '../styles/groove'
 import type { StyleDef, StyleId } from '../styles/styles'
 import { countIn, countInBars, getStyle as libraryStyle } from '../styles/styles'
@@ -151,6 +151,9 @@ export interface PickInfo {
   role: string
   id: string
   weight: number
+  /** The chord it plays over, and how many beats. */
+  over: string
+  why: PickWhy
 }
 
 export function arrange(song: Song, { countIn: withCountIn = true, ending: withEnding = true, styleOf = libraryStyle, seed = 0, onPick }: ArrangeOptions = {}): Arrangement {
@@ -457,14 +460,16 @@ export function arrange(song: Song, { countIn: withCountIn = true, ending: withE
       groove.drone === 'always' || (!!groove.drone && !isFramePart(info.part) && rand(info.formIndex * 2003 + 11)() < BOOK.harmony.drone.odds)
     const notesOf = (track: GrooveTrack, bar: number, t: number, band: string | null, drone: boolean) => {
       if (!track.patterns) return track.bars[bar] ?? []
-      picks.log = onPick && ((p) => onPick({ bar: i, part: info.part, lane: track.fun ?? track.role, role: track.role, id: p.id, weight: p.weight }))
-      // The pick state's key: the track itself (stays from bar to bar) or, as before, a new one each bar (Task 145).
-      const key = pickTune.stable ? (track as { role: string; patterns: NonNullable<GrooveTrack['patterns']> }) : { role: track.role, patterns: track.patterns }
-      return patternBar(key, { start: i * meter, meter, spans: spans[info.formIndex], phrase, rnd: rand(i * 131 + t * 7 + 1), band, drone, phase: phases[info.formIndex], variety: track.variety, partBar: info.partBar }, picks)
+      picks.log = onPick && ((p, span, why) => onPick({ bar: i, part: info.part, lane: track.fun ?? track.role, role: track.role, id: p.id, weight: p.weight, over: `${chordSymbol(span.chord, key)}, ${span.beats} beats`, why }))
+      // The pick state's key: the track itself (stays from bar to bar) or a new one each bar (pickTune).
+      const state = pickTune.simple ? (track as { role: string; patterns: NonNullable<GrooveTrack['patterns']> }) : { role: track.role, patterns: track.patterns }
+      return patternBar(state, { start: i * meter, meter, spans: spans[info.formIndex], phrase, rnd: rand(i * 131 + t * 7 + 1), band, drone, phase: phases[info.formIndex], variety: track.variety, partBar: info.partBar, part: info.part }, picks)
     }
     const play = (groove: Groove, bar: number, fill: FillPlan | null = null) => {
       // One whole-band pattern per phrase of the part, the same draw for every lane (Task 86).
-      const band = drawBand(groove.tracks, rand(info.formIndex * 1009 + Math.floor(info.partBar / BAND_PHRASE) * 31 + 5))
+      // With simple repeats a part that comes again draws as it did the first time.
+      const occurrence = pickTune.simple ? song.form.indexOf(info.part) : info.formIndex
+      const band = drawBand(groove.tracks, rand(occurrence * 1009 + Math.floor(info.partBar / BAND_PHRASE) * 31 + 5))
       let crashOnOne = false
       const drone = droneOn(groove)
       barMap[i] = groove.beatMap

@@ -12,6 +12,8 @@ export interface Topic {
   title: string
   /** One or two sentences: what to listen for, what to compare. */
   howTo: string
+  /** Rules in plain words, shown as a list over the bar-by-bar list, which then opens by itself. */
+  rules?: string[]
   /** The styles offered; none = every style. */
   styles?: StyleId[]
   /** The test songs offered (names in songs.ts); none = every song. */

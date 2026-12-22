@@ -132,14 +132,37 @@ describe("a lane's own bars in order (Task 169)", () => {
   const track = { role: 'bass', patterns: [own('bar0', 0, '1'), own('bar1', 1, '5'), pat('walk', 4, 5, { mask: { next: ['up4'] }, notes: [note(0, 'A')] })] }
   const spans = chordSpans([C, C, C, C, G, G, G, G, Am, Am, Am, Am, Am, Am, Am, Am], 0, 16).flatMap((s) => (s.beats > 4 ? [{ ...s, beats: 4 }, { ...s, start: s.start + 4, beats: 4 }] : [s]))
   const play = (ordered: boolean) => {
-    pickTune.ordered = ordered
+    pickTune.simple = ordered
     const state = newPickState()
     const degs = [0, 1, 2, 3].map((b) => patternBar(track, { start: b * 4, meter: 4, spans, phrase: 'middle', rnd: fixed(0.1), partBar: b }, state).map((n) => n.deg).join(''))
-    pickTune.ordered = false
+    pickTune.simple = true
     return degs
   }
   it('plays bar 0 on even bars and bar 1 on odd ones', () => {
     expect(play(true)).toEqual(['1', '5', '1', '5'])
+  })
+})
+
+describe('simple repeats (Task 171)', () => {
+  const track = { role: 'bass', patterns: [pat('a', 4, 5, { notes: [note(0, 'a')] }), pat('b', 4, 5, { notes: [note(0, 'b')] }), pat('end', 4, 9, { mask: { phrase: ['last'] }, notes: [note(0, 'e')] })] }
+  const chords = [C, F, C, F].flatMap((c) => [c, c, c, c])
+  const spans = chordSpans(chords, 0, 16)
+  /** Draws that would alternate: 0.1, 0.9, 0.1 ... */
+  const bars = (part: string, state = newPickState()) => {
+    const heard: string[] = []
+    state.log = (_, __, why) => heard.push(why.how)
+    const degs = [0, 1, 2, 3].map((b) => patternBar(track, { start: b * 4, meter: 4, spans, phrase: 'middle', rnd: fixed(b % 2 ? 0.9 : 0.1), partBar: b, part }, state).map((n) => n.deg).join(''))
+    return { degs: degs.join(''), heard }
+  }
+  it('the first draw stays, the last bar keeps its own pattern, and each pick says why', () => {
+    expect(bars('A')).toEqual({ degs: 'aaae', heard: ['drawn', 'repeat', 'repeat', 'always'] })
+  })
+  it('a held chord plays the own bars in order', () => {
+    const own = (i: number) => pat(`bar${i}`, 4, 5, { ownBar: { index: i, of: 2 }, notes: [note(0, String(i))] })
+    const held = { role: 'bass', patterns: [own(0), own(1)] }
+    const long = chordSpans(Array(16).fill(C), 0, 16)
+    const state = newPickState()
+    expect([0, 1, 2, 3].map((b) => patternBar(held, { start: b * 4, meter: 4, spans: long, phrase: 'middle', rnd: fixed(0.1), partBar: b, part: 'A' }, state).map((n) => n.deg).join('')).join('')).toBe('0101')
   })
 })
 

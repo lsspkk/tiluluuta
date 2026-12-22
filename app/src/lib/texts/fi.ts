@@ -86,20 +86,49 @@ export const T = {
     keyMinor: '{root}-molli', // EN: {root} minor (name of a key)
     keyGuessed: '(arvattu)', // EN: (guessed) — shown after the key until the child chooses one
     changeKey: 'Vaihda sävellaji', // EN: Change the key (screen reader label of the chevron button)
-    transpose: 'Transponoi kappale', // EN: Move the whole song (transpose; label before the −1 / +1 buttons in the key panel)
+    transpose: 'Transponointi', // EN: Transposition (moves the whole song; label before the −1 / +1 buttons in the key panel)
     transposeDown: 'Puoli sävelaskelta alas', // EN: Move a semitone down (screen reader label of −1)
     transposeUp: 'Puoli sävelaskelta ylös', // EN: Move a semitone up (screen reader label of +1)
     chordsHint: 'Valitse sointu ja klikkaa sen laji. Nuolilla pääset edelliseen ja seuraavaan.', // EN: Pick a chord and tap its kind. The arrows go to the previous and next chord.
+    repeat: 'Sama uudestaan', // new · EN: The same again (screen reader label of the Repeat key: writes the bar before again)
+    kinds: 'Sointulajit', // new · EN: Chord kinds (screen reader label of the 'm 7' chip that shows the kinds over the note keys)
     prevChord: 'Edellinen sointu', // EN: Previous chord (screen reader label of ‹)
     emptyPart: 'Osassa ei ole sointuja, valitse nuotit vaiheessa 1.', // EN: This part has no chords yet. Enter the notes in step 1.
     toRoots: 'Vaiheeseen 1', // EN: To step 1 (button that goes to round 1)
     nextChord: 'Seuraava sointu', // EN: Next chord (screen reader label of ›)
+  },
+  alue: {
+    open: 'Valitse tahteja', // new · EN: Choose bars (screen reader label of the button that starts choosing an area of bars to copy)
+    close: 'Lopeta valitseminen', // new · EN: Stop choosing (screen reader label of the X)
+    pickFirst: 'Klikkaa ensimmäistä tahtia.', // new · EN: Tap the first bar. (nothing chosen yet)
+    pickLast: 'Klikkaa viimeistä tahtia tai kopioi tämä.', // new · EN: Tap the last bar, or copy this one. (one bar chosen)
+    chosen: '{n} tahtia valittu', // new · EN: {n} bars chosen
+    copied: 'Kopioitu. Klikkaa tahtia, johon haluat liittää.', // new · EN: Copied. Tap the bar where you want to paste.
+    pasted: 'Liitetty.', // new · EN: Pasted.
+    removed: 'Poistettu.', // new · EN: Deleted.
+    copy: 'Kopioi', // new · EN: Copy (button: the chosen bars)
+    paste: 'Liitä', // new · EN: Paste (button: the copied bars over the chosen bar and on)
+    remove: 'Poista', // new · EN: Delete (button: the chosen bars)
+  },
+  tiedosto: {
+    share: 'Jaa kappale', // new · EN: Share the song (screen reader label of the icon button in the song's header: sends or saves the song as a file)
+    importFile: 'Tuo tiedosto', // new · EN: Import a file (button at the end of the song list)
+    exportAll: 'Vie kaikki', // new · EN: Export all (button at the end of the song list: every song into one file)
+    allName: 'Tiluluutan kappaleet', // new · EN: Tiluluuta's songs (the name of the file with every song)
+    added: 'Lisätty: {names}', // new · EN: Added: {names} (after an import; song names)
+    unknown: 'Näitä sointuja en tunne, ne jäivät pois: {chords}', // new · EN: I don't know these chords, they were left out: {chords}
+    newer: 'Tiedosto on tehty uudemmalla Tiluluutalla. Päivitä sovellus lataamalla sivu uudelleen.', // new · EN: The file was made with a newer Tiluluuta. Update the app by reloading the page.
+    noGrid: 'Tiedostosta ei löytynyt sointuja tahdeittain.', // new · EN: No chords in bars were found in the file.
+    failed: 'Tiedostoa ei voitu tallentaa.', // new · EN: The file could not be saved.
   },
   nappaimisto: {
     open: 'Kirjoita näppäimistöllä', // new · EN: Type with the keyboard (Soinnut's button, wide screens only: opens the keyboard grid)
     back: 'Takaisin sointuihin', // new · EN: Back to the chords (screen reader label of the grid's back button)
     keys: 'Kirjoita sointu ja paina välilyöntiä. Sarkain näyttää vaihtoehdot, | vie seuraavaan tahtiin, piste jatkaa edellistä sointua. B on B♭, H on H.', // new · EN: Type a chord and press Space. Tab shows the choices, | goes to the next bar, a dot continues the chord before. B is B-flat, H is B. (the help line over the grid)
     keys2: 'Nuolet liikuttavat, askelpalautin tyhjentää, Ctrl+Z peruu, Ctrl+askelpalautin poistaa tahdin. Liittämällä saa monta tahtia: C | G7 | Am F | C', // new · EN: The arrows move, Backspace clears, Ctrl+Z undoes, Ctrl+Backspace removes the bar. Pasting gives many bars: C | G7 | Am F | C (second help line)
+    keys3: 'Vaihto ja nuolet valitsevat tahteja, Ctrl+C kopioi ja Ctrl+V liittää. % toistaa edellisen tahdin. Numerot 1–7 ovat sävellajin omat soinnut.', // new · EN: Shift and the arrows choose bars, Ctrl+C copies and Ctrl+V pastes. % repeats the bar before. The numbers 1–7 are the key's own chords. (third help line)
+    copied: '{n} tahtia kopioitu', // new · EN: {n} bars copied (the status line after Ctrl+C)
+    removed: '{n} tahtia poistettu', // new · EN: {n} bars deleted (the status line after Delete or Ctrl+X on chosen bars)
     grid: 'Kappaleen soinnut tahdeittain', // new · EN: The song's chords bar by bar (screen reader name of the grid)
     cell: '{part}, tahti {bar}, isku {beat}: {chord}', // new · EN: {part}, bar {bar}, beat {beat}: {chord} (screen reader label of one cell)
     empty: 'tyhjä', // new · EN: empty (a cell with no chord yet)

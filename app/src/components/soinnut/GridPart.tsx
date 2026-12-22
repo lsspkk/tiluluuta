@@ -22,7 +22,10 @@ interface GridPartProps {
   /** The Tab list, drawn under the cursor's cell. */
   list: ReactNode
   cellId: (bar: number, slot: number) => string
-  onCell: (bar: number, slot: number) => void
+  /** `extend`: Shift was down, mark up to this bar. */
+  onCell: (bar: number, slot: number, extend: boolean) => void
+  /** The marked bars, first and last. */
+  marked: [number, number] | null
 }
 
 function cellText(chord: Chord | null, songKey: Key | null): string {
@@ -30,7 +33,7 @@ function cellText(chord: Chord | null, songKey: Key | null): string {
 }
 
 /** One part of the keyboard grid: its chip and its bars, four a row, a cell per beat (ux-patterns § the keyboard grid). */
-export function GridPart({ part, bars, songKey, cursor, typed, bad, list, cellId, onCell }: GridPartProps) {
+export function GridPart({ part, bars, songKey, cursor, typed, bad, list, cellId, onCell, marked }: GridPartProps) {
   const rows: number[][] = []
   bars.forEach((_, i) => (i % ROW_BARS === 0 ? rows.push([i]) : rows[rows.length - 1].push(i)))
   const lastBar = bars.length - 1
@@ -55,7 +58,7 @@ export function GridPart({ part, bars, songKey, cursor, typed, bad, list, cellId
             return (
               <div
                 key={barIndex}
-                className={`grid h-12 ${BEAT_COLS[bar.length] ?? 'grid-cols-4'} ${BAR_LINE} ${k === row.length - 1 ? BAR_LINE_END : ''} ${isEnd ? 'opacity-60' : ''}`}
+                className={`grid h-12 ${BEAT_COLS[bar.length] ?? 'grid-cols-4'} ${BAR_LINE} ${k === row.length - 1 ? BAR_LINE_END : ''} ${isEnd ? 'opacity-60' : ''} ${marked && barIndex >= marked[0] && barIndex <= marked[1] ? 'bg-primary/25' : ''}`}
               >
                 {bar.map((chord, slot) => {
                   const here = cursor?.bar === barIndex && cursor.slot === slot
@@ -72,10 +75,10 @@ export function GridPart({ part, bars, songKey, cursor, typed, bad, list, cellId
                       id={cellId(barIndex, slot)}
                       role="gridcell"
                       aria-label={label}
-                      aria-selected={here}
+                      aria-selected={here || (marked != null && barIndex >= marked[0] && barIndex <= marked[1])}
                       onMouseDown={(e) => {
                         e.preventDefault()
-                        onCell(barIndex, slot)
+                        onCell(barIndex, slot, e.shiftKey)
                       }}
                       className={`relative flex min-w-14 cursor-text items-center pl-2 ${
                         here ? `rounded-md ring-2 ${bad ? 'ring-red-600' : 'ring-primary'} bg-surface` : ''

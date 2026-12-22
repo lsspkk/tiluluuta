@@ -107,7 +107,7 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 | Header | `ScreenHeader.tsx` | `h-12`; title `text-xl` (the song name in a song), one line, truncated; back button on the right as an icon button: `House` (to the song list), aria-label "Kappaleet" (the user's calls: back on the right 2026-12-06, icon only 2026-12-07). A sub-list (the style picker) uses `ChevronLeft`. |
 | Bottom navigation | `SongNav.tsx` | N1: 4 items, each a 24 px Lucide icon over a `text-xs` label; active: a `h-7 w-14` pill bg-primary/15 behind the icon, icon stroke 2.5, label bold, primary colour; inactive ink-muted. Height 56 px plus the safe area. |
 | Chip | (in screens) | `h-9`, `text-base`, hit area 44 px (`before:-inset-y-1`). Part tabs (A, B, intro…), quick fills. |
-| Keypad key | (Soinnut) | `h-11`, a 6 × 2 grid of note names; root colours from `ROOT_COLORS`. |
+| Note keys | `soinnut/NoteKeypad.tsx` | Everywhere a note is chosen (the keypad, the key, the bass note): a piano from C, two rows of `h-11`, light keys and dark in-between keys. The chosen one is filled `primary`, as every chosen option. Never a colour per note. Two looks: `piano` (dark and light keys) where notes are entered; `soft` where the note is a setting (the key panel): the same places in SegmentedControl's tinted tray, the in-between keys a shade deeper (the user, 2026-12-22: "a blend between dialog, and piano"). |
 | Sheet bar | `ChordSheet.tsx`, `EditSheet.tsx`, shared look in `sheetLook.ts` | 4 bars per row, rows `h-8` with a `gap-2.5` light gap between them. The bars of each row sit on a faint grey band (`bg-ink/[0.018]`), every other band a little darker (`bg-ink/[0.065]`), so the light gaps separate the rows and the eye stays on its row (zebra striping, preferred by most readers, only with low contrast: [style-alistapart-zebra](../web/style-alistapart-zebra.txt)); the part gutter has no band. Bar lines thin and light (`w-0.5`, `ink/50`), exactly the band's height, one more at the row's end (the user's calls 2026-12-08: lines not longer than the row, bands with light gaps between). On Soinnut each beat's tap area reaches 6 px into the gaps: 44 px (B5). The playing / selected bar: a tint. |
 | Chord symbol | `ChordSymbol.tsx`, `lib/sheet/fitBar.ts` | The chord font (`font-chord`: Open Sans, semi-bold), the root 18 px, what follows it 0.78 of that: m, dim, aug and a bass note on the line, the rest (7, maj7, sus4, 9) raised (the user, 2026-12-22). A bar too full for that gives its chords the room of its empty beats, then narrower letters, then smaller ones; only a very full bar puts the kind under the root. Chords never overlap. Why, and the sizes: [chord-symbols.md](chord-symbols.md). The "m" is never raised and there are no root colours on the sheet (the user's call 2026-12-08: the raised "m" was hard to read, the colour lines too much). |
 | Part badge | `PartBadge.tsx` | A rehearsal mark, as charts box their section letters ([ireal-editor-buttons](../web/ireal-editor-buttons.txt): "rehearsal letters"): a narrow flat pad in PART_COLORS, `w-[18px] h-8` (the row's height), bold; a long name (Intro / Väli / Loppu) reads upwards in the narrow chord font (2026-12-22, so the bars get the width); no shadows, crisp edges (`rounded`, 4 px; no light border: it made the edge look soft, the user's call 2026-12-08). Slightly glassy and still: a gentle gradient on the top half (`from-white/20`), as glass reads on a plain background ([style-nng-glassmorphism](../web/style-nng-glassmorphism.txt): gradients, used sparingly). No animation: glass effects go sparingly on custom controls and their shine follows movement, not a timer ([style-apple-hig-materials](../web/style-apple-hig-materials.txt)); a breathing glow and a timed shine sweep were tried and turned down by the user (2026-12-08). In a `w-5` gutter left of the row where a part starts. |
@@ -170,6 +170,13 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 - The songbook entry (Task 93): a tonal row at the end of the list, `h-14`, `LibraryBig` + "Sointulappuja
   netistä" (the user's words), so the bottom bar keeps its two buttons and the one filled button stays
   "Uusi kappale" (B1). Shown also when the list is empty, right under the empty text.
+- Song files (Task 174, 2026-12-22): the last row of the list, two tonal buttons side by side
+  (`grid-cols-2`): `Upload` "Tuo tiedosto" and `Download` "Vie kaikki" (disabled when no
+  song has chords). Import opens the phone's file picker, adds the songs at the top as new ones
+  (a taken name gets a number; nothing is replaced) and stays on the list. One line under the row
+  says what happened, the names of the songs added or why the file could not be read, and which
+  chords it did not know (`role="status"`). Export opens the share sheet on a phone that can share
+  a text file ([web-share-mdn](../web/web-share-mdn.txt)), else it downloads.
 - The dev link (the user, 2026-12-20: "only on localhost … can be technical lists"): on the dev
   server only (`__APP_DEV__`), an icon button `FlaskConical` sits in the header before Tietoa
   (44 px, `text-ink-muted`, label "Kehitys"). It opens the Kehitys screen (`#/kehitys`): a plain
@@ -207,6 +214,10 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
   under it and would show twice (the user's call 2026-12-08).
 - Bottom navigation (N1): Soinnut · Kappale · Tyyli · Soita, always there (N2).
 
+### Kappale: sharing the song (Task 174)
+- An icon button `Share2` "Jaa kappale" after the back button in the header: the song as a file, as
+  on the song list (share sheet or download). Disabled while the song has no chords.
+
 ### Soinnut (chord entry)
 - The sheet's card runs almost edge to edge (`mx-1 p-1`), for the widest bars (2026-12-22).
 - Main content: the sheet of the chosen part, with full chord symbols in both rounds (round 1
@@ -214,8 +225,8 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
 - The key panel shows in both rounds: the key found from the first and last roots, marked
   "(arvattu)" until the child chooses one: a `ChevronDown` icon button (aria-label Vaihda) opens
   the note and duuri/molli choice, `ChevronUp` closes it (the user's call 2026-12-07; Task 21). Choosing fixes the key.
-  Under the duuri/molli control, the transpose row (Task 22a, 2026-12-08): "Siirrä koko
-  kappaletta" then two tonal `h-11 w-14` buttons `−1` `+1` (a semitone each; the number is the
+  Under the duuri/molli control, the transpose row (Task 22a, 2026-12-08; the text is the user's): "Transponointi"
+  then two tonal `h-11 w-14` buttons `−1` `+1` (a semitone each; the number is the
   word, as the tempo steps). Every chord and the key move together, the kinds stay; the key name
   in the panel's title changes and the new home chord sounds on each tap (principle 1). Kept
   apart from the note grid, which keeps its one meaning: "the song is in this key" (kinds follow).
@@ -239,6 +250,34 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
     the beats it covers, and the cursor moves to the next half bar or beat, on into the next bar.
     So two chords a bar are two taps.
   - The row is `h-11` (the control's h-9 track); the panel grows by 48 px.
+- The keypad (Task 172, 2026-12-22; the user, 2026-12-09: "colours are so random, and also the
+  order", "okay yea piano is ok"): a piano from C (from A until the user chose C, 2026-12-22:
+  the black keys show as a piano's groups of two and three). Seven light keys `C D E F G A H` in one row, the
+  five in-between keys dark and above their gaps, all `h-11`. Always the same place and order. No
+  colour per note. The key panel and Lisää's bass notes use the same keys (the user, 2026-12-22, of
+  the key panel: "strange rainbow in note names. this is not our ux").
+- The step row, right of `Tahti · ½ · Isku` (Task 172), both `h-11`:
+  - `Repeat` "Sama uudestaan": writes the bar before the cursor again and moves on, as a chart's
+    `%` (iReal Pro and MuseScore have it as one key too).
+  - A toggle chip `m 7` "Sointulajit", remembered: a row over the keypad with the chord just placed
+    (or the tapped one) and `duuri molli 7 maj7 m7` for it, so G7 is G, then 7, without changing
+    round. Off by default: the two rounds stay the normal way. Choosing a kind here fixes the key,
+    as round 2 does. dim, sus4 and the rest stay in rounds 2 and 3.
+- Choosing an area (Task 172; the user: "choose area copy, then click somewhere paste"). In every
+  round, the `SquareDashedMousePointer` button "Valitse tahteja" in the rounds row, or a long press
+  on a bar ([ux-material-selection](../web/ux-material-selection.txt): long press or a visible
+  shortcut enters selection, then taps extend it).
+  - The first tap marks a bar, the second marks everything between, a third starts again; a tap on
+    the only marked bar clears it.
+  - The action panel is replaced by the area's own while it is on: one line saying what to do or
+    what happened, `Undo2` and `X` at its end, then three buttons: Kopioi (`Copy`), Liitä
+    (`ClipboardPaste`), Poista (`Trash2`).
+  - Kopioi marks the empty bar at the part's end, so Kopioi, Liitä doubles the area. Another bar or
+    part can be tapped first. Liitä writes over the bars from the marked one on and adds bars at the
+    end, as in MuseScore ([ux-musescore-copy-paste](../web/ux-musescore-copy-paste.txt)); one undo step.
+  - The copy keeps every beat's chord, kind and bass. An area that starts on a held chord takes that
+    chord along. It works between parts and songs, and is put on the system clipboard as text
+    (`| C | Am . F . |`) for a message or the keyboard grid.
 - Both rounds stay enabled; a part with no chords in round 2 says so, with a button to round 1.
 - Action panel, round 2: previous / next chord, then the quality grid (duuri, molli, 7, maj7, m7,
   dim, sus4).
@@ -254,9 +293,8 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
     minor-family one (molli, m7, dim and their extras) m6, m9, m(maj7), m7♭5, dim7. The family
     is changed in round 2. Like iReal Pro, the common kinds are on the keypad and the rest behind
     one key ([ireal-editor-buttons](../web/ireal-editor-buttons.txt)).
-  - The bass note: a small label `Basso`, then the 12 note keys in the root colours, labelled
-    `/E`, `/G` (`grid-cols-6 h-11`, as round 1's keypad). The key of the chord's own root means no
-    slash bass; the chosen bass key has a ring.
+  - The bass note: a small label `Basso`, then the note keys (the piano, as round 1's), labelled
+    `/E`, `/G`. The chosen one is filled; the chord's own root means no slash bass.
   - Round 2 with an extra kind: no kind key is filled; tapping one replaces the extra kind (the
     bass note stays). The sheet and the header show the whole symbol (`C9/E`) in every round.
   - The panel is about as tall as round 1's (19 rem padding below the sheet).
@@ -282,6 +320,12 @@ keys ([ux-mdn-grid-role](../web/ux-mdn-grid-role.txt), [ux-mdn-combobox-role](..
   undoes; Ctrl+Backspace removes the bar. A symbol the app cannot read keeps the cell open with a
   red ring, and a status line fixed above the bottom navigation (`aria-live`) says why; it also
   says what the band plays for a simplified kind, and how many bars a paste wrote.
+- Areas (Task 173, 2026-12-22), whole bars inside one part: Shift + ← → ↑ ↓ or Shift + click marks,
+  Ctrl+A marks the part, Escape clears. Ctrl+C, Ctrl+X, Ctrl+V as everywhere, through the system
+  clipboard as text; Delete or Backspace removes the marked bars. Marked bars are tinted.
+- `%` in an empty cell writes the bar before again and moves to the next bar.
+- `1`–`7` in an empty cell write the key's own chord on that step (in C: 1 C, 2 Dm, 5 G), as Hookpad
+  does ([ux-hookpad-keyboard](../web/ux-hookpad-keyboard.txt)). Without a key yet they do nothing.
 - Tab opens a list under the cell: the seven kinds of the typed root (or the cell's chord),
   ↑ ↓ pick, Enter or Tab takes, Escape closes. Shift+Tab is never caught, so the keyboard can
   always leave the grid.

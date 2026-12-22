@@ -102,18 +102,3 @@ export function bassRoot(root: number): number {
   return 28 + ((root - 4 + 12) % 12)
 }
 
-/** Background and text colour per root: the same colour everywhere that root appears. */
-export const ROOT_COLORS = [
-  'bg-red-500 text-white',
-  'bg-rose-400 text-white',
-  'bg-orange-500 text-white',
-  'bg-amber-400 text-ink',
-  'bg-yellow-300 text-ink',
-  'bg-lime-500 text-ink',
-  'bg-emerald-500 text-white',
-  'bg-teal-500 text-white',
-  'bg-cyan-500 text-white',
-  'bg-sky-500 text-white',
-  'bg-indigo-500 text-white',
-  'bg-purple-500 text-white',
-] as const
