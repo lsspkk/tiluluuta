@@ -25,8 +25,10 @@ describe('sounds on our own site (Task 105: only the lane band)', () => {
 
   it('lists only the lane band in files.json, its tap sounds first', () => {
     const { files } = JSON.parse(readFileSync(join(PUBLIC, 'files.json'), 'utf8')) as { files: { path: string }[] }
-    expect(files.every((f) => f.path.startsWith('fun/'))).toBe(true)
-    const firstOther = files.findIndex((f) => !/^fun\/(piano|upright|drums)\//.test(f.path))
-    expect(files.slice(firstOther).some((f) => /^fun\/(piano|upright|drums)\//.test(f.path))).toBe(false)
+    expect(files.every((f) => /^(fun|studio)\//.test(f.path))).toBe(true)
+    // What the studio bank replaces is not downloaded twice (scripts/sound-files.mjs).
+    expect(files.some((f) => f.path.startsWith('fun/piano/'))).toBe(false)
+    const firstOther = files.findIndex((f) => !/^(fun|studio)\/(piano|upright|drums)\//.test(f.path))
+    expect(files.slice(firstOther).some((f) => /^(fun|studio)\/(piano|upright|drums)\//.test(f.path))).toBe(false)
   })
 })

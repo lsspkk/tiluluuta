@@ -494,7 +494,9 @@ Task 100's theory rewrites; M14's theory stays as the fitting layer.
 
 ## M20 — Studio sound: the best licensed samples, a mix and a master per style (the user, 2026-12-20)
 
-Status: plan. Comes after M19's style groups (Tasks 162–168; 140 done). Tasks 148–155.
+Status: built, in review (2026-12-22): Tasks 148, 149, 151, 152, 153, 155; 154 merged into them; 150
+waits for a decision. What was chosen: [audio/quality-plan.md](audio/quality-plan.md). Order of the
+styles (the user, 2026-12-22): K-pop and Eurovision, then Scandinavian and folk, then the rest.
 
 The user: "this app is turning into so great, that we must really use best quality of the sounds
 we have licences to. we could do like 20mb or 30mb soundbank thats loaded to the device. we could

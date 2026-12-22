@@ -4,8 +4,9 @@
  * control is heard within half a second. (Was the guitar lab's own loop, Tasks 124–131.)
  */
 import { unlockAudio } from '../lib/audio/context'
-import { funInstrument, loadFun, setFunEcho, silenceFun } from '../lib/audio/funBand'
-import { arrange, PPQ, type PickInfo } from '../lib/audio/arrange'
+import { funInstrument, loadFun, renderFun, setFunEcho, setFunRoom, silenceFun } from '../lib/audio/funBand'
+import { arrange, funNeeds, PPQ, type PickInfo } from '../lib/audio/arrange'
+import { lookOf } from '../lib/styles/families'
 import { meterOf, timeOf, type Song } from '../lib/song/song'
 import { styleOf } from './versions'
 
@@ -50,6 +51,19 @@ export function lanesOf(s: Song): string[] {
   return Object.keys(arrange(s, { countIn: false, ending: withEnding(s), styleOf }).fun)
 }
 
+/** Loads what the song needs, for the bank chosen in the Studio topic. */
+export const loadFor = (s: Song) => loadFun(funNeeds(arrange(s, { countIn: false, ending: withEnding(s), styleOf })))
+
+/** The song from its start, mixed offline as it plays (docs/audio/mix.md § The studio). */
+export async function renderSong(s: Song, seconds: number): Promise<AudioBuffer> {
+  stopLoop()
+  song = s
+  plays = () => true
+  await loadFor(s)
+  build()
+  return renderFun(events, Math.min(seconds, loopLen))
+}
+
 /** The song's patterns picked, bar by bar (lanes with alternatives only), as the arranger drew them. */
 export function picksOf(s: Song): PickInfo[] {
   const out: PickInfo[] = []
@@ -75,6 +89,7 @@ function build() {
   onArranged(picks)
   // The style's drum echo at the song's tempo (Task 158).
   setFunEcho(styleOf(song.styles.A, timeOf(song)).echo, song.bpm)
+  setFunRoom(lookOf(song.styles.A), song.bpm)
   loopLen = sec(a.totalTicks)
   events = Object.entries(a.fun)
     .filter(([lane]) => plays(lane))
@@ -113,7 +128,7 @@ export async function playLoop(s: Song, lanes: (lane: string) => boolean): Promi
   ctx = unlockAudio()
   song = s
   plays = lanes
-  await loadFun(lanesOf(s))
+  await loadFor(s)
   loopStart = ctx.currentTime + 0.15
   pass = 0
   build()
@@ -151,6 +166,6 @@ export function rearrange(atBar = false): void {
  */
 export async function switchAtBar(): Promise<void> {
   if (!isPlaying()) return
-  await loadFun(lanesOf(song))
+  await loadFor(song)
   rearrange(true)
 }

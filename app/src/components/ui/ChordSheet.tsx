@@ -6,6 +6,7 @@ import type { MarkerLook } from '../../stores/markerStore'
 import { PlayCursor } from '../soitto/PlayCursor'
 import type { Row } from './SheetRow'
 import { SheetRow } from './SheetRow'
+import { useWidth } from './useWidth'
 
 interface ChordSheetProps {
   arrangement: Arrangement
@@ -30,6 +31,8 @@ const WINDOW_ROWS = 12
 const AHEAD_ROWS = 6
 /** A row's height and the gap under it (h-8 + gap-2.5): every window row gets this, as when stopped (px). */
 const SLOT = 42
+/** The gutter left of the bars, for the part marks (SheetRow's w-5), px. */
+const GUTTER = 20
 
 /** Lays the bars out like a fake book: 4 bars per row, every part starts a new row. */
 function layoutRows(arrangement: Arrangement): Row[] {
@@ -80,10 +83,12 @@ export function ChordSheet({ arrangement, songKey, marker = 'tint', beatSeconds 
     if (!cell || !onChordTap) return
     onChordTap(chordStart(arrangement, Number(cell.dataset.beat)))
   }
+  const frame = useRef<HTMLDivElement>(null)
+  const barWidth = Math.max(0, useWidth(frame) - GUTTER) / 4
   const rowList = (slotClass: string) =>
     rows.map((row, r) => (
       <div key={r} data-row={r} className={slotClass}>
-        <SheetRow row={row} index={r} arrangement={arrangement} songKey={songKey} />
+        <SheetRow row={row} index={r} arrangement={arrangement} songKey={songKey} barWidth={barWidth} />
       </div>
     ))
 
@@ -101,30 +106,33 @@ export function ChordSheet({ arrangement, songKey, marker = 'tint', beatSeconds 
   // A new row: the only render while playing (the window moves).
   const onRow = useCallback((r: number) => setCurrentRow(r), [])
 
-  if (!playing)
-    return (
-      <div ref={list} onClick={tap} className={`relative flex flex-col gap-2.5 pt-6 ${onChordTap ? 'cursor-pointer' : ''}`}>
-        {rowList('')}
-        {startBeat !== undefined && <PlayCursor list={list} meter={arrangement.meter} marker={marker} beatSeconds={beatSeconds} onRow={noRow} rest={startBeat} />}
-      </div>
-    )
-
   // The stopped spacing, not stretched: on a tall screen the height left over stays empty below.
   const visible = Math.max(1, Math.min(WINDOW_ROWS, Math.floor(height / SLOT)))
-  const slot = SLOT
   const top = windowTop(currentRow, visible, rows.length)
   return (
-    // pt-6: room for the ball's hop over the first row (it rises 24 px over its bar); the
-    // measured height leaves the padding out, so the 12 rows still fit.
-    <div ref={viewport} onClick={tap} className={`h-full overflow-hidden pt-6 ${onChordTap ? 'cursor-pointer' : ''}`}>
-      <div
-        ref={list}
-        className="relative -translate-y-[calc(var(--top)*var(--slot))] transition-transform duration-500 ease-out will-change-transform motion-reduce:transition-none"
-        style={{ '--slot': `${slot}px`, '--top': top } as React.CSSProperties}
-      >
-        {rowList('flex h-[var(--slot)] flex-col justify-center')}
-        <PlayCursor list={list} meter={arrangement.meter} marker={marker} beatSeconds={beatSeconds} onRow={onRow} />
-      </div>
+    // One frame for both states, so its measured width holds when Play starts.
+    <div ref={frame} className={playing ? 'h-full' : ''}>
+      {!playing ? (
+        <div ref={list} onClick={tap} className={`relative flex flex-col gap-2.5 pt-6 ${onChordTap ? 'cursor-pointer' : ''}`}>
+          {rowList('')}
+          {startBeat !== undefined && (
+            <PlayCursor list={list} meter={arrangement.meter} marker={marker} beatSeconds={beatSeconds} onRow={noRow} rest={startBeat} barWidth={barWidth} />
+          )}
+        </div>
+      ) : (
+        // pt-6: room for the ball's hop over the first row (it rises 24 px over its bar); the
+        // measured height leaves the padding out, so the 12 rows still fit.
+        <div ref={viewport} onClick={tap} className={`h-full overflow-hidden pt-6 ${onChordTap ? 'cursor-pointer' : ''}`}>
+          <div
+            ref={list}
+            className="relative -translate-y-[calc(var(--top)*var(--slot))] transition-transform duration-500 ease-out will-change-transform motion-reduce:transition-none"
+            style={{ '--slot': `${SLOT}px`, '--top': top } as React.CSSProperties}
+          >
+            {rowList('flex h-[var(--slot)] flex-col justify-center')}
+            <PlayCursor list={list} meter={arrangement.meter} marker={marker} beatSeconds={beatSeconds} onRow={onRow} barWidth={barWidth} />
+          </div>
+        </div>
+      )}
     </div>
   )
 }

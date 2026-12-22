@@ -69,7 +69,7 @@ export function ChartView({ chart }: ChartViewProps) {
         {fitted && <p>{T.kokoelmat.fitted}</p>}
       </div>
 
-      <section className={`relative min-h-0 flex-1 px-2 ${status === 'playing' ? 'overflow-hidden' : 'overflow-y-auto'}`}>
+      <section className={`relative min-h-0 flex-1 px-1 ${status === 'playing' ? 'overflow-hidden' : 'overflow-y-auto'}`}>
         <ChordSheet arrangement={sheet} songKey={song.key ?? null} beatSeconds={60 / song.bpm} playing={status === 'playing'} />
       </section>
 

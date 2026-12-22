@@ -1,5 +1,6 @@
 import type { Chord } from '../../lib/theory/chords'
-import { chordSymbol, ROOT_COLORS, rootNames } from '../../lib/theory/chords'
+import { ChordName } from '../ui/ChordName'
+import { ROOT_COLORS, rootNames } from '../../lib/theory/chords'
 import { extrasFor } from '../../lib/theory/kinds'
 import type { Key } from '../../lib/theory/key'
 import { T } from '../../lib/texts/fi'
@@ -25,9 +26,9 @@ export function ExtraKinds({ chord, songKey, onChange }: ExtraKindsProps) {
             key={kind}
             type="button"
             onClick={() => onChange({ ...chord, quality: kind })}
-            className={`h-11 rounded-lg text-base font-bold whitespace-nowrap ${kind === chord.quality ? 'bg-primary text-white' : 'bg-primary/10'}`}
+            className={`font-chord h-11 rounded-lg text-base font-semibold whitespace-nowrap ${kind === chord.quality ? 'bg-primary text-white' : 'bg-primary/10'}`}
           >
-            {chordSymbol({ root: chord.root, quality: kind }, songKey)}
+            <ChordName chord={{ root: chord.root, quality: kind }} songKey={songKey} />
           </button>
         ))}
       </div>
@@ -44,7 +45,7 @@ export function ExtraKinds({ chord, songKey, onChange }: ExtraKindsProps) {
                 const { bass: _old, ...plain } = chord
                 onChange(pc === chord.root ? plain : { ...plain, bass: pc })
               }}
-              className={`font-display-fun h-11 rounded-lg text-lg font-extrabold whitespace-nowrap ${ROOT_COLORS[pc]} ${chosen ? 'ring-4 ring-ink ring-inset' : ''}`}
+              className={`font-chord h-11 rounded-lg text-xl font-bold whitespace-nowrap ${ROOT_COLORS[pc]} ${chosen ? 'ring-4 ring-ink ring-inset' : ''}`}
             >
               {pc === chord.root ? name : `/${name}`}
             </button>

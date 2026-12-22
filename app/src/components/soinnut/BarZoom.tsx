@@ -32,7 +32,7 @@ export function BarZoom({ bar, carried, slot, onTapBeat, children, songKey }: Ba
             className={`relative h-14 rounded-lg ${slot === i ? 'bg-highlight text-white' : 'bg-background'}`}
           >
             <span className="absolute top-0.5 left-1.5 text-xs text-ink-muted">{i + 1}</span>
-            <span className={`font-display-fun text-2xl font-extrabold ${chord ? '' : 'opacity-30'}`}>{shown ? rootName(shown.root, songKey) : '–'}</span>
+            <span className={`font-chord text-2xl font-semibold ${chord ? '' : 'opacity-30'}`}>{shown ? rootName(shown.root, songKey) : '–'}</span>
           </button>
         )
       })}

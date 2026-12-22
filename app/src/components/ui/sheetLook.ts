@@ -30,5 +30,8 @@ export function rowBand(row: number): string {
   return row % 2 === 1 ? 'rounded-sm bg-ink/[0.065]' : 'rounded-sm bg-ink/[0.018]'
 }
 
-/** Beats per bar → grid columns. */
+/** A bar's grid columns when its chords share the room (lib/sheet/fitBar.ts). */
+export const beatColumns = (beats: number[]): string => beats.map((b) => `${b}fr`).join(' ')
+
+/** Beats per bar → even grid columns. */
 export const BEAT_COLS: Record<number, string> = { 4: 'grid-cols-4', 3: 'grid-cols-3', 2: 'grid-cols-2' }

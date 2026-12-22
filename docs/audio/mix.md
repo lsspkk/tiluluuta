@@ -82,3 +82,8 @@ three moved down 2.8 dB for headroom).
 `mix.ts` gives each instrument a level 0–10 (a slider on Tyyli, Task 20): 5 is the measured
 balance, each step below is −3 dB (1 = −12 dB), each step above +0.8 dB up to the +4 dB
 headroom, 0 is off.
+
+## The studio (M20, 2026-12-22)
+
+The band no longer goes straight to one limiter: `app/src/lib/audio/studio.ts` has buses, a room, an
+echo and a master per style family. Reasons and measurements: [quality-plan.md](quality-plan.md).

@@ -1,22 +1,38 @@
 import type { Chord } from '../../lib/theory/chords'
-import { chordSymbol, rootName } from '../../lib/theory/chords'
 import type { Key } from '../../lib/theory/key'
+import type { BarFit, SymbolText } from '../../lib/sheet/fitBar'
+import { splitSymbol } from '../../lib/sheet/fitBar'
+import { chordSymbol, rootName } from '../../lib/theory/chords'
 
-interface ChordSymbolProps {
-  chord: Chord
-  /** false = the root only (the roots round on Soinnut). */
-  withKind?: boolean
-  /** The chord playing now. */
-  now?: boolean
-  /** The song's key: sharps or flats in the name. */
-  songKey?: Key | null
+/** A chord's name in the parts the sheet draws: the root, m, the raised 7, the bass note. */
+export function symbolText(chord: Chord, songKey: Key | null): SymbolText {
+  return splitSymbol(chordSymbol(chord, songKey), rootName(chord.root, songKey))
 }
 
-/** A chord on the sheet: root and kind on one line, one size ("Am", "G7"; ux-patterns §3 Chord symbol). */
-export function ChordSymbol({ chord, withKind = true, now = false, songKey = null }: ChordSymbolProps) {
+interface ChordSymbolProps {
+  text: SymbolText
+  /** Its bar's size and letter width (lib/sheet/fitBar.ts). */
+  fit: BarFit
+}
+
+/**
+ * A chord on the sheet ("Am", "G7"): what follows the root is smaller, m on the line and
+ * 7, maj7 raised; in a very full bar the kind is under the root (docs/design/chord-symbols.md).
+ */
+export function ChordSymbol({ text, fit }: ChordSymbolProps) {
   return (
-    <span className={`font-display-fun text-lg font-extrabold whitespace-nowrap ${now ? 'text-highlight' : 'text-ink'}`}>
-      {withKind ? chordSymbol(chord, songKey) : rootName(chord.root, songKey)}
+    <span
+      className={`font-chord text-[length:var(--size)] font-semibold whitespace-nowrap text-ink [font-stretch:var(--stretch)] ${fit.stacked ? 'leading-[1.05]' : 'leading-none'}`}
+      style={{ '--size': `${fit.size}px`, '--kind': `${fit.kindSize}px`, '--stretch': `${fit.stretch}%` } as React.CSSProperties}
+    >
+      {text.root}
+      {(text.kind || text.raised || text.bass) && (
+        <span className={`text-[length:var(--kind)] ${fit.stacked ? 'block' : ''}`}>
+          {text.kind}
+          {text.raised && <span className={fit.stacked ? '' : 'relative -top-[0.35em]'}>{text.raised}</span>}
+          {text.bass}
+        </span>
+      )}
     </span>
   )
 }

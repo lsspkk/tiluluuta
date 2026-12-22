@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Where the sounds come from</title>
+<style>
+  :root { --bg: #fbfaf7; --ink: #23211d; --soft: #6b665c; --line: #e3dfd5; --card: #fff; --accent: #0f766e; --pick: #e6f4f1; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #16181c; --ink: #e9e6df; --soft: #a19c91; --line: #2e3138; --card: #1e2127; --accent: #5eead4; --pick: #17302d; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 96px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: 24px; margin: 56px 0 6px; letter-spacing: -0.01em; }
+  h3 { font-size: 18px; margin: 0; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); }
+  .lead { font-size: 19px; }
+  .for { color: var(--soft); margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 0 0 14px; }
+  .head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .play { display: flex; gap: 8px; }
+  button { font: 600 14px system-ui, sans-serif; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+  button.new { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .card p:last-child { margin-bottom: 0; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+  th { text-align: left; color: var(--soft); font-weight: 600; }
+  th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr.pick td { background: var(--pick); }
+  tr.pick td:first-child { font-weight: 700; padding-left: 10px; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Where the sounds come from</h1>
+  <p class="lead">Which recordings and synths the band plays, what else was available, and why these were chosen. The app already plays them, so there is nothing you have to test.</p>
+  <p>Before this, every drum in every kit was a single recording, and the K-pop chords had almost nothing above 8 kHz. Now drums are recorded soft, medium and loud with several takes of each, and the chords have their top back. The whole download is 20 MB.</p>
+
+  <h2>How they were chosen</h2>
+  <ul>
+    <li>The licence must let a free app share the files. That rules out most well-known free drum plugins, which let you use the sound in a song but not pass it on.</li>
+    <li>Listeners' opinions, where there were any. For pianos there were. For the drum sets that we may share, no real comparison turned up.</li>
+    <li>What was recorded: how many strengths, how many takes, how many microphones. This decided the drums.</li>
+    <li>Your order: K-pop and Eurovision first, Scandinavian and folk second, the rest third.</li>
+  </ul>
+
+  <h2>1. K-pop and Eurovision</h2>
+  <p class="for">Euroviisu, Synthpop, Future bass, Diskopop, Disko, Dance, and the Pop styles</p>
+  <div id="one"></div>
+
+  <h2>2. Scandinavian and folk</h2>
+  <p class="for">Pelimannivalssi, Polska, Sottiisi, Jenkka, Folk and the other acoustic styles</p>
+  <div id="two"></div>
+
+  <h2>3. Everything else</h2>
+  <p class="for">Swing, Bossa, waltzes, Chillhop, ballads</p>
+  <div id="three"></div>
+
+  <h2>What was available</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Licence</th><th>What decided it</th></tr></thead>
+    <tbody id="sources"></tbody>
+  </table></div>
+
+  <h2>The mix and the master</h2>
+  <p>Good samples are half of it. The band used to go dry and nearly mono into one limiter, and Future bass was distorting. Now each group of styles has its own room and master. The K-pop one follows how James F Reynolds mixed BTS's “Fake Love” (Sound On Sound).</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Group</th><th>Space</th><th>Master</th></tr></thead>
+    <tbody>
+      <tr><td>K-pop, Eurovision, dance</td><td>A long hall and a bouncing echo. Everything but the drums ducks under the kick.</td><td>Wide and bright, less deep bass, because your speaker adds its own</td></tr>
+      <tr><td>Pop</td><td>A shorter room, a light echo</td><td>Wide and bright, a little gentler</td></tr>
+      <tr><td>Scandinavian and folk</td><td>A small wooden room, no echo</td><td>Hardly any squeezing, so soft and loud playing stay different</td></tr>
+      <tr><td>Jazz</td><td>One club room</td><td>Light</td></tr>
+      <tr><td>Chill</td><td>A soft echo</td><td>Darker, like tape</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px">Styles are matched in loudness, so changing style does not jump. A phone too slow for the reverb and echo plays without them instead of crackling.</p>
+
+  <h2>What is still weak</h2>
+  <ul>
+    <li>The brass section is one trumpet and one trombone made to sound like more, because no recorded pop horn section with a usable licence was found.</li>
+    <li>The mandolin is also the old one, and short. No better recording with a usable licence has been found yet.</li>
+    <li>The choices rest on reviews, the recordings' details and measurements of level, tuning and tone. Nobody has listened to every style.</li>
+  </ul>
+  <p>To compare a whole song old against new: <a href="/listen.html#studio">listening room, Studio tab</a>.</p>
+</main>
+<script>
+  const N = '/sounds/studio/', O = '/sounds/fun/'
+  const cards = {
+    one: [
+      ['Wide chords (supersaw)', 'supersaw/60-0-0.m4a', 'supersaw/60.m4a', 'Our own synth, made again. The old one stopped at about 8 kHz on low notes. This one keeps its full brightness, has different saws on the left and right, and a quiet octave on top.'],
+      ['Pluck', 'pluck/72-0-0.m4a', 'pluck/72.m4a', 'Our own synth. Only its room was stereo before; now the sound itself is, and it is brighter at the start of each note.'],
+      ['Kick', 'drums/kick/0-0.m4a', 'drums/kick.m4a', 'Our own, built from a low thump, a knock and a click. The old one came from a tiny compressed 808 file.'],
+      ['Clap and snare', 'drums/snare/0-0.m4a', 'drums/snare.m4a', 'A recorded snare for the crack, a tuned body under it and a clap on top, the usual way to build a pop snare. Three takes.'],
+      ['Synth bass', 'synthbass/40-0-0.m4a', 'synthbass/40.m4a', 'Our own. A clean low sine under a driven saw, so a small speaker still plays the notes.'],
+      ['Strings', 'strings/60-0-0.m4a', 'strings/60.m4a', 'Real violin, viola and cello sections from VSCO 2, seated left to right. The old ones were a General MIDI preset.'],
+      ['Brass', 'brass/60-0-0.m4a', 'brass/60.m4a', 'A real trumpet and trombone from VSCO 2, made into a small section. The old one was a General MIDI preset.'],
+      ['Pop drum kit', 'drums/pop/asnare/2-0.m4a', 'drums/pop/asnare.m4a', 'Big Rusty Drums: a big, dry rock kit with the most strengths recorded, up to 14 for the kick.'],
+    ],
+    two: [
+      ['Folk drum kit', 'drums/folk/asnare/1-0.m4a', 'drums/folk/asnare.m4a', 'Virtuosity Drums: a small jazz kit recorded in a music shop in Boston, so it sounds like a room and not like a stage.'],
+      ['Brushes', 'drums/folk/brush/1-0.m4a', 'drums/folk/brush.m4a', 'Real brush strokes from Big Rusty Drums, four takes, so a run of them does not sound like a machine.'],
+      ['Double bass', 'upright/40-0-0.m4a', 'upright/40.m4a', 'D. Smolken’s plucked double bass, two strengths and two takes, with the finger on the string.'],
+      ['Flute', 'flute/72-0-0.m4a', 'flute/72.m4a', 'A recorded flute with vibrato from VSCO 2, three seconds long instead of one.'],
+      ['Steel guitar', null, 'steelgtr/52.m4a', 'Kept. The Meta Open Sound guitar was already the best sound in the band, and you had tuned it by ear.'],
+      ['Accordion', null, 'accordion/60.m4a', 'Kept. A recorded Hohner button accordion, right for these styles.'],
+    ],
+    three: [
+      ['Piano', 'piano/60-1-0.m4a', 'piano/60.m4a', 'Salamander, a Yamaha C5 grand, three strengths of its sixteen. On the KVR forum one listener said it might have “the best samples on a freebie piano”, and another called a light version “great for background piano parts”. Pop and folk use it too.'],
+      ['Jazz ride cymbal', 'drums/jazz/ride/1-0.m4a', 'drums/jazz/ride.m4a', 'Virtuosity Drums was recorded as a jazz kit, which is what Swing and Bossa need.'],
+      ['Chill snare', 'drums/chill/lsnare/1-0.m4a', 'drums/chill/lsnare.m4a', 'Big Rusty Drums through a tape and low-bit chain made in Python.'],
+    ],
+  }
+  const sources = [
+    [1, 'Big Rusty Drums', 'https://github.com/sfzinstruments/karoryfer.big-rusty-drums', 'CC0', 'Chosen for pop, chill and all brushes. Most strengths and takes.'],
+    [1, 'Virtuosity Drums', 'https://github.com/sfzinstruments/virtuosity_drums', 'CC0', 'Chosen for folk and jazz. A small kit in a real room.'],
+    [1, 'Salamander Grand Piano', 'https://github.com/sfzinstruments/SalamanderGrandPiano', 'CC BY 3.0', 'Chosen. Well liked on KVR, 16 strengths. Credited in the app.'],
+    [1, 'VSCO 2 Community Edition', 'https://github.com/sgossner/VSCO-2-CE', 'CC0', 'Chosen for strings, brass and flute. Recorded sections, several strengths.'],
+    [1, 'Smolken double bass', 'https://github.com/sfzinstruments/dsmolken.double-bass', 'CC0', 'Chosen. Real plucks in several strengths.'],
+    [0, 'Piano in 162', 'http://ivyaudio.com/Piano-in-162', 'Not stated', 'Praised on KVR, but no licence to share it was found. One listener found its highs too bright.'],
+    [0, 'Splendid Grand Piano', 'https://sfzinstruments.github.io/pianos/', 'Public domain', 'Free to use, but no reviews were found.'],
+    [0, 'SM Drums', 'https://sfzinstruments.github.io/drums/', 'Public domain', 'Deeply recorded, but one download of over 2 GB. Worth a look if a kit disappoints.'],
+    [0, 'Swirly Drums', 'https://github.com/sfzinstruments/karoryfer.swirly-drums', 'CC0', 'A good brush kit. Not needed: Big Rusty has brushes too.'],
+    [0, 'Naked Drums, DRS Kit, Muldjord Kit', 'https://sfzinstruments.github.io/drums/', 'CC BY 4.0', 'Allowed with credit. Nothing they add over the two CC0 kits.'],
+    [0, 'Salamander Drumkit, Sam’s Sonor', 'https://sfzinstruments.github.io/drums/', 'CC BY-SA', 'Our rules allow these only as a separate download.'],
+    [0, 'Meadowlark kicks', 'https://github.com/BillyDM/meadowlark-factory-library', 'CC0', 'Electronic kicks only. Ours is built to fit our bass.'],
+    [0, 'PRISM Drums Lite and similar plugins', 'https://bedroomproducersblog.com/free-vst-plugins/drum-kits/', 'Own terms', 'Well reviewed, but plugins for making songs, not files to share in an app.'],
+    [0, 'jRhodes3d electric piano', 'https://sfzinstruments.github.io/pianos/', 'CC BY-NC', 'Non-commercial only, which our licence does not allow.'],
+  ]
+  const audio = new Audio()
+  const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text ?? '', className: cls ?? '' })
+  const button = (label, name, src, cls) => {
+    const b = el('button', label, cls)
+    b.setAttribute('aria-label', `${label}: ${name}`)
+    b.onclick = () => { audio.src = src; audio.play() }
+    return b
+  }
+  for (const [id, list] of Object.entries(cards)) for (const [name, now, before, why] of list) {
+    const card = el('div', '', 'card'), head = el('div', '', 'head'), play = el('div', '', 'play')
+    if (now) play.append(button('▶ New', name, N + now, 'new'), button('▶ Old', name, O + before))
+    else play.append(button('▶ Play', name, O + before))
+    head.append(el('h3', name), play)
+    card.append(head, el('p', why))
+    document.getElementById(id).append(card)
+  }
+  for (const [chosen, name, url, licence, why] of sources) {
+    const tr = el('tr', '', chosen ? 'pick' : ''), first = el('td')
+    first.append(Object.assign(el('a', name), { href: url }))
+    tr.append(first, el('td', licence), el('td', why))
+    document.getElementById('sources').append(tr)
+  }
+</script>
+</body>
+</html>

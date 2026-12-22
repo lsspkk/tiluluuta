@@ -7,20 +7,21 @@ import type { SequencerNote } from 'smplr'
 import type { Song } from '../song/song'
 import type { PreviewSlot } from '../song/preview'
 import { previewSong } from '../song/preview'
-import { arrange, FUN_DRUMS, PPQ } from './arrange'
+import { arrange, FUN_DRUMS, funNeeds, PPQ } from './arrange'
 import type { Arrangement, ArrangeOptions } from './arrange'
 import { closeAudioContext, peekAudioContext, unlockAudio } from './context'
-import { forgetFun, funInstrument, isFunReady, loadFun, setFunEcho, silenceFun } from './funBand'
+import { forgetFun, funInstrument, isFunReady, loadFun, setFunEcho, setFunRoom, silenceFun } from './funBand'
+import { lookOf, type FamilyId } from '../styles/families'
 import { getStyle } from '../styles/styles'
 import { timeOf } from '../song/song'
 import { emptySoundStore, startSoundSync } from './sampleCache'
+import { fitStudio } from './studio'
 import { preloadTapSounds } from './tapSounds'
 
-/** The band's lanes an arrangement uses (Task 51), and the kit when it counts in (Task 105). */
-const funNeeds = (a: Arrangement) => [...new Set([...Object.keys(a.fun), ...(a.countIn.length ? [FUN_DRUMS] : [])])]
+/** Whether the sounds this arrangement uses are loaded (arrange.ts funNeeds). */
 const soundReady = (a: Arrangement) => isFunReady(funNeeds(a))
 /** Waits for the instruments this arrangement uses. */
-const loadSound = (a: Arrangement) => loadFun(funNeeds(a))
+const loadSound = (a: Arrangement) => Promise.all([loadFun(funNeeds(a)), fitStudio()]).then(() => undefined)
 
 export type PlayStatus = 'stopped' | 'loading' | 'playing'
 
@@ -303,13 +304,18 @@ export function restyle(song: Song): void {
 export function setBpm(bpm: number): void {
   if (seq) seq.bpm = bpm
   setFunEcho(echoStyle, bpm)
+  setFunRoom(roomStyle, bpm)
 }
 
 /** The main style's drum echo (Task 158), kept so a tempo change can retime it. */
 let echoStyle: ReturnType<typeof getStyle>['echo']
+/** The family whose room the song is mixed in (studio.ts): part A's style, as the echo. */
+let roomStyle: FamilyId = 'pop'
 function useEcho(song: Song) {
   echoStyle = getStyle(song.styles.A, timeOf(song)).echo
   setFunEcho(echoStyle, song.bpm)
+  roomStyle = lookOf(song.styles.A)
+  setFunRoom(roomStyle, song.bpm)
 }
 
 /**

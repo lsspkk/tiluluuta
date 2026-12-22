@@ -688,3 +688,31 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | march-libretexts-stars-stripes | 2026-12-21 | https://human.libretexts.org/Bookshelves/Music/Ethnomusicology/Resonances_-_Engaging_Music_in_its_Cultural_Context_(Morgan-Ellis_Ed.)/05%3A_Functional_Music/12%3A_Music_for_Moving/12.03%3A_John_Philip_Sousa_-_The_Stars_and_Stripes_Forever | LibreTexts: Sousa's Stars and Stripes Forever, strains, trio, piccolo and trombone countermelodies |
 | march-wikipedia-march-music | 2026-12-21 | https://en.wikipedia.org/wiki/March_(music) | Wikipedia: march music, tempo about 120, 2/4 and 6/8 marches, strains and trio |
 | march-wikipedia-porilaisten | 2026-12-21 | https://en.wikipedia.org/wiki/Porilaisten_marssi | Wikipedia: Porilaisten marssi (Björneborgarnas marsch), 18th century, honorary march of the Finnish Defence Forces |
+| snd-sfzinstruments-drums | 2026-12-22 | https://sfzinstruments.github.io/drums/ | sfzinstruments: drum sample sets and their licences |
+| snd-sfzinstruments-pianos | 2026-12-22 | https://sfzinstruments.github.io/pianos/ | sfzinstruments: piano sample sets and their licences |
+| lic-virtuosity-drums-github | 2026-12-22 | https://github.com/sfzinstruments/virtuosity_drums | Virtuosity Drums on GitHub: files, layers, licence |
+| lic-karoryfer-swirly-github | 2026-12-22 | https://github.com/sfzinstruments/karoryfer.swirly-drums | Karoryfer Swirly Drums on GitHub: files, licence |
+| lic-karoryfer-big-rusty-github | 2026-12-22 | https://github.com/sfzinstruments/karoryfer.big-rusty-drums | Karoryfer Big Rusty Drums on GitHub: files, licence |
+| lic-salamander-grand-github | 2026-12-22 | https://github.com/sfzinstruments/SalamanderGrandPiano | Salamander Grand Piano V3 on GitHub: 16 velocity layers, licence |
+| snd-sfzinstruments-guitars | 2026-12-22 | https://sfzinstruments.github.io/guitars/ | sfzinstruments: guitar sample sets and licences |
+| master-sage-dance | 2026-12-22 | https://www.sageaudio.com/articles/mastering-for-dance-music | Sage Audio: mastering for dance music, loudness, limiting, mid-side |
+| snd-kvr-piano-shootout | 2026-12-22 | https://kvraudio.com/forum/viewtopic.php?p=7469858 | KVR forum: piano shootout 2, users compare free and paid pianos |
+| master-sage-edm-chain | 2026-12-22 | https://www.sageaudio.com/articles/creating-an-edm-mastering-chain-in-10-steps | Sage Audio: an EDM mastering chain in 10 steps |
+| mix-sos-bts-fake-love | 2026-12-22 | https://www.soundonsound.com/techniques/inside-track-bts-fake-love | Sound On Sound Inside Track: BTS Fake Love, how it was mixed (buses, drums, synths, master) |
+| snd-kvr-piano-overview | 2026-12-22 | https://www.kvraudio.com/forum/viewtopic.php?p=6582112 | KVR forum: acoustic grand piano libraries, an overview with opinions |
+| master-violet-edm | 2026-12-22 | https://violetrecording.com/how-to-master-edm/ | Violet Recording: how to master EDM, multiband, low end mono, limiter |
+| mix-sos-twice-scientist | 2026-12-22 | https://www.soundonsound.com/techniques/inside-track-twice-scientist | Sound On Sound Inside Track: TWICE The Scientist, K-pop mix |
+| mix-ni-kpop-demon-hunters | 2026-12-22 | https://blog.native-instruments.com/k-pop-demon-hunters/ | Native Instruments: the production of K-Pop Demon Hunters songs |
+| drum-attack-layering | 2026-12-22 | https://www.attackmagazine.com/technique/tutorials/secrets-dance-music-production-layering-drums/ | Attack Magazine: secrets of dance music production, layering drums |
+| snd-bpb-free-drums | 2026-12-22 | https://bedroomproducersblog.com/free-vst-plugins/drum-kits/ | Bedroom Producers Blog: best free drum kits, reviews |
+| drum-attack-clap-snare | 2026-12-22 | https://www.attackmagazine.com/technique/tutorials/layering-claps-snares-tutorial/ | Attack Magazine: layering claps and snares |
+| lic-meadowlark-library | 2026-12-22 | https://github.com/BillyDM/meadowlark-factory-library | Meadowlark factory library: CC0 one-shot drums and synth samples, licence |
+| lic-stargate-pack | 2026-12-22 | https://github.com/stargatedaw/stargate-sample-pack | Stargate DAW sample pack: licence, contents |
+| ux-glance-legibility-dobres | 2026-12-22 | https://pmc.ncbi.nlm.nih.gov/articles/PMC5213401 | Dobres et al.: glance legibility, typeface (humanist vs square grotesque), size and polarity |
+| ux-dorico-narrow-chord-font | 2026-12-22 | https://forums.steinberg.net/t/narrow-chord-font/914648 | Dorico users on a narrow chord symbol font: condensed humanist sans, crowded bars |
+| ux-ireal-font-size | 2026-12-22 | https://www.jazzguitar.be/forum/recording-music-software/97844-ireal-font-size.html | iReal Pro users on font size and crowded charts |
+| ux-ireal-small-font | 2026-12-22 | https://forums.irealpro.com/threads/f-7-bb7-fit-in-two-beats-w-small-font.275/latest | iReal Pro forum: fitting chords in two beats, small font only when needed |
+| chordsym-openmusictheory | 2026-12-22 | https://viva.pressbooks.pub/openmusictheory/chapter/chord-symbols/ | Open Music Theory: chord symbols, what each part means and how it is set |
+| chordsym-wikipedia | 2026-12-22 | https://en.wikipedia.org/wiki/Chord_notation | Wikipedia: chord notation, dim, aug, sus, extensions |
+| chordsym-intmus | 2026-12-22 | https://intmus.github.io/inttheory/03-triads-7chords-leadsheet/c1-leadsheetnotation.html | Integrated Music Theory: lead sheet notation of triads and sevenths |
+| chordsym-jazz-library | 2026-12-22 | https://jazz-library.com/articles/chord-symbols/ | Jazz-Library: chord symbols guide |

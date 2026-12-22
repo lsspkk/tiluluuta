@@ -12,6 +12,7 @@ Task 3); the arranger is `app/src/lib/audio/arrange.ts`, the band `band.ts`, the
 | `sound-library.md` § on the device | How the sound files are downloaded and kept: one Cache API entry per path, `files.json` with sha1, updates download only what changed (Task 54) |
 | `listening-room.md` | The dev-only listening page `/listen.html`: a tab per topic, A / B, the JSON report Claude reads, how to add a topic |
 | `fun-sounds.md` | Task 50 (plan): the fun band's sounds, rendered and processed offline by `scripts/render-fun-sounds.py` into `app/public/sounds/fun/` (GeneralUser GS, our synths, the 808 kit); demo at `app/demo/fun.html` |
+| `quality-plan.md` | Epic M20: the bank measured, which sounds were chosen and why, the rooms and the master (`/sounds.html` is the readable version) |
 | `rock-guitar-tone.md` | Task 161 (plan): Rock's distorted guitar from a dry guitar through our own amp in Python, double tracked |
 
 ## The idea in one screen

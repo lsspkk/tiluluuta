@@ -675,3 +675,11 @@ interface Strum {
   /** The chord shape held (its notes): a new shape lifts the fingers, stopping a string the pick missed. */
   shape: string
 }
+
+/** The sounds an arrangement needs loaded (funBand.ts loadFun): its instruments, the shared drums
+ * (`drums`), and of the labs' kits only the ones it plays (`drums:pop`). */
+export function funNeeds(a: Arrangement): string[] {
+  const hits = a.fun[FUN_DRUMS] ?? []
+  const labs = hits.map((n) => String(n.note)).filter((n) => n.includes('.')).map((n) => `${FUN_DRUMS}:${n.split('.')[0]}`)
+  return [...new Set([...Object.keys(a.fun), ...labs, ...(hits.length || a.countIn.length ? [FUN_DRUMS] : [])])]
+}

@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Delete, Info, Keyboard, Trash2, Undo2, Wand2
 import { Button } from '../components/ui/Button'
 import { IconButton } from '../components/ui/IconButton'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
+import { ChordName } from '../components/ui/ChordName'
 import { BarZoom } from '../components/soinnut/BarZoom'
 import { EditSheet } from '../components/soinnut/EditSheet'
 import { ScreenHeader } from '../components/ui/ScreenHeader'
@@ -12,7 +13,7 @@ import { KeyboardGrid } from '../components/soinnut/KeyboardGrid'
 import { ExtraKinds } from '../components/soinnut/ExtraKinds'
 import { previewChord } from '../lib/audio/tapSounds'
 import type { Chord, Quality } from '../lib/theory/chords'
-import { chordSymbol, QUALITIES, ROOT_COLORS, rootNames } from '../lib/theory/chords'
+import { QUALITIES, ROOT_COLORS, rootNames } from '../lib/theory/chords'
 import { qualityInKey, tonicChordQuality } from '../lib/theory/key'
 import type { Bar, PartId, Song } from '../lib/song/song'
 import {
@@ -324,11 +325,10 @@ export function Soinnut() {
         </section>
       )}
 
-      <section className="mx-3 rounded-2xl bg-surface p-2">
+      <section className="mx-1 rounded-xl bg-surface p-1">
         <EditSheet
           bars={shown}
           carried={carried}
-          label="symbol"
           selectedBar={round === 'roots' ? cursor.bar : (selPos?.bar ?? null)}
           selectedSlot={round === 'roots' ? cursor.slot : (selPos?.slot ?? null)}
           onTapSlot={tapSlot}
@@ -366,7 +366,7 @@ export function Soinnut() {
                   key={name}
                   type="button"
                   onClick={() => tapRoot(root)}
-                  className={`font-display-fun h-11 rounded-lg text-lg font-extrabold ${ROOT_COLORS[root]}`}
+                  className={`font-chord h-11 rounded-lg text-xl font-bold ${ROOT_COLORS[root]}`}
                 >
                   {name}
                 </button>
@@ -381,7 +381,7 @@ export function Soinnut() {
           <div className="mx-auto flex max-w-md flex-col gap-1 p-2">
             <div className="flex items-center gap-1">
               <IconButton icon={ChevronLeft} label={T.soinnut.prevChord} onClick={() => selectChord(sel - 1)} className="w-14" />
-              <div className="font-display-fun flex-1 text-center text-3xl font-extrabold whitespace-nowrap">{chordSymbol(selChord, songKey)}</div>
+              <div className="font-chord flex-1 text-center text-3xl font-semibold whitespace-nowrap"><ChordName chord={selChord} songKey={songKey} /></div>
               <IconButton icon={ChevronRight} label={T.soinnut.nextChord} onClick={() => selectChord(sel + 1)} className="w-14" />
             </div>
             {round === 'more' && <ExtraKinds chord={selChord} songKey={songKey} onChange={setChord} />}

@@ -1699,8 +1699,7 @@ repeated.
 
 ## Task 148: The sound we have and the sound we may have — a measured inventory and the best licensed sources
 
-Status: draft (2026-12-20, the user: "we must really use best quality of the sounds we have
-licences to")
+Status: review (2026-12-22, built: scripts/sound-inventory.py, docs/audio/quality-plan.md, app/sounds.html)
 Epic: M20
 Blocked by: Tasks 162–168 (the style groups come first; Task 140 done, Tasks 142–143 split into them)
 
@@ -1719,12 +1718,16 @@ Blocked by: Tasks 162–168 (the style groups come first; Task 140 done, Tasks 1
 - A budget: the whole bank 20–30 MB (the user), split per world, and the decoded size of each world
   in memory (m4a decodes to float PCM, about 10–20 times bigger), against what Task 149 measures.
 *Test:* the user reads quality-plan.md and picks the sets to build.
+*Decisions (the user, 2026-12-22):* chosen by reviews, not by ear tests; a readable local page says what was
+chosen, what else there was and why; K-pop and Eurovision first, Scandinavian and folk second.
+*Test:* read `/sounds.html`; its New and Old buttons play each sound.
+*Couldn't verify:* the sound. No review compared the drum sets we may ship.
 
 ---
 
 ## Task 149: The engine's headroom — longer samples, more voices and effects on a phone, measured
 
-Status: draft (2026-12-20)
+Status: review (2026-12-22, built as a self-check: lib/audio/studio.ts fitStudio, studioSpeed; funBand.ts renderFun)
 Epic: M20
 Blocked by: Task 148
 
@@ -1738,12 +1741,29 @@ samples (offline, scripts/render-fun-sounds.py) against rendering a part ahead w
 OfflineAudioContext (M13's bet). Result: docs/audio/engine-decision.md gets a section with the
 limits every later M20 task keeps (voices at once, effects allowed live, memory per world).
 *Test:* the user runs the bench on the phone and reads the numbers with Claude.
+*Decided myself:* no bench for the user to run. The app measures the device once and leaves the reverb and the
+echo out when it is slow (under 5 times real time).
+*Test:* a song on the phone plays without crackling.
+*Couldn't verify:* any phone; memory; the threshold 5 is a guess. The computer reached 17.
+
+---
+
+## Task 170: Chord symbols that are easy to read and never overlap
+
+Status: review (2026-12-22, built: lib/sheet/fitBar.ts, ui/ChordSymbol.tsx, SheetRow, EditSheet, PartBadge, scripts/make-chord-font.py, docs/design/chord-symbols.md)
+Epic: UX refinement (the user, 2026-12-22: "too bold, or difficult to read", "they overlap")
+
+*Test:* a song with several long chords in a bar (F♯m7, Emaj7) in Soita and Soinnut; play it with
+each marker (ball, lights, tint).
+*Couldn't verify:* a real phone, and the moving markers over uneven beats.
+*Decided myself:* Open Sans in place of the round Baloo for chords only; the part marks became narrow,
+long names reading upwards, to give the width to the bars.
 
 ---
 
 ## Task 150: The soundbank per style world — downloaded when needed, with progress, kept on the device
 
-Status: draft (2026-12-20)
+Status: pending (2026-12-22, needs the user: is a 20 MB download at the first visit fine?)
 Epic: M20
 Blocked by: Task 149
 
@@ -1755,12 +1775,17 @@ plays, so memory holds one world. A small default bank keeps the first song inst
 after the first download, as now; an updated sample downloads alone.
 *Test:* on the phone, a first pick of a new world shows progress and then plays; flight mode
 afterwards still plays it; memory stays within Task 149's limit.
+*Now:* the bank is 20.1 MB and downloads in the background when the app first opens, as the 13 MB one did; a song
+fetches what it needs first. Only the song's own kit is decoded.
+*Options:* 1. Leave it (recommended: it is within the 20-30 MB asked for and works offline for every style).
+2. Download a style group when one of its styles is first chosen, with progress on Tyyli: less data, but
+offline works only for groups already used.
 
 ---
 
 ## Task 151: Drums that breathe — velocity layers and round robins for every kit
 
-Status: draft (2026-12-20)
+Status: review (2026-12-22, built: scripts/render-studio-sounds.py, public/sounds/studio/drums, lib/audio/layers.ts, funBand.ts)
 Epic: M20
 Blocked by: Task 150. Absorbs Task 110 (a softer snare for ghost notes).
 
@@ -1771,12 +1796,15 @@ and a 16th hat line stops sounding like a machine gun. Per world one kit (Task 1
 folk, chill, plus dance's 909 and the 808): their rows in sound-library.md. A listening-room topic:
 each kit old against new, on the style it serves.
 *Test:* listening room, Drums topic: old and new kit on Pop, Swing, Chillhop, Dance.
+*Test:* `/listen.html#studio`, any style: "New sounds" on and off.
+*Couldn't verify:* the sound. The ride and crash have fewer strengths recorded (3 to 5).
+*Decided myself:* two or three layers, up to four takes; each hit as loud as the old one, so the styles' balance stays.
 
 ---
 
 ## Task 152: The comping and bass instruments in studio quality — piano, basses, guitars, then the synths
 
-Status: draft (2026-12-20)
+Status: review (2026-12-22, built: piano, upright, strings, brass, flute, supersaw, pluck, synthbass, bass808 in public/sounds/studio)
 Epic: M20
 Blocked by: Task 151
 
@@ -1789,12 +1817,16 @@ in stereo with longer tails, without the phone-speaker EQ. Effects baked in only
 says live ones cost too much. Each instrument a listening-room comparison, old against new; mix.ts
 levels measured again (docs/audio/mix.md method).
 *Test:* listening room, Sounds topic: each instrument old against new, alone and in its styles.
+*Test:* `/sounds.html`, New and Old per sound; Tietoa's sound credits (a new Finnish text).
+*Couldn't verify:* the sound. Tuning measured: within 17 cents, most within 8.
+*Decided myself:* the guitars, the accordion, the pads and the amped guitars stay; the e-pianos and the mandolin
+stay too, for want of a better set we may ship.
 
 ---
 
 ## Task 153: The band's mix — buses per role, one reverb, an echo, set per style
 
-Status: draft (2026-12-20)
+Status: review (2026-12-22, built: lib/audio/studio.ts, funBand.ts, player.ts setFunRoom, lab/topics/studio.ts, studio.test.ts)
 Epic: M20
 Blocked by: Task 149
 
@@ -1807,12 +1839,16 @@ Each style names its room: a club for Swing, a small room for Folk, a studio for
 with long echoes for Dance and Chillhop's tape room; and how much each lane sends. The child's
 mixer (Task 118) keeps working on top. Live only within Task 149's limits.
 *Test:* listening room, Mix topic: a style dry (today) against its room, on the Bluetooth speaker.
+*Test:* `/listen.html#studio`: "New mix" on and off on Euroviisu and Polska.
+*Couldn't verify:* the sound on the Bluetooth speaker.
+*Decided myself:* the reverb is made in the code, so there is no impulse file or licence. A song mixes in the
+room of part A's style.
 
 ---
 
 ## Task 154: An insert chain per instrument — what the guitar lab learned, for every instrument
 
-Status: draft (2026-12-20, the user: "what ever you do for example for guitar")
+Status: superseded (2026-12-22, by Tasks 152 and 153: each instrument is shaped in Python, as the user asked, and the live chains sit on the buses)
 Epic: M20
 Blocked by: Task 153
 
@@ -1824,11 +1860,12 @@ chain is shared by all voices of an instrument (one chain, not one per note), so
 flat. Settings that never change are baked into the samples instead (Task 149's rule).
 *Test:* listening room, Instruments topic: each instrument's chain on and off, and its sliders.
 
+
 ---
 
 ## Task 155: A master per style — loudness, width and the final polish, old against new
 
-Status: draft (2026-12-20)
+Status: review (2026-12-22, built: the master in lib/audio/studio.ts ROOMS)
 Epic: M20
 Blocked by: Task 152, Task 153, Task 154
 
@@ -1839,6 +1876,9 @@ styles so switching style does not jump in volume. Every style once through the 
 today's sound against the new chain, versions named by the room and the master (the style-method
 way); the user picks. docs/audio/mix.md rewritten for the new graph.
 *Test:* listening room, Master topic: every style, old against new, picked by ear.
+*Test:* change styles while playing: the loudness should not jump.
+*Couldn't verify:* the sound. Measured on 20 styles: -13 to -17 LUFS, the ballad and the lullaby quieter.
+*Decided myself:* far quieter than a club master (-6 to -9 LUFS), to keep the punch.
 
 ---
 

@@ -6,5 +6,6 @@ import { guitar } from './guitar'
 import { flute } from './flute'
 import { rockGuitar } from './rockGuitar'
 import { picks } from './picks'
+import { studio } from './studio'
 
-export const TOPICS: Topic[] = [compare, band, guitar, flute, rockGuitar, picks]
+export const TOPICS: Topic[] = [compare, band, guitar, flute, rockGuitar, picks, studio]

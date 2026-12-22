@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { getPosition, subscribePosition } from '../../lib/audio/player'
 import type { MarkerLook } from '../../stores/markerStore'
-import { BEAT_COLS } from '../ui/sheetLook'
 
 interface PlayCursorProps {
   /** The moving list of rows the cursor sits in; beat cells carry `data-beat`, rows `data-row`. */
@@ -12,6 +11,8 @@ interface PlayCursorProps {
   beatSeconds: number
   /** A new row starts playing (the sheet window moves). */
   onRow: (row: number) => void
+  /** One bar's width, px: when it changes the beats move, and the resting cursor with them. */
+  barWidth: number
   /** Stopped: the song beat Play will start from; the cursor rests there, not moving (Task 116). */
   rest?: number
 }
@@ -28,7 +29,7 @@ const HOP: Keyframe[] = [
  * SVG ball and one beat light, made once and moved with transform by the player's beat callback.
  * No React render per beat; the ball's hop runs on the compositor (Web Animations API).
  */
-export function PlayCursor({ list, meter, marker, beatSeconds, onRow, rest }: PlayCursorProps) {
+export function PlayCursor({ list, meter, marker, beatSeconds, onRow, barWidth, rest }: PlayCursorProps) {
   const tint = useRef<HTMLDivElement>(null)
   const ball = useRef<HTMLDivElement>(null)
   const hop = useRef<SVGSVGElement>(null)
@@ -68,6 +69,8 @@ export function PlayCursor({ list, meter, marker, beatSeconds, onRow, rest }: Pl
       if (t) {
         if (t.offsetWidth !== Math.round(b.width)) t.style.width = `${b.width}px`
         if (t.offsetHeight !== Math.round(b.height)) t.style.height = `${b.height}px`
+        // The beat lights stand under the bar's own beats, which are not always even (fitBar).
+        t.style.gridTemplateColumns = bar.style.gridTemplateColumns
         t.style.transform = `translate(${bx}px, ${by}px)`
         t.classList.remove('opacity-0')
       }
@@ -111,11 +114,11 @@ export function PlayCursor({ list, meter, marker, beatSeconds, onRow, rest }: Pl
   // Stopped with a start chosen: the cursor rests on it (redrawn when it or the look changes).
   useEffect(() => {
     if (rest !== undefined && !getPosition()) drawAt.current(rest, true)
-  }, [rest, marker])
+  }, [rest, marker, barWidth])
 
   return (
     <>
-      <div ref={tint} className={`pointer-events-none absolute top-0 left-0 grid bg-highlight/15 opacity-0 will-change-transform ${BEAT_COLS[meter] ?? 'grid-cols-4'}`}>
+      <div ref={tint} className="pointer-events-none absolute top-0 left-0 grid bg-highlight/15 opacity-0 will-change-transform">
         {/* Valot: one dim light per beat under the bar; the lit one moves over them */}
         {marker === 'lights' &&
           Array.from({ length: meter }, (_, i) => (

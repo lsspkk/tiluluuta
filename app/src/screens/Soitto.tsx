@@ -108,7 +108,7 @@ export function Soitto() {
       <ScreenHeader title={song.name} onBack={() => go('laulut')} />
 
       {/* The sheet gets all the room; the count-in shows big on top of it */}
-      <section className={`relative min-h-0 flex-1 px-2 ${status === 'stopped' ? 'overflow-y-auto' : 'overflow-hidden'}`}>
+      <section className={`relative min-h-0 flex-1 px-1 ${status === 'stopped' ? 'overflow-y-auto' : 'overflow-hidden'}`}>
         <ChordSheet arrangement={arr} songKey={songKey} marker={marker} beatSeconds={60 / song.bpm} playing={status === 'playing'} onChordTap={playFromChord} startBeat={startBeat > 0 ? startBeat : undefined} />
         {status === 'playing' && <CountIn />}
       </section>

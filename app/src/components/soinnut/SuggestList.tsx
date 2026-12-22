@@ -1,5 +1,5 @@
 import type { Chord } from '../../lib/theory/chords'
-import { chordSymbol } from '../../lib/theory/chords'
+import { ChordName } from '../ui/ChordName'
 import type { Key } from '../../lib/theory/key'
 import { T } from '../../lib/texts/fi'
 
@@ -31,9 +31,9 @@ export function SuggestList({ id, chords, active, songKey, onPick }: SuggestList
             e.preventDefault()
             onPick(chord)
           }}
-          className={`font-display-fun cursor-pointer px-3 py-1 text-lg font-extrabold ${i === active ? 'bg-primary text-white' : 'text-ink hover:bg-primary/10'}`}
+          className={`font-chord cursor-pointer px-3 py-1 text-lg font-semibold ${i === active ? 'bg-primary text-white' : 'text-ink hover:bg-primary/10'}`}
         >
-          {chordSymbol(chord, songKey)}
+          <ChordName chord={chord} songKey={songKey} />
         </li>
       ))}
     </ul>

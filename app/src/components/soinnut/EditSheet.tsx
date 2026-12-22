@@ -1,14 +1,16 @@
+import { useRef } from 'react'
 import type { Chord } from '../../lib/theory/chords'
 import type { Key } from '../../lib/theory/key'
-import { ChordSymbol } from '../ui/ChordSymbol'
-import { BAR_HEIGHT, BAR_LINE, BAR_LINE_END, BEAT_COLS, BEAT_HIT, rowBand } from '../ui/sheetLook'
+import { fitBar } from '../../lib/sheet/fitBar'
+import { ChordSymbol, symbolText } from '../ui/ChordSymbol'
+import { useWidth } from '../ui/useWidth'
+import { BAR_HEIGHT, BAR_LINE, BAR_LINE_END, BEAT_HIT, beatColumns, rowBand } from '../ui/sheetLook'
 import type { Bar } from '../../lib/song/song'
 
 interface EditSheetProps {
   bars: Bar[]
   /** Chord sounding at the start of each bar (carried from earlier bars). */
   carried: (Chord | undefined)[]
-  label: 'root' | 'symbol'
   selectedBar: number | null
   /** Beat marked inside the selected bar; null = the bar as a whole. */
   selectedSlot: number | null
@@ -22,25 +24,30 @@ interface EditSheetProps {
  * short bar lines, ChordSymbol on the beat it starts), every beat a tap target. Like iReal Pro's editor:
  * tap a measure, then the keypad.
  */
-export function EditSheet({ bars, carried, label, selectedBar, selectedSlot, onTapSlot, songKey }: EditSheetProps) {
+export function EditSheet({ bars, carried, selectedBar, selectedSlot, onTapSlot, songKey }: EditSheetProps) {
+  const sheet = useRef<HTMLDivElement>(null)
+  const barWidth = useWidth(sheet) / 4
   const rows: number[][] = []
   bars.forEach((_, i) => (i % 4 === 0 ? rows.push([i]) : rows[rows.length - 1].push(i)))
 
   return (
-    <div className="flex flex-col gap-2.5">
+    <div ref={sheet} className="flex flex-col gap-2.5">
       {rows.map((row, r) => (
         <div key={r} className={`grid grid-cols-4 ${rowBand(r)}`}>
           {row.map((barIndex, k) => {
             const bar = bars[barIndex]
             const selected = barIndex === selectedBar
+            const texts = bar.map((chord) => (chord ? symbolText(chord, songKey) : null))
+            const fit = fitBar(texts, barWidth)
             return (
               <div
                 key={barIndex}
-                className={`grid ${BAR_HEIGHT} ${BEAT_COLS[bar.length] ?? 'grid-cols-4'} ${BAR_LINE} ${k === row.length - 1 ? BAR_LINE_END : ''} ${
+                className={`grid ${BAR_HEIGHT} ${BAR_LINE} ${k === row.length - 1 ? BAR_LINE_END : ''} ${
                   selected ? 'bg-highlight/20' : ''
                 }`}
+                style={{ gridTemplateColumns: beatColumns(fit.beats) }}
               >
-                {bar.map((chord, slot) => {
+                {texts.map((text, slot) => {
                   const mark = selected && selectedSlot === slot ? 'bg-highlight/40' : ''
                   const placeholder = slot === 0 && !carried[barIndex] && !bar.some(Boolean)
                   return (
@@ -48,12 +55,12 @@ export function EditSheet({ bars, carried, label, selectedBar, selectedSlot, onT
                       key={slot}
                       type="button"
                       onClick={() => onTapSlot(barIndex, slot)}
-                      className={`flex items-center overflow-visible pl-1.5 ${BEAT_HIT} ${mark}`}
+                      className={`flex items-center overflow-visible pl-1 ${BEAT_HIT} ${mark}`}
                     >
-                      {chord ? (
-                        <ChordSymbol chord={chord} withKind={label === 'symbol'} songKey={songKey} />
+                      {text ? (
+                        <ChordSymbol text={text} fit={fit} />
                       ) : placeholder ? (
-                        <span className="font-display-fun text-lg text-ink-muted/40">·</span>
+                        <span className="font-chord text-lg text-ink-muted/40">·</span>
                       ) : null}
                     </button>
                   )

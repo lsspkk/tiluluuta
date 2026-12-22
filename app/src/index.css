@@ -1,6 +1,21 @@
 @import 'tailwindcss';
 
 /* Starting palette from scales' "blueberry" theme (src/lib/theme.ts there). */
+/* The chord symbols' own small font (scripts/make-chord-font.py, docs/design/chord-symbols.md). */
+@font-face {
+  font-family: 'Chord Letters';
+  src: url('./assets/fonts/chord-letters.woff2') format('woff2');
+  font-weight: 500 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Chord Signs';
+  src: url('./assets/fonts/chord-signs.woff2') format('woff2');
+  font-weight: 500 700;
+  font-display: swap;
+}
+
 @theme {
   --color-background: #f4f7fc;
   --color-surface: #ffffff;
@@ -13,6 +28,7 @@
   --font-display-fun: 'Baloo 2', cursive;
   /* Handwriting, for the Italian tempo words on the player's tempo slider. */
   --font-hand: 'Dancing Script', cursive;
+  --font-chord: 'Chord Letters', 'Chord Signs', system-ui, sans-serif;
   --font-body: system-ui, sans-serif;
 
   /* Kappale: a pad with chords breathes a soft glow of its own colour (ux-patterns §4 Kappale).

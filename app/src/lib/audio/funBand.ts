@@ -8,22 +8,35 @@
  * - rhythmic notes skip the sample's slow attack (strings swell in for ~95 ms), so they land on
  *   the beat with the drums; held chords (note id "h…") keep it;
  * - the pump: a lane whose notes dip the bass and chords on each kick (depth = velocity / 127).
- * Loaded only when a song uses a dance style, only the instruments it uses.
+ * Loaded only when a song uses a dance style, only the instruments it uses, of the kits only the
+ * song's own (`drums` the shared hits, `drums:pop` a lab's kit).
+ * Since M20 the band plays the studio bank (public/sounds/studio/, scripts/render-studio-sounds.py)
+ * where that has the sound: layers by velocity and takes in turn (layers.ts), through the studio
+ * (studio.ts): buses, a room, an echo and a master per style family.
  */
 import { ACOUSTIC, acousticOn, PICK_NOISE, voiceOf } from './acoustic'
 import { getAudioContext } from './context'
+import { layerOf, nextTake } from './layers'
 import { masterBus } from './masterBus'
 import type { MixRole } from './mix'
 import type { DrumEcho } from '../styles/groove'
 import { DRUMS_CHANNEL, levelGain, levelOf, type Levels } from './mix'
 import { sampleStorage } from './sampleCache'
 import { soundsUrl } from './sounds'
+import { buildStudio, drumSendOf, ROOMS, sendOf, studioTune, type Studio } from './studio'
+import type { FamilyId } from '../styles/families'
 import { pieceOf } from '../styles/kits'
 
 interface Manifest {
   instruments: Record<string, number[]>
   drums: Record<string, string>
 }
+/** The studio bank's files: layers (soft to loud) of takes. */
+interface StudioManifest {
+  instruments: Record<string, Record<string, string[][]>>
+  drums: Record<string, string[][]>
+}
+type Layers = AudioBuffer[][]
 
 /**
  * Seconds a note fades out after its end, and the shortest a note may sound (by ear on the bench).
@@ -49,7 +62,8 @@ const MIN_LEN: Record<string, number> = { epiano: 0.22, pluck: 0.12, strings: 0.
 const LEVEL: Record<string, number> = {
   bass: 0.95, epiano: 0.5, guitar: 0.45, strings: 0.38, brass: 0.42, supersaw: 0.3, pluck: 0.36, synthbass: 0.8, bass808: 0.9,
   // Disko's bass with a little synth under it (2026-12-21): normalised as the bass, so as loud.
-  discobass: 0.95,
+  // Both now in the bass's bus, 3 dB down (ROLE_TRIM), so 3 dB up here: as loud as they were heard.
+  discobass: 1.34,
   // The acoustic bands (M14): a first balance, not yet by ear on the phone.
   piano: 0.5, upright: 0.9, steelgtr: 0.45, mandolin: 0.35, flute: 0.38, epwarm: 0.5,
   // IndieTrip's Christmas sounds (2026-12-13): a first balance, by ear still to come.
@@ -63,7 +77,7 @@ const LEVEL: Record<string, number> = {
   // the tuba as loud as the double bass.
   tuba: 1.6, accordion: 0.6, clarinet: 0.3, nylon: 0.5, drivegtr: 0.6,
   // Rock's amped power chords (Task 161): dense and compressed, so a little under drivegtr; the ear decides.
-  rockgtr: 0.5, rockmute: 0.45, rockcrunch: 0.5, rockbass: 0.95,
+  rockgtr: 0.5, rockmute: 0.45, rockcrunch: 0.5, rockbass: 1.34,
   // Up from 0.5 (the user: it "still looses" under the e-piano's held chords); the ear decides.
   elgtr: 0.75,
 }
@@ -80,15 +94,20 @@ const DRUM_LEVEL: Record<string, number> = {
   // The labs' toms (Task 109) are rendered 3 dB under the snare; the snare's level.
   tomHi: 0.6, tomMid: 0.6, tomLow: 0.6,
 }
-const BASSES = new Set(['bass', 'synthbass', 'bass808', 'upright', 'tuba'])
+const BASSES = new Set(['bass', 'synthbass', 'bass808', 'upright', 'tuba', 'discobass', 'rockbass'])
 /** Hi-hat samples: each chokes the open hat of its kit, as on a real hi-hat. */
 const CHOKES: Record<string, string> = { hat: 'hatOpen', hatOpen: 'hatOpen', ahat: 'ahatOpen', ahatOpen: 'ahatOpen', hatPedal: 'ahatOpen' }
 /** Voices at once before the oldest is cut (Task 45: a phone's audio thread must not fall behind). */
 const MAX_VOICES = 48
 
 interface Graph {
-  ctx: AudioContext
+  ctx: BaseAudioContext
   roles: Record<MixRole, GainNode>
+  /** The kick, apart from the other drums: in the studio it goes straight to the master. */
+  kick: GainNode
+  /** The studio's drum sends to the reverb, by their amount, after the drums' fader. */
+  drumSends: Map<number, GainNode>
+  studio: Studio | null
   pump: GainNode
   /** Each instrument's fader, by name (Task 118). */
   inst: Map<string, GainNode>
@@ -98,9 +117,18 @@ interface Graph {
 
 let echoNow: (DrumEcho & { bpm: number }) | null = null
 
-let manifest: Promise<Manifest> | null = null
-const samples = new Map<string, Map<number, AudioBuffer>>()
-const kit = new Map<string, AudioBuffer>()
+/** The style's room and tempo (setFunRoom). */
+let roomNow: { family: FamilyId; bpm: number } = { family: 'pop', bpm: 100 }
+/** Set while a song is rendered offline (renderFun): the band plays into that context. */
+let offline: OfflineAudioContext | null = null
+const context = (): BaseAudioContext => offline ?? getAudioContext()
+
+let manifest: Promise<[Manifest, StudioManifest]> | null = null
+/** By sound: the first bank's under its name, the studio bank's under `studio/<name>`. */
+const samples = new Map<string, Map<number, Layers>>()
+const kit = new Map<string, Layers>()
+const studioHas = { instruments: new Set<string>(), drums: new Set<string>() }
+const keyOf = (name: string, has: Set<string>) => (studioTune.sounds && has.has(name) ? `studio/${name}` : name)
 const onsets = new WeakMap<AudioBuffer, number>()
 const loading = new Map<string, Promise<void>>()
 let graph: Graph | null = null
@@ -127,23 +155,30 @@ export function onFunProgress(fn: (fraction: number) => void): () => void {
 
 /** The bus graph on the current AudioContext (made again after a sound reset closed the old one). */
 function getGraph(): Graph {
-  const ctx = getAudioContext()
-  if (graph?.ctx === ctx) return graph
-  const master = masterBus(ctx, 0.8)
-  const pump = ctx.createGain()
-  pump.connect(master)
+  const ctx = context()
+  const room = studioTune.mix ? ROOMS[roomNow.family] : null
+  if (graph?.ctx === ctx && (graph.studio?.room ?? null) === room) return graph
+  // Another room: what still sounds dies away in the old one, then that is let go.
+  const old = graph?.ctx === ctx ? graph.studio : null
+  if (old) setTimeout(() => old.close(), 4000)
+  const studio = room ? buildStudio(ctx, room, roomNow.bpm) : null
+  const master = studio ? null : masterBus(ctx, 0.8)
+  const pump = studio?.pump ?? ctx.createGain()
+  if (master) pump.connect(master)
   const drums = ctx.createGain()
-  drums.connect(master)
+  drums.connect(studio?.drums ?? master!)
+  const kick = ctx.createGain()
+  kick.connect(studio?.kick ?? master!)
   const bass = ctx.createGain()
-  bass.connect(pump)
+  bass.connect(studio?.bass ?? pump)
   const piano = ctx.createGain()
-  piano.connect(pump)
+  piano.connect(studio?.chords ?? pump)
   const send = ctx.createGain()
   const delay = ctx.createDelay(2)
   const feedback = ctx.createGain()
   send.connect(delay).connect(feedback).connect(delay)
   delay.connect(drums)
-  graph = { ctx, roles: { drums, bass, piano }, pump, inst: new Map(), echo: { send, delay, feedback } }
+  graph = { ctx, roles: { drums, bass, piano }, kick, drumSends: new Map(), studio, pump, inst: new Map(), echo: { send, delay, feedback } }
   setFunMix(mixNow)
   applyEcho(graph)
   return graph
@@ -170,16 +205,21 @@ function measureOnset(buf: AudioBuffer): number {
   return Math.max(0, k * 0.005 - 0.008)
 }
 
-function getManifest(): Promise<Manifest> {
-  manifest ??= sampleStorage.fetch(soundsUrl('fun') + 'manifest.json').then((r) => r.json() as Promise<Manifest>)
+function getManifest(): Promise<[Manifest, StudioManifest]> {
+  const read = (bank: 'fun' | 'studio') => sampleStorage.fetch(soundsUrl(bank) + 'manifest.json').then((r) => r.json())
+  manifest ??= Promise.all([read('fun') as Promise<Manifest>, read('studio') as Promise<StudioManifest>]).then(([first, studio]) => {
+    Object.keys(studio.instruments).forEach((n) => studioHas.instruments.add(n))
+    Object.keys(studio.drums).forEach((n) => studioHas.drums.add(n))
+    return [first, studio]
+  })
   manifest.catch(() => (manifest = null))
   return manifest
 }
 
-async function decode(path: string): Promise<AudioBuffer> {
+async function decode(path: string, bank: 'fun' | 'studio' = 'fun'): Promise<AudioBuffer> {
   wanted++
   try {
-    const response = await sampleStorage.fetch(soundsUrl('fun') + path)
+    const response = await sampleStorage.fetch(soundsUrl(bank) + path)
     return await getAudioContext().decodeAudioData(await response.arrayBuffer())
   } finally {
     // A failed file counts as done too, so the percent never sticks.
@@ -188,42 +228,68 @@ async function decode(path: string): Promise<AudioBuffer> {
   }
 }
 
+const decodeLayers = (layers: string[][]): Promise<Layers> => Promise.all(layers.map((takes) => Promise.all(takes.map((p) => decode(p, 'studio')))))
+
+/** The drum hits of a group: `drums` the shared ones, `drums:pop` a lab's kit. */
+const hitsOf = (group: string, all: string[]) => {
+  const lab = group.split(':')[1]
+  return all.filter((hit) => (lab ? hit.startsWith(`${lab}.`) : !hit.includes('.')))
+}
+const isKit = (name: string) => name === 'drums' || name.startsWith('drums:')
+const jobKey = (name: string) => (studioTune.sounds ? `studio/${name}` : name)
+
 function loadOne(name: string): Promise<void> {
-  const known = loading.get(name)
+  const known = loading.get(jobKey(name))
   if (known) return known
   const job = (async () => {
-    const m = await getManifest()
-    if (name === 'drums') {
-      await Promise.all(Object.entries(m.drums).map(async ([hit, path]) => void kit.set(hit, await decode(path))))
+    const [first, studio] = await getManifest()
+    if (isKit(name)) {
+      await Promise.all(
+        hitsOf(name, Object.keys(first.drums)).map(async (hit) => {
+          const key = keyOf(hit, studioHas.drums)
+          if (!kit.has(key)) kit.set(key, key === hit ? [[await decode(first.drums[hit])]] : await decodeLayers(studio.drums[hit]))
+        }),
+      )
       return
     }
-    const notes = m.instruments[name] ?? []
-    const map = new Map<number, AudioBuffer>()
+    const key = keyOf(name, studioHas.instruments)
+    if (samples.has(key)) return
+    const files: [number, () => Promise<Layers>][] =
+      key === name
+        ? (first.instruments[name] ?? []).map((n) => [n, async () => [[await decode(`${name}/${n}.m4a`)]]])
+        : Object.entries(studio.instruments[name]).map(([n, layers]) => [Number(n), () => decodeLayers(layers)])
+    const map = new Map<number, Layers>()
     await Promise.all(
-      notes.map(async (n) => {
-        const buf = await decode(`${name}/${n}.m4a`)
-        onsets.set(buf, measureOnset(buf))
-        map.set(n, buf)
+      files.map(async ([n, read]) => {
+        const layers = await read()
+        layers.flat().forEach((buf) => onsets.set(buf, measureOnset(buf)))
+        map.set(n, layers)
       }),
     )
-    samples.set(name, map)
+    samples.set(key, map)
   })()
-  loading.set(name, job)
-  job.catch(() => loading.delete(name))
+  loading.set(jobKey(name), job)
+  job.catch(() => loading.delete(jobKey(name)))
   return job
 }
 
-/** Loads the instruments a song needs (names of `Arrangement.fun`'s lanes; the pump needs none). */
+/** Loads the instruments a song needs (names from arrange.ts funNeeds; the pump needs none). */
 export function loadFun(names: string[]): Promise<void> {
   return Promise.all(names.filter((n) => n !== 'pump').map(loadOne)).then(() => undefined)
 }
 
 /** True when these instruments are loaded and decoded. */
 export function isFunReady(names: string[]): boolean {
-  return names.every((n) => n === 'pump' || (n === 'drums' ? kit.size > 0 : samples.has(n)))
+  return names.every((n) => {
+    if (n === 'pump') return true
+    if (!isKit(n)) return samples.has(keyOf(n, studioHas.instruments))
+    return hitsOf(n, [...kit.keys()].map((k) => k.replace('studio/', ''))).length > 0
+  })
 }
 
 function keep(src: AudioBufferSourceNode) {
+  // Offline every note is known ahead, and none may be cut.
+  if (offline) return
   live.push(src)
   src.addEventListener('ended', () => {
     const i = live.indexOf(src)
@@ -237,18 +303,19 @@ function keep(src: AudioBufferSourceNode) {
 interface StartEvent { note: string | number; time?: number; duration?: number; velocity?: number; noteId?: string | number }
 
 function playNote(name: string, e: StartEvent) {
-  const map = samples.get(name)
+  // The other bank's while this one's still loads (the listening room's switch).
+  const map = samples.get(keyOf(name, studioHas.instruments)) ?? samples.get(name)
   if (!map?.size) return
   const g = getGraph()
   const midi = Number(e.note)
   let best = 0
   for (const n of map.keys()) if (!best || Math.abs(n - midi) < Math.abs(best - midi)) best = n
-  const buffer = map.get(best)!
   const time = Math.max(e.time ?? g.ctx.currentTime, g.ctx.currentTime)
   const len = Math.max(e.duration ?? 0.3, MIN_LEN[name] ?? 0)
   const rel = RELEASE[name] ?? 0.06
   const vel = (e.velocity ?? 100) / 127
   const v = vel ** 1.5 * (LEVEL[name] ?? 0.5)
+  const buffer = nextTake(`${name}/${best}`, layerOf(map.get(best)!, vel))
   const src = g.ctx.createBufferSource()
   src.buffer = buffer
   src.playbackRate.value = 2 ** ((midi - best) / 12)
@@ -322,8 +389,9 @@ function playHit(e: StartEvent) {
   // A lab kit's sample (`pop.akick`): its level and choke go by the piece (lib/styles/kits.ts).
   const piece = pieceOf(name)
   const prefix = name.slice(0, name.length - piece.length)
-  const buffer = kit.get(name)
-  if (!buffer) return
+  const layers = kit.get(keyOf(name, studioHas.drums)) ?? kit.get(name)
+  if (!layers) return
+  const buffer = nextTake(name, layerOf(layers, (e.velocity ?? 100) / 127))
   const g = getGraph()
   const time = Math.max(e.time ?? g.ctx.currentTime, g.ctx.currentTime)
   // A closed or open hat chokes the open one, as on a real hi-hat.
@@ -337,7 +405,9 @@ function playHit(e: StartEvent) {
   src.buffer = buffer
   const amp = g.ctx.createGain()
   amp.gain.value = ((e.velocity ?? 100) / 127) ** 1.6 * (DRUM_LEVEL[piece] ?? 0.6)
-  src.connect(amp).connect(g.roles.drums)
+  const isKick = /kick/i.test(piece)
+  src.connect(amp).connect(isKick ? g.kick : g.roles.drums)
+  if (g.studio && !isKick) amp.connect(drumSend(g, drumSendOf(g.studio.room, piece)))
   if (echoNow?.pieces.includes(piece)) {
     amp.connect(g.echo.send)
     rollVariation(g, echoNow, time)
@@ -372,13 +442,31 @@ export function funInstrument(name: string): { start: (e: StartEvent) => void } 
 const BASS_TRIM_DB = -3
 const ROLE_TRIM: Record<MixRole, number> = { drums: 1, bass: 10 ** (BASS_TRIM_DB / 20), piano: 1 }
 
+/** The way from the drums to the reverb for this amount, following the drums' fader. */
+function drumSend(g: Graph, amount: number): GainNode {
+  let node = g.drumSends.get(amount)
+  if (!node) {
+    node = new GainNode(g.ctx, { gain: amount * levelGain(levelOf(mixNow, DRUMS_CHANNEL)) })
+    node.connect(g.studio!.reverb)
+    g.drumSends.set(amount, node)
+  }
+  return node
+}
+
 /** An instrument's own fader (Task 118): a gain into its role's bus, made on its first note. */
 function channel(g: Graph, name: string): GainNode {
   let node = g.inst.get(name)
   if (!node) {
     node = g.ctx.createGain()
     node.gain.value = levelGain(levelOf(mixNow, name))
-    node.connect(g.roles[BASSES.has(name) ? 'bass' : 'piano'])
+    const isBass = BASSES.has(name)
+    node.connect(g.roles[isBass ? 'bass' : 'piano'])
+    if (g.studio && !isBass) {
+      const send = sendOf(name)
+      const to = (target: AudioNode | null, amount: number) => target && amount > 0 && node!.connect(new GainNode(g.ctx, { gain: amount })).connect(target)
+      to(g.studio.reverb, send.reverb)
+      to(g.studio.echo, send.echo)
+    }
     g.inst.set(name, node)
   }
   return node
@@ -417,11 +505,44 @@ export function setFunEcho(echo: DrumEcho | undefined, bpm: number): void {
   if (graph) applyEcho(graph)
 }
 
+/** The playing style's room (studio.ts) and tempo. Works while playing. */
+export function setFunRoom(family: FamilyId, bpm: number): void {
+  roomNow = { family, bpm }
+  graph?.studio?.tempo(bpm)
+}
+
+/** One note for renderFun, in seconds from the start. */
+export interface TimedNote extends StartEvent { lane: string; at: number }
+
+/**
+ * Plays loaded notes into an OfflineAudioContext, through the same samples and studio as live: for
+ * measuring the mix and how much faster than real time this device mixes it. Stop the band first.
+ */
+export async function renderFun(notes: TimedNote[], seconds: number, sampleRate = 44100): Promise<AudioBuffer> {
+  silenceFun()
+  const live = graph
+  const ctx = new OfflineAudioContext(2, Math.ceil(seconds * sampleRate), sampleRate)
+  offline = ctx
+  graph = null
+  try {
+    getGraph()
+    applyEcho(graph!)
+    for (const n of notes) if (n.at < seconds) funInstrument(n.lane).start({ ...n, time: n.at })
+    return await ctx.startRendering()
+  } finally {
+    offline = null
+    graph = live
+    openHats.clear()
+  }
+}
+
 /** The child's levels (Soitto's faders: the kit and each instrument). Works while playing. */
 export function setFunMix(levels: Levels = {}): void {
   mixNow = levels
   if (!graph) return
-  graph.roles.drums.gain.value = levelGain(levelOf(levels, DRUMS_CHANNEL))
+  const drums = levelGain(levelOf(levels, DRUMS_CHANNEL))
+  graph.roles.drums.gain.value = graph.kick.gain.value = drums
+  for (const [amount, node] of graph.drumSends) node.gain.value = amount * drums
   graph.roles.bass.gain.value = ROLE_TRIM.bass
   graph.roles.piano.gain.value = ROLE_TRIM.piano
   for (const [name, node] of graph.inst) node.gain.value = levelGain(levelOf(levels, name))

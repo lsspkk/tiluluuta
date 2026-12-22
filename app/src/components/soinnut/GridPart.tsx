@@ -82,7 +82,7 @@ export function GridPart({ part, bars, songKey, cursor, typed, bad, list, cellId
                       }`}
                     >
                       {shownText ? (
-                        <span className="font-display-fun text-lg font-extrabold whitespace-nowrap text-ink">
+                        <span className={`font-chord font-semibold whitespace-nowrap text-ink ${shownText.length > 4 ? 'text-sm [font-stretch:75%]' : 'text-lg'}`}>
                           {shownText}
                           {here && typed && <span className="ml-px inline-block h-5 w-0.5 animate-pulse bg-primary align-middle" />}
                         </span>
