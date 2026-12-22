@@ -62,9 +62,9 @@ describe('the copy', () => {
 })
 
 describe('the shipped collections', () => {
-  it('Joululaulut is there with its four songs', () => {
+  it('Joululaulut is there with its fifteen songs', () => {
     expect(COLLECTIONS.map((c) => c.id)).toContain('joululaulut')
-    expect(COLLECTIONS.find((c) => c.id === 'joululaulut')?.songs).toHaveLength(6)
+    expect(COLLECTIONS.find((c) => c.id === 'joululaulut')?.songs).toHaveLength(15)
   })
   for (const c of SHIPPED) {
     it(`${c.id} passes the format check`, () => expect(checkCollection(c)).toEqual([]))

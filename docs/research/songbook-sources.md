@@ -47,6 +47,35 @@ over lyrics give the order of the chords but not their length.
 | Varpunen jouluaamuna (Kotilainen 1913, public domain; Task 102) | Charts: [xmas-chords-varpunen-gte](../web/xmas-chords-varpunen-gte.txt) (Cm), [xmas-chords-varpunen-ug](../web/xmas-chords-varpunen-ug.txt) (Am, Suvi Teräsniska's version). Meter: Pärssinen's trio, the publisher's preview PDF (webshop.fennicagehrman.fi/onix/media/2739781: 3/4, Moderato con calore, E minor, 8-bar intro); [xmas-fg-varpunen-trio](../web/xmas-fg-varpunen-trio.txt) | The charts agree on every line but the last (Cm: i V7 vii° i; Am chart: i V7 iv V i, used). Four verses in both. No free score found (only sold arrangements). |
 | Taivas sylissäni (Himlen i min famn, Carola Häggkvist and co-writers 1999, in copyright; Task 102) | [xmas-chords-taivas-cat](../web/xmas-chords-taivas-cat.txt) and [xmas-chords-taivas-ug](../web/xmas-chords-taivas-ug.txt) (Am, identical), [xmas-chords-himlen-gte](../web/xmas-chords-himlen-gte.txt) (Norwegian, triads); writer: [xmas-wiki-carola](../web/xmas-wiki-carola.txt) | Chords only. [xmas-chords-taivas-ug2](../web/xmas-chords-taivas-ug2.txt) differs from the rest (and from itself between verses) and was not used. No score found; the meter (rocking 6/8) is the user's word. |
 
+## Christmas candidates (Task 176, researched 2026-12-22; all built)
+
+The songs come from the Kauneimmat Joululaulut 2026 songbook
+([xmas-kjl-2026-list](../web/xmas-kjl-2026-list.txt), 26 songs). Five of them are already in the
+collection. New source: the Open Hymnal Project
+([xmas-openhymnal-home](../web/xmas-openhymnal-home.txt)), hymns as ABC text with bars and four
+voices, each score marked public domain; one file, openhymnal.org/OpenHymnal2026.11.abc.
+
+| Song | Music found | Status |
+| ---- | ----------- | ------ |
+| Arkihuolesi kaikki heitä (Madetoja 1916, died 1947, public domain) | The 1916 piano score, printed as Kuva 3 in Mäkilä 2022 (trio.journal.fi/article/download/121533/75873/262831, PDF; page [xmas-trio-madetoja](../web/xmas-trio-madetoja.txt)): A major, 4/4, 16 bars, the last four bars as the intro | Ready |
+| Enkeli taivaan (Vom Himmel hoch 1539, public domain) | Open Hymnal X:61, D major, 4/4, four voices; chart [xmas-chords-enkeli-gte](../web/xmas-chords-enkeli-gte.txt) (C) | Ready |
+| Kuului laulu enkelten (Hark! The Herald, Mendelssohn 1840, setting Cummings 1857, public domain) | Open Hymnal X:64, F major, 4/4, four voices | Ready |
+| Ensimmäinen joulu (The First Noel, trad., public domain) | Open Hymnal X:80, D major, 3/4, four voices | Ready |
+| Heinillä härkien kaukalon (French trad.) | Chart [xmas-chords-heinilla-gte](../web/xmas-chords-heinilla-gte.txt) (Am) | Needs a score for the meter and a second chart |
+| En etsi valtaa, loistoa (Sibelius, died 1957: in copyright to the end of 2027) | Chart [xmas-chords-en-etsi-gte](../web/xmas-chords-en-etsi-gte.txt) (D); CPDL has a score but refuses automated downloads | Chords only; needs a second source |
+| Tulkoon joulu (Simojoki 1989, in copyright) | Chart [xmas-chords-tulkoon-gte](../web/xmas-chords-tulkoon-gte.txt) (G) | Chords only; needs a second source and the meter |
+| Joulupuu on rakennettu (trad.) | Chart [xmas-chords-joulupuu-gte](../web/xmas-chords-joulupuu-gte.txt) (Bm) | Needs a second source |
+
+Second sources found while building: biblecenter.se's 46 Finnish Christmas chord sheets
+([xmas-biblecenter-index](../web/xmas-biblecenter-index.txt), PDFs, chords over lyrics, no bars), used for
+Arkihuolesi, Heinillä, En etsi, Tulkoon, Joulupuu, Enkeli and Oi jouluyö; Ion Mittler's MuseScore file of Joulupuu
+(ionmittler.com, CC BY: exact bars and beats). Oi jouluyö (Adam 1847, public domain) is in the Open
+Hymnal as its own ABC file. Tulkoon joulu: neither chart has bars; 6/8 is the user's word, the bars are read from the syllables.
+
+Not on the 2026 list, but in the Open Hymnal in the same form: O Come, All Ye Faithful; Joy to the
+World. The other songs on the list were not searched one by one, except Me käymme
+joulun viettohon (Turunen, died 1979, in copyright; no chords found).
+
 ## Progression sources used (Task 94)
 
 The study collections hold named progressions, not songs: a chord progression is common

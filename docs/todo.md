@@ -192,6 +192,40 @@ and offers to add it. No server. Study first: address length limits in messaging
 
 ---
 
+## Task 176: Joululaulut — more Finnish Christmas carols, Christian ones first
+
+Status: review (2026-12-22, built: joululaulut.json, 9 new songs)
+Epic: M16
+Blocked by: none
+
+*Goal:* the user: "searching for chords and notes off favourite finnish christmas carols, preferably
+christian ... using for example the kauneimmat joululaulut songlist, and those that you can actually
+find the music from web in a format that you can understand and get chords, apply some suitable
+style". New charts in app/src/lib/songbook/collections/joululaulut.json, made the Task 92 way.
+*Found:* docs/research/songbook-sources.md § Christmas candidates (Task 176): the 2026 Kauneimmat
+Joululaulut list and what music was found for each song.
+*Built (the user: "Build all that you got from text/chord charts", then "Oi jouluyö would be great"):*
+- From scores: Enkeli taivaan (D), Kuului laulu enkelten (G), Ensimmäinen joulu (D), Oi jouluyö (C),
+  Arkihuolesi kaikki heitä (G; the 1916 piano score, checked against a Finnish chart).
+- From charts: Heinillä härkien kaukalon (Am, 4/4: the user), Joulupuu on rakennettu (Am, bars from a
+  MuseScore file), En etsi valtaa, loistoa (D), Tulkoon joulu (C: the user).
+- Styles, all existing: Kaunismaa (Enkeli, Kuului, Heinillä, En etsi, Arkihuolesi), Jouluyö (Ensimmäinen joulu),
+  Joulusylvia (Oi jouluyö), Tuutulaulu 6/8 (Tulkoon joulu), Porokyyti (Joulupuu).
+*Open:* Tulkoon joulu is in 6/8 (the user), a chord a bar; do the chorus's G and Dm share one bar?
+*Test (phone):* Sointulappuja netistä, Joululaulut: play each new song and sing along; do the chords
+change in the right place, and does the style fit?
+*Couldn't verify:* how any of them sounds; the meter of En etsi valtaa (4/4 read from the syllables).
+*Watch out:* read the harmony from the four voices or the piano part, then simplify passing chords to
+what a child can follow. No lyrics. Songs 5–7 need a second chart that agrees, or a score.
+*Out of scope:* the Kokoelmat UI.
+*Files (likely):* joululaulut.json, docs/patterns/sources.md (a row per song),
+docs/research/songbook-sources.md, songbook.test.ts if it counts songs; for a new style also the
+files in Task 102.
+*Done when:* the songbook test passes; on the phone the new songs show in Joululaulut, play in
+their styles and copy into the song list.
+
+---
+
 ## Task 145: The arranger's pick state resets every bar — no-repeat, held spans and the drone stay only work inside a bar
 
 Status: review (2026-12-22, merged into Task 171: on by default there, one switch for both; test it there)

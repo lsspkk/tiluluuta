@@ -730,3 +730,19 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | ux-nng-accelerators | 2026-12-22 | https://www.nngroup.com/articles/ui-accelerators/ | NN/g: UI accelerators, how to teach keyboard shortcuts |
 | ux-primer-keyboard-shortcuts | 2026-12-22 | https://primer.style/accessibility/patterns/keyboard-shortcuts | GitHub Primer: keyboard shortcuts, help dialog, discoverability |
 | ux-gnome-help-overlay | 2026-12-22 | https://wiki.gnome.org/Design/OS/HelpOverlay | GNOME: help overlay of shortcuts, grouped, current view only |
+| xmas-kjl-2026-list | 2026-12-22 | https://www.sttinfo.fi/tiedote/72461966/kauneimmat-joululaulut-vihko-paivittyi-sylvian-joululaulu-taas-mukana?lang=fi | Kauneimmat Joululaulut 2026: the songbook's full song list (press release) |
+| xmas-nuotit-list | 2026-12-22 | https://nuotit.info/savellykset/ | nuotit.info: list of free scores |
+| xmas-nuotit-joululaulut | 2026-12-22 | https://nuotit.info/joululaulut/ | nuotit.info: Christmas songs, free scores |
+| xmas-chords-enkeli-gte | 2026-12-22 | https://www.guitartabsexplorer.com/misc-christmas/enkeli-taivaan-chords | Enkeli taivaan chord chart (user-made, C) |
+| xmas-fi-wiki-kjl | 2026-12-22 | https://fi.wikipedia.org/wiki/Kauneimmat_joululaulut | Kauneimmat joululaulut (Finnish Wikipedia) |
+| xmas-chords-heinilla-gte | 2026-12-22 | https://www.guitartabsexplorer.com/misc-christmas/heinilla-harkien-kaukalon-chords | Heinillä härkien kaukalon chord chart (user-made) |
+| xmas-chords-en-etsi-gte | 2026-12-22 | https://www.guitartabsexplorer.com/misc-christmas/en-etsi-valtaa-loistoa-chords | En etsi valtaa, loistoa chord chart (user-made, D) |
+| xmas-sb-first-noel | 2026-12-22 | https://www.singing-bell.com/the-first-noel-sheet-music/ | Singing Bell: The First Noel (Ensimmäinen joulu) chords |
+| xmas-chords-tulkoon-gte | 2026-12-22 | https://www.guitartabsexplorer.com/misc-christmas-Tabs/tulkoon-joulu-crd.php | Tulkoon joulu chord chart (user-made) |
+| xmas-sb-hark | 2026-12-22 | https://www.singing-bell.com/hark-the-herald-angels-sing-sheet-music/ | Singing Bell: Hark! The Herald (Kuului laulu enkelten) chords |
+| xmas-chords-joulupuu-gte | 2026-12-22 | https://www.guitartabsexplorer.com/misc-christmas/joulupuu-on-rakennettu-chords | Joulupuu on rakennettu chord chart (user-made) |
+| xmas-trio-madetoja | 2026-12-22 | https://taju.uniarts.fi/handle/10024/7721 | Mäkilä: Madetoja's Joululaulu, year and the variant in bar 14 |
+| xmas-openhymnal-home | 2026-12-22 | http://openhymnal.org/ | Open Hymnal Project: public-domain hymns as ABC files (4-part harmony, bars) |
+| xmas-chords-boeuf-tabflowy | 2026-12-22 | https://tabflowy.com/songs/traditionnel/entre-le-boeuf-et-lane-gris | Entre le boeuf et l'âne gris (Heinillä härkien) chords, Dm |
+| xmas-beths-joulupuu | 2026-12-22 | https://www.bethsnotesplus.com/2021/11/joulupuu-on-rakennettu.html | Beth's Notes: Joulupuu on rakennettu, form, meter, harmony |
+| xmas-biblecenter-index | 2026-12-22 | https://www.biblecenter.se/arkisto/sanat-ja-soinnut/jartsa20-2023-04-SanatSoinnut-PDF-DOC/pdf/joululaulut/ | biblecenter.se: 46 Finnish Christmas chord sheets as PDF (chords over lyrics) |

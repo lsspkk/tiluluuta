@@ -200,6 +200,299 @@
         "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
       },
       "notes": "In A minor. Two Finnish charts agree chord for chord; the Norwegian chart (Himlen i mitt fang) has the same changes as plain triads. A third chart (ultimate-guitar 6699446) differs and was not used. 6/8 written as 3/4 (each bar six 8ths in two groups; the taivassyli style rocks in them), one chord a bar as the charts place them, 16 bars a verse and a chorus. Three verses, each with the chorus; the outro is the first line again ending on D (Am/C, Hm7b5, E7, Am)."
+    },
+    {
+      "id": "enkeli",
+      "title": "Enkeli taivaan",
+      "otherTitles": ["Vom Himmel hoch", "From Heaven Above"],
+      "music": "Leipzig 1539 (Martin Luther)",
+      "time": "4/4",
+      "key": "D",
+      "bpm": 76,
+      "style": "maakaunis",
+      "fallbackStyle": "pop",
+      "parts": {
+        "intro": { "bars": "F#m G D A | G A7 D ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "A E A D | G A7 D . | Hm F#m A D | Em Hm . . | Hm G A . | Hm E A . | F#m G D A | G A7 D ."
+        },
+        "loppu": { "bars": "D . . ." }
+      },
+      "form": ["intro", "A", "A", "A", "A", "loppu"],
+      "source": {
+        "licence": "public domain",
+        "reason": "melody printed 1539; the setting is from 1917 and marked public domain",
+        "urls": [
+          "http://openhymnal.org/OpenHymnal2026.11.abc",
+          "https://www.guitartabsexplorer.com/misc-christmas/enkeli-taivaan-chords",
+          "https://www.biblecenter.se/arkisto/sanat-ja-soinnut/jartsa20-2023-04-SanatSoinnut-PDF-DOC/pdf/joululaulut/ENKELI%20TAIVAAAN%20A.pdf"
+        ],
+        "method": "score",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In D, the score's key. Chords read from the four voices of the Open Hymnal score (X:61), beat by beat; the melody starts on a short upbeat. Four of the many verses. Intro: the last line."
+    },
+    {
+      "id": "kuului",
+      "title": "Kuului laulu enkelten",
+      "otherTitles": ["Hark! The Herald Angels Sing"],
+      "music": "Felix Mendelssohn 1840, set by William H. Cummings 1857",
+      "time": "4/4",
+      "key": "G",
+      "bpm": 100,
+      "style": "maakaunis",
+      "fallbackStyle": "pop",
+      "parts": {
+        "intro": { "bars": "D7 . G . | G D7 G ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "G . . D | G . D . | G Hm C . | G D G . | G . . D | Em G A7 . | Hm A D . | G A7 D ."
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "D . . G | D7 G D . | D . . G | D7 G D . | C . . . | Am E Am . | D7 . G . | G D G . | C . . G | Am E Am . | D7 . G . | G D7 G ."
+        },
+        "loppu": { "bars": "G . . ." }
+      },
+      "form": ["intro", "A", "B", "A", "B", "A", "B", "loppu"],
+      "source": {
+        "licence": "public domain",
+        "reason": "Mendelssohn died 1847, Cummings 1915",
+        "urls": [
+          "http://openhymnal.org/OpenHymnal2026.11.abc"
+        ],
+        "method": "score",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In G (the score is in F). Chords read from the four voices of the Open Hymnal score (X:64), passing chords left out. 20 bars a verse: 8 and 12."
+    },
+    {
+      "id": "ensijoulu",
+      "title": "Ensimmäinen joulu",
+      "otherTitles": ["The First Noel"],
+      "music": "Trad., England",
+      "time": "3/4",
+      "key": "D",
+      "bpm": 88,
+      "style": "jouluyo",
+      "fallbackStyle": "valssi",
+      "parts": {
+        "intro": { "bars": "Hm D G | D . A7 | D . A7 | D . ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "D . Hm | A . Em | D . G | D . G | D . A7 | D G A7 | D . A7 | D . A | D . Hm | A . Em | D . G | D . G | D . A7 | D G A7 | D . A7 | D . A"
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "D . Hm | F#m . D | G . . | D . A | Hm D G | D . A7 | D . A7 | D . ."
+        },
+        "loppu": { "bars": "D . ." }
+      },
+      "form": ["intro", "A", "B", "A", "B", "A", "B", "loppu"],
+      "source": {
+        "licence": "public domain",
+        "reason": "traditional; the setting is from 1911 and marked public domain",
+        "urls": [
+          "http://openhymnal.org/OpenHymnal2026.11.abc",
+          "https://www.singing-bell.com/the-first-noel-sheet-music/"
+        ],
+        "method": "score",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In D, the score's key. Chords read from the four voices of the Open Hymnal score (X:80); the melody starts one beat before the first bar. Three verses."
+    },
+    {
+      "id": "heinilla",
+      "title": "Heinillä härkien kaukalon",
+      "otherTitles": ["Entre le bœuf et l'âne gris"],
+      "music": "Trad., France",
+      "time": "4/4",
+      "key": "Am",
+      "bpm": 76,
+      "style": "maakaunis",
+      "fallbackStyle": "pop",
+      "parts": {
+        "intro": { "bars": "Dm . . . | Esus4 E Am ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "Am . . . | Dm . Am . | Em Am Dm G | C . . . | Am G C . | G . Am . | Dm . . . | Esus4 E Am ."
+        },
+        "loppu": { "bars": "Am . . ." }
+      },
+      "form": ["intro", "A", "A", "A", "A", "loppu"],
+      "source": {
+        "licence": "public domain",
+        "reason": "traditional French carol",
+        "urls": [
+          "https://www.guitartabsexplorer.com/misc-christmas/heinilla-harkien-kaukalon-chords",
+          "https://www.biblecenter.se/arkisto/sanat-ja-soinnut/jartsa20-2023-04-SanatSoinnut-PDF-DOC/pdf/joululaulut/HEINILL%c3%84%20H%c3%84RKIEN%20KAUKALON%20Dm.pdf",
+          "https://www.biblecenter.se/arkisto/sanat-ja-soinnut/jartsa20-2023-04-SanatSoinnut-PDF-DOC/pdf/joululaulut/HEINILL%c3%84%20H%c3%84RKIEN%20KAUKALON%20Hm.pdf"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In A minor. Three charts agree but for one line (the Hm chart has iv, v for the G of bar 6). 4/4 is the user's word; bar lengths from the syllables under the chords, no score seen. Four verses."
+    },
+    {
+      "id": "enetsi",
+      "title": "En etsi valtaa, loistoa",
+      "otherTitles": ["Giv mig ej glans, ej guld, ej prakt"],
+      "music": "Jean Sibelius, op. 1 no. 4",
+      "time": "4/4",
+      "key": "D",
+      "bpm": 76,
+      "style": "maakaunis",
+      "fallbackStyle": "pop",
+      "parts": {
+        "intro": { "bars": "A7 D A7 D | Em . A7 . | D . A7 . | D . . ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "D . . . | Em . A7 . | D . A7 D | A7 . . . | Em . A7 . | D . . . | D . Gm . | D . . . | Em . . . | Adim . . . | H7 . . . | Em . . . | A7 D A7 D | Em . A7 . | D . A7 . | D . . ."
+        },
+        "loppu": { "bars": "D . . ." }
+      },
+      "form": ["intro", "A", "A", "A", "loppu"],
+      "source": {
+        "licence": "chords only",
+        "reason": "in copyright to the end of 2027 (Sibelius died 1957): only the chord changes, as facts, and the title; no lyrics, no melody",
+        "urls": [
+          "https://www.guitartabsexplorer.com/misc-christmas/en-etsi-valtaa-loistoa-chords",
+          "https://www.biblecenter.se/arkisto/sanat-ja-soinnut/jartsa20-2023-04-SanatSoinnut-PDF-DOC/pdf/joululaulut/EN%20ETSI%20VALTAA%20D.pdf"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In D, as both charts. They agree on the chords; bar lengths from the syllables under the chords (an even 16 bars), no score seen. Three verses."
+    },
+    {
+      "id": "tulkoon",
+      "title": "Tulkoon joulu",
+      "music": "Pekka Simojoki 1989",
+      "time": "6/8",
+      "key": "C",
+      "bpm": 60,
+      "style": "tuutu68",
+      "parts": {
+        "intro": { "bars": "C . | G . | Dm . | G ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "C . | G . | Dm . | Am . | F . | C . | Dm7 . | G . | C . | G . | Dm . | Am . | F . | C . | Dm7 . | G7 ."
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "C . | F . | G . | Dm . | Am . | F . | G . | E7 . | Am . | F . | C . | Dm . | G . | C . | F . | G . | Dm . | Am . | F . | G . | E7 . | Am . | F . | C . | G . | Am . | G ."
+        },
+        "loppu": { "bars": "C ." }
+      },
+      "form": ["intro", "A", "B", "A", "B", "A", "B", "loppu"],
+      "source": {
+        "licence": "chords only",
+        "reason": "in copyright (Simojoki 1989): only the chord changes, as facts, and the title; no lyrics, no melody",
+        "urls": [
+          "https://www.guitartabsexplorer.com/misc-christmas-Tabs/tulkoon-joulu-crd.php",
+          "https://www.biblecenter.se/arkisto/sanat-ja-soinnut/jartsa20-2023-04-SanatSoinnut-PDF-DOC/pdf/joululaulut/TULKOON%20JOULU%20A.pdf"
+        ],
+        "method": "charts",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In C, for easy singing, and in 6/8 (the user). Two charts agree on the chords (one in G, one in A). One chord a bar, read from the syllables; the voice starts each line in the middle of the bar before. UNSURE: whether the chorus's third and fourth chords (G, Dm) take a bar each, as here, or share one. Intro and the last C are ours."
+    },
+    {
+      "id": "joulupuu",
+      "title": "Joulupuu on rakennettu",
+      "music": "Trad. (printed 1876)",
+      "time": "4/4",
+      "key": "Am",
+      "bpm": 100,
+      "style": "porokyyti",
+      "fallbackStyle": "pop",
+      "parts": {
+        "intro": { "bars": "E . E7 . | Am Dm Am ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "Am . . . | Am . . . | Dm . . . | G7 . C . | Dm . . . | Am . . . | E . E7 . | Am Dm Am ."
+        },
+        "loppu": { "bars": "Am . . ." }
+      },
+      "form": ["intro", "A", "A", "A", "A", "A", "loppu"],
+      "source": {
+        "licence": "public domain",
+        "reason": "melody printed 1876; the bars read from Ion Mittler's CC-BY score, the arrangement not used",
+        "urls": [
+          "https://www.biblecenter.se/arkisto/sanat-ja-soinnut/jartsa20-2023-04-SanatSoinnut-PDF-DOC/pdf/joululaulut/JOULUPUU%20ON%20RAKENNETTU%20Am.pdf",
+          "https://ionmittler.com/music/?lang=fi",
+          "https://www.guitartabsexplorer.com/misc-christmas/joulupuu-on-rakennettu-chords"
+        ],
+        "method": "score",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In A minor. Bars and beats from Ion Mittler's MuseScore file (4/4, 8 bars); chords from the Finnish chart, which fall on the same beats. The third chart harmonises it with more chords and was not used. Five verses."
+    },
+    {
+      "id": "oijouluyo",
+      "title": "Oi jouluyö",
+      "otherTitles": ["Cantique de Noël", "O Holy Night"],
+      "music": "Adolphe Adam 1847",
+      "time": "12/8",
+      "key": "C",
+      "bpm": 60,
+      "style": "sylvia",
+      "parts": {
+        "intro": { "bars": "C . . ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "C . . . | C . F . | C . . . | C . G7 . | C . . . | C . . . | C . F . | C . C7 . | Em . H7 . | Em . . . | G7 . . . | C . . . | G7 . . . | C . . ."
+        },
+        "B": {
+          "label": "kertosäe",
+          "bars": "Am . . . | Em . . . | Dm . . . | Am . . . | C . G7 . | C . F . | C . G7 . | C . . . | G7 . . . | C . Dm . | C . G7 . | C . . . | C . . ."
+        },
+        "loppu": { "bars": "C . . ." }
+      },
+      "form": ["intro", "A", "B", "A", "B", "loppu"],
+      "source": {
+        "licence": "public domain",
+        "reason": "Adam died 1856; the setting is from 1892 and marked public domain",
+        "urls": [
+          "http://openhymnal.org/Abc/O_Holy_Night-Cantique_de_Noel-Minuit_Chretiens_with_Chorus.abc",
+          "https://www.biblecenter.se/arkisto/sanat-ja-soinnut/jartsa20-2023-04-SanatSoinnut-PDF-DOC/pdf/joululaulut/OI%20JOULUY%c3%96%20C.pdf"
+        ],
+        "method": "score",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In C, the score's key. Bars and chords from the Open Hymnal score, checked against the Finnish chart. The score is in 4/4 with the piano in triplets, written here as 12/8 for the sylvia style. The voice enters in the middle of the verse's first bar. Two verses."
+    },
+    {
+      "id": "arkihuolesi",
+      "title": "Arkihuolesi kaikki heitä",
+      "otherTitles": ["Joululaulu"],
+      "music": "Leevi Madetoja 1916, op. 20b no. 5",
+      "time": "4/4",
+      "key": "G",
+      "bpm": 84,
+      "style": "maakaunis",
+      "fallbackStyle": "pop",
+      "parts": {
+        "intro": { "bars": "G D Em Am | Dsus4 D G C | Am D7 G C | Dsus4 D7 G ." },
+        "A": {
+          "label": "säkeistö",
+          "bars": "G D7 Em . | C Cm G . | C Em Am D7 | G D7 Em C | G D7 Em . | C Cm G . | G D A7 D | Em A7 D . | Am D G C | F#m H7 Em . | Am D G C | D G D . | G D Em Am | Dsus4 D G C | Am D7 G C | Dsus4 D7 G ."
+        },
+        "loppu": { "bars": "G . . ." }
+      },
+      "form": ["intro", "A", "A", "loppu"],
+      "source": {
+        "licence": "public domain",
+        "reason": "Madetoja died 1947",
+        "urls": [
+          "https://trio.journal.fi/article/download/121533/75873/262831",
+          "https://www.biblecenter.se/arkisto/sanat-ja-soinnut/jartsa20-2023-04-SanatSoinnut-PDF-DOC/pdf/joululaulut/ARKIHUOLESI%20F.pdf"
+        ],
+        "method": "score",
+        "adaptedBy": "Tiluluuta (AI agent, checked by the developer)"
+      },
+      "notes": "In G (the score is in A, the chart in F). Bars and chords read from the piano part of the 1916 score printed in Mäkilä's article, checked against the Finnish chart, which has fewer chords. Bars 2 and 6 follow the score (IV, iv, I), the chart has I, V7, I. Intro: the last four bars, as the score suggests. Two verses."
     }
   ]
 }
