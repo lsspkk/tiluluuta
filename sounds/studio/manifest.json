@@ -1,0 +1,1436 @@
+{
+ "drums": {
+  "kick": [
+   [
+    "drums/kick/0-0.m4a"
+   ]
+  ],
+  "kickLong": [
+   [
+    "drums/kickLong/0-0.m4a"
+   ]
+  ],
+  "snare": [
+   [
+    "drums/snare/0-0.m4a",
+    "drums/snare/0-1.m4a",
+    "drums/snare/0-2.m4a"
+   ]
+  ],
+  "clap": [
+   [
+    "drums/clap/0-0.m4a",
+    "drums/clap/0-1.m4a",
+    "drums/clap/0-2.m4a"
+   ]
+  ],
+  "hat": [
+   [
+    "drums/hat/0-0.m4a",
+    "drums/hat/0-1.m4a",
+    "drums/hat/0-2.m4a",
+    "drums/hat/0-3.m4a"
+   ],
+   [
+    "drums/hat/1-0.m4a",
+    "drums/hat/1-1.m4a",
+    "drums/hat/1-2.m4a",
+    "drums/hat/1-3.m4a"
+   ],
+   [
+    "drums/hat/2-0.m4a",
+    "drums/hat/2-1.m4a",
+    "drums/hat/2-2.m4a",
+    "drums/hat/2-3.m4a"
+   ]
+  ],
+  "hatOpen": [
+   [
+    "drums/hatOpen/0-0.m4a",
+    "drums/hatOpen/0-1.m4a",
+    "drums/hatOpen/0-2.m4a"
+   ]
+  ],
+  "crash": [
+   [
+    "drums/crash/0-0.m4a",
+    "drums/crash/0-1.m4a"
+   ]
+  ],
+  "pop.akick": [
+   [
+    "drums/pop/akick/0-0.m4a",
+    "drums/pop/akick/0-1.m4a"
+   ],
+   [
+    "drums/pop/akick/1-0.m4a",
+    "drums/pop/akick/1-1.m4a"
+   ],
+   [
+    "drums/pop/akick/2-0.m4a",
+    "drums/pop/akick/2-1.m4a"
+   ]
+  ],
+  "pop.kickRound": [
+   [
+    "drums/pop/kickRound/0-0.m4a",
+    "drums/pop/kickRound/0-1.m4a"
+   ],
+   [
+    "drums/pop/kickRound/1-0.m4a",
+    "drums/pop/kickRound/1-1.m4a"
+   ],
+   [
+    "drums/pop/kickRound/2-0.m4a",
+    "drums/pop/kickRound/2-1.m4a"
+   ]
+  ],
+  "pop.kickSoft": [
+   [
+    "drums/pop/kickSoft/0-0.m4a",
+    "drums/pop/kickSoft/0-1.m4a"
+   ],
+   [
+    "drums/pop/kickSoft/1-0.m4a",
+    "drums/pop/kickSoft/1-1.m4a"
+   ],
+   [
+    "drums/pop/kickSoft/2-0.m4a",
+    "drums/pop/kickSoft/2-1.m4a"
+   ]
+  ],
+  "pop.asnare": [
+   [
+    "drums/pop/asnare/0-0.m4a",
+    "drums/pop/asnare/0-1.m4a",
+    "drums/pop/asnare/0-2.m4a"
+   ],
+   [
+    "drums/pop/asnare/1-0.m4a",
+    "drums/pop/asnare/1-1.m4a",
+    "drums/pop/asnare/1-2.m4a"
+   ],
+   [
+    "drums/pop/asnare/2-0.m4a",
+    "drums/pop/asnare/2-1.m4a",
+    "drums/pop/asnare/2-2.m4a"
+   ]
+  ],
+  "pop.rim": [
+   [
+    "drums/pop/rim/0-0.m4a",
+    "drums/pop/rim/0-1.m4a"
+   ],
+   [
+    "drums/pop/rim/1-0.m4a",
+    "drums/pop/rim/1-1.m4a"
+   ],
+   [
+    "drums/pop/rim/2-0.m4a",
+    "drums/pop/rim/2-1.m4a"
+   ]
+  ],
+  "pop.brush": [
+   [
+    "drums/pop/brush/0-0.m4a",
+    "drums/pop/brush/0-1.m4a",
+    "drums/pop/brush/0-2.m4a"
+   ],
+   [
+    "drums/pop/brush/1-0.m4a",
+    "drums/pop/brush/1-1.m4a",
+    "drums/pop/brush/1-2.m4a"
+   ],
+   [
+    "drums/pop/brush/2-0.m4a",
+    "drums/pop/brush/2-1.m4a",
+    "drums/pop/brush/2-2.m4a"
+   ]
+  ],
+  "pop.ahat": [
+   [
+    "drums/pop/ahat/0-0.m4a",
+    "drums/pop/ahat/0-1.m4a",
+    "drums/pop/ahat/0-2.m4a",
+    "drums/pop/ahat/0-3.m4a"
+   ],
+   [
+    "drums/pop/ahat/1-0.m4a",
+    "drums/pop/ahat/1-1.m4a",
+    "drums/pop/ahat/1-2.m4a",
+    "drums/pop/ahat/1-3.m4a"
+   ],
+   [
+    "drums/pop/ahat/2-0.m4a",
+    "drums/pop/ahat/2-1.m4a",
+    "drums/pop/ahat/2-2.m4a",
+    "drums/pop/ahat/2-3.m4a"
+   ]
+  ],
+  "pop.ahatOpen": [
+   [
+    "drums/pop/ahatOpen/0-0.m4a",
+    "drums/pop/ahatOpen/0-1.m4a"
+   ],
+   [
+    "drums/pop/ahatOpen/1-0.m4a",
+    "drums/pop/ahatOpen/1-1.m4a"
+   ]
+  ],
+  "pop.ride": [
+   [
+    "drums/pop/ride/0-0.m4a",
+    "drums/pop/ride/0-1.m4a",
+    "drums/pop/ride/0-2.m4a"
+   ],
+   [
+    "drums/pop/ride/1-0.m4a",
+    "drums/pop/ride/1-1.m4a",
+    "drums/pop/ride/1-2.m4a"
+   ],
+   [
+    "drums/pop/ride/2-0.m4a",
+    "drums/pop/ride/2-1.m4a",
+    "drums/pop/ride/2-2.m4a"
+   ]
+  ],
+  "pop.acrash": [
+   [
+    "drums/pop/acrash/0-0.m4a",
+    "drums/pop/acrash/0-1.m4a"
+   ],
+   [
+    "drums/pop/acrash/1-0.m4a",
+    "drums/pop/acrash/1-1.m4a"
+   ]
+  ],
+  "pop.tomHi": [
+   [
+    "drums/pop/tomHi/0-0.m4a",
+    "drums/pop/tomHi/0-1.m4a"
+   ],
+   [
+    "drums/pop/tomHi/1-0.m4a",
+    "drums/pop/tomHi/1-1.m4a"
+   ]
+  ],
+  "pop.tomMid": [
+   [
+    "drums/pop/tomMid/0-0.m4a",
+    "drums/pop/tomMid/0-1.m4a"
+   ],
+   [
+    "drums/pop/tomMid/1-0.m4a",
+    "drums/pop/tomMid/1-1.m4a"
+   ]
+  ],
+  "pop.tomLow": [
+   [
+    "drums/pop/tomLow/0-0.m4a",
+    "drums/pop/tomLow/0-1.m4a"
+   ],
+   [
+    "drums/pop/tomLow/1-0.m4a",
+    "drums/pop/tomLow/1-1.m4a"
+   ]
+  ],
+  "folk.akick": [
+   [
+    "drums/folk/akick/0-0.m4a",
+    "drums/folk/akick/0-1.m4a",
+    "drums/folk/akick/0-2.m4a"
+   ],
+   [
+    "drums/folk/akick/1-0.m4a",
+    "drums/folk/akick/1-1.m4a",
+    "drums/folk/akick/1-2.m4a"
+   ],
+   [
+    "drums/folk/akick/2-0.m4a",
+    "drums/folk/akick/2-1.m4a",
+    "drums/folk/akick/2-2.m4a"
+   ]
+  ],
+  "folk.kickSoft": [
+   [
+    "drums/folk/kickSoft/0-0.m4a",
+    "drums/folk/kickSoft/0-1.m4a",
+    "drums/folk/kickSoft/0-2.m4a"
+   ],
+   [
+    "drums/folk/kickSoft/1-0.m4a",
+    "drums/folk/kickSoft/1-1.m4a",
+    "drums/folk/kickSoft/1-2.m4a"
+   ]
+  ],
+  "folk.asnare": [
+   [
+    "drums/folk/asnare/0-0.m4a",
+    "drums/folk/asnare/0-1.m4a",
+    "drums/folk/asnare/0-2.m4a",
+    "drums/folk/asnare/0-3.m4a"
+   ],
+   [
+    "drums/folk/asnare/1-0.m4a",
+    "drums/folk/asnare/1-1.m4a",
+    "drums/folk/asnare/1-2.m4a",
+    "drums/folk/asnare/1-3.m4a"
+   ],
+   [
+    "drums/folk/asnare/2-0.m4a",
+    "drums/folk/asnare/2-1.m4a",
+    "drums/folk/asnare/2-2.m4a",
+    "drums/folk/asnare/2-3.m4a"
+   ]
+  ],
+  "folk.rim": [
+   [
+    "drums/folk/rim/0-0.m4a",
+    "drums/folk/rim/0-1.m4a",
+    "drums/folk/rim/0-2.m4a"
+   ],
+   [
+    "drums/folk/rim/1-0.m4a",
+    "drums/folk/rim/1-1.m4a",
+    "drums/folk/rim/1-2.m4a"
+   ],
+   [
+    "drums/folk/rim/2-0.m4a",
+    "drums/folk/rim/2-1.m4a",
+    "drums/folk/rim/2-2.m4a"
+   ]
+  ],
+  "folk.brush": [
+   [
+    "drums/folk/brush/0-0.m4a",
+    "drums/folk/brush/0-1.m4a",
+    "drums/folk/brush/0-2.m4a",
+    "drums/folk/brush/0-3.m4a"
+   ],
+   [
+    "drums/folk/brush/1-0.m4a",
+    "drums/folk/brush/1-1.m4a",
+    "drums/folk/brush/1-2.m4a",
+    "drums/folk/brush/1-3.m4a"
+   ],
+   [
+    "drums/folk/brush/2-0.m4a",
+    "drums/folk/brush/2-1.m4a",
+    "drums/folk/brush/2-2.m4a",
+    "drums/folk/brush/2-3.m4a"
+   ]
+  ],
+  "folk.ahat": [
+   [
+    "drums/folk/ahat/0-0.m4a",
+    "drums/folk/ahat/0-1.m4a",
+    "drums/folk/ahat/0-2.m4a",
+    "drums/folk/ahat/0-3.m4a"
+   ],
+   [
+    "drums/folk/ahat/1-0.m4a",
+    "drums/folk/ahat/1-1.m4a",
+    "drums/folk/ahat/1-2.m4a",
+    "drums/folk/ahat/1-3.m4a"
+   ],
+   [
+    "drums/folk/ahat/2-0.m4a",
+    "drums/folk/ahat/2-1.m4a",
+    "drums/folk/ahat/2-2.m4a",
+    "drums/folk/ahat/2-3.m4a"
+   ]
+  ],
+  "folk.hatPedal": [
+   [
+    "drums/folk/hatPedal/0-0.m4a",
+    "drums/folk/hatPedal/0-1.m4a",
+    "drums/folk/hatPedal/0-2.m4a",
+    "drums/folk/hatPedal/0-3.m4a"
+   ],
+   [
+    "drums/folk/hatPedal/1-0.m4a",
+    "drums/folk/hatPedal/1-1.m4a",
+    "drums/folk/hatPedal/1-2.m4a",
+    "drums/folk/hatPedal/1-3.m4a"
+   ],
+   [
+    "drums/folk/hatPedal/2-0.m4a",
+    "drums/folk/hatPedal/2-1.m4a",
+    "drums/folk/hatPedal/2-2.m4a",
+    "drums/folk/hatPedal/2-3.m4a"
+   ]
+  ],
+  "folk.acrash": [
+   [
+    "drums/folk/acrash/0-0.m4a",
+    "drums/folk/acrash/0-1.m4a"
+   ],
+   [
+    "drums/folk/acrash/1-0.m4a",
+    "drums/folk/acrash/1-1.m4a"
+   ]
+  ],
+  "folk.tomHi": [
+   [
+    "drums/folk/tomHi/0-0.m4a",
+    "drums/folk/tomHi/0-1.m4a"
+   ],
+   [
+    "drums/folk/tomHi/1-0.m4a",
+    "drums/folk/tomHi/1-1.m4a"
+   ]
+  ],
+  "folk.tomMid": [
+   [
+    "drums/folk/tomMid/0-0.m4a",
+    "drums/folk/tomMid/0-1.m4a"
+   ],
+   [
+    "drums/folk/tomMid/1-0.m4a",
+    "drums/folk/tomMid/1-1.m4a"
+   ]
+  ],
+  "folk.tomLow": [
+   [
+    "drums/folk/tomLow/0-0.m4a",
+    "drums/folk/tomLow/0-1.m4a"
+   ],
+   [
+    "drums/folk/tomLow/1-0.m4a",
+    "drums/folk/tomLow/1-1.m4a"
+   ]
+  ],
+  "jazz.akick": [
+   [
+    "drums/jazz/akick/0-0.m4a",
+    "drums/jazz/akick/0-1.m4a",
+    "drums/jazz/akick/0-2.m4a"
+   ],
+   [
+    "drums/jazz/akick/1-0.m4a",
+    "drums/jazz/akick/1-1.m4a",
+    "drums/jazz/akick/1-2.m4a"
+   ],
+   [
+    "drums/jazz/akick/2-0.m4a",
+    "drums/jazz/akick/2-1.m4a",
+    "drums/jazz/akick/2-2.m4a"
+   ]
+  ],
+  "jazz.kickSoft": [
+   [
+    "drums/jazz/kickSoft/0-0.m4a",
+    "drums/jazz/kickSoft/0-1.m4a",
+    "drums/jazz/kickSoft/0-2.m4a"
+   ],
+   [
+    "drums/jazz/kickSoft/1-0.m4a",
+    "drums/jazz/kickSoft/1-1.m4a",
+    "drums/jazz/kickSoft/1-2.m4a"
+   ]
+  ],
+  "jazz.asnare": [
+   [
+    "drums/jazz/asnare/0-0.m4a",
+    "drums/jazz/asnare/0-1.m4a",
+    "drums/jazz/asnare/0-2.m4a",
+    "drums/jazz/asnare/0-3.m4a"
+   ],
+   [
+    "drums/jazz/asnare/1-0.m4a",
+    "drums/jazz/asnare/1-1.m4a",
+    "drums/jazz/asnare/1-2.m4a",
+    "drums/jazz/asnare/1-3.m4a"
+   ],
+   [
+    "drums/jazz/asnare/2-0.m4a",
+    "drums/jazz/asnare/2-1.m4a",
+    "drums/jazz/asnare/2-2.m4a",
+    "drums/jazz/asnare/2-3.m4a"
+   ]
+  ],
+  "jazz.rim": [
+   [
+    "drums/jazz/rim/0-0.m4a",
+    "drums/jazz/rim/0-1.m4a",
+    "drums/jazz/rim/0-2.m4a"
+   ],
+   [
+    "drums/jazz/rim/1-0.m4a",
+    "drums/jazz/rim/1-1.m4a",
+    "drums/jazz/rim/1-2.m4a"
+   ],
+   [
+    "drums/jazz/rim/2-0.m4a",
+    "drums/jazz/rim/2-1.m4a",
+    "drums/jazz/rim/2-2.m4a"
+   ]
+  ],
+  "jazz.brush": [
+   [
+    "drums/jazz/brush/0-0.m4a",
+    "drums/jazz/brush/0-1.m4a",
+    "drums/jazz/brush/0-2.m4a",
+    "drums/jazz/brush/0-3.m4a"
+   ],
+   [
+    "drums/jazz/brush/1-0.m4a",
+    "drums/jazz/brush/1-1.m4a",
+    "drums/jazz/brush/1-2.m4a",
+    "drums/jazz/brush/1-3.m4a"
+   ],
+   [
+    "drums/jazz/brush/2-0.m4a",
+    "drums/jazz/brush/2-1.m4a",
+    "drums/jazz/brush/2-2.m4a",
+    "drums/jazz/brush/2-3.m4a"
+   ]
+  ],
+  "jazz.ahat": [
+   [
+    "drums/jazz/ahat/0-0.m4a",
+    "drums/jazz/ahat/0-1.m4a",
+    "drums/jazz/ahat/0-2.m4a",
+    "drums/jazz/ahat/0-3.m4a"
+   ],
+   [
+    "drums/jazz/ahat/1-0.m4a",
+    "drums/jazz/ahat/1-1.m4a",
+    "drums/jazz/ahat/1-2.m4a",
+    "drums/jazz/ahat/1-3.m4a"
+   ],
+   [
+    "drums/jazz/ahat/2-0.m4a",
+    "drums/jazz/ahat/2-1.m4a",
+    "drums/jazz/ahat/2-2.m4a",
+    "drums/jazz/ahat/2-3.m4a"
+   ]
+  ],
+  "jazz.hatPedal": [
+   [
+    "drums/jazz/hatPedal/0-0.m4a",
+    "drums/jazz/hatPedal/0-1.m4a",
+    "drums/jazz/hatPedal/0-2.m4a",
+    "drums/jazz/hatPedal/0-3.m4a"
+   ],
+   [
+    "drums/jazz/hatPedal/1-0.m4a",
+    "drums/jazz/hatPedal/1-1.m4a",
+    "drums/jazz/hatPedal/1-2.m4a",
+    "drums/jazz/hatPedal/1-3.m4a"
+   ],
+   [
+    "drums/jazz/hatPedal/2-0.m4a",
+    "drums/jazz/hatPedal/2-1.m4a",
+    "drums/jazz/hatPedal/2-2.m4a",
+    "drums/jazz/hatPedal/2-3.m4a"
+   ]
+  ],
+  "jazz.ride": [
+   [
+    "drums/jazz/ride/0-0.m4a",
+    "drums/jazz/ride/0-1.m4a",
+    "drums/jazz/ride/0-2.m4a",
+    "drums/jazz/ride/0-3.m4a"
+   ],
+   [
+    "drums/jazz/ride/1-0.m4a",
+    "drums/jazz/ride/1-1.m4a",
+    "drums/jazz/ride/1-2.m4a",
+    "drums/jazz/ride/1-3.m4a"
+   ],
+   [
+    "drums/jazz/ride/2-0.m4a",
+    "drums/jazz/ride/2-1.m4a",
+    "drums/jazz/ride/2-2.m4a",
+    "drums/jazz/ride/2-3.m4a"
+   ]
+  ],
+  "jazz.acrash": [
+   [
+    "drums/jazz/acrash/0-0.m4a",
+    "drums/jazz/acrash/0-1.m4a"
+   ],
+   [
+    "drums/jazz/acrash/1-0.m4a",
+    "drums/jazz/acrash/1-1.m4a"
+   ]
+  ],
+  "jazz.tomHi": [
+   [
+    "drums/jazz/tomHi/0-0.m4a",
+    "drums/jazz/tomHi/0-1.m4a"
+   ],
+   [
+    "drums/jazz/tomHi/1-0.m4a",
+    "drums/jazz/tomHi/1-1.m4a"
+   ]
+  ],
+  "jazz.tomMid": [
+   [
+    "drums/jazz/tomMid/0-0.m4a",
+    "drums/jazz/tomMid/0-1.m4a"
+   ],
+   [
+    "drums/jazz/tomMid/1-0.m4a",
+    "drums/jazz/tomMid/1-1.m4a"
+   ]
+  ],
+  "jazz.tomLow": [
+   [
+    "drums/jazz/tomLow/0-0.m4a",
+    "drums/jazz/tomLow/0-1.m4a"
+   ],
+   [
+    "drums/jazz/tomLow/1-0.m4a",
+    "drums/jazz/tomLow/1-1.m4a"
+   ]
+  ],
+  "chill.lkick": [
+   [
+    "drums/chill/lkick/0-0.m4a",
+    "drums/chill/lkick/0-1.m4a"
+   ],
+   [
+    "drums/chill/lkick/1-0.m4a",
+    "drums/chill/lkick/1-1.m4a"
+   ]
+  ],
+  "chill.kickSoft": [
+   [
+    "drums/chill/kickSoft/0-0.m4a",
+    "drums/chill/kickSoft/0-1.m4a"
+   ],
+   [
+    "drums/chill/kickSoft/1-0.m4a",
+    "drums/chill/kickSoft/1-1.m4a"
+   ]
+  ],
+  "chill.lsnare": [
+   [
+    "drums/chill/lsnare/0-0.m4a",
+    "drums/chill/lsnare/0-1.m4a",
+    "drums/chill/lsnare/0-2.m4a"
+   ],
+   [
+    "drums/chill/lsnare/1-0.m4a",
+    "drums/chill/lsnare/1-1.m4a",
+    "drums/chill/lsnare/1-2.m4a"
+   ],
+   [
+    "drums/chill/lsnare/2-0.m4a",
+    "drums/chill/lsnare/2-1.m4a",
+    "drums/chill/lsnare/2-2.m4a"
+   ]
+  ],
+  "chill.lhat": [
+   [
+    "drums/chill/lhat/0-0.m4a",
+    "drums/chill/lhat/0-1.m4a",
+    "drums/chill/lhat/0-2.m4a",
+    "drums/chill/lhat/0-3.m4a"
+   ],
+   [
+    "drums/chill/lhat/1-0.m4a",
+    "drums/chill/lhat/1-1.m4a",
+    "drums/chill/lhat/1-2.m4a",
+    "drums/chill/lhat/1-3.m4a"
+   ],
+   [
+    "drums/chill/lhat/2-0.m4a",
+    "drums/chill/lhat/2-1.m4a",
+    "drums/chill/lhat/2-2.m4a",
+    "drums/chill/lhat/2-3.m4a"
+   ]
+  ],
+  "chill.rim": [
+   [
+    "drums/chill/rim/0-0.m4a",
+    "drums/chill/rim/0-1.m4a"
+   ],
+   [
+    "drums/chill/rim/1-0.m4a",
+    "drums/chill/rim/1-1.m4a"
+   ]
+  ],
+  "chill.brush": [
+   [
+    "drums/chill/brush/0-0.m4a",
+    "drums/chill/brush/0-1.m4a",
+    "drums/chill/brush/0-2.m4a"
+   ],
+   [
+    "drums/chill/brush/1-0.m4a",
+    "drums/chill/brush/1-1.m4a",
+    "drums/chill/brush/1-2.m4a"
+   ]
+  ],
+  "chill.acrash": [
+   [
+    "drums/chill/acrash/0-0.m4a"
+   ],
+   [
+    "drums/chill/acrash/1-0.m4a"
+   ]
+  ],
+  "chill.tomHi": [
+   [
+    "drums/chill/tomHi/0-0.m4a",
+    "drums/chill/tomHi/0-1.m4a"
+   ],
+   [
+    "drums/chill/tomHi/1-0.m4a",
+    "drums/chill/tomHi/1-1.m4a"
+   ]
+  ],
+  "chill.tomMid": [
+   [
+    "drums/chill/tomMid/0-0.m4a",
+    "drums/chill/tomMid/0-1.m4a"
+   ],
+   [
+    "drums/chill/tomMid/1-0.m4a",
+    "drums/chill/tomMid/1-1.m4a"
+   ]
+  ],
+  "chill.tomLow": [
+   [
+    "drums/chill/tomLow/0-0.m4a",
+    "drums/chill/tomLow/0-1.m4a"
+   ],
+   [
+    "drums/chill/tomLow/1-0.m4a",
+    "drums/chill/tomLow/1-1.m4a"
+   ]
+  ]
+ },
+ "instruments": {
+  "supersaw": {
+   "48": [
+    [
+     "supersaw/48-0-0.m4a"
+    ]
+   ],
+   "51": [
+    [
+     "supersaw/51-0-0.m4a"
+    ]
+   ],
+   "54": [
+    [
+     "supersaw/54-0-0.m4a"
+    ]
+   ],
+   "57": [
+    [
+     "supersaw/57-0-0.m4a"
+    ]
+   ],
+   "60": [
+    [
+     "supersaw/60-0-0.m4a"
+    ]
+   ],
+   "63": [
+    [
+     "supersaw/63-0-0.m4a"
+    ]
+   ],
+   "66": [
+    [
+     "supersaw/66-0-0.m4a"
+    ]
+   ],
+   "69": [
+    [
+     "supersaw/69-0-0.m4a"
+    ]
+   ],
+   "72": [
+    [
+     "supersaw/72-0-0.m4a"
+    ]
+   ],
+   "75": [
+    [
+     "supersaw/75-0-0.m4a"
+    ]
+   ],
+   "78": [
+    [
+     "supersaw/78-0-0.m4a"
+    ]
+   ],
+   "81": [
+    [
+     "supersaw/81-0-0.m4a"
+    ]
+   ],
+   "84": [
+    [
+     "supersaw/84-0-0.m4a"
+    ]
+   ]
+  },
+  "pluck": {
+   "48": [
+    [
+     "pluck/48-0-0.m4a"
+    ]
+   ],
+   "51": [
+    [
+     "pluck/51-0-0.m4a"
+    ]
+   ],
+   "54": [
+    [
+     "pluck/54-0-0.m4a"
+    ]
+   ],
+   "57": [
+    [
+     "pluck/57-0-0.m4a"
+    ]
+   ],
+   "60": [
+    [
+     "pluck/60-0-0.m4a"
+    ]
+   ],
+   "63": [
+    [
+     "pluck/63-0-0.m4a"
+    ]
+   ],
+   "66": [
+    [
+     "pluck/66-0-0.m4a"
+    ]
+   ],
+   "69": [
+    [
+     "pluck/69-0-0.m4a"
+    ]
+   ],
+   "72": [
+    [
+     "pluck/72-0-0.m4a"
+    ]
+   ],
+   "75": [
+    [
+     "pluck/75-0-0.m4a"
+    ]
+   ],
+   "78": [
+    [
+     "pluck/78-0-0.m4a"
+    ]
+   ],
+   "81": [
+    [
+     "pluck/81-0-0.m4a"
+    ]
+   ],
+   "84": [
+    [
+     "pluck/84-0-0.m4a"
+    ]
+   ]
+  },
+  "synthbass": {
+   "28": [
+    [
+     "synthbass/28-0-0.m4a"
+    ]
+   ],
+   "31": [
+    [
+     "synthbass/31-0-0.m4a"
+    ]
+   ],
+   "34": [
+    [
+     "synthbass/34-0-0.m4a"
+    ]
+   ],
+   "37": [
+    [
+     "synthbass/37-0-0.m4a"
+    ]
+   ],
+   "40": [
+    [
+     "synthbass/40-0-0.m4a"
+    ]
+   ],
+   "43": [
+    [
+     "synthbass/43-0-0.m4a"
+    ]
+   ],
+   "46": [
+    [
+     "synthbass/46-0-0.m4a"
+    ]
+   ],
+   "49": [
+    [
+     "synthbass/49-0-0.m4a"
+    ]
+   ],
+   "52": [
+    [
+     "synthbass/52-0-0.m4a"
+    ]
+   ],
+   "55": [
+    [
+     "synthbass/55-0-0.m4a"
+    ]
+   ]
+  },
+  "bass808": {
+   "28": [
+    [
+     "bass808/28-0-0.m4a"
+    ]
+   ],
+   "31": [
+    [
+     "bass808/31-0-0.m4a"
+    ]
+   ],
+   "34": [
+    [
+     "bass808/34-0-0.m4a"
+    ]
+   ],
+   "37": [
+    [
+     "bass808/37-0-0.m4a"
+    ]
+   ],
+   "40": [
+    [
+     "bass808/40-0-0.m4a"
+    ]
+   ],
+   "43": [
+    [
+     "bass808/43-0-0.m4a"
+    ]
+   ],
+   "46": [
+    [
+     "bass808/46-0-0.m4a"
+    ]
+   ],
+   "49": [
+    [
+     "bass808/49-0-0.m4a"
+    ]
+   ]
+  },
+  "strings": {
+   "48": [
+    [
+     "strings/48-0-0.m4a"
+    ]
+   ],
+   "51": [
+    [
+     "strings/51-0-0.m4a"
+    ]
+   ],
+   "54": [
+    [
+     "strings/54-0-0.m4a"
+    ]
+   ],
+   "57": [
+    [
+     "strings/57-0-0.m4a"
+    ]
+   ],
+   "60": [
+    [
+     "strings/60-0-0.m4a"
+    ]
+   ],
+   "63": [
+    [
+     "strings/63-0-0.m4a"
+    ]
+   ],
+   "66": [
+    [
+     "strings/66-0-0.m4a"
+    ]
+   ],
+   "69": [
+    [
+     "strings/69-0-0.m4a"
+    ]
+   ],
+   "72": [
+    [
+     "strings/72-0-0.m4a"
+    ]
+   ],
+   "75": [
+    [
+     "strings/75-0-0.m4a"
+    ]
+   ],
+   "78": [
+    [
+     "strings/78-0-0.m4a"
+    ]
+   ],
+   "81": [
+    [
+     "strings/81-0-0.m4a"
+    ]
+   ],
+   "84": [
+    [
+     "strings/84-0-0.m4a"
+    ]
+   ]
+  },
+  "piano": {
+   "36": [
+    [
+     "piano/36-0-0.m4a"
+    ],
+    [
+     "piano/36-1-0.m4a"
+    ],
+    [
+     "piano/36-2-0.m4a"
+    ]
+   ],
+   "39": [
+    [
+     "piano/39-0-0.m4a"
+    ],
+    [
+     "piano/39-1-0.m4a"
+    ],
+    [
+     "piano/39-2-0.m4a"
+    ]
+   ],
+   "42": [
+    [
+     "piano/42-0-0.m4a"
+    ],
+    [
+     "piano/42-1-0.m4a"
+    ],
+    [
+     "piano/42-2-0.m4a"
+    ]
+   ],
+   "45": [
+    [
+     "piano/45-0-0.m4a"
+    ],
+    [
+     "piano/45-1-0.m4a"
+    ],
+    [
+     "piano/45-2-0.m4a"
+    ]
+   ],
+   "48": [
+    [
+     "piano/48-0-0.m4a"
+    ],
+    [
+     "piano/48-1-0.m4a"
+    ],
+    [
+     "piano/48-2-0.m4a"
+    ]
+   ],
+   "51": [
+    [
+     "piano/51-0-0.m4a"
+    ],
+    [
+     "piano/51-1-0.m4a"
+    ],
+    [
+     "piano/51-2-0.m4a"
+    ]
+   ],
+   "54": [
+    [
+     "piano/54-0-0.m4a"
+    ],
+    [
+     "piano/54-1-0.m4a"
+    ],
+    [
+     "piano/54-2-0.m4a"
+    ]
+   ],
+   "57": [
+    [
+     "piano/57-0-0.m4a"
+    ],
+    [
+     "piano/57-1-0.m4a"
+    ],
+    [
+     "piano/57-2-0.m4a"
+    ]
+   ],
+   "60": [
+    [
+     "piano/60-0-0.m4a"
+    ],
+    [
+     "piano/60-1-0.m4a"
+    ],
+    [
+     "piano/60-2-0.m4a"
+    ]
+   ],
+   "63": [
+    [
+     "piano/63-0-0.m4a"
+    ],
+    [
+     "piano/63-1-0.m4a"
+    ],
+    [
+     "piano/63-2-0.m4a"
+    ]
+   ],
+   "66": [
+    [
+     "piano/66-0-0.m4a"
+    ],
+    [
+     "piano/66-1-0.m4a"
+    ],
+    [
+     "piano/66-2-0.m4a"
+    ]
+   ],
+   "69": [
+    [
+     "piano/69-0-0.m4a"
+    ],
+    [
+     "piano/69-1-0.m4a"
+    ],
+    [
+     "piano/69-2-0.m4a"
+    ]
+   ],
+   "72": [
+    [
+     "piano/72-0-0.m4a"
+    ],
+    [
+     "piano/72-1-0.m4a"
+    ],
+    [
+     "piano/72-2-0.m4a"
+    ]
+   ],
+   "75": [
+    [
+     "piano/75-0-0.m4a"
+    ],
+    [
+     "piano/75-1-0.m4a"
+    ],
+    [
+     "piano/75-2-0.m4a"
+    ]
+   ],
+   "78": [
+    [
+     "piano/78-0-0.m4a"
+    ],
+    [
+     "piano/78-1-0.m4a"
+    ],
+    [
+     "piano/78-2-0.m4a"
+    ]
+   ],
+   "81": [
+    [
+     "piano/81-0-0.m4a"
+    ],
+    [
+     "piano/81-1-0.m4a"
+    ],
+    [
+     "piano/81-2-0.m4a"
+    ]
+   ],
+   "84": [
+    [
+     "piano/84-0-0.m4a"
+    ],
+    [
+     "piano/84-1-0.m4a"
+    ],
+    [
+     "piano/84-2-0.m4a"
+    ]
+   ],
+   "87": [
+    [
+     "piano/87-0-0.m4a"
+    ],
+    [
+     "piano/87-1-0.m4a"
+    ],
+    [
+     "piano/87-2-0.m4a"
+    ]
+   ],
+   "90": [
+    [
+     "piano/90-0-0.m4a"
+    ],
+    [
+     "piano/90-1-0.m4a"
+    ],
+    [
+     "piano/90-2-0.m4a"
+    ]
+   ]
+  },
+  "flute": {
+   "60": [
+    [
+     "flute/60-0-0.m4a"
+    ]
+   ],
+   "63": [
+    [
+     "flute/63-0-0.m4a"
+    ]
+   ],
+   "66": [
+    [
+     "flute/66-0-0.m4a"
+    ]
+   ],
+   "69": [
+    [
+     "flute/69-0-0.m4a"
+    ]
+   ],
+   "72": [
+    [
+     "flute/72-0-0.m4a"
+    ]
+   ],
+   "75": [
+    [
+     "flute/75-0-0.m4a"
+    ]
+   ],
+   "78": [
+    [
+     "flute/78-0-0.m4a"
+    ]
+   ],
+   "81": [
+    [
+     "flute/81-0-0.m4a"
+    ]
+   ],
+   "84": [
+    [
+     "flute/84-0-0.m4a"
+    ]
+   ],
+   "87": [
+    [
+     "flute/87-0-0.m4a"
+    ]
+   ],
+   "90": [
+    [
+     "flute/90-0-0.m4a"
+    ]
+   ],
+   "93": [
+    [
+     "flute/93-0-0.m4a"
+    ]
+   ]
+  },
+  "upright": {
+   "28": [
+    [
+     "upright/28-0-0.m4a",
+     "upright/28-0-1.m4a"
+    ],
+    [
+     "upright/28-1-0.m4a",
+     "upright/28-1-1.m4a"
+    ]
+   ],
+   "31": [
+    [
+     "upright/31-0-0.m4a",
+     "upright/31-0-1.m4a"
+    ],
+    [
+     "upright/31-1-0.m4a",
+     "upright/31-1-1.m4a"
+    ]
+   ],
+   "34": [
+    [
+     "upright/34-0-0.m4a",
+     "upright/34-0-1.m4a"
+    ],
+    [
+     "upright/34-1-0.m4a",
+     "upright/34-1-1.m4a"
+    ]
+   ],
+   "37": [
+    [
+     "upright/37-0-0.m4a",
+     "upright/37-0-1.m4a"
+    ],
+    [
+     "upright/37-1-0.m4a",
+     "upright/37-1-1.m4a"
+    ]
+   ],
+   "40": [
+    [
+     "upright/40-0-0.m4a",
+     "upright/40-0-1.m4a"
+    ],
+    [
+     "upright/40-1-0.m4a",
+     "upright/40-1-1.m4a"
+    ]
+   ],
+   "43": [
+    [
+     "upright/43-0-0.m4a",
+     "upright/43-0-1.m4a"
+    ],
+    [
+     "upright/43-1-0.m4a",
+     "upright/43-1-1.m4a"
+    ]
+   ],
+   "46": [
+    [
+     "upright/46-0-0.m4a",
+     "upright/46-0-1.m4a"
+    ],
+    [
+     "upright/46-1-0.m4a",
+     "upright/46-1-1.m4a"
+    ]
+   ],
+   "49": [
+    [
+     "upright/49-0-0.m4a",
+     "upright/49-0-1.m4a"
+    ],
+    [
+     "upright/49-1-0.m4a",
+     "upright/49-1-1.m4a"
+    ]
+   ],
+   "52": [
+    [
+     "upright/52-0-0.m4a",
+     "upright/52-0-1.m4a"
+    ],
+    [
+     "upright/52-1-0.m4a",
+     "upright/52-1-1.m4a"
+    ]
+   ],
+   "55": [
+    [
+     "upright/55-0-0.m4a",
+     "upright/55-0-1.m4a"
+    ],
+    [
+     "upright/55-1-0.m4a",
+     "upright/55-1-1.m4a"
+    ]
+   ]
+  },
+  "brass": {
+   "48": [
+    [
+     "brass/48-0-0.m4a"
+    ]
+   ],
+   "51": [
+    [
+     "brass/51-0-0.m4a"
+    ]
+   ],
+   "54": [
+    [
+     "brass/54-0-0.m4a"
+    ]
+   ],
+   "57": [
+    [
+     "brass/57-0-0.m4a"
+    ]
+   ],
+   "60": [
+    [
+     "brass/60-0-0.m4a"
+    ]
+   ],
+   "63": [
+    [
+     "brass/63-0-0.m4a"
+    ]
+   ],
+   "66": [
+    [
+     "brass/66-0-0.m4a"
+    ]
+   ],
+   "69": [
+    [
+     "brass/69-0-0.m4a"
+    ]
+   ],
+   "72": [
+    [
+     "brass/72-0-0.m4a"
+    ]
+   ],
+   "75": [
+    [
+     "brass/75-0-0.m4a"
+    ]
+   ],
+   "78": [
+    [
+     "brass/78-0-0.m4a"
+    ]
+   ]
+  }
+ }
+}
