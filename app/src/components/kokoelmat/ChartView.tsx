@@ -1,17 +1,19 @@
-import { useEffect, useMemo, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { CopyPlus, LoaderCircle, Play, Square } from 'lucide-react'
 import { Button } from '../ui/Button'
 import { ChordSheet } from '../ui/ChordSheet'
+import { SegmentedControl } from '../ui/SegmentedControl'
 import { arrange } from '../../lib/audio/arrange'
 import { getPlayback, play, stop, subscribe } from '../../lib/audio/player'
 import { meterOf } from '../../lib/song/song'
 import type { Chart } from '../../lib/songbook/songbook'
-import { chartBars, toSong } from '../../lib/songbook/songbook'
+import { breakOptions, chartBars, ownBreak, toSong, withBreak } from '../../lib/songbook/songbook'
 import { useNavStore } from '../../stores/navStore'
 import { useSongStore } from '../../stores/songStore'
 import { T, fill } from '../../lib/texts/fi'
 
 interface ChartViewProps {
+  /** As the collection has it, before the choice of bars between the verses. */
   chart: Chart
 }
 
@@ -25,7 +27,10 @@ function hostsOf(urls: string[]): string {
  * One chart of a collection (ux-patterns §4 Sointulappuja netistä): where it came from, the
  * read-only sheet, listen and copy. The preview plays the chart as a song; leaving stops it.
  */
-export function ChartView({ chart }: ChartViewProps) {
+export function ChartView({ chart: written }: ChartViewProps) {
+  const [breakBars, setBreakBars] = useState(() => ownBreak(written))
+  const options = useMemo(() => breakOptions(written).map((n) => ({ value: n, label: String(n) })), [written])
+  const chart = useMemo(() => withBreak(written, breakBars), [written, breakBars])
   const song = useMemo(() => toSong(chart), [chart])
   const arrangement = useMemo(() => arrange(song), [song])
   const { approximations, fitted } = useMemo(() => chartBars(chart, meterOf(song)), [chart, song])
@@ -39,6 +44,11 @@ export function ChartView({ chart }: ChartViewProps) {
   function handleListen() {
     if (status === 'stopped') void play(song)
     else stop()
+  }
+
+  function handleBreak(bars: number) {
+    stop()
+    setBreakBars(bars)
   }
 
   function handleCopy() {
@@ -68,6 +78,13 @@ export function ChartView({ chart }: ChartViewProps) {
         {approximations.length > 0 && <p>{fill(T.kokoelmat.simpler, { chords: approximations.join(', ') })}</p>}
         {fitted && <p>{T.kokoelmat.fitted}</p>}
       </div>
+
+      {options.length > 0 && (
+        <div className="flex items-center gap-3 px-3 pb-2">
+          <span className="min-w-0 flex-1 text-sm leading-tight">{T.kokoelmat.breakBars}</span>
+          <SegmentedControl options={options} value={breakBars} onChange={handleBreak} label={T.kokoelmat.breakBars} className="w-52 shrink-0" />
+        </div>
+      )}
 
       <section className={`relative min-h-0 flex-1 px-1 ${status === 'playing' ? 'overflow-hidden' : 'overflow-y-auto'}`}>
         <ChordSheet arrangement={sheet} songKey={song.key ?? null} beatSeconds={60 / song.bpm} playing={status === 'playing'} />

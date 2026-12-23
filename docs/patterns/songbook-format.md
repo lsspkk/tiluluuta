@@ -77,6 +77,7 @@ in the console (the collection is not shown).
 | `style` | yes | A StyleId (`lib/styles/styles.ts`) to play the whole song with. |
 | `fallbackStyle` | no | Used if `style` is unknown or doesn't fit the time signature. |
 | `parts` | yes | Part id → `{ label?, bars }`. Part ids are the app's: `intro`, `A`, `B`, `C`, `D`, `vali`, `vali2`, `loppu`. |
+| `breaks` | no | Bars to choose between two verses (Task 177): `{ "1": "G9 . . .", "2": "…", "4": "…" }`, a bar string by its number of bars. The chosen one becomes the `vali` part before every `A` but the first; 0 leaves `vali` out. The chart's own `vali` is one more choice and the default. |
 | `form` | yes | The order the parts play in; a repeat is the id written again. |
 | `source` | yes | `licence` (`public domain`, `CC-BY-4.0`, …, or `chords only` for a song in copyright: the chord changes as facts, the title, no lyrics, no melody; or `common practice` for a named chord progression, Task 94), `reason` (why it is free, or what was taken), `urls` (every page or score relied on), `method` (`score`, `charts` — at least two that agree, `ear`, `theory` — a progression written from theory pages), `adaptedBy`. |
 | `examples` | no | Songs that use the progression, `Title (Artist)`, named on a theory page (Task 94: study material, the titles only); shown on the chart as "Esimerkkejä". |
@@ -138,8 +139,8 @@ are ignored, `♭` = `b`, `♯` = `#`.
 | `dim7`, `o7`, `°7` | dim7 |
 | `madd9`, `11`, `7#5`, `7b5` | read as m, 7sus4, aug, 7: played simpler, listed |
 
-A slash bass (`C/E`, `Am/G`, `C6/9/E`) is kept on the chord as its bass note; the band does not play
-it yet (Task 97), so a slash chord is listed as played simpler. A symbol the reader doesn't know is
+A slash bass (`C/E`, `Am/G`, `C6/9/E`) is kept on the chord as its bass note, and
+the band's bass plays it (Task 97). A symbol the reader doesn't know is
 an error in the test, so a chart can't ship with one. The listed chords (`approximations`) let the
 preview say the band plays a simpler chord.
 

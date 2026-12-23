@@ -194,7 +194,7 @@ and offers to add it. No server. Study first: address length limits in messaging
 
 ## Task 176: Joululaulut — more Finnish Christmas carols, Christian ones first
 
-Status: review (2026-12-22, built: joululaulut.json, 9 new songs)
+Status: review (2026-12-22, built: joululaulut.json, 10 new songs)
 Epic: M16
 Blocked by: none
 
@@ -205,12 +205,15 @@ style". New charts in app/src/lib/songbook/collections/joululaulut.json, made th
 *Found:* docs/research/songbook-sources.md § Christmas candidates (Task 176): the 2026 Kauneimmat
 Joululaulut list and what music was found for each song.
 *Built (the user: "Build all that you got from text/chord charts", then "Oi jouluyö would be great"):*
-- From scores: Enkeli taivaan (D), Kuului laulu enkelten (G), Ensimmäinen joulu (D), Oi jouluyö (C),
+- From scores: Enkeli taivaan (D), Kuului laulu enkelten (G), Enkellaulu kajahtaa (G), Ensimmäinen joulu (D), Oi jouluyö (C),
   Arkihuolesi kaikki heitä (G; the 1916 piano score, checked against a Finnish chart).
 - From charts: Heinillä härkien kaukalon (Am, 4/4: the user), Joulupuu on rakennettu (Am, bars from a
   MuseScore file), En etsi valtaa, loistoa (D), Tulkoon joulu (C: the user).
-- Styles, all existing: Kaunismaa (Enkeli, Kuului, Heinillä, En etsi, Arkihuolesi), Jouluyö (Ensimmäinen joulu),
+- Styles, all existing: Kaunismaa (Enkeli, Kuului, Enkellaulu, Heinillä, En etsi, Arkihuolesi), Jouluyö (Ensimmäinen joulu),
   Joulusylvia (Oi jouluyö), Tuutulaulu 6/8 (Tulkoon joulu), Porokyyti (Joulupuu).
+*Fixed (2026-12-23, found by the user):* the chart called Kuului laulu enkelten was Hark! The Herald.
+The name now has its own song (Angels We Have Heard on High; the user checked the chords), and
+Hark! is Enkellaulu kajahtaa, with some D chords moved to a later beat.
 *Open:* Tulkoon joulu is in 6/8 (the user), a chord a bar; do the chorus's G and Dm share one bar?
 *Test (phone):* Sointulappuja netistä, Joululaulut: play each new song and sing along; do the chords
 change in the right place, and does the style fit?
@@ -223,6 +226,80 @@ docs/research/songbook-sources.md, songbook.test.ts if it counts songs; for a ne
 files in Task 102.
 *Done when:* the songbook test passes; on the phone the new songs show in Joululaulut, play in
 their styles and copy into the song list.
+
+---
+
+## Task 177: Joululaulut — choose 0, 1, 2 or 4 bars between the verses
+
+Status: review (2026-12-23, built: songbook.ts withBreak, joululaulut.json breaks, ChartView row)
+Epic: M16
+Blocked by: none
+
+*Goal:* the user: "user may want one or two bar breaks between verses ... some easy checkbox/radio to
+choose 0 1 2 4 bars between verses? if 2 or 4 invent some typical harmony for each song. just
+something simple based on the last harmony of the song and normal theory rules."
+A breath for the singers, chosen with one tap before listening or copying.
+*Decisions:*
+- Where: the chart screen (ChartView), one row between the source lines and the sheet: a short
+  label and a SegmentedControl `0 · 1 · 2 · 4` (ux-patterns B6: exclusive options, not a checkbox).
+  The sheet redraws at once with the break in it; Kuuntele and Kopioi omaksi use the choice.
+- The break is the app's own part `vali`, put between one verse and the next (a verse is A, or A B),
+  never before loppu. So the copy is an ordinary song: Kappale and Soinnut edit it as usual.
+- Default: what the chart has now. That is 0 for most; Sylvia 2, Taivas sylissäni 4 and Varpunen 8,
+  their own interludes. Varpunen gets a fifth option, `8`, its own interlude (also before loppu, as now).
+- A tap while the chart plays stops it. The choice is not remembered from song to song.
+- No row when the chart has no `breaks` (Petteri Punakuono has one verse; Pop and Jazz).
+*Harmony, the rule (the user, 2026-12-23: 1 bar with two chords was "too busy", "lets use the dominant
+effect", "dont be afraid to use bass or 13 or maj9"):* one chord a bar; only a sus4 that resolves
+shares its bar. 1 bar: the dominant of the next verse's first chord, coloured. 2 bars: a chord that
+leaves home (ii, IV, a borrowed iv, V of V), then the dominant. 4 bars: a short journey with a bass
+line, built from the song's own moves, to the same dominant. Major songs take 9 and 13, minor and
+borrowed colours take b9; the plain dance songs stay plain.
+
+| Song | 1 | 2 | 4 | Idea |
+| ---- | - | - | - | ---- |
+| Jouluyö, juhlayö (C) | `G9 . .` | `Fmaj9 . . \| G13 . .` | `C/E . . \| Fmaj9 . . \| Dm9 . . \| G13 . .` | the bass climbs E F, then ii–V |
+| Sylvian joululaulu (Em) | `H7b9 . . .` | own: `Em D7 \| Em D7` | `Em/D . . . \| Cmaj7 . . . \| F#m7b5 . . . \| H7b9 . . .` | the bass steps down from home, E D C, then the minor ii–V |
+| Maa on niin kaunis (D) | `A9 . . .` | `Gmaj9 . . . \| A7sus4 . A7 .` | `D/F# . . . \| Gmaj9 . . . \| Em9 . . . \| A7sus4 . A7 .` | a hymn's sus4 that resolves |
+| Varpunen jouluaamuna (Cm) | `G7b9 . .` | `Dm7b5 . . \| G7b9 . .` | `Abmaj7 . . \| Fm9 . . \| Dm7b5 . . \| G7b9 . .` | falling thirds Ab F D, then V; the darkest colour |
+| Taivas sylissäni (Am) | `E7b9 . .` | `Fmaj9 . . \| E7b9 . .` | own: `G/A \| Am \| G/A \| Am` | F leans down a half step onto E |
+| Enkeli taivaan (D, verse starts on A) | `E9 . . .` | `Hm9 . . . \| E9 . . .` | `D/F# . . . \| Gmaj9 . . . \| Hm9 . . . \| E7sus4 . E7 .` | ii–V of A, the verse's first chord |
+| Kuului laulu enkelten (G) | `D9 . . .` | `Am9 . . . \| D13 . . .` | `Hm7 . . . \| Em9 . . . \| Am9 . . . \| D13 . . .` | falling fifths, as the Gloria moves |
+| Enkellaulu kajahtaa (G) | `D13 . . .` | `Cmaj9 . . . \| D13 . . .` | `Cmaj9 . . . \| E7/G# . . . \| Am9 . . . \| D13 . . .` | the song's own C, E, Am; the bass G# slides into A |
+| Ensimmäinen joulu (D) | `A13 . .` | `Gmaj9 . . \| A13 . .` | `Hm7 . . \| F#m7 . . \| Gmaj9 . . \| A13 . .` | the chorus's Hm, F#m, G in sevenths |
+| Heinillä härkien kaukalon (Am) | `E7 . . .` | `Dm9 . . . \| E7sus4 . E7 .` | `Am/G . . . \| Fmaj7 . . . \| Dm9 . . . \| E7sus4 . E7 .` | the bass steps down A G F; the song's own sus4 |
+| En etsi valtaa, loistoa (D) | `A7b9 . . .` | `Gm6 . . . \| A7b9 . . .` | `D/F# . . . \| Gm6 . . . \| Em7b5 . . . \| A7b9 . . .` | the song's borrowed Gm; its Bb is also the b9 of A7 |
+| Tulkoon joulu (C) | `G13 .` | `Fmaj9 . \| G13 .` | `Am9 . \| Fmaj9 . \| Dm9 . \| G13 .` | the verse ends on G: Am is a surprise, then falling thirds |
+| Joulupuu on rakennettu (Am) | `E7 . . .` | `H7 . . . \| E7 . . .` | `Am/C . . . \| Dm6 . . . \| H7 . . . \| E7 . . .` | a plain dance; H7 is the dominant of the dominant |
+| Oi jouluyö (C) | `G9 . . .` | `Fm6 . . . \| G13 . . .` | `C/E . . . \| Fmaj9 . . . \| Fm6 . . . \| G13 . . .` | F turns minor: the romantic sigh |
+| Arkihuolesi kaikki heitä (G) | `D9 . . .` | `Cm6 . . . \| D9 . . .` | `Em9 . . . \| Cmaj9 . . . \| Cm6 . . . \| D9 . . .` | the song's own C to Cm |
+
+*Plan:*
+1. songbook-format.md first: an optional chart field `breaks: { "1": "…", "2": "…", "4": "…" }`, bar
+   strings as in `parts`. A chart's own `vali` is the option of its own length and is not repeated.
+2. songbook.ts: `breakOptions(chart)`, `defaultBreak(chart)` and `withBreak(chart, bars)`, which returns
+   a chart with `vali` and `form` changed; toSong stays as it is. checkCollection checks that each
+   string has as many bars as its key and whole bars for the time signature.
+3. joululaulut.json: the table above.
+4. ux-patterns.md § Sointulappuja netistä, then ChartView: the row, the choice in local state.
+5. fi.ts: one label, marked `new` (suggestion: "Tahteja säkeistöjen välissä").
+*Decide during the task:* the row in a landscape phone, where height is short.
+*Watch out:* form edits: A B A B → A B vali A B; A A A → A vali A vali A; at 0 every `vali` goes.
+Enkeli taivaan and Ensimmäinen joulu begin with an upbeat, sung over the break's last beat.
+The sheet must still show the break as Väli.
+readChord still marks every slash chord as played simpler, though the band plays the bass since Task
+97: fix that, or the chart says C/E was simplified.
+*Sound of the break (the user, 2026-12-23: "interlude style. if there is none, use the intro style"):*
+no style has an interlude groove, so Väli plays the style's intro groove, as the arranger already does.
+*Test (phone):* Sointulappuja netistä, Joululaulut: in a few songs try 0, 1, 2 and 4, listen over the
+break into the next verse, copy one. First Enkellaulu (E7/G#), Oi jouluyö (Fm6), En etsi valtaa (Gm6).
+*Couldn't verify:* how the breaks sound; the row's look on a phone, portrait and landscape.
+*Out of scope:* the same choice in Kappale for one's own songs; how the band plays the break.
+*Files (likely):* docs/patterns/songbook-format.md, docs/design/ux-patterns.md,
+app/src/lib/songbook/songbook.ts, songbook.test.ts, collections/joululaulut.json,
+app/src/components/kokoelmat/ChartView.tsx, app/src/lib/texts/fi.ts.
+*Done when:* unit tests cover withBreak (0 / 1 / 2 / 4, A and A B verses, a chart with its own vali);
+on the phone each Christmas song with several verses offers the choice, plays it and copies it.
 
 ---
 

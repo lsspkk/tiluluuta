@@ -739,10 +739,14 @@ Local-only (git-ignored): copies of the public pages this project learned from, 
 | xmas-chords-en-etsi-gte | 2026-12-22 | https://www.guitartabsexplorer.com/misc-christmas/en-etsi-valtaa-loistoa-chords | En etsi valtaa, loistoa chord chart (user-made, D) |
 | xmas-sb-first-noel | 2026-12-22 | https://www.singing-bell.com/the-first-noel-sheet-music/ | Singing Bell: The First Noel (Ensimmäinen joulu) chords |
 | xmas-chords-tulkoon-gte | 2026-12-22 | https://www.guitartabsexplorer.com/misc-christmas-Tabs/tulkoon-joulu-crd.php | Tulkoon joulu chord chart (user-made) |
-| xmas-sb-hark | 2026-12-22 | https://www.singing-bell.com/hark-the-herald-angels-sing-sheet-music/ | Singing Bell: Hark! The Herald (Kuului laulu enkelten) chords |
+| xmas-sb-hark | 2026-12-22 | https://www.singing-bell.com/hark-the-herald-angels-sing-sheet-music/ | Singing Bell: Hark! The Herald (Enkellaulu kajahtaa) chords |
 | xmas-chords-joulupuu-gte | 2026-12-22 | https://www.guitartabsexplorer.com/misc-christmas/joulupuu-on-rakennettu-chords | Joulupuu on rakennettu chord chart (user-made) |
 | xmas-trio-madetoja | 2026-12-22 | https://taju.uniarts.fi/handle/10024/7721 | Mäkilä: Madetoja's Joululaulu, year and the variant in bar 14 |
 | xmas-openhymnal-home | 2026-12-22 | http://openhymnal.org/ | Open Hymnal Project: public-domain hymns as ABC files (4-part harmony, bars) |
 | xmas-chords-boeuf-tabflowy | 2026-12-22 | https://tabflowy.com/songs/traditionnel/entre-le-boeuf-et-lane-gris | Entre le boeuf et l'âne gris (Heinillä härkien) chords, Dm |
 | xmas-beths-joulupuu | 2026-12-22 | https://www.bethsnotesplus.com/2021/11/joulupuu-on-rakennettu.html | Beth's Notes: Joulupuu on rakennettu, form, meter, harmony |
 | xmas-biblecenter-index | 2026-12-22 | https://www.biblecenter.se/arkisto/sanat-ja-soinnut/jartsa20-2023-04-SanatSoinnut-PDF-DOC/pdf/joululaulut/ | biblecenter.se: 46 Finnish Christmas chord sheets as PDF (chords over lyrics) |
+| xmas-hark-riffspot | 2026-12-23 | https://riffspot.com/music/chords-and-lyrics/hark-the-herald-angels-sing/85/ | Hark! The Herald chords and lyrics, Riffspot |
+| xmas-kuule-virsi131 | 2026-12-23 | https://www.churchofjesuschrist.org/study/manual/hymns/hark-the-herald-angels-sing?lang=fin | Kuule, laulu enkelten = Hark! The Herald (Mendelssohn), Finnish hymn |
+| xmas-angels-riffspot | 2026-12-23 | https://riffspot.com/music/chords-and-lyrics/angels-we-have-heard-on-high/ | Angels We Have Heard on High chords, Riffspot |
+| xmas-angels-jgm | 2026-12-23 | https://jgmusiclessons.com/angels-we-have-heard-on-high-chords-melody-with-tabs-and-arrangement/ | Angels We Have Heard on High: chords, melody, guitar arrangement (JG Music Lessons) |

@@ -22,7 +22,7 @@ export interface ReadChord {
 export function readChord(symbol: string, b: BNaming = 'refuse'): ReadChord {
   const chord = readSymbol(symbol, b)
   const kind = symbol.split('/')[0].replace(/^[A-Ha-h][#♯b♭]*/, '')
-  return { chord, exact: chord.bass == null && !isSimpler(kind) }
+  return { chord, exact: !isSimpler(kind) }
 }
 
 /** The key from the home chord's symbol: "Am" → A minor, "C" → C major. */

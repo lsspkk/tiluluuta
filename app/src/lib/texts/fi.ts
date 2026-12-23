@@ -50,6 +50,7 @@ export const T = {
     stop: 'Lopeta', // new · EN: Stop (the same button while it plays)
     loading: 'Ladataan…', // new · EN: Loading… (the same button while the sounds load)
     copy: 'Kopioi omaksi', // new · EN: Copy to my songs (main button: adds the song to the song list and opens it)
+    breakBars: 'Tahteja säkeistöjen välissä', // new · EN: Bars between the verses (label of the choice 0 · 1 · 2 · 4 on a Christmas song's chart)
     music: 'Sävel: {who}', // new · EN: Music: {who} (small line: composer and year)
     licencePublic: 'Vapaa käyttää: tekijänoikeus on päättynyt.', // new · EN: Free to use: the copyright has expired.
     licenceChords: 'Laulu on tekijänoikeuden alainen, tässä on vain sen soinnut.', // new · EN: The song is under copyright; only its chords are here.

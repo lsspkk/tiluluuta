@@ -59,7 +59,8 @@ voices, each score marked public domain; one file, openhymnal.org/OpenHymnal2026
 | ---- | ----------- | ------ |
 | Arkihuolesi kaikki heitä (Madetoja 1916, died 1947, public domain) | The 1916 piano score, printed as Kuva 3 in Mäkilä 2022 (trio.journal.fi/article/download/121533/75873/262831, PDF; page [xmas-trio-madetoja](../web/xmas-trio-madetoja.txt)): A major, 4/4, 16 bars, the last four bars as the intro | Ready |
 | Enkeli taivaan (Vom Himmel hoch 1539, public domain) | Open Hymnal X:61, D major, 4/4, four voices; chart [xmas-chords-enkeli-gte](../web/xmas-chords-enkeli-gte.txt) (C) | Ready |
-| Kuului laulu enkelten (Hark! The Herald, Mendelssohn 1840, setting Cummings 1857, public domain) | Open Hymnal X:64, F major, 4/4, four voices | Ready |
+| Kuului laulu enkelten (Angels We Have Heard on High, French trad., public domain) | Open Hymnal X:57, F major, 4/4, four voices; chart [xmas-angels-riffspot](../web/xmas-angels-riffspot.txt) (F) | Ready (the right song since 2026-12-23) |
+| Enkellaulu kajahtaa (Hark! The Herald, Mendelssohn 1840, setting Cummings 1857, public domain); not on the 2026 list, first shipped by mistake as Kuului laulu enkelten | Open Hymnal X:64, F major, 4/4, four voices; chart [xmas-hark-riffspot](../web/xmas-hark-riffspot.txt) (G) | Ready |
 | Ensimmäinen joulu (The First Noel, trad., public domain) | Open Hymnal X:80, D major, 3/4, four voices | Ready |
 | Heinillä härkien kaukalon (French trad.) | Chart [xmas-chords-heinilla-gte](../web/xmas-chords-heinilla-gte.txt) (Am) | Needs a score for the meter and a second chart |
 | En etsi valtaa, loistoa (Sibelius, died 1957: in copyright to the end of 2027) | Chart [xmas-chords-en-etsi-gte](../web/xmas-chords-en-etsi-gte.txt) (D); CPDL has a score but refuses automated downloads | Chords only; needs a second source |

@@ -33,7 +33,7 @@ export function Kokoelmat() {
     return (
       <div className="mx-auto flex h-dvh max-w-md flex-col">
         <ScreenHeader title={chart.title} onBack={closeSub} backIcon={ChevronLeft} backLabel={T.kokoelmat.back} />
-        <ChartView chart={chart} />
+        <ChartView key={chart.id} chart={chart} />
       </div>
     )
   }

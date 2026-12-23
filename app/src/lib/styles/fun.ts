@@ -374,6 +374,7 @@ const EURO: FunStyle = {
     { code: 'written-research', date: '2026-12-09', task: 'Task 53', sources: ['docs/research/fun-patterns.md'] },
     { code: 'human-ear', date: '2026-12-09', task: 'Task 53', note: 'grooves picked by ear on the listening bench (app/demo/fun.html)' },
     { code: 'variations', date: '2026-12-13', task: 'Task 60', note: 'generated, scored and picked by ear' },
+    { code: 'human-edit', date: '2026-12-23', task: 'Task 153', note: 'the verse on the warm pad in place of the supersaw: it was so loud and energetic that the chorus rose too little' },
   ],
   dancepop: true,
   bpm: 150,
@@ -397,7 +398,8 @@ const EURO: FunStyle = {
       bass: { inst: 'synthbass', lane: lane({ 1: 100, p: 95 }, '1.........1....p'), len: 1.2 },
       chords: [
         { inst: 'pluck', lane: lane({ a: 75 }, 'a.a.a.a.a.a.a.a.'), len: 0.25, octave: 12 },
-        { inst: 'supersaw', lane: lane({ h: 40 }, 'h'), len: 3.9, voicing: 'wide' },
+        // The soft pad, not the chorus's supersaw, so the chorus still explodes (the user, 2026-12-23).
+        { inst: 'warmpad', lane: lane({ h: 28 }, 'h'), len: 3.9, voicing: 'wide' },
       ],
       pump: 0.25,
     },
