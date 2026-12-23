@@ -282,7 +282,7 @@ borrowed colours take b9; the plain dance songs stay plain.
    string has as many bars as its key and whole bars for the time signature.
 3. joululaulut.json: the table above.
 4. ux-patterns.md § Sointulappuja netistä, then ChartView: the row, the choice in local state.
-5. fi.ts: one label, marked `new` (suggestion: "Tahteja säkeistöjen välissä").
+5. fi.ts: one label, marked `new` ("Välisoiton pituus tahteina", the user, 2026-12-23).
 *Decide during the task:* the row in a landscape phone, where height is short.
 *Watch out:* form edits: A B A B → A B vali A B; A A A → A vali A vali A; at 0 every `vali` goes.
 Enkeli taivaan and Ensimmäinen joulu begin with an upbeat, sung over the break's last beat.

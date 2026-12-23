@@ -7,6 +7,9 @@ deploy, but **CI builds**, so `dist/` is not tracked here (scales tracks it for 
   that changes `app/**` or the workflow file (doc-only pushes don't redeploy), and can be run by
   hand (Actions → *Deploy to GitHub Pages* → *Run workflow*). It runs `npm ci && npm run build` in `app/` with
   `VITE_BASE_PATH=/tiluluuta/` and publishes `dist/` to the `gh-pages` branch (one orphan commit).
+- Before a push, `.githooks/pre-push` runs `tsc` and `vite build` at the same time (about 6 s) and stops
+  the push on an error. Turn it on once per clone: `git config core.hooksPath .githooks`; skip it once
+  with `git push --no-verify`. It checks the files on disk, not the commit.
 - `app/vite.config.ts` must read `base: process.env.VITE_BASE_PATH ?? '/'` and output to `../dist`.
 - Runtime asset URLs (patterns, samples, soundbank manifests) are built from
   `import.meta.env.BASE_URL`, never from `/`.

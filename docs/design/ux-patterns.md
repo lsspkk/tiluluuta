@@ -202,7 +202,7 @@ NN/g, iReal Pro); the source is named in the rule. Our own choices are marked "t
   says it is a common chord progression, free to play, taken from music theory pages, and a line
   "Esimerkkejä: …" names a few songs that use it (title and artist only), so the child can
   listen to one. Then, on a chart with several verses and `breaks` (the Christmas songs, Task 177),
-  one row: "Tahteja säkeistöjen välissä" (`text-sm`, may wrap) and at its right a segmented control
+  one row: "Välisoiton pituus tahteina" (`text-sm`, may wrap) and at its right a segmented control
   `0 · 1 · 2 · 4` (B6, `w-52`; plus the length of the song's own interlude). It starts at what the
   chart has, redraws the sheet at once with the break as a Väli part, stops the preview, and
   decides what Kuuntele plays and Kopioi omaksi copies. Then the chord sheet, read-only, the player's own sheet (ChordSheet) with the
